@@ -137,7 +137,7 @@ jobs:
     needs: [plan, render]
     if: needs.render.result == 'success'
     runs-on: ubuntu-24.04
-    timeout-minutes: 20
+    timeout-minutes: 35
     permissions:
       contents: write
     steps:
@@ -182,7 +182,14 @@ jobs:
           if-no-files-found: error
           retention-days: 14
           compression-level: 0
-      - name: Create one new release branch, never update main
+      - name: Stage exact Git blobs, tree and commit only (do not write refs)
         env:
-          PUBLISH_TOKEN: ${{ github.token }}
-        run: python -B tools/publish_render.py --bundle _release-tree
+          OBJECT_TOKEN: ${{ github.token }}
+        run: python -B tools/stage_render_objects.py stage-current --bundle _release-tree --out _object_receipt
+      - name: Preserve immutable object receipt for coordinator to confirm
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: spoken-object-receipt
+          path: _object_receipt/
+          if-no-files-found: error
+          retention-days: 14

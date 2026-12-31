@@ -11,7 +11,7 @@ MANIFEST="course/visual-repair.json"
 FROZEN=("tools/draw.py","tools/voice.py","tools/check_render.py","tools/batch_render.py")
 PINS={"numpy==2.3.5","pillow==13.0.0","sherpa-onnx==2.0.4","sherpa-onnx-core==2.0.4"}
 MODES={"parallel","directed","fork","choice","chain","fan_in","separate","directory",
-       "partition","span","fields","shared_source","cache_aside"}
+       "partition","span","fields","shared_source","cache_aside","forms"}
 TITLE_EXCEPTION=("ch02-07-event-driven",1,"一条事实，三份进度","同一条消息，各组各记各的")
 PAYLOAD_EXCEPTION=("ch06-02-add-redis",1,1,"留副本","商品资料")
 require=base.require
@@ -41,7 +41,7 @@ def beat_captions(beat):
     split=lambda value:re.findall(r"[^。！？；!?;\n]+[。！？；!?;]*",value.strip())
     captions=split(beat["say"]);spoken=split(beat.get("speech",beat["say"]))
     return captions if len(captions)==len(spoken) else [beat["say"]]
-def route_schema(scene):
+def route_schema(scene,lesson_id=None,scene_index=None):
     route=scene["route_map"];n=len(scene["items"])
     require(isinstance(route,dict) and {"mode","edges","paths","timing"}<=set(route)
             and set(route)<={"mode","edges","paths","timing","order","origin","values","cue_actions"},"incomplete route_map")
@@ -58,6 +58,11 @@ def route_schema(scene):
         require(isinstance(entry,list),"beat paths must be a list")
         require(all(isinstance(path,list) and 2<=len(path)<=20 and all(integer(v) for v in path)
                     and all(a!=b for a,b in zip(path,path[1:])) for path in entry),"invalid moving path")
+    if route["mode"]=="forms":
+        require(lesson_id=="ch02-05-soa-esb" and scene_index==1 and len(scene.get("forms",[]))==2,
+                "forms mode is only the exact existing 2.5 two-form scene")
+        require(set(route)=={"mode","edges","paths","timing"} and edges==[]
+                and all(entry==[] for entry in paths),"forms correction cannot add any moving paths or edge")
     if "cue_actions" in route:
         actions=route["cue_actions"]
         require(isinstance(actions,list) and len(actions)<=500,"cue_actions must be a bounded list")
@@ -99,7 +104,7 @@ def classify(old,new):
     stripped=copy.deepcopy(new)
     for i,scene in enumerate(stripped["scenes"]):
         if "route_map" in scene:
-            route_schema(scene);scene.pop("route_map")
+            route_schema(scene,new["id"],i);scene.pop("route_map")
             lid,index,before,after=TITLE_EXCEPTION
             if new["id"]==lid and i==index and scene["title"]==after:
                 require(old["scenes"][i]["title"]==before,"title exception preimage differs")
