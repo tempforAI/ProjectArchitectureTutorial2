@@ -2,41 +2,35 @@
   "schema": 1,
   "id": "ch06-01-day-one-monolith",
   "checks": {
-    "inputs_are_regular_non_symlink_files": true,
-    "timing_identity": true,
-    "timing_clock": true,
-    "timing_has_utterances": true,
-    "source_duration_is_positive": true,
-    "timing_integer_fields": true,
-    "timing_contiguous_and_monotonic": true,
-    "timing_nonempty_caption_and_speech": true,
-    "timing_nonnegative_scene_indices": true,
-    "timing_covers_entire_wav": true,
-    "source_pcm_format": true,
-    "source_pcm_sample_count": true,
-    "source_audio_is_finite_and_non_silent": true,
-    "source_audio_not_obviously_clipped": true,
-    "every_utterance_has_audio": true,
-    "explicit_sentence_gaps_are_silent": true,
-    "no_inserted_gap_longer_than_1_5_seconds": true,
+    "original_six_inputs_exact": true,
+    "correct_lesson_and_caption_preimage": true,
+    "original_timing_clock_monotonic_and_complete": true,
     "srt_cue_count": true,
-    "srt_text_matches_synthesized_segment_captions": true,
-    "srt_boundaries_match_audio_clock": true,
-    "srt_non_overlapping": true,
-    "exactly_one_video_and_one_audio_stream": true,
+    "srt_text_and_sample_bounds_exact": true,
+    "original_srt_bytes_unchanged": true,
+    "original_timing_bytes_unchanged": true,
+    "unaffected_scene_two_poster_unchanged": true,
+    "targeted_cue_windows_exact": true,
+    "only_intended_picture_rectangle_updated_preencode": true,
+    "native_ledger_focus_2_static_target_defined": true,
+    "complete_media_decode": true,
+    "actual_decoded_frame_count_matches_clock": true,
+    "actual_target_raster_fidelity_checked": true,
+    "outside_target_lossy_codec_error_bounded": true,
     "video_format": true,
+    "high_profile_level_4_and_faststart": true,
+    "exactly_one_video_and_one_audio_stream": true,
     "audio_format": true,
     "container_and_stream_durations_match_source": true,
     "not_longer_than_105_percent_of_original": true,
-    "complete_media_decode": true,
-    "actual_decoded_frame_count_matches_clock": true,
+    "all_original_aac_packets_exact": true,
+    "full_decoded_pcm_exact": true,
     "decoded_audio_is_finite_and_non_silent": true,
     "decoded_audio_not_obviously_clipped": true,
     "decoded_audio_duration_matches": true,
-    "decoded_visual_sample_size": true,
-    "sampled_frames_not_blank": true,
+    "actual_sample_sizes_and_nonblank_checked": true,
     "actual_decoded_picture_changes": true,
-    "inputs_unchanged_after_measurements": true,
+    "original_input_hashes_unchanged": true,
     "completed_all_measurements": true
   },
   "warnings": [
@@ -44,6 +38,10 @@
       "kind": "substantially_shorter_requires_content_review",
       "duration_ratio": 0.4068,
       "note": "No automatic judgement about completeness; review the full explanation."
+    },
+    {
+      "kind": "localized_ledger_picture_only",
+      "note": "No narration synthesis; AAC packet stream copied exactly. H.264 recompression is lossy; measured outside-region error is not claimed zero. Original timing/transfer metadata retained as historical synthesis metadata; effective visual focus/animation override is below."
     }
   ],
   "passed": true,
@@ -51,28 +49,31 @@
     "Human listening, pronunciation and naturalness.",
     "Human review of pedagogy, accuracy and completeness.",
     "Visual design quality and correctness of on-screen explanation.",
-    "No-music provenance: only production records can establish this."
+    "No-music provenance: only production records can establish this.",
+    "Original synthesized WAV checks are inherited by original QA hash, not measured again.",
+    "No human listening or every-frame visual opinion is claimed."
   ],
   "inputs": {
     "video": {
       "name": "ch06-01-day-one-monolith.mp4",
-      "bytes": 2140967,
-      "sha256": "c85154333463192e7a98fb6fdc3517e68768188b004cd12094d2eb603ecf8729"
+      "bytes": 2530022,
+      "sha256": "c1612d2ec4b16b04fa21e2ef08a8b6b2d29472439d9a3975c41fa30d0306c595"
     },
     "srt": {
       "name": "ch06-01-day-one-monolith.srt",
       "bytes": 2184,
       "sha256": "43150f65f30df9b92c086b625b31ce46c6d4c031c95e6c761801fe654b29bf0b"
     },
+    "timing": {
+      "name": "ch06-01-day-one-monolith.timing.json",
+      "bytes": 8820,
+      "sha256": "bad874eb7974cc3ab1019d3b0e04422acab00cfe6d8063e88bae682aeaa44643"
+    },
     "wav": {
       "name": "speech.wav",
       "bytes": 4946598,
-      "sha256": "38dbc793b2d9b08cbf855f688372fb23f726142ca0e2a9c1e2b9beb1a723e3c7"
-    },
-    "timing": {
-      "name": "timing.json",
-      "bytes": 8820,
-      "sha256": "bad874eb7974cc3ab1019d3b0e04422acab00cfe6d8063e88bae682aeaa44643"
+      "sha256": "38dbc793b2d9b08cbf855f688372fb23f726142ca0e2a9c1e2b9beb1a723e3c7",
+      "measurement_origin": "original synthesized WAV measurement inherited; no WAV present in picture-only repair"
     }
   },
   "timing": {
@@ -334,7 +335,9 @@
     "width": 1280,
     "height": 720,
     "pixel_format": "yuv420p",
-    "fps": 24.0,
+    "video_profile": "High",
+    "video_level": 40,
+    "fps": 24,
     "audio_codec": "aac",
     "audio_rate": "48000",
     "audio_channels": 1,
@@ -344,7 +347,7 @@
       "audio": 103.083
     },
     "original_seconds": 253.375,
-    "duration_ratio": 0.406841,
+    "duration_ratio": 0.4068409787863838,
     "allowed_clock_tolerance_seconds": 0.12
   },
   "decode": {
@@ -360,79 +363,87 @@
     "active_fraction_above_006": 0.771375
   },
   "visual_samples": {
-    "method": "Actual decoded video frames, not thumbnails supplied separately.",
+    "method": "Actual decoded patched video; includes cue 13–18 and all four scenes",
     "samples": [
       {
         "time_seconds": 1.1858,
-        "rgb_sha256": "ca5fa2646b981c03a10a148c9a237b081db3707ffb131035675187bd6d395dc1",
-        "mean_luma": 209.2523,
-        "luma_standard_deviation": 73.1734
-      },
-      {
-        "time_seconds": 10.3053,
-        "rgb_sha256": "49f49c9ebd2397acf645010e73c808dc9c365a4927cc148e73d977481f212288",
-        "mean_luma": 209.6186,
-        "luma_standard_deviation": 72.5772
+        "rgb_sha256": "b47fcc9eb9df7ed4d9c8d001c6ba4cbcfe7efae9232f6356314ebee30faf0079",
+        "mean_luma": 209.24951774691357,
+        "luma_std": 73.17676378774883
       },
       {
         "time_seconds": 26.8381,
-        "rgb_sha256": "e2675f8be6d0254f03c1b7490efbc554b6af15b698c947eb14af60e9f81d06d8",
-        "mean_luma": 208.8982,
-        "luma_standard_deviation": 72.8977
+        "rgb_sha256": "6b9cc1b9bc071c3fba900c3dac3836a123378d51bd5f089d10010c7173e631be",
+        "mean_luma": 208.91102430555554,
+        "luma_std": 72.88569178069514
       },
       {
-        "time_seconds": 30.916,
-        "rgb_sha256": "8700816524170a48bd6a16d608e8007003994891416c88385630367b4950a069",
-        "mean_luma": 208.9296,
-        "luma_standard_deviation": 72.819
+        "time_seconds": 36.5111,
+        "rgb_sha256": "7a3f08148c1ffdf8f364a0bfbd8584a82677491d1ebe381318bcc305b3bea7ef",
+        "mean_luma": 209.71762876157408,
+        "luma_std": 71.67978316387172
       },
       {
         "time_seconds": 49.6656,
-        "rgb_sha256": "42d7ac182ba20d7117325bbcfa8a6157852d3a15813122b5434885def2086b67",
-        "mean_luma": 206.7157,
-        "luma_standard_deviation": 73.692
+        "rgb_sha256": "cd35b62982aa71415a43e77a287a12c67168b9eb687143559106cbfc96bed663",
+        "mean_luma": 206.7383415316358,
+        "luma_std": 73.67016844673401
       },
       {
-        "time_seconds": 51.5266,
-        "rgb_sha256": "4bc7a811fb787b7c7e4b82f7530a37ae448108a23c0982e89b82b2dec3722ad7",
-        "mean_luma": 206.982,
-        "luma_standard_deviation": 73.3096
+        "time_seconds": 55.9719,
+        "rgb_sha256": "c1eedc3b66e26f4a25098270f056421bdc4f40fd1a85950fe886b5cf79066e3a",
+        "mean_luma": 207.18519724151236,
+        "luma_std": 73.0292119361909
       },
       {
-        "time_seconds": 72.1372,
-        "rgb_sha256": "5371056afa7818f383a78663022237b6bdb2086871ce19a0864e0a73e8c38f59",
-        "mean_luma": 207.1232,
-        "luma_standard_deviation": 73.0356
+        "time_seconds": 60.831,
+        "rgb_sha256": "f8a8012f193cee19d3a86315a6365e1f2760e9b5ad7090d8dc3d26096bbfec95",
+        "mean_luma": 207.4068287037037,
+        "luma_std": 72.67611942672399
+      },
+      {
+        "time_seconds": 65.4187,
+        "rgb_sha256": "057902c8ef061c358fab10314eb7732d6aca51c15ed61d5144ac987b949ac343",
+        "mean_luma": 207.02534239969137,
+        "luma_std": 73.24253035251242
+      },
+      {
+        "time_seconds": 68.4171,
+        "rgb_sha256": "2251a36fbff0ba2d534d9bfffc696d6fcfc8a3dc24d428374266588f6a450efe",
+        "mean_luma": 206.6928047839506,
+        "luma_std": 73.71426657941812
+      },
+      {
+        "time_seconds": 71.9522,
+        "rgb_sha256": "c0f3703e73fa4b48222131df8239b188b8fe6f33c0b8f068ff69a17b7031eb5d",
+        "mean_luma": 207.14043209876544,
+        "luma_std": 73.03367779517983
       },
       {
         "time_seconds": 77.3439,
-        "rgb_sha256": "2ed07d7a46ab62aac7710aac9465ec6dbabadb4bb72e9c27079c9b8d872375d2",
-        "mean_luma": 208.5791,
-        "luma_standard_deviation": 73.0284
+        "rgb_sha256": "e12d22c42c2d456c29061acdf730876a2c499518174c419a53ad145da69be7c5",
+        "mean_luma": 208.60710841049382,
+        "luma_std": 73.00893471511505
       },
       {
-        "time_seconds": 92.7479,
-        "rgb_sha256": "6bc5eedaa98efc0d61e1894e7f9b1151a9b96416ce64b600139ff9c0999ca8ee",
-        "mean_luma": 208.4374,
-        "luma_standard_deviation": 73.0867
+        "time_seconds": 86.1613,
+        "rgb_sha256": "db6a740d51b7900dfe04c6d63e548526b8a10940efdfa59a3ef4e8ee1e818822",
+        "mean_luma": 208.51646894290124,
+        "luma_std": 72.9190336506879
+      },
+      {
+        "time_seconds": 100.1311,
+        "rgb_sha256": "316aacc537d6f78063cdeeec2388f152fdf3e1e126888edb802246eb5ec8ad63",
+        "mean_luma": 208.2999614197531,
+        "luma_std": 73.27993611774885
       }
     ],
-    "distinct_rgb_samples": 9,
-    "consecutive_mean_absolute_pixel_differences": [
-      1.71811,
-      7.32125,
-      0.82799,
-      8.00089,
-      0.63942,
-      6.16841,
-      8.86242,
-      2.17685
-    ],
-    "limitations": "Motion and blank-frame checks do not establish beauty or conceptual correctness."
+    "distinct_rgb_samples": 12,
+    "limitations": "Measured encoded samples; the native target and actual cue semantics still require a visual inspection."
   },
   "contact_sheet": {
     "name": "ch06-01-day-one-monolith.contact.png",
-    "sha256": "3f3712415c8537c5b4c873a3347b7758f13d36df72cbe94589a5ca4bffd334fd"
+    "sha256": "8ac1afda42a62329b7be0fcfa95d79d64f813205418d89c2d374321350b8255b"
   },
   "pronunciation_revision": {
     "whole_lesson_re_synthesized": true,
@@ -481,6 +492,545 @@
     "changed_utterance": 14,
     "same_reviewed_lexicon": true,
     "prior_polyphone_cue9": "顾客要买最后一副耳机，订单得请库存模块扣一副，不能伸手去改人家的账。",
+    "human_listened": false
+  },
+  "inherited_original_qa": {
+    "sha256": "136188e65c17a28ca72e66e69780d6098baa6427612b9cea101c9328e20521aa",
+    "prior_release": "0e9d4ec304607f775f29da0d0e77440aa4e92c84",
+    "original_qa_source": "d5da0c91508582ffb28d6c04ff802f20de4c04fe",
+    "original_qa_run": 53033764432,
+    "wav_only_checks": {
+      "every_utterance_has_audio": {
+        "passed": true,
+        "measurement_origin": "original QA only; not rerun"
+      },
+      "explicit_sentence_gaps_are_silent": {
+        "passed": true,
+        "measurement_origin": "original QA only; not rerun"
+      },
+      "source_audio_is_finite_and_non_silent": {
+        "passed": true,
+        "measurement_origin": "original QA only; not rerun"
+      },
+      "source_audio_not_obviously_clipped": {
+        "passed": true,
+        "measurement_origin": "original QA only; not rerun"
+      },
+      "source_pcm_format": {
+        "passed": true,
+        "measurement_origin": "original QA only; not rerun"
+      },
+      "source_pcm_sample_count": {
+        "passed": true,
+        "measurement_origin": "original QA only; not rerun"
+      },
+      "timing_covers_entire_wav": {
+        "passed": true,
+        "measurement_origin": "original QA only; not rerun"
+      }
+    },
+    "source_audio": {
+      "samples": 2473277,
+      "finite": true,
+      "peak": 0.532532,
+      "rms_dbfs": -23.06,
+      "near_full_scale_fraction": 0.0,
+      "active_fraction_above_006": 0.677789
+    },
+    "utterance_measurements": [
+      {
+        "cue": 1,
+        "seconds": 2.371583,
+        "explicit_gap_seconds": 0.105,
+        "gap_peak": 0.0,
+        "han_characters_per_second": 4.217,
+        "nonspace_characters_per_second": 4.638,
+        "rms_dbfs": -23.438,
+        "active_fraction": 0.710057
+      },
+      {
+        "cue": 2,
+        "seconds": 4.074083,
+        "explicit_gap_seconds": 0.16,
+        "gap_peak": 0.0,
+        "han_characters_per_second": 4.173,
+        "nonspace_characters_per_second": 4.909,
+        "rms_dbfs": -23.148,
+        "active_fraction": 0.69935
+      },
+      {
+        "cue": 3,
+        "seconds": 5.155375,
+        "explicit_gap_seconds": 0.105,
+        "gap_peak": 0.0,
+        "han_characters_per_second": 3.879,
+        "nonspace_characters_per_second": 4.461,
+        "rms_dbfs": -22.815,
+        "active_fraction": 0.699286
+      },
+      {
+        "cue": 4,
+        "seconds": 3.601125,
+        "explicit_gap_seconds": 0.16,
+        "gap_peak": 0.0,
+        "han_characters_per_second": 4.165,
+        "nonspace_characters_per_second": 4.721,
+        "rms_dbfs": -22.859,
+        "active_fraction": 0.734412
+      },
+      {
+        "cue": 5,
+        "seconds": 7.475,
+        "explicit_gap_seconds": 0.105,
+        "gap_peak": 0.0,
+        "han_characters_per_second": 4.415,
+        "nonspace_characters_per_second": 4.816,
+        "rms_dbfs": -22.595,
+        "active_fraction": 0.723428
+      },
+      {
+        "cue": 6,
+        "seconds": 1.477333,
+        "explicit_gap_seconds": 0.39,
+        "gap_peak": 0.0,
+        "han_characters_per_second": 4.061,
+        "nonspace_characters_per_second": 4.738,
+        "rms_dbfs": -22.541,
+        "active_fraction": 0.750254
+      },
+      {
+        "cue": 7,
+        "seconds": 3.317125,
+        "explicit_gap_seconds": 0.105,
+        "gap_peak": 0.0,
+        "han_characters_per_second": 4.823,
+        "nonspace_characters_per_second": 5.426,
+        "rms_dbfs": -22.828,
+        "active_fraction": 0.693773
+      },
+      {
+        "cue": 8,
+        "seconds": 4.065167,
+        "explicit_gap_seconds": 0.16,
+        "gap_peak": 0.0,
+        "han_characters_per_second": 3.69,
+        "nonspace_characters_per_second": 4.182,
+        "rms_dbfs": -22.851,
+        "active_fraction": 0.677238
+      },
+      {
+        "cue": 9,
+        "seconds": 7.368583,
+        "explicit_gap_seconds": 0.16,
+        "gap_peak": 0.0,
+        "han_characters_per_second": 4.207,
+        "nonspace_characters_per_second": 4.614,
+        "rms_dbfs": -23.014,
+        "active_fraction": 0.687429
+      },
+      {
+        "cue": 10,
+        "seconds": 7.945333,
+        "explicit_gap_seconds": 0.39,
+        "gap_peak": 0.0,
+        "han_characters_per_second": 4.028,
+        "nonspace_characters_per_second": 4.531,
+        "rms_dbfs": -23.035,
+        "active_fraction": 0.702556
+      },
+      {
+        "cue": 11,
+        "seconds": 1.949833,
+        "explicit_gap_seconds": 0.105,
+        "gap_peak": 0.0,
+        "han_characters_per_second": 4.103,
+        "nonspace_characters_per_second": 4.616,
+        "rms_dbfs": -22.843,
+        "active_fraction": 0.721386
+      },
+      {
+        "cue": 12,
+        "seconds": 3.144375,
+        "explicit_gap_seconds": 0.105,
+        "gap_peak": 0.0,
+        "han_characters_per_second": 4.134,
+        "nonspace_characters_per_second": 4.77,
+        "rms_dbfs": -22.744,
+        "active_fraction": 0.714424
+      },
+      {
+        "cue": 13,
+        "seconds": 3.953917,
+        "explicit_gap_seconds": 0.16,
+        "gap_peak": 0.0,
+        "han_characters_per_second": 4.047,
+        "nonspace_characters_per_second": 4.552,
+        "rms_dbfs": -23.036,
+        "active_fraction": 0.709813
+      },
+      {
+        "cue": 14,
+        "seconds": 5.444375,
+        "explicit_gap_seconds": 0.105,
+        "gap_peak": 0.0,
+        "han_characters_per_second": 4.041,
+        "nonspace_characters_per_second": 4.776,
+        "rms_dbfs": -22.97,
+        "active_fraction": 0.709685
+      },
+      {
+        "cue": 15,
+        "seconds": 3.520917,
+        "explicit_gap_seconds": 0.16,
+        "gap_peak": 0.0,
+        "han_characters_per_second": 4.26,
+        "nonspace_characters_per_second": 4.828,
+        "rms_dbfs": -22.892,
+        "active_fraction": 0.708812
+      },
+      {
+        "cue": 16,
+        "seconds": 2.156042,
+        "explicit_gap_seconds": 0.105,
+        "gap_peak": 0.0,
+        "han_characters_per_second": 4.174,
+        "nonspace_characters_per_second": 4.638,
+        "rms_dbfs": -23.138,
+        "active_fraction": 0.721848
+      },
+      {
+        "cue": 17,
+        "seconds": 4.704,
+        "explicit_gap_seconds": 0.39,
+        "gap_peak": 0.0,
+        "han_characters_per_second": 3.827,
+        "nonspace_characters_per_second": 4.464,
+        "rms_dbfs": -22.545,
+        "active_fraction": 0.721434
+      },
+      {
+        "cue": 18,
+        "seconds": 5.299375,
+        "explicit_gap_seconds": 0.105,
+        "gap_peak": 0.0,
+        "han_characters_per_second": 4.529,
+        "nonspace_characters_per_second": 5.095,
+        "rms_dbfs": -22.634,
+        "active_fraction": 0.700672
+      },
+      {
+        "cue": 19,
+        "seconds": 2.662417,
+        "explicit_gap_seconds": 0.16,
+        "gap_peak": 0.0,
+        "han_characters_per_second": 4.132,
+        "nonspace_characters_per_second": 4.507,
+        "rms_dbfs": -22.952,
+        "active_fraction": 0.704341
+      },
+      {
+        "cue": 20,
+        "seconds": 6.480708,
+        "explicit_gap_seconds": 0.105,
+        "gap_peak": 0.0,
+        "han_characters_per_second": 4.012,
+        "nonspace_characters_per_second": 4.475,
+        "rms_dbfs": -23.11,
+        "active_fraction": 0.673795
+      },
+      {
+        "cue": 21,
+        "seconds": 2.736208,
+        "explicit_gap_seconds": 0.16,
+        "gap_peak": 0.0,
+        "han_characters_per_second": 4.386,
+        "nonspace_characters_per_second": 4.751,
+        "rms_dbfs": -22.952,
+        "active_fraction": 0.67222
+      },
+      {
+        "cue": 22,
+        "seconds": 5.091125,
+        "explicit_gap_seconds": 0.105,
+        "gap_peak": 0.0,
+        "han_characters_per_second": 4.321,
+        "nonspace_characters_per_second": 4.714,
+        "rms_dbfs": -22.957,
+        "active_fraction": 0.710812
+      },
+      {
+        "cue": 23,
+        "seconds": 5.064208,
+        "explicit_gap_seconds": 0.39,
+        "gap_peak": 0.0,
+        "han_characters_per_second": 3.949,
+        "nonspace_characters_per_second": 4.542,
+        "rms_dbfs": -22.746,
+        "active_fraction": 0.72378
+      }
+    ],
+    "pronunciation_revision": {
+      "whole_lesson_re_synthesized": true,
+      "same_pinned_model_and_voice": true,
+      "specific_word_positions": 0,
+      "source_cues": [],
+      "corrected_quote_boundaries": 0,
+      "human_listening_verified": false,
+      "method": "Contextual phoneme revisions verified in the fixed model frontend. PCM and cue boundaries measured after synthesis.",
+      "actual_target_cue_signals": [
+        {
+          "cue": 14,
+          "old_bounds": [
+            1395080,
+            1511589
+          ],
+          "new_bounds": [
+            1394612,
+            1525277
+          ],
+          "original_decoded_24khz": {
+            "samples": 116509,
+            "sha256": "a7b2d723a0634b7faae3151fb2b3a7f7c5953d9e73d7ceb11d3bc5a8e06bafb1",
+            "rms": 0.1701937
+          },
+          "revised_decoded_24khz": {
+            "samples": 130665,
+            "sha256": "ebd6d82e6e0aacbfec315c68e43f33124f711a9db435c0dcf600c24fcef1d45f",
+            "rms": 0.1671355
+          },
+          "revised_raw_synthesis_24khz": {
+            "samples": 130665,
+            "sha256": "b81bed26ced5f867831883bab1a0ecb65b9b37a2059152799c82691eae2bada5",
+            "rms": 0.0710408
+          },
+          "reviewed_phrases": [],
+          "editorial_clarification": true
+        }
+      ],
+      "evidence_limit": "These hashes prove real signals, not audible quality. Pronunciation evidence is the separate exact model frontend replay."
+    }
+  },
+  "ledger_picture_only": {
+    "rect_luma_xyxy_exclusive": [
+      66,
+      250,
+      1210,
+      524
+    ],
+    "frame_windows": [
+      {
+        "cue": 15,
+        "scene": 2,
+        "beat": 1,
+        "focus": 2,
+        "focus_label": "待支付订单",
+        "transfer": null,
+        "static_no_token": true,
+        "caption": "扣成的那笔，还要写一张待支付订单。",
+        "first_frame": 1528,
+        "last_frame_inclusive": 1616,
+        "start_sample": 1527797,
+        "end_sample": 1612299,
+        "next_sample": 1616139
+      },
+      {
+        "cue": 16,
+        "scene": 2,
+        "beat": 2,
+        "focus": 2,
+        "focus_label": "待支付订单",
+        "transfer": null,
+        "static_no_token": true,
+        "caption": "这两条记录一起生效。",
+        "first_frame": 1617,
+        "last_frame_inclusive": 1670,
+        "start_sample": 1616139,
+        "end_sample": 1667884,
+        "next_sample": 1670404
+      },
+      {
+        "cue": 17,
+        "scene": 2,
+        "beat": 2,
+        "focus": 2,
+        "focus_label": "待支付订单",
+        "transfer": null,
+        "static_no_token": true,
+        "caption": "如果订单没写成，库存也不扣，这叫一笔事务。",
+        "first_frame": 1671,
+        "last_frame_inclusive": 1792,
+        "start_sample": 1670404,
+        "end_sample": 1783300,
+        "next_sample": 1792660
+      }
+    ],
+    "patched_frames": 265,
+    "frames": 2474,
+    "old_decoded_yuv_sha256": "8b3bfc2fede0d77d354ad8e11fc702cfeb2229419c1761854b667957b2ceb444",
+    "expected_pre_encode_yuv_sha256": "7aab0dd95b488de08b53161942bc72681c77febce454650874d4f9092a1e6608",
+    "pre_encode_changes_restricted_to_three_cue_picture_rectangles": true,
+    "lossy_video_reencode": true,
+    "faststart_atoms": [
+      "ftyp",
+      "moov",
+      "free",
+      "mdat"
+    ],
+    "actual_new_decoded_yuv_sha256": "c594210b91ca058b01901591717ae2142b4e12fbd4f2135efbbb9cf00a23da60",
+    "independent_pre_encode_sha256": "7aab0dd95b488de08b53161942bc72681c77febce454650874d4f9092a1e6608",
+    "non_target_codec_error": {
+      "mean_absolute_error": 0.06798547634113372,
+      "psnr_db": 58.42716446876254,
+      "worst_frame_mae": 0.14304470486111112,
+      "worst_frame_psnr_db": 53.96655846944016
+    },
+    "target_crop_raster_error": {
+      "15": {
+        "frames": 89,
+        "samples": 41846376,
+        "new_crop_sse": 10705330,
+        "old_crop_sse": 15850432772,
+        "new_crop_psnr_db": 54.05138154548923,
+        "old_crop_psnr_db": 22.346970893788374
+      },
+      "16": {
+        "frames": 54,
+        "samples": 25389936,
+        "new_crop_sse": 6437988,
+        "old_crop_sse": 1784866349,
+        "new_crop_psnr_db": 54.089918041708856,
+        "old_crop_psnr_db": 29.661362653796143
+      },
+      "17": {
+        "frames": 122,
+        "samples": 57362448,
+        "new_crop_sse": 11115458,
+        "old_crop_sse": 63043501,
+        "new_crop_psnr_db": 55.25780675854239,
+        "old_crop_psnr_db": 47.72067715012852
+      }
+    },
+    "upstream_release": "0e9d4ec304607f775f29da0d0e77440aa4e92c84",
+    "upstream_producer": "d5da0c91508582ffb28d6c04ff802f20de4c04fe",
+    "upstream_producer_run": 53033764432,
+    "upstream_files": {
+      "ch06-01-day-one-monolith.mp4": {
+        "bytes": 2140967,
+        "sha256": "c85154333463192e7a98fb6fdc3517e68768188b004cd12094d2eb603ecf8729"
+      },
+      "ch06-01-day-one-monolith.srt": {
+        "bytes": 2184,
+        "sha256": "43150f65f30df9b92c086b625b31ce46c6d4c031c95e6c761801fe654b29bf0b"
+      },
+      "ch06-01-day-one-monolith.timing.json": {
+        "bytes": 8820,
+        "sha256": "bad874eb7974cc3ab1019d3b0e04422acab00cfe6d8063e88bae682aeaa44643"
+      },
+      "ch06-01-day-one-monolith.qa.json": {
+        "bytes": 14558,
+        "sha256": "136188e65c17a28ca72e66e69780d6098baa6427612b9cea101c9328e20521aa"
+      },
+      "ch06-01-day-one-monolith.contact.png": {
+        "bytes": 225592,
+        "sha256": "3f3712415c8537c5b4c873a3347b7758f13d36df72cbe94589a5ca4bffd334fd"
+      },
+      "ch06-01-day-one-monolith-poster.png": {
+        "bytes": 63077,
+        "sha256": "828aca0ff93f9a5c07e83eab1b1bd2fb5c729f6dc0e943a350f3a467ebdabfe3"
+      }
+    },
+    "original_timing_and_srt_bytes_preserved": true,
+    "historical_timing_visual_metadata_not_rewritten": true,
+    "effective_visual_overrides": [
+      {
+        "cue": 15,
+        "scene": 2,
+        "beat": 1,
+        "focus": 2,
+        "focus_label": "待支付订单",
+        "transfer": null,
+        "static_no_token": true
+      },
+      {
+        "cue": 16,
+        "scene": 2,
+        "beat": 2,
+        "focus": 2,
+        "focus_label": "待支付订单",
+        "transfer": null,
+        "static_no_token": true
+      },
+      {
+        "cue": 17,
+        "scene": 2,
+        "beat": 2,
+        "focus": 2,
+        "focus_label": "待支付订单",
+        "transfer": null,
+        "static_no_token": true
+      }
+    ],
+    "actual_poster_unchanged_from_unaffected_scene": true,
+    "audio_packet_count": 4831,
+    "audio_packet_signature_sha256": "f6ea323e8965985fb8cdfd9ff16b6c2ea2b60acb5b91e19d6d9f121d6739a535",
+    "decoded_audio_f32le_sha256": "d286c3e30c10dd2ada01f7914f4b8f5fa0e79bc83285a0e03de351aa854d20d1",
+    "decoded_audio_f32le_bytes": 19783680,
+    "packet_copy_verified": true,
+    "full_pcm_copy_verified": true,
+    "source_WAV_checks_inherited_not_remeasured": true,
+    "human_listened": false,
+    "visual_logic": "Cue 15 highlights pending order; 16 and 17 remain on pending order without any token crossing the failed second-order row. Cue 14, non-target frames, captions, and sample clock are unmodified before lossy encoding."
+  },
+  "visual_only_release_proof": {
+    "original_public_commit": "0e9d4ec304607f775f29da0d0e77440aa4e92c84",
+    "original_media_producer": "d5da0c91508582ffb28d6c04ff802f20de4c04fe",
+    "original_qa_sha256": "136188e65c17a28ca72e66e69780d6098baa6427612b9cea101c9328e20521aa",
+    "source": "d8a1c2517996f6074bb48b24f35b365e30a7edd0",
+    "run": 53035241682,
+    "same_srt_and_timing_bytes": true,
+    "same_poster_bytes": true,
+    "packet_count": 4831,
+    "packet_time_and_data_sha256": "a9667baa350f16b927da7673b64fbfa41759e65cb33bcc760e2145cfcfbfc1dc",
+    "original_packets_byte_and_timestamp_identical": true,
+    "entire_pcm_exact": {
+      "24000": {
+        "bytes": 4945920,
+        "sha256": "a32b0b91d43e7a946546ff996038b4828da5d71758400d5d566ed9b3e79c610e"
+      },
+      "48000": {
+        "bytes": 9891840,
+        "sha256": "7820948c0a36e3e5669e0d3d7a08c4c16ceb9c1e2c2c080cde699ff184f2c91b"
+      }
+    },
+    "original_checks_inherited_only_when_stated": true,
+    "actual_visual_rules": [
+      {
+        "cue": 15,
+        "scene": 2,
+        "beat": 1,
+        "focus": 2,
+        "label": "待支付订单",
+        "reason": "这句说的是扣成的那笔，不应高亮没货的第二单。"
+      },
+      {
+        "cue": 16,
+        "scene": 2,
+        "beat": 2,
+        "focus": 2,
+        "label": "待支付订单",
+        "moving_payload": false,
+        "reason": "订单记录与扣库存一起生效，标牌不应从失败订单上穿过。"
+      },
+      {
+        "cue": 17,
+        "scene": 2,
+        "beat": 2,
+        "focus": 2,
+        "label": "待支付订单",
+        "moving_payload": false,
+        "reason": "说明同一笔事务失败时不会扣库存；不画成跨过失败订单的传输。"
+      }
+    ],
     "human_listened": false
   }
 }

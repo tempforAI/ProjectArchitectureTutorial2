@@ -76,4 +76,10 @@ Kokoro v1.1 中文合成，没有克隆个人声音，不加背景音乐。机�
 
 第 6.1 课的两笔单争最后一副耳机。旧旁白的“只剩零”被两种识别器听写成了别的词；这不等于证实错音，却提示这句话不够清楚。现在直接说：“第一单扣掉最后一副，第二单来时，库存为零，不能再卖。” 这次只重做第 6.1 课，其余 41 课的 246 份文件与上轮逐字节一致。
 
-[最终成片核验记录](https://github.com/tempforAI/ProjectArchitectureTutorial2/actions/runs/53033764432)。源版本：d5da0c91508582ffb28d6c04ff802f20de4c04fe。机器检测不能代替真人试听。
+[库存句修订后的语音核验记录](https://github.com/tempforAI/ProjectArchitectureTutorial2/actions/runs/53033764432)。源版本：d5da0c91508582ffb28d6c04ff802f20de4c04fe。机器检测不能代替真人试听。
+
+## 6.1 的最后一处画面
+
+第二单没货时，高亮“后到的订单”。说到成功那笔的待支付订单，画面立即切到“待支付订单”；讲事务时不再让标牌穿过失败订单。旁白、字幕和每句时间都没有再改。其余 41 集原文件不动。
+
+[最后一次画面和完整课程核验](https://github.com/tempforAI/ProjectArchitectureTutorial2/actions/runs/53035241682)。
