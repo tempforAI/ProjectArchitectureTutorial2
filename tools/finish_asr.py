@@ -26,7 +26,12 @@ def merge(reports,bundle,runid):
     counts={"films":0,"cues":0,"high_transcript_difference":0,"empty_transcripts":0};interesting=[]
     for item in idx["items"]:
         lid=item["id"];p=reports/(lid+".asr.json");r=base.read_json(p)
-        require(r["id"]==lid and r["render_source"]==source and r["human_listened"] is False
+        import resume_identity as origins
+        producer,producer_run=origins.identity(Path.cwd(),lid,source,int(runid))
+        if origins.selection(Path.cwd()) is not None:
+            require(item.get("actual_producer_source")==producer and item.get("actual_producer_run")==producer_run,
+                    "ASR metadata cannot be reattributed to the assembly run")
+        require(r["id"]==lid and r["render_source"]==producer and r["human_listened"] is False
                 and r["actual_decoded_audio"] is True and r["screening_only"] is True
                 and r["model_archive_sha256"]==screen.MODEL_SHA and r["cue_count"]==len(r["cues"])
                 and r["high_risk_cues"]==sum(c["high_risk"] for c in r["cues"]),"incomplete actual spoken report")

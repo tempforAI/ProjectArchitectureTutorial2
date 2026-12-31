@@ -222,6 +222,8 @@ def render_batch(root,old,batch,model_dir,work,dist):
           model_sha256=base.MODEL_SHA256,records=entries))
 def assemble(root,old,artifacts,bundle):
     source,r,lessons,seconds,old_index,report,speech,punc=verify(root,old,True)
+    import resume_identity as origins
+    request=origins.selection(root);runid=int(os.environ["GITHUB_RUN_ID"])
     rec={}
     for n in range(7):
         for row in base.read_json(artifacts/f"batch-{n:02}.json")["records"]:rec[row["id"]]=row
@@ -233,9 +235,15 @@ def assemble(root,old,artifacts,bundle):
         require(row["correction_class"]==k and row["upstream_release"]==r["prior_release"]
                 and row["previous_media_source"]==prev["media_render_source"] and item["files"]==row["files"],
                 "incorrect final per-film provenance")
-        require(row["media_render_source"]==(prev["media_render_source"] if k==KINDS[2] else source)
-                and row["qa_measurement_source"]==(prev["qa_measurement_source"] if k==KINDS[2] else source)
-                and row["audio_origin"]==(source if k==KINDS[0] else prev["media_render_source"]),
+        producer,producer_run=origins.identity(root,lid,source,runid)
+        if request is not None:
+            require(row.get("actual_producer_source")==producer and row.get("actual_producer_run")==producer_run
+                    and re.fullmatch(r"[0-9a-f]{64}",row.get("original_batch_manifest_sha256","")),
+                    "false original run/source/batch receipt")
+            for key in ("actual_producer_source","actual_producer_run","original_batch_manifest_sha256"):item[key]=row[key]
+        require(row["media_render_source"]==(prev["media_render_source"] if k==KINDS[2] else producer)
+                and row["qa_measurement_source"]==(prev["qa_measurement_source"] if k==KINDS[2] else producer)
+                and row["audio_origin"]==(producer if k==KINDS[0] else prev["media_render_source"]),
                 "invalid inherited or generated film/voice/QA origin")
         if k==KINDS[2]:require(item["files"]==prev["files"],lid+" inherited set was modified")
         else:require(item["files"][lid+".mp4"]!=prev["files"][lid+".mp4"],lid+" new movie unchanged")
@@ -246,6 +254,11 @@ def assemble(root,old,artifacts,bundle):
         "unchanged_since_first_release":first,"targeted_word_positions":report["word_positions"],
         "targeted_caption_boundaries":sum(map(len,punc.values())),"editorial_clarifications":[{"id":lid,"cue":rule[2],"new":rule[4]} for lid,rule in EDITS.items()],
         "original_utterances_screened":973})
+    if request is not None:
+        index["production_sources"]={"assembly_commit":source,"assembly_run":runid,
+            "preserved_successful_batches":{"source":request["prior_source"],"run":request["prior_run"],"batches":request["reuse_batches"]},
+            "completed_missing_batches":{"source":source,"run":runid,"batches":request["regenerate_batches"]},
+            "original_public_inputs_unchanged":True}
     index["review_limits"]+=["Source and final phonemes can be inspected in the fixed synthesizer. ASR/phonemes are not human listening.",
         "All carried films keep their six upstream SHA-256 values; subtitle-only corrections reuse the encoded AAC without re-synthesis."]
     base.write_json(bundle/"videos/index.json",index)
@@ -266,6 +279,11 @@ def assemble(root,old,artifacts,bundle):
         "手机横屏看字段和箭头更清楚。GitHub 内不能播放时，点 **Download raw file**。","",
         "[完整文件清单及 SHA-256](videos/index.json) · [逐课原版案例与代码](COURSE.md) · [发音修订依据](course/pronunciation-decisions.json) · [分镜修改说明](course/visual-changes.json) · [制作方式](PRODUCTION.md)",
         f"本合集的实际整合源：{source}。原始课程固定在 [ProjectArchitectureTutorial](https://github.com/tempforAI/ProjectArchitectureTutorial/tree/{base.SOURCE_COMMIT})，未改动。",""]
+    if request is not None:
+        lines+=["","### 为什么有两次生产记录","",
+            "首轮有一个旧字幕输入测试用了新稿，严格比对正确地停下了。这里保留该次真正成功的批次，只补当时没完成的批次。"
+            "成功批次的六件媒体和逐句识别记录原样保留；新的整合记录没有把它们说成本轮重新编码。",
+            f"逐课实际 producer、原始运行和输入摘要均在 [完整清单](videos/index.json)。",""]
     (bundle/"README.md").write_text("\n".join(lines),encoding="utf-8")
     print(json.dumps({"source":source,"completed_films":42,"verified_media":252,"counts":dict(counts),"seconds":total,"human_listened":False}))
 def main():

@@ -100,7 +100,7 @@ jobs:
       - name: Replay all 973 fixed-model utterance frontends against independent lexical evidence
         if: matrix.batch == '00'
         run: |
-          "$RUNNER_TEMP/render-venv/bin/python" -B tools/test_caption_inputs.py --upstream _baseline_release --lessons course/lessons.json
+          "$RUNNER_TEMP/render-venv/bin/python" -B tools/test_caption_inputs.py --upstream _baseline_release --lessons _baseline_release/course/lessons.json
           "$RUNNER_TEMP/render-venv/bin/python" -B tools/replay_mandarin_phones.py \
             --upstream _baseline_release --model "$RUNNER_TEMP/mandarin-model/kokoro-int8-multi-lang-v1_1" \
             --out "$RUNNER_TEMP/phonemes-tested.json"

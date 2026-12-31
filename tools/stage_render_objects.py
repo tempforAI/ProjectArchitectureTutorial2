@@ -200,13 +200,18 @@ def verify_bundle(bundle,source,source_dir):
         require(previous["render_source"]==final.PRIOR_SOURCE and [it["id"] for it in previous["items"]]==IDS,
                 "wrong previous release for final staging")
         old_rows={it["id"]:it for it in previous["items"]};counts={k:0 for k in final.KINDS}
+        import resume_identity as origins
+        resumed=origins.selection(source_dir)
         marked={i["id"] for i in json_read(source_dir/final.PHONES)["items"]}|set(final.EDITS)
         punct=set(i["id"] for i in json_read(source_dir/final.QUOTES))
         for item in index["items"]:
             lid=item["id"];k=final.kind(lid,marked,punct);before=old_rows[lid];counts[k]+=1
+            prod,runid=origins.identity(source_dir,lid,source,int(os.environ["GITHUB_RUN_ID"]))
+            if resumed is not None:
+                require(item["actual_producer_source"]==prod and item["actual_producer_run"]==runid,"wrong final producer")
             require(item["correction_class"]==k and item["upstream_release"]==prev_sha and item["previous_media_source"]==before["media_render_source"]
-                    and item["audio_origin"]==(source if k==final.KINDS[0] else before["media_render_source"]),"wrong final voice provenance")
-            origin=before["media_render_source"] if k==final.KINDS[2] else source
+                    and item["audio_origin"]==(prod if k==final.KINDS[0] else before["media_render_source"]),"wrong final voice provenance")
+            origin=before["media_render_source"] if k==final.KINDS[2] else prod
             require(item["media_render_source"]==origin and item["qa_measurement_source"]==origin,"wrong final QA origin")
             if k==final.KINDS[2]:require(item["files"]==before["files"],"carried release bytes were changed")
             else:require(item["files"][lid+".mp4"]!=before["files"][lid+".mp4"],"fixed clip did not change")
