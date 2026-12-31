@@ -1,0 +1,309 @@
+{
+  "id": "ch02-02-layered",
+  "model": "kokoro-int8-multi-lang-v1_1",
+  "speaker": 14,
+  "sample_rate": 24000,
+  "total_samples": 2218272,
+  "lines": [
+    {
+      "scene": 0,
+      "beat": 0,
+      "caption": "白天是顾客点按钮下单，夜里要让定时任务替门店补一单。",
+      "speech": "白天是顾客点按钮下单，夜里要让定时任务替门店补一单。",
+      "start_sample": 0,
+      "end_sample": 128938,
+      "next_sample": 132778,
+      "focus": 0,
+      "transfer": null
+    },
+    {
+      "scene": 0,
+      "beat": 1,
+      "caption": "如果满三百减三十只写在网页入口，定时任务就得抄一份。",
+      "speech": "如果满三百减三十只写在网页入口，定时任务就得抄一份。",
+      "start_sample": 132778,
+      "end_sample": 263506,
+      "next_sample": 267346,
+      "focus": 1,
+      "transfer": null
+    },
+    {
+      "scene": 0,
+      "beat": 2,
+      "caption": "下次满减改了，两边忘改一边，同一篮商品就会出现两个总价。",
+      "speech": "下次满减改了，两边忘改一边，同一篮商品就会出现两个总价。",
+      "start_sample": 267346,
+      "end_sample": 412094,
+      "next_sample": 415934,
+      "focus": 0,
+      "transfer": null
+    },
+    {
+      "scene": 0,
+      "beat": 3,
+      "caption": "先找出这段计价逻辑，它是两条路共同经过的那一站。",
+      "speech": "先找出这段计价逻辑，它是两条路共同经过的那一站。",
+      "start_sample": 415934,
+      "end_sample": 535547,
+      "next_sample": 544907,
+      "focus": 1,
+      "transfer": null
+    },
+    {
+      "scene": 1,
+      "beat": 0,
+      "caption": "第一站是入口：从表单取出商品和数量，交给下单方法。",
+      "speech": "第一站是入口：从表单取出商品和数量，交给下单方法。",
+      "start_sample": 544907,
+      "end_sample": 683819,
+      "next_sample": 687659,
+      "focus": 0,
+      "transfer": null
+    },
+    {
+      "scene": 1,
+      "beat": 1,
+      "caption": "第二站决定能不能买、该付多少钱，以及哪几次写入必须一起成功。",
+      "speech": "第二站决定能不能买、该付多少钱，以及哪几次写入必须一起成功。",
+      "start_sample": 687659,
+      "end_sample": 839850,
+      "next_sample": 843690,
+      "focus": 1,
+      "transfer": [
+        0,
+        1
+      ]
+    },
+    {
+      "scene": 1,
+      "beat": 2,
+      "caption": "最后才轮到仓储，去数据库查商品、扣库存、存订单。",
+      "speech": "最后才轮到仓储，去数据库查商品、扣库存、存订单。",
+      "start_sample": 843690,
+      "end_sample": 979025,
+      "next_sample": 982865,
+      "focus": 2,
+      "transfer": [
+        1,
+        2
+      ]
+    },
+    {
+      "scene": 1,
+      "beat": 3,
+      "caption": "定时任务只需要换掉第一站，后两站做的还是同一笔生意。",
+      "speech": "定时任务只需要换掉第一站，后两站做的还是同一笔生意。",
+      "start_sample": 982865,
+      "end_sample": 1111790,
+      "next_sample": 1121150,
+      "focus": 1,
+      "transfer": null
+    },
+    {
+      "scene": 2,
+      "beat": 0,
+      "caption": "现在货不够。",
+      "speech": "现在货不够。",
+      "start_sample": 1121150,
+      "end_sample": 1154811,
+      "next_sample": 1157331,
+      "focus": 0,
+      "transfer": null,
+      "diagram": {
+        "mode": "directed",
+        "paths": [],
+        "timing": "simultaneous",
+        "focus": 0,
+        "animate_this_cue": false
+      }
+    },
+    {
+      "scene": 2,
+      "beat": 0,
+      "caption": "业务层说“库存不足”，并让这笔单子的改动回滚。",
+      "speech": "业务层说库存不足，并让这笔单子的改动回滚。",
+      "start_sample": 1157331,
+      "end_sample": 1268743,
+      "next_sample": 1272583,
+      "focus": 1,
+      "transfer": [
+        0,
+        1
+      ],
+      "diagram": {
+        "mode": "directed",
+        "paths": [
+          [
+            0,
+            1
+          ]
+        ],
+        "timing": "simultaneous",
+        "focus": 1,
+        "animate_this_cue": true
+      }
+    },
+    {
+      "scene": 2,
+      "beat": 1,
+      "caption": "网页入口把这句话翻译成冲突响应；",
+      "speech": "网页入口把这句话翻译成冲突响应；",
+      "start_sample": 1272583,
+      "end_sample": 1353250,
+      "next_sample": 1355770,
+      "focus": 2,
+      "transfer": [
+        1,
+        2
+      ],
+      "diagram": {
+        "mode": "directed",
+        "paths": [
+          [
+            1,
+            2
+          ]
+        ],
+        "timing": "simultaneous",
+        "focus": 2,
+        "animate_this_cue": true
+      }
+    },
+    {
+      "scene": 2,
+      "beat": 1,
+      "caption": "定时任务却可以记下明天补货。",
+      "speech": "定时任务却可以记下明天补货。",
+      "start_sample": 1355770,
+      "end_sample": 1421576,
+      "next_sample": 1425416,
+      "focus": 2,
+      "transfer": null,
+      "diagram": {
+        "mode": "directed",
+        "paths": [
+          [
+            1,
+            2
+          ]
+        ],
+        "timing": "simultaneous",
+        "focus": 2,
+        "animate_this_cue": false
+      }
+    },
+    {
+      "scene": 2,
+      "beat": 2,
+      "caption": "业务不必知道有网页。",
+      "speech": "业务不必知道有网页。",
+      "start_sample": 1425416,
+      "end_sample": 1474796,
+      "next_sample": 1477316,
+      "focus": 1,
+      "transfer": null,
+      "diagram": {
+        "mode": "directed",
+        "paths": [],
+        "timing": "simultaneous",
+        "focus": 1,
+        "animate_this_cue": false
+      }
+    },
+    {
+      "scene": 2,
+      "beat": 2,
+      "caption": "关掉网页服务器，照样能测满减和缺货。",
+      "speech": "关掉网页服务器，照样能测满减和缺货。",
+      "start_sample": 1477316,
+      "end_sample": 1573531,
+      "next_sample": 1582891,
+      "focus": 1,
+      "transfer": null,
+      "diagram": {
+        "mode": "directed",
+        "paths": [],
+        "timing": "simultaneous",
+        "focus": 1,
+        "animate_this_cue": false
+      }
+    },
+    {
+      "scene": 3,
+      "beat": 0,
+      "caption": "有同事图快，让入口直接改库存。",
+      "speech": "有同事图快，让入口直接改库存。",
+      "start_sample": 1582891,
+      "end_sample": 1669077,
+      "next_sample": 1671597,
+      "focus": 1,
+      "transfer": null
+    },
+    {
+      "scene": 3,
+      "beat": 0,
+      "caption": "页面能跑，却绕过了下单规则。",
+      "speech": "页面能跑，却绕过了下单规则。",
+      "start_sample": 1671597,
+      "end_sample": 1735819,
+      "next_sample": 1739659,
+      "focus": 1,
+      "transfer": null
+    },
+    {
+      "scene": 3,
+      "beat": 1,
+      "caption": "两种语言的例子都把越层调用写进自动检查，合并改动前就能揪出捷径。",
+      "speech": "两种语言的例子都把越层调用写进自动检查，合并改动前就能揪出捷径。",
+      "start_sample": 1739659,
+      "end_sample": 1894872,
+      "next_sample": 1898712,
+      "focus": 0,
+      "transfer": null
+    },
+    {
+      "scene": 3,
+      "beat": 2,
+      "caption": "小脚本不用硬拆三层。",
+      "speech": "小脚本不用硬拆三层。",
+      "start_sample": 1898712,
+      "end_sample": 1952157,
+      "next_sample": 1954677,
+      "focus": 2,
+      "transfer": null
+    },
+    {
+      "scene": 3,
+      "beat": 2,
+      "caption": "业务长大后，三层也挡不住订单偷改库存表。",
+      "speech": "业务长大后，三层也挡不住订单偷改库存表。",
+      "start_sample": 1954677,
+      "end_sample": 2058433,
+      "next_sample": 2062273,
+      "focus": 2,
+      "transfer": null
+    },
+    {
+      "scene": 3,
+      "beat": 3,
+      "caption": "那时还要按业务再划一刀；",
+      "speech": "那时还要按业务再划一刀；",
+      "start_sample": 2062273,
+      "end_sample": 2119831,
+      "next_sample": 2122351,
+      "focus": 2,
+      "transfer": null
+    },
+    {
+      "scene": 3,
+      "beat": 3,
+      "caption": "这回分的是职责，并没把部署拆开。",
+      "speech": "这回分的是职责，并没把部署拆开。",
+      "start_sample": 2122351,
+      "end_sample": 2208912,
+      "next_sample": 2218272,
+      "focus": 2,
+      "transfer": null
+    }
+  ]
+}

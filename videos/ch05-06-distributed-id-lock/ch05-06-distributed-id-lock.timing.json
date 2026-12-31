@@ -1,0 +1,324 @@
+{
+  "id": "ch05-06-distributed-id-lock",
+  "model": "kokoro-int8-multi-lang-v1_1",
+  "speaker": 14,
+  "sample_rate": 24000,
+  "total_samples": 2928903,
+  "lines": [
+    {
+      "scene": 0,
+      "beat": 0,
+      "caption": "两家分店各有一套自增号码。",
+      "speech": "两家分店各有一套自增号码。",
+      "start_sample": 0,
+      "end_sample": 66779,
+      "next_sample": 69299,
+      "focus": 2,
+      "transfer": [
+        0,
+        2
+      ]
+    },
+    {
+      "scene": 0,
+      "beat": 0,
+      "caption": "客服听到“一千零一号”，查出来两单。",
+      "speech": "客服听到一千零一号，查出来两单。",
+      "start_sample": 69299,
+      "end_sample": 154495,
+      "next_sample": 157015,
+      "focus": 2,
+      "transfer": [
+        0,
+        2
+      ]
+    },
+    {
+      "scene": 0,
+      "beat": 0,
+      "caption": "原来在单店不重复，并不等于全店唯一。",
+      "speech": "原来在单店不重复，并不等于全店唯一。",
+      "start_sample": 157015,
+      "end_sample": 249432,
+      "next_sample": 253272,
+      "focus": 2,
+      "transfer": [
+        0,
+        2
+      ]
+    },
+    {
+      "scene": 0,
+      "beat": 1,
+      "caption": "可以让总部每次发一个号，也可以整段领：甲用第一摞，乙用第二摞。",
+      "speech": "可以让总部每次发一个号，也可以整段领：甲用第一摞，乙用第二摞。",
+      "start_sample": 253272,
+      "end_sample": 411024,
+      "next_sample": 413544,
+      "focus": 1,
+      "transfer": null
+    },
+    {
+      "scene": 0,
+      "beat": 1,
+      "caption": "总部只在领新号段时忙，不必每张小票都来盖章。",
+      "speech": "总部只在领新号段时忙，不必每张小票都来盖章。",
+      "start_sample": 413544,
+      "end_sample": 530286,
+      "next_sample": 534126,
+      "focus": 1,
+      "transfer": null
+    },
+    {
+      "scene": 0,
+      "beat": 2,
+      "caption": "号段预先分好，就算一家店关门、剩下几个没用，号码有空洞，也不等于重复。",
+      "speech": "号段预先分好，就算一家店关门、剩下几个没用，号码有空洞，也不等于重复。",
+      "start_sample": 534126,
+      "end_sample": 724342,
+      "next_sample": 726862,
+      "focus": 0,
+      "transfer": null
+    },
+    {
+      "scene": 0,
+      "beat": 2,
+      "caption": "先问清业务要唯一，还是非得连号。",
+      "speech": "先问清业务要唯一，还是非得连号。",
+      "start_sample": 726862,
+      "end_sample": 812889,
+      "next_sample": 822249,
+      "focus": 0,
+      "transfer": null
+    },
+    {
+      "scene": 1,
+      "beat": 0,
+      "caption": "雪花编号换了一个思路：时间、机器编号和这台机器当下的序号拼成一个数，平常不用逐单问总部。",
+      "speech": "雪花编号换了一个思路：时间、机器编号和这台机器当下的序号拼成一个数，平常不用逐单问总部。",
+      "start_sample": 822249,
+      "end_sample": 1044057,
+      "next_sample": 1047897,
+      "focus": 2,
+      "transfer": null,
+      "diagram": {
+        "mode": "fields",
+        "paths": [],
+        "timing": "simultaneous",
+        "focus": 2,
+        "animate_this_cue": false
+      }
+    },
+    {
+      "scene": 1,
+      "beat": 1,
+      "caption": "前提别省略：两台机器不能领同一个机器号，时钟往回跳也得处理。",
+      "speech": "前提别省略：两台机器不能领同一个机器号，时钟往回跳也得处理。",
+      "start_sample": 1047897,
+      "end_sample": 1199524,
+      "next_sample": 1202044,
+      "focus": 1,
+      "transfer": null,
+      "diagram": {
+        "mode": "fields",
+        "paths": [],
+        "timing": "simultaneous",
+        "focus": 1,
+        "animate_this_cue": false
+      }
+    },
+    {
+      "scene": 1,
+      "beat": 1,
+      "caption": "示例发现较大的回拨就暂停发号，不硬凑一个。",
+      "speech": "示例发现较大的回拨就暂停发号，不硬凑一个。",
+      "start_sample": 1202044,
+      "end_sample": 1308247,
+      "next_sample": 1312087,
+      "focus": 1,
+      "transfer": null,
+      "diagram": {
+        "mode": "fields",
+        "paths": [],
+        "timing": "simultaneous",
+        "focus": 1,
+        "animate_this_cue": false
+      }
+    },
+    {
+      "scene": 1,
+      "beat": 2,
+      "caption": "它大体随时间增长，不是全站绝对的先后证明。",
+      "speech": "它大体随时间增长，不是全站绝对的先后证明。",
+      "start_sample": 1312087,
+      "end_sample": 1423222,
+      "next_sample": 1425742,
+      "focus": 0,
+      "transfer": null,
+      "diagram": {
+        "mode": "fields",
+        "paths": [],
+        "timing": "simultaneous",
+        "focus": 0,
+        "animate_this_cue": false
+      }
+    },
+    {
+      "scene": 1,
+      "beat": 2,
+      "caption": "长号码发给网页时当字符串交付，别让数字精度改了尾数。",
+      "speech": "长号码发给网页时当字符串交付，别让数字精度改了尾数。",
+      "start_sample": 1425742,
+      "end_sample": 1555133,
+      "next_sample": 1564493,
+      "focus": 0,
+      "transfer": null,
+      "diagram": {
+        "mode": "fields",
+        "paths": [],
+        "timing": "simultaneous",
+        "focus": 0,
+        "animate_this_cue": false
+      }
+    },
+    {
+      "scene": 2,
+      "beat": 0,
+      "caption": "现在每单名字都不重了。",
+      "speech": "现在每单名字都不重了。",
+      "start_sample": 1564493,
+      "end_sample": 1623378,
+      "next_sample": 1625898,
+      "focus": 1,
+      "transfer": null
+    },
+    {
+      "scene": 2,
+      "beat": 0,
+      "caption": "两个人同时看见最后一件货，仍可能各卖一次。",
+      "speech": "两个人同时看见最后一件货，仍可能各卖一次。",
+      "start_sample": 1625898,
+      "end_sample": 1737608,
+      "next_sample": 1740128,
+      "focus": 1,
+      "transfer": null
+    },
+    {
+      "scene": 2,
+      "beat": 0,
+      "caption": "发号解决身份，不解决谁能改账。",
+      "speech": "发号解决身份，不解决谁能改账。",
+      "start_sample": 1740128,
+      "end_sample": 1822150,
+      "next_sample": 1825990,
+      "focus": 1,
+      "transfer": null
+    },
+    {
+      "scene": 2,
+      "beat": 1,
+      "caption": "如果只是扣一件，就让库存库一次完成“有余量才扣”。",
+      "speech": "如果只是扣一件，就让库存库一次完成有余量才扣。",
+      "start_sample": 1825990,
+      "end_sample": 1944813,
+      "next_sample": 1947333,
+      "focus": 2,
+      "transfer": [
+        1,
+        2
+      ]
+    },
+    {
+      "scene": 2,
+      "beat": 1,
+      "caption": "能写成一个条件更新，没必要先去别处借一把锁。",
+      "speech": "能写成一个条件更新，没必要先去别处借一把锁。",
+      "start_sample": 1947333,
+      "end_sample": 2061779,
+      "next_sample": 2071139,
+      "focus": 2,
+      "transfer": [
+        1,
+        2
+      ]
+    },
+    {
+      "scene": 3,
+      "beat": 0,
+      "caption": "多步工作确实只能由一方办理时，才考虑跨进程的锁。",
+      "speech": "多步工作确实只能由一方办理时，才考虑跨进程的锁。",
+      "start_sample": 2071139,
+      "end_sample": 2196016,
+      "next_sample": 2198536,
+      "focus": 1,
+      "transfer": [
+        0,
+        1
+      ]
+    },
+    {
+      "scene": 3,
+      "beat": 0,
+      "caption": "锁像有期限的钥匙：甲卡住了，钥匙到期，乙可以接手。",
+      "speech": "锁像有期限的钥匙：甲卡住了，钥匙到期，乙可以接手。",
+      "start_sample": 2198536,
+      "end_sample": 2323182,
+      "next_sample": 2327022,
+      "focus": 1,
+      "transfer": [
+        0,
+        1
+      ]
+    },
+    {
+      "scene": 3,
+      "beat": 1,
+      "caption": "但甲醒来时，手上的老任务未必自动消失。",
+      "speech": "但甲醒来时，手上的老任务未必自动消失。",
+      "start_sample": 2327022,
+      "end_sample": 2429695,
+      "next_sample": 2432215,
+      "focus": 0,
+      "transfer": null
+    },
+    {
+      "scene": 3,
+      "beat": 1,
+      "caption": "归还钥匙先确认还是自己的，只能防误删，不能拦住所有过期写入。",
+      "speech": "归还钥匙先确认还是自己的，只能防误删，不能拦住所有过期写入。",
+      "start_sample": 2432215,
+      "end_sample": 2585269,
+      "next_sample": 2589109,
+      "focus": 0,
+      "transfer": null
+    },
+    {
+      "scene": 3,
+      "beat": 2,
+      "caption": "关系到正确性，就让写入端也检查递增的许可编号，拒绝落后的那份，再配合数据库约束。",
+      "speech": "关系到正确性，就让写入端也检查递增的许可编号，拒绝落后的那份，再配合数据库约束。",
+      "start_sample": 2589109,
+      "end_sample": 2800601,
+      "next_sample": 2803121,
+      "focus": 2,
+      "transfer": [
+        1,
+        2
+      ]
+    },
+    {
+      "scene": 3,
+      "beat": 2,
+      "caption": "若只是偶尔多算一次，别为此搭过重的协调系统。",
+      "speech": "若只是偶尔多算一次，别为此搭过重的协调系统。",
+      "start_sample": 2803121,
+      "end_sample": 2919543,
+      "next_sample": 2928903,
+      "focus": 2,
+      "transfer": [
+        1,
+        2
+      ]
+    }
+  ]
+}
