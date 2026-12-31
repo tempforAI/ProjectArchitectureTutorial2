@@ -1,0 +1,370 @@
+{
+  "id": "ch05-03-idempotency",
+  "model": "kokoro-int8-multi-lang-v1_1",
+  "speaker": 14,
+  "sample_rate": 24000,
+  "total_samples": 2592021,
+  "lines": [
+    {
+      "scene": 0,
+      "beat": 0,
+      "caption": "顾客只点了一次买咖啡。",
+      "speech": "顾客只点了一次买咖啡。",
+      "start_sample": 0,
+      "end_sample": 54635,
+      "next_sample": 57155,
+      "focus": 1,
+      "transfer": [
+        0,
+        1
+      ]
+    },
+    {
+      "scene": 0,
+      "beat": 0,
+      "caption": "后台已经建好单，回信慢了一步，手机只看到“网络繁忙”。",
+      "speech": "后台已经建好单，回信慢了一步，手机只看到网络繁忙。",
+      "start_sample": 57155,
+      "end_sample": 191194,
+      "next_sample": 195034,
+      "focus": 1,
+      "transfer": [
+        0,
+        1
+      ]
+    },
+    {
+      "scene": 0,
+      "beat": 1,
+      "caption": "它能知道订单没建吗？",
+      "speech": "它能知道订单没建吗？",
+      "start_sample": 195034,
+      "end_sample": 243254,
+      "next_sample": 248294,
+      "focus": 2,
+      "transfer": [
+        1,
+        2
+      ]
+    },
+    {
+      "scene": 0,
+      "beat": 1,
+      "caption": "不能。",
+      "speech": "不能。",
+      "start_sample": 248294,
+      "end_sample": 261622,
+      "next_sample": 264142,
+      "focus": 2,
+      "transfer": [
+        1,
+        2
+      ]
+    },
+    {
+      "scene": 0,
+      "beat": 1,
+      "caption": "只知道自己没等到答复。",
+      "speech": "只知道自己没等到答复。",
+      "start_sample": 264142,
+      "end_sample": 318424,
+      "next_sample": 320944,
+      "focus": 2,
+      "transfer": [
+        1,
+        2
+      ]
+    },
+    {
+      "scene": 0,
+      "beat": 1,
+      "caption": "再发一次是合理的；",
+      "speech": "再发一次是合理的；",
+      "start_sample": 320944,
+      "end_sample": 368461,
+      "next_sample": 370981,
+      "focus": 2,
+      "transfer": [
+        1,
+        2
+      ]
+    },
+    {
+      "scene": 0,
+      "beat": 1,
+      "caption": "把同一次购买做成两单，就不合理了。",
+      "speech": "把同一次购买做成两单，就不合理了。",
+      "start_sample": 370981,
+      "end_sample": 459495,
+      "next_sample": 463335,
+      "focus": 2,
+      "transfer": [
+        1,
+        2
+      ]
+    },
+    {
+      "scene": 0,
+      "beat": 2,
+      "caption": "把按钮变灰，拦得住再点一下，拦不住网络重试和后台重复投递。",
+      "speech": "把按钮变灰，拦得住再点一下，拦不住网络重试和后台重复投递。",
+      "start_sample": 463335,
+      "end_sample": 613268,
+      "next_sample": 615788,
+      "focus": 1,
+      "transfer": null
+    },
+    {
+      "scene": 0,
+      "beat": 2,
+      "caption": "判断得放在真正建单的地方。",
+      "speech": "判断得放在真正建单的地方。",
+      "start_sample": 615788,
+      "end_sample": 681426,
+      "next_sample": 690786,
+      "focus": 1,
+      "transfer": null
+    },
+    {
+      "scene": 1,
+      "beat": 0,
+      "caption": "顾客决定买这一杯时，就领一个请求编号。",
+      "speech": "顾客决定买这一杯时，就领一个请求编号。",
+      "start_sample": 690786,
+      "end_sample": 787636,
+      "next_sample": 790156,
+      "focus": 0,
+      "transfer": null
+    },
+    {
+      "scene": 1,
+      "beat": 0,
+      "caption": "网络重发仍用三十七；",
+      "speech": "网络重发仍用三十七；",
+      "start_sample": 790156,
+      "end_sample": 842822,
+      "next_sample": 845342,
+      "focus": 0,
+      "transfer": null
+    },
+    {
+      "scene": 1,
+      "beat": 0,
+      "caption": "明天他真想再买一杯，才换新号。",
+      "speech": "明天他真想再买一杯，才换新号。",
+      "start_sample": 845342,
+      "end_sample": 929310,
+      "next_sample": 933150,
+      "focus": 0,
+      "transfer": null
+    },
+    {
+      "scene": 1,
+      "beat": 1,
+      "caption": "别先查“有没有三十七”，没有再写。",
+      "speech": "别先查有没有三十七，没有再写。",
+      "start_sample": 933150,
+      "end_sample": 1013697,
+      "next_sample": 1016217,
+      "focus": 1,
+      "transfer": null
+    },
+    {
+      "scene": 1,
+      "beat": 1,
+      "caption": "两个请求可能同时查到没有，又各写一份。",
+      "speech": "两个请求可能同时查到没有，又各写一份。",
+      "start_sample": 1016217,
+      "end_sample": 1119162,
+      "next_sample": 1123002,
+      "focus": 1,
+      "transfer": null
+    },
+    {
+      "scene": 1,
+      "beat": 2,
+      "caption": "示例让数据库在写入时就保证编号唯一。",
+      "speech": "示例让数据库在写入时就保证编号唯一。",
+      "start_sample": 1123002,
+      "end_sample": 1206846,
+      "next_sample": 1209366,
+      "focus": 2,
+      "transfer": [
+        1,
+        2
+      ]
+    },
+    {
+      "scene": 1,
+      "beat": 2,
+      "caption": "若同一意图已经落单，就拿回原单号；",
+      "speech": "若同一意图已经落单，就拿回原单号；",
+      "start_sample": 1209366,
+      "end_sample": 1297359,
+      "next_sample": 1299879,
+      "focus": 2,
+      "transfer": [
+        1,
+        2
+      ]
+    },
+    {
+      "scene": 1,
+      "beat": 2,
+      "caption": "同号却换了购买内容，不能当作同一请求照办。",
+      "speech": "同号却换了购买内容，不能当作同一请求照办。",
+      "start_sample": 1299879,
+      "end_sample": 1408701,
+      "next_sample": 1418061,
+      "focus": 2,
+      "transfer": [
+        1,
+        2
+      ]
+    },
+    {
+      "scene": 2,
+      "beat": 0,
+      "caption": "支付平台也可能重发通知。",
+      "speech": "支付平台也可能重发通知。",
+      "start_sample": 1418061,
+      "end_sample": 1481167,
+      "next_sample": 1483687,
+      "focus": 1,
+      "transfer": [
+        0,
+        1
+      ]
+    },
+    {
+      "scene": 2,
+      "beat": 0,
+      "caption": "把更新条件写成“目前仍待支付”，第一次改变状态，后来的那次就改不到了。",
+      "speech": "把更新条件写成目前仍待支付，第一次改变状态，后来的那次就改不到了。",
+      "start_sample": 1483687,
+      "end_sample": 1647645,
+      "next_sample": 1651485,
+      "focus": 1,
+      "transfer": [
+        0,
+        1
+      ]
+    },
+    {
+      "scene": 2,
+      "beat": 1,
+      "caption": "后续发货只跟那次真正成功的状态变化走，并可靠记下待办。",
+      "speech": "后续发货只跟那次真正成功的状态变化走，并可靠记下待办。",
+      "start_sample": 1651485,
+      "end_sample": 1791572,
+      "next_sample": 1794092,
+      "focus": 2,
+      "transfer": [
+        1,
+        2
+      ]
+    },
+    {
+      "scene": 2,
+      "beat": 1,
+      "caption": "不然订单没多一张，包裹却可能多发一个。",
+      "speech": "不然订单没多一张，包裹却可能多发一个。",
+      "start_sample": 1794092,
+      "end_sample": 1890685,
+      "next_sample": 1894525,
+      "focus": 2,
+      "transfer": [
+        1,
+        2
+      ]
+    },
+    {
+      "scene": 2,
+      "beat": 2,
+      "caption": "若是加积分，就把“这个事件已处理”和“积分加上”一起提交。",
+      "speech": "若是加积分，就把这个事件已处理和积分加上一起提交。",
+      "start_sample": 1894525,
+      "end_sample": 2015963,
+      "next_sample": 2018483,
+      "focus": 2,
+      "transfer": null
+    },
+    {
+      "scene": 2,
+      "beat": 2,
+      "caption": "光记前者，半路停机会漏加；",
+      "speech": "光记前者，半路停机会漏加；",
+      "start_sample": 2018483,
+      "end_sample": 2081259,
+      "next_sample": 2083779,
+      "focus": 2,
+      "transfer": null
+    },
+    {
+      "scene": 2,
+      "beat": 2,
+      "caption": "只做后者，会多加。",
+      "speech": "只做后者，会多加。",
+      "start_sample": 2083779,
+      "end_sample": 2127524,
+      "next_sample": 2136884,
+      "focus": 2,
+      "transfer": null
+    },
+    {
+      "scene": 3,
+      "beat": 0,
+      "caption": "幂等说的是同一操作来几遍，业务效果还像一遍。",
+      "speech": "幂等说的是同一操作来几遍，业务效果还像一遍。",
+      "start_sample": 2136884,
+      "end_sample": 2252287,
+      "next_sample": 2254807,
+      "focus": 0,
+      "transfer": null
+    },
+    {
+      "scene": 3,
+      "beat": 0,
+      "caption": "它不是规定一个人一天只能买一杯。",
+      "speech": "它不是规定一个人一天只能买一杯。",
+      "start_sample": 2254807,
+      "end_sample": 2329293,
+      "next_sample": 2333133,
+      "focus": 0,
+      "transfer": null
+    },
+    {
+      "scene": 3,
+      "beat": 1,
+      "caption": "先判断会不会产生副作用。",
+      "speech": "先判断会不会产生副作用。",
+      "start_sample": 2333133,
+      "end_sample": 2399029,
+      "next_sample": 2401549,
+      "focus": 1,
+      "transfer": null
+    },
+    {
+      "scene": 3,
+      "beat": 1,
+      "caption": "单纯查价通常不必认这次查询；",
+      "speech": "单纯查价通常不必认这次查询；",
+      "start_sample": 2401549,
+      "end_sample": 2471564,
+      "next_sample": 2474084,
+      "focus": 1,
+      "transfer": null
+    },
+    {
+      "scene": 3,
+      "beat": 1,
+      "caption": "建单、扣余额、加积分，则先说清什么叫“同一件事”。",
+      "speech": "建单、扣余额、加积分，则先说清什么叫同一件事。",
+      "start_sample": 2474084,
+      "end_sample": 2582661,
+      "next_sample": 2592021,
+      "focus": 1,
+      "transfer": null
+    }
+  ]
+}

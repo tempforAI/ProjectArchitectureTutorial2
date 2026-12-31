@@ -1,0 +1,267 @@
+{
+  "id": "ch02-03-modular-monolith",
+  "model": "kokoro-int8-multi-lang-v1_1",
+  "speaker": 14,
+  "sample_rate": 24000,
+  "total_samples": 2233139,
+  "lines": [
+    {
+      "scene": 0,
+      "beat": 0,
+      "caption": "订单程序里到处有人直接改库存表。",
+      "speech": "订单程序里到处有人直接改库存表。",
+      "start_sample": 0,
+      "end_sample": 78139,
+      "next_sample": 80659,
+      "focus": 1,
+      "transfer": null
+    },
+    {
+      "scene": 0,
+      "beat": 0,
+      "caption": "换个库存字段，十几处都得查。",
+      "speech": "换个库存字段，十几处都得查。",
+      "start_sample": 80659,
+      "end_sample": 158145,
+      "next_sample": 161985,
+      "focus": 1,
+      "transfer": null
+    },
+    {
+      "scene": 0,
+      "beat": 1,
+      "caption": "先别租新机房。",
+      "speech": "先别租新机房。",
+      "start_sample": 161985,
+      "end_sample": 202117,
+      "next_sample": 204637,
+      "focus": 1,
+      "transfer": null
+    },
+    {
+      "scene": 0,
+      "beat": 1,
+      "caption": "仍是一份程序，只规定库存有个对外办事的窗口。",
+      "speech": "仍是一份程序，只规定库存有个对外办事的窗口。",
+      "start_sample": 204637,
+      "end_sample": 318288,
+      "next_sample": 322128,
+      "focus": 1,
+      "transfer": null
+    },
+    {
+      "scene": 0,
+      "beat": 2,
+      "caption": "订单能问“这两件能不能预留”，不能自己钻进库存的表里扣数字。",
+      "speech": "订单能问这两件能不能预留，不能自己钻进库存的表里扣数字。",
+      "start_sample": 322128,
+      "end_sample": 462841,
+      "next_sample": 472201,
+      "focus": 1,
+      "transfer": [
+        0,
+        1
+      ]
+    },
+    {
+      "scene": 1,
+      "beat": 0,
+      "caption": "下单要等库存点头。",
+      "speech": "下单要等库存点头。",
+      "start_sample": 472201,
+      "end_sample": 522476,
+      "next_sample": 524996,
+      "focus": 1,
+      "transfer": [
+        0,
+        1
+      ]
+    },
+    {
+      "scene": 1,
+      "beat": 0,
+      "caption": "货不够，这笔生意就不成立，所以直接问它。",
+      "speech": "货不够，这笔生意就不成立，所以直接问它。",
+      "start_sample": 524996,
+      "end_sample": 625547,
+      "next_sample": 629387,
+      "focus": 1,
+      "transfer": [
+        0,
+        1
+      ]
+    },
+    {
+      "scene": 1,
+      "beat": 1,
+      "caption": "库存够，就把扣库存和写订单放进同一次本地事务，一起提交。",
+      "speech": "库存够，就把扣库存和写订单放进同一次本地事务，一起提交。",
+      "start_sample": 629387,
+      "end_sample": 775122,
+      "next_sample": 778962,
+      "focus": 0,
+      "transfer": [
+        1,
+        0
+      ]
+    },
+    {
+      "scene": 1,
+      "beat": 2,
+      "caption": "短信倒不用等。",
+      "speech": "短信倒不用等。",
+      "start_sample": 778962,
+      "end_sample": 818121,
+      "next_sample": 820641,
+      "focus": 2,
+      "transfer": [
+        0,
+        2
+      ]
+    },
+    {
+      "scene": 1,
+      "beat": 2,
+      "caption": "订单只登记“单子已建好”，不用知道谁负责发消息。",
+      "speech": "订单只登记单子已建好，不用知道谁负责发消息。",
+      "start_sample": 820641,
+      "end_sample": 933109,
+      "next_sample": 942469,
+      "focus": 2,
+      "transfer": [
+        0,
+        2
+      ]
+    },
+    {
+      "scene": 2,
+      "beat": 0,
+      "caption": "要是先存订单，过一会儿才登记通知，恰好断电就容易漏掉。",
+      "speech": "要是先存订单，过一会儿才登记通知，恰好断电就容易漏掉。",
+      "start_sample": 942469,
+      "end_sample": 1079312,
+      "next_sample": 1083152,
+      "focus": 1,
+      "transfer": null
+    },
+    {
+      "scene": 2,
+      "beat": 1,
+      "caption": "把订单和待办事件写在同一次数据库事务里，要么都留下，要么都没有。",
+      "speech": "把订单和待办事件写在同一次数据库事务里，要么都留下，要么都没有。",
+      "start_sample": 1083152,
+      "end_sample": 1235467,
+      "next_sample": 1239307,
+      "focus": 1,
+      "transfer": [
+        0,
+        1
+      ]
+    },
+    {
+      "scene": 2,
+      "beat": 2,
+      "caption": "后台接手发短信，服务商临时不通，登记还在；",
+      "speech": "后台接手发短信，服务商临时不通，登记还在；",
+      "start_sample": 1239307,
+      "end_sample": 1355353,
+      "next_sample": 1357873,
+      "focus": 2,
+      "transfer": [
+        1,
+        2
+      ]
+    },
+    {
+      "scene": 2,
+      "beat": 2,
+      "caption": "恢复后按登记补做。",
+      "speech": "恢复后按登记补做。",
+      "start_sample": 1357873,
+      "end_sample": 1404445,
+      "next_sample": 1408285,
+      "focus": 2,
+      "transfer": [
+        1,
+        2
+      ]
+    },
+    {
+      "scene": 2,
+      "beat": 3,
+      "caption": "补做可能重复，所以真实通知还要认得同一个事件，不能逢重试就重发。",
+      "speech": "补做可能重复，所以真实通知还要认得同一个事件，不能逢重试就重发。",
+      "start_sample": 1408285,
+      "end_sample": 1568399,
+      "next_sample": 1577759,
+      "focus": 2,
+      "transfer": null
+    },
+    {
+      "scene": 3,
+      "beat": 0,
+      "caption": "把“订单不能碰库存内部实现”写进检查。",
+      "speech": "把订单不能碰库存内部实现写进检查。",
+      "start_sample": 1577759,
+      "end_sample": 1663524,
+      "next_sample": 1666044,
+      "focus": 0,
+      "transfer": null
+    },
+    {
+      "scene": 3,
+      "beat": 0,
+      "caption": "有人越界，合并前就知道。",
+      "speech": "有人越界，合并前就知道。",
+      "start_sample": 1666044,
+      "end_sample": 1719745,
+      "next_sample": 1723585,
+      "focus": 0,
+      "transfer": null
+    },
+    {
+      "scene": 3,
+      "beat": 1,
+      "caption": "这样做的代价，是不能随手跨模块抄数据；",
+      "speech": "这样做的代价，是不能随手跨模块抄数据；",
+      "start_sample": 1723585,
+      "end_sample": 1823515,
+      "next_sample": 1826035,
+      "focus": 0,
+      "transfer": null
+    },
+    {
+      "scene": 3,
+      "beat": 1,
+      "caption": "好处是改库存时知道要找谁。",
+      "speech": "好处是改库存时知道要找谁。",
+      "start_sample": 1826035,
+      "end_sample": 1896894,
+      "next_sample": 1900734,
+      "focus": 0,
+      "transfer": null
+    },
+    {
+      "scene": 3,
+      "beat": 2,
+      "caption": "几块业务都认得清，但还不用各自发布，这种分法通常比开新服务划算。",
+      "speech": "几块业务都认得清，但还不用各自发布，这种分法通常比开新服务划算。",
+      "start_sample": 1900734,
+      "end_sample": 2062965,
+      "next_sample": 2066805,
+      "focus": 1,
+      "transfer": null
+    },
+    {
+      "scene": 3,
+      "beat": 3,
+      "caption": "如果有一天库存真的要搬出去，现成的公开接口也给了你一道清楚的切口。",
+      "speech": "如果有一天库存真的要搬出去，现成的公开接口也给了你一道清楚的切口。",
+      "start_sample": 2066805,
+      "end_sample": 2223779,
+      "next_sample": 2233139,
+      "focus": 1,
+      "transfer": null
+    }
+  ]
+}
