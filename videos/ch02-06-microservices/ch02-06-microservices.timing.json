@@ -1,0 +1,341 @@
+{
+  "id": "ch02-06-microservices",
+  "model": "kokoro-int8-multi-lang-v1_1",
+  "speaker": 14,
+  "sample_rate": 24000,
+  "total_samples": 2273446,
+  "lines": [
+    {
+      "scene": 0,
+      "beat": 0,
+      "caption": "库存组只改了预留规则，却要等订单组一起上线。",
+      "speech": "库存组只改了预留规则，却要等订单组一起上线。",
+      "start_sample": 0,
+      "end_sample": 112673,
+      "next_sample": 115193,
+      "focus": 0,
+      "transfer": null
+    },
+    {
+      "scene": 0,
+      "beat": 0,
+      "caption": "每星期都在互相等。",
+      "speech": "每星期都在互相等。",
+      "start_sample": 115193,
+      "end_sample": 162245,
+      "next_sample": 166085,
+      "focus": 0,
+      "transfer": null
+    },
+    {
+      "scene": 0,
+      "beat": 1,
+      "caption": "这时拆开有实际好处：库存可以自己发版，忙起来也只给它加机器。",
+      "speech": "这时拆开有实际好处：库存可以自己发版，忙起来也只给它加机器。",
+      "start_sample": 166085,
+      "end_sample": 324102,
+      "next_sample": 327942,
+      "focus": 1,
+      "transfer": null
+    },
+    {
+      "scene": 0,
+      "beat": 2,
+      "caption": "交换条件是，两边不再共用一份进程和一套事务。",
+      "speech": "交换条件是，两边不再共用一份进程和一套事务。",
+      "start_sample": 327942,
+      "end_sample": 435488,
+      "next_sample": 438008,
+      "focus": 1,
+      "transfer": null
+    },
+    {
+      "scene": 0,
+      "beat": 2,
+      "caption": "以后得隔着网络商量。",
+      "speech": "以后得隔着网络商量。",
+      "start_sample": 438008,
+      "end_sample": 490499,
+      "next_sample": 499859,
+      "focus": 1,
+      "transfer": null
+    },
+    {
+      "scene": 1,
+      "beat": 0,
+      "caption": "请求先到网关，再到订单服务。",
+      "speech": "请求先到网关，再到订单服务。",
+      "start_sample": 499859,
+      "end_sample": 579358,
+      "next_sample": 581878,
+      "focus": 1,
+      "transfer": [
+        0,
+        1
+      ],
+      "diagram": {
+        "mode": "chain",
+        "paths": [
+          [
+            0,
+            1
+          ]
+        ],
+        "timing": "simultaneous",
+        "focus": 1,
+        "animate_this_cue": true
+      }
+    },
+    {
+      "scene": 1,
+      "beat": 0,
+      "caption": "订单想留一件货，向库存服务提出预留。",
+      "speech": "订单想留一件货，向库存服务提出预留。",
+      "start_sample": 581878,
+      "end_sample": 679236,
+      "next_sample": 683076,
+      "focus": 2,
+      "transfer": [
+        1,
+        2
+      ],
+      "diagram": {
+        "mode": "chain",
+        "paths": [
+          [
+            1,
+            2
+          ]
+        ],
+        "timing": "simultaneous",
+        "focus": 2,
+        "animate_this_cue": true
+      }
+    },
+    {
+      "scene": 1,
+      "beat": 1,
+      "caption": "不能偷偷去改库存的表。",
+      "speech": "不能偷偷去改库存的表。",
+      "start_sample": 683076,
+      "end_sample": 739270,
+      "next_sample": 741790,
+      "focus": 2,
+      "transfer": null,
+      "diagram": {
+        "mode": "chain",
+        "paths": [],
+        "timing": "simultaneous",
+        "focus": 2,
+        "animate_this_cue": false
+      }
+    },
+    {
+      "scene": 1,
+      "beat": 1,
+      "caption": "库存服务办好了，再告诉订单这一侧。",
+      "speech": "库存服务办好了，再告诉订单这一侧。",
+      "start_sample": 741790,
+      "end_sample": 836276,
+      "next_sample": 840116,
+      "focus": 1,
+      "transfer": [
+        2,
+        1
+      ],
+      "diagram": {
+        "mode": "chain",
+        "paths": [
+          [
+            2,
+            1
+          ]
+        ],
+        "timing": "simultaneous",
+        "focus": 1,
+        "animate_this_cue": true
+      }
+    },
+    {
+      "scene": 1,
+      "beat": 2,
+      "caption": "库存已经留了，订单却没存好，就得发起释放，补回那件货。",
+      "speech": "库存已经留了，订单却没存好，就得发起释放，补回那件货。",
+      "start_sample": 840116,
+      "end_sample": 989169,
+      "next_sample": 998529,
+      "focus": 1,
+      "transfer": [
+        1,
+        2
+      ],
+      "diagram": {
+        "mode": "chain",
+        "paths": [
+          [
+            1,
+            2
+          ]
+        ],
+        "timing": "simultaneous",
+        "focus": 1,
+        "animate_this_cue": true
+      }
+    },
+    {
+      "scene": 2,
+      "beat": 0,
+      "caption": "现在把库存服务调慢。",
+      "speech": "现在把库存服务调慢。",
+      "start_sample": 998529,
+      "end_sample": 1051898,
+      "next_sample": 1054418,
+      "focus": 1,
+      "transfer": [
+        0,
+        1
+      ]
+    },
+    {
+      "scene": 2,
+      "beat": 0,
+      "caption": "订单这边等了两秒，没等到，就不再等了。",
+      "speech": "订单这边等了两秒，没等到，就不再等了。",
+      "start_sample": 1054418,
+      "end_sample": 1146045,
+      "next_sample": 1149885,
+      "focus": 1,
+      "transfer": [
+        0,
+        1
+      ]
+    },
+    {
+      "scene": 2,
+      "beat": 1,
+      "caption": "又过一秒，库存办成了。",
+      "speech": "又过一秒，库存办成了。",
+      "start_sample": 1149885,
+      "end_sample": 1199731,
+      "next_sample": 1202251,
+      "focus": 2,
+      "transfer": [
+        1,
+        2
+      ]
+    },
+    {
+      "scene": 2,
+      "beat": 1,
+      "caption": "这不是一句“下单失败”就能讲清的情况。",
+      "speech": "这不是一句下单失败就能讲清的情况。",
+      "start_sample": 1202251,
+      "end_sample": 1281501,
+      "next_sample": 1285341,
+      "focus": 2,
+      "transfer": [
+        1,
+        2
+      ]
+    },
+    {
+      "scene": 2,
+      "beat": 2,
+      "caption": "用户再点一次，不能又扣一件。",
+      "speech": "用户再点一次，不能又扣一件。",
+      "start_sample": 1285341,
+      "end_sample": 1361677,
+      "next_sample": 1364197,
+      "focus": 2,
+      "transfer": null
+    },
+    {
+      "scene": 2,
+      "beat": 2,
+      "caption": "用同一个请求编号认出这是同一次预留。",
+      "speech": "用同一个请求编号认出这是同一次预留。",
+      "start_sample": 1364197,
+      "end_sample": 1448162,
+      "next_sample": 1452002,
+      "focus": 2,
+      "transfer": null
+    },
+    {
+      "scene": 2,
+      "beat": 3,
+      "caption": "没得到结果的单还得查；",
+      "speech": "没得到结果的单还得查；",
+      "start_sample": 1452002,
+      "end_sample": 1507590,
+      "next_sample": 1510110,
+      "focus": 1,
+      "transfer": null
+    },
+    {
+      "scene": 2,
+      "beat": 3,
+      "caption": "到期没成交，释放预留，对账时再查漏掉的。",
+      "speech": "到期没成交，释放预留，对账时再查漏掉的。",
+      "start_sample": 1510110,
+      "end_sample": 1609488,
+      "next_sample": 1618848,
+      "focus": 1,
+      "transfer": null
+    },
+    {
+      "scene": 3,
+      "beat": 0,
+      "caption": "出了这种故障，得沿同一个编号看两边日志，才知道该补哪一步。",
+      "speech": "出了这种故障，得沿同一个编号看两边日志，才知道该补哪一步。",
+      "start_sample": 1618848,
+      "end_sample": 1768173,
+      "next_sample": 1772013,
+      "focus": 0,
+      "transfer": null
+    },
+    {
+      "scene": 3,
+      "beat": 1,
+      "caption": "团队能独立维护、发布、排查这些服务，拆分的好处才真正落到手里。",
+      "speech": "团队能独立维护、发布、排查这些服务，拆分的好处才真正落到手里。",
+      "start_sample": 1772013,
+      "end_sample": 1930374,
+      "next_sample": 1934214,
+      "focus": 0,
+      "transfer": null
+    },
+    {
+      "scene": 3,
+      "beat": 2,
+      "caption": "几个人还共做所有需求，或者业务边界隔周就变，先在一个程序里分模块。",
+      "speech": "几个人还共做所有需求，或者业务边界隔周就变，先在一个程序里分模块。",
+      "start_sample": 1934214,
+      "end_sample": 2103206,
+      "next_sample": 2107046,
+      "focus": 1,
+      "transfer": null
+    },
+    {
+      "scene": 3,
+      "beat": 3,
+      "caption": "三套程序不是目的；",
+      "speech": "三套程序不是目的；",
+      "start_sample": 2107046,
+      "end_sample": 2155154,
+      "next_sample": 2157674,
+      "focus": 0,
+      "transfer": null
+    },
+    {
+      "scene": 3,
+      "beat": 3,
+      "caption": "改库存时，订单组终于不用陪着发版，才是收益。",
+      "speech": "改库存时，订单组终于不用陪着发版，才是收益。",
+      "start_sample": 2157674,
+      "end_sample": 2264086,
+      "next_sample": 2273446,
+      "focus": 0,
+      "transfer": null
+    }
+  ]
+}

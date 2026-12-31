@@ -1,0 +1,255 @@
+{
+  "id": "ch02-08-cqrs-event-sourcing",
+  "model": "kokoro-int8-multi-lang-v1_1",
+  "speaker": 14,
+  "sample_rate": 24000,
+  "total_samples": 2275043,
+  "lines": [
+    {
+      "scene": 0,
+      "beat": 0,
+      "caption": "顾客在收银台问能不能取消，收银员得先看这笔订单现在是什么状态。",
+      "speech": "顾客在收银台问能不能取消，收银员得先看这笔订单现在是什么状态。",
+      "start_sample": 0,
+      "end_sample": 149388,
+      "next_sample": 153228,
+      "focus": 0,
+      "transfer": null
+    },
+    {
+      "scene": 0,
+      "beat": 1,
+      "caption": "经理在办公室只想看全天销量。",
+      "speech": "经理在办公室只想看全天销量。",
+      "start_sample": 153228,
+      "end_sample": 224212,
+      "next_sample": 226732,
+      "focus": 1,
+      "transfer": null
+    },
+    {
+      "scene": 0,
+      "beat": 1,
+      "caption": "如果每次都从下单那堆表里现算，很费事。",
+      "speech": "如果每次都从下单那堆表里现算，很费事。",
+      "start_sample": 226732,
+      "end_sample": 328946,
+      "next_sample": 332786,
+      "focus": 1,
+      "transfer": null
+    },
+    {
+      "scene": 0,
+      "beat": 2,
+      "caption": "让写入和查询各有一套模型，这叫命令与查询职责分离，不是多加一台读库。",
+      "speech": "让写入和查询各有一套模型，这叫命令与查询职责分离，不是多加一台读库。",
+      "start_sample": 332786,
+      "end_sample": 510653,
+      "next_sample": 520013,
+      "focus": 1,
+      "transfer": null
+    },
+    {
+      "scene": 1,
+      "beat": 0,
+      "caption": "如果订单表只留“已发货”，客服问付款和发货隔了多久，就不够用了。",
+      "speech": "如果订单表只留已发货，客服问付款和发货隔了多久，就不够用了。",
+      "start_sample": 520013,
+      "end_sample": 676738,
+      "next_sample": 680578,
+      "focus": 2,
+      "transfer": null
+    },
+    {
+      "scene": 1,
+      "beat": 1,
+      "caption": "另一种记法，每次变化另加一行。",
+      "speech": "另一种记法，每次变化另加一行。",
+      "start_sample": 680578,
+      "end_sample": 761827,
+      "next_sample": 764347,
+      "focus": 0,
+      "transfer": null
+    },
+    {
+      "scene": 1,
+      "beat": 1,
+      "caption": "先下单，再付款，最后发货，旧行不抹掉。",
+      "speech": "先下单，再付款，最后发货，旧行不抹掉。",
+      "start_sample": 764347,
+      "end_sample": 857776,
+      "next_sample": 861616,
+      "focus": 0,
+      "transfer": null
+    },
+    {
+      "scene": 1,
+      "beat": 2,
+      "caption": "流水从头读到最后，就算出了现在；",
+      "speech": "流水从头读到最后，就算出了现在；",
+      "start_sample": 861616,
+      "end_sample": 947564,
+      "next_sample": 950084,
+      "focus": 1,
+      "transfer": [
+        0,
+        1
+      ]
+    },
+    {
+      "scene": 1,
+      "beat": 2,
+      "caption": "只读到付款那一行，就回到发货之前。",
+      "speech": "只读到付款那一行，就回到发货之前。",
+      "start_sample": 950084,
+      "end_sample": 1039194,
+      "next_sample": 1043034,
+      "focus": 1,
+      "transfer": [
+        0,
+        1
+      ]
+    },
+    {
+      "scene": 1,
+      "beat": 3,
+      "caption": "这种把事实作为原始账本的做法，叫事件溯源，不是所有读写分开都要这样。",
+      "speech": "这种把事实作为原始账本的做法，叫事件溯源，不是所有读写分开都要这样。",
+      "start_sample": 1043034,
+      "end_sample": 1217151,
+      "next_sample": 1226511,
+      "focus": 2,
+      "transfer": null
+    },
+    {
+      "scene": 2,
+      "beat": 0,
+      "caption": "客服看的是第一版，打算取消。",
+      "speech": "客服看的是第一版，打算取消。",
+      "start_sample": 1226511,
+      "end_sample": 1302626,
+      "next_sample": 1305146,
+      "focus": 1,
+      "transfer": [
+        0,
+        1
+      ]
+    },
+    {
+      "scene": 2,
+      "beat": 0,
+      "caption": "顾客先付了款，账本已经到了第二版。",
+      "speech": "顾客先付了款，账本已经到了第二版。",
+      "start_sample": 1305146,
+      "end_sample": 1391572,
+      "next_sample": 1395412,
+      "focus": 1,
+      "transfer": [
+        0,
+        1
+      ]
+    },
+    {
+      "scene": 2,
+      "beat": 1,
+      "caption": "客服仍按第一版去追加，系统拒绝，让他重新看。",
+      "speech": "客服仍按第一版去追加，系统拒绝，让他重新看。",
+      "start_sample": 1395412,
+      "end_sample": 1503990,
+      "next_sample": 1506510,
+      "focus": 1,
+      "transfer": null
+    },
+    {
+      "scene": 2,
+      "beat": 1,
+      "caption": "不能把后来的事实盖掉。",
+      "speech": "不能把后来的事实盖掉。",
+      "start_sample": 1506510,
+      "end_sample": 1560631,
+      "next_sample": 1564471,
+      "focus": 1,
+      "transfer": null
+    },
+    {
+      "scene": 2,
+      "beat": 2,
+      "caption": "而销售列表由后台按流水更新，刚付款就查，可能暂时还没看到。",
+      "speech": "而销售列表由后台按流水更新，刚付款就查，可能暂时还没看到。",
+      "start_sample": 1564471,
+      "end_sample": 1717041,
+      "next_sample": 1726401,
+      "focus": 2,
+      "transfer": [
+        1,
+        2
+      ]
+    },
+    {
+      "scene": 3,
+      "beat": 0,
+      "caption": "列表坏了可以重算。",
+      "speech": "列表坏了可以重算。",
+      "start_sample": 1726401,
+      "end_sample": 1773341,
+      "next_sample": 1775861,
+      "focus": 1,
+      "transfer": null
+    },
+    {
+      "scene": 3,
+      "beat": 0,
+      "caption": "但重放时别顺手再发短信，不然旧顾客全要收到通知。",
+      "speech": "但重放时别顺手再发短信，不然旧顾客全要收到通知。",
+      "start_sample": 1775861,
+      "end_sample": 1907648,
+      "next_sample": 1911488,
+      "focus": 1,
+      "transfer": null
+    },
+    {
+      "scene": 3,
+      "beat": 1,
+      "caption": "只为查得快，单独整理个查询模型就够；",
+      "speech": "只为查得快，单独整理个查询模型就够；",
+      "start_sample": 1911488,
+      "end_sample": 2008931,
+      "next_sample": 2011451,
+      "focus": 0,
+      "transfer": null
+    },
+    {
+      "scene": 3,
+      "beat": 1,
+      "caption": "必须追溯历史，才考虑保留整本流水。",
+      "speech": "必须追溯历史，才考虑保留整本流水。",
+      "start_sample": 2011451,
+      "end_sample": 2102845,
+      "next_sample": 2106685,
+      "focus": 0,
+      "transfer": null
+    },
+    {
+      "scene": 3,
+      "beat": 2,
+      "caption": "简单登记业务直接存当前值更便宜。",
+      "speech": "简单登记业务直接存当前值更便宜。",
+      "start_sample": 2106685,
+      "end_sample": 2183405,
+      "next_sample": 2185925,
+      "focus": 0,
+      "transfer": null
+    },
+    {
+      "scene": 3,
+      "beat": 2,
+      "caption": "多一本账，就多一份同步和维护的责任。",
+      "speech": "多一本账，就多一份同步和维护的责任。",
+      "start_sample": 2185925,
+      "end_sample": 2265683,
+      "next_sample": 2275043,
+      "focus": 0,
+      "transfer": null
+    }
+  ]
+}

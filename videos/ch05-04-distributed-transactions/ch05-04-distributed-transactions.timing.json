@@ -1,0 +1,369 @@
+{
+  "id": "ch05-04-distributed-transactions",
+  "model": "kokoro-int8-multi-lang-v1_1",
+  "speaker": 14,
+  "sample_rate": 24000,
+  "total_samples": 2816172,
+  "lines": [
+    {
+      "scene": 0,
+      "beat": 0,
+      "caption": "一盒蛋糕，订单记了、库存扣了、钱也付了。",
+      "speech": "一盒蛋糕，订单记了、库存扣了、钱也付了。",
+      "start_sample": 0,
+      "end_sample": 94790,
+      "next_sample": 97310,
+      "focus": 3,
+      "transfer": null,
+      "diagram": {
+        "mode": "parallel",
+        "paths": [],
+        "timing": "simultaneous",
+        "focus": 3,
+        "animate_this_cue": false
+      }
+    },
+    {
+      "scene": 0,
+      "beat": 0,
+      "caption": "最后快递没接单。",
+      "speech": "最后快递没接单。",
+      "start_sample": 97310,
+      "end_sample": 140489,
+      "next_sample": 143009,
+      "focus": 3,
+      "transfer": null,
+      "diagram": {
+        "mode": "parallel",
+        "paths": [],
+        "timing": "simultaneous",
+        "focus": 3,
+        "animate_this_cue": false
+      }
+    },
+    {
+      "scene": 0,
+      "beat": 0,
+      "caption": "此时取消订单，会把前面两本账都自动改回去吗？",
+      "speech": "此时取消订单，会把前面两本账都自动改回去吗？",
+      "start_sample": 143009,
+      "end_sample": 254431,
+      "next_sample": 259471,
+      "focus": 3,
+      "transfer": null,
+      "diagram": {
+        "mode": "parallel",
+        "paths": [],
+        "timing": "simultaneous",
+        "focus": 3,
+        "animate_this_cue": false
+      }
+    },
+    {
+      "scene": 0,
+      "beat": 1,
+      "caption": "不会。",
+      "speech": "不会。",
+      "start_sample": 259471,
+      "end_sample": 273598,
+      "next_sample": 276118,
+      "focus": 0,
+      "transfer": null,
+      "diagram": {
+        "mode": "parallel",
+        "paths": [],
+        "timing": "simultaneous",
+        "focus": 0,
+        "animate_this_cue": false
+      }
+    },
+    {
+      "scene": 0,
+      "beat": 1,
+      "caption": "一个本地事务只管自己那本账。",
+      "speech": "一个本地事务只管自己那本账。",
+      "start_sample": 276118,
+      "end_sample": 341868,
+      "next_sample": 344388,
+      "focus": 0,
+      "transfer": null,
+      "diagram": {
+        "mode": "parallel",
+        "paths": [],
+        "timing": "simultaneous",
+        "focus": 0,
+        "animate_this_cue": false
+      }
+    },
+    {
+      "scene": 0,
+      "beat": 1,
+      "caption": "能把本该一起办的步骤放回同一个库，就先别为它造一套跨库协调。",
+      "speech": "能把本该一起办的步骤放回同一个库，就先别为它造一套跨库协调。",
+      "start_sample": 344388,
+      "end_sample": 491249,
+      "next_sample": 500609,
+      "focus": 0,
+      "transfer": null,
+      "diagram": {
+        "mode": "parallel",
+        "paths": [],
+        "timing": "simultaneous",
+        "focus": 0,
+        "animate_this_cue": false
+      }
+    },
+    {
+      "scene": 1,
+      "beat": 0,
+      "caption": "第一种办法，由协调者问每个参与方能否提交，再统一决定。",
+      "speech": "第一种办法，由协调者问每个参与方能否提交，再统一决定。",
+      "start_sample": 500609,
+      "end_sample": 638519,
+      "next_sample": 641039,
+      "focus": 0,
+      "transfer": null
+    },
+    {
+      "scene": 1,
+      "beat": 0,
+      "caption": "等决定的这段时间，资源可能一直被占着。",
+      "speech": "等决定的这段时间，资源可能一直被占着。",
+      "start_sample": 641039,
+      "end_sample": 740107,
+      "next_sample": 743947,
+      "focus": 0,
+      "transfer": null
+    },
+    {
+      "scene": 1,
+      "beat": 1,
+      "caption": "另一种办法是让业务自己预留。",
+      "speech": "另一种办法是让业务自己预留。",
+      "start_sample": 743947,
+      "end_sample": 813198,
+      "next_sample": 815718,
+      "focus": 1,
+      "transfer": null
+    },
+    {
+      "scene": 1,
+      "beat": 1,
+      "caption": "像订婚宴：先把宴会厅留给你，都订妥再确认；",
+      "speech": "像订婚宴：先把宴会厅留给你，都订妥再确认；",
+      "start_sample": 815718,
+      "end_sample": 927950,
+      "next_sample": 930470,
+      "focus": 1,
+      "transfer": null
+    },
+    {
+      "scene": 1,
+      "beat": 1,
+      "caption": "订不成就释放档期。",
+      "speech": "订不成就释放档期。",
+      "start_sample": 930470,
+      "end_sample": 979175,
+      "next_sample": 981695,
+      "focus": 1,
+      "transfer": null
+    },
+    {
+      "scene": 1,
+      "beat": 1,
+      "caption": "这叫先试、再确认或取消。",
+      "speech": "这叫先试、再确认或取消。",
+      "start_sample": 981695,
+      "end_sample": 1042029,
+      "next_sample": 1045869,
+      "focus": 1,
+      "transfer": null
+    },
+    {
+      "scene": 1,
+      "beat": 2,
+      "caption": "代价是每一方都得真会预留、确认和取消。",
+      "speech": "代价是每一方都得真会预留、确认和取消。",
+      "start_sample": 1045869,
+      "end_sample": 1146639,
+      "next_sample": 1149159,
+      "focus": 2,
+      "transfer": [
+        1,
+        2
+      ]
+    },
+    {
+      "scene": 1,
+      "beat": 2,
+      "caption": "重复通知不能再扣一份，迟到的预留也不能把已经取消的预约捡回来。",
+      "speech": "重复通知不能再扣一份，迟到的预留也不能把已经取消的预约捡回来。",
+      "start_sample": 1149159,
+      "end_sample": 1295865,
+      "next_sample": 1305225,
+      "focus": 2,
+      "transfer": [
+        1,
+        2
+      ]
+    },
+    {
+      "scene": 2,
+      "beat": 0,
+      "caption": "另一条路是分步办理。",
+      "speech": "另一条路是分步办理。",
+      "start_sample": 1305225,
+      "end_sample": 1356614,
+      "next_sample": 1359134,
+      "focus": 2,
+      "transfer": [
+        1,
+        2
+      ]
+    },
+    {
+      "scene": 2,
+      "beat": 0,
+      "caption": "每一步先各自提交。",
+      "speech": "每一步先各自提交。",
+      "start_sample": 1359134,
+      "end_sample": 1404576,
+      "next_sample": 1407096,
+      "focus": 2,
+      "transfer": [
+        1,
+        2
+      ]
+    },
+    {
+      "scene": 2,
+      "beat": 0,
+      "caption": "真走不下去，就按已经办成的步骤，倒着退款、补库存、取消订单。",
+      "speech": "真走不下去，就按已经办成的步骤，倒着退款、补库存、取消订单。",
+      "start_sample": 1407096,
+      "end_sample": 1565012,
+      "next_sample": 1568852,
+      "focus": 2,
+      "transfer": [
+        1,
+        2
+      ]
+    },
+    {
+      "scene": 2,
+      "beat": 1,
+      "caption": "退款不是擦掉扣款，账上要留下两条记录。",
+      "speech": "退款不是擦掉扣款，账上要留下两条记录。",
+      "start_sample": 1568852,
+      "end_sample": 1671387,
+      "next_sample": 1673907,
+      "focus": 0,
+      "transfer": null
+    },
+    {
+      "scene": 2,
+      "beat": 1,
+      "caption": "若只是付款回信超时，先查清到底扣没扣，不能靠猜。",
+      "speech": "若只是付款回信超时，先查清到底扣没扣，不能靠猜。",
+      "start_sample": 1673907,
+      "end_sample": 1806054,
+      "next_sample": 1809894,
+      "focus": 0,
+      "transfer": null
+    },
+    {
+      "scene": 2,
+      "beat": 2,
+      "caption": "有些事撤不回，比如已经送出的蛋糕。",
+      "speech": "有些事撤不回，比如已经送出的蛋糕。",
+      "start_sample": 1809894,
+      "end_sample": 1899036,
+      "next_sample": 1901556,
+      "focus": 2,
+      "transfer": null
+    },
+    {
+      "scene": 2,
+      "beat": 2,
+      "caption": "所谓补偿得是业务真的认的处理方式，不是给函数起个“撤销”的名字。",
+      "speech": "所谓补偿得是业务真的认的处理方式，不是给函数起个撤销的名字。",
+      "start_sample": 1901556,
+      "end_sample": 2048611,
+      "next_sample": 2057971,
+      "focus": 2,
+      "transfer": null
+    },
+    {
+      "scene": 3,
+      "beat": 0,
+      "caption": "如果只是订单成功后要加积分，不必让积分服务锁着订单库。",
+      "speech": "如果只是订单成功后要加积分，不必让积分服务锁着订单库。",
+      "start_sample": 2057971,
+      "end_sample": 2193982,
+      "next_sample": 2196502,
+      "focus": 0,
+      "transfer": null
+    },
+    {
+      "scene": 3,
+      "beat": 0,
+      "caption": "建单时顺手记下一封待发通知，两件事同一次提交。",
+      "speech": "建单时顺手记下一封待发通知，两件事同一次提交。",
+      "start_sample": 2196502,
+      "end_sample": 2319727,
+      "next_sample": 2323567,
+      "focus": 0,
+      "transfer": null
+    },
+    {
+      "scene": 3,
+      "beat": 1,
+      "caption": "后台稍后发信，失败就再试。",
+      "speech": "后台稍后发信，失败就再试。",
+      "start_sample": 2323567,
+      "end_sample": 2398347,
+      "next_sample": 2400867,
+      "focus": 2,
+      "transfer": [
+        1,
+        2
+      ]
+    },
+    {
+      "scene": 3,
+      "beat": 1,
+      "caption": "发出后、标记前停了机，信可能寄两遍，所以收信人仍得认得消息编号。",
+      "speech": "发出后、标记前停了机，信可能寄两遍，所以收信人仍得认得消息编号。",
+      "start_sample": 2400867,
+      "end_sample": 2561325,
+      "next_sample": 2565165,
+      "focus": 2,
+      "transfer": [
+        1,
+        2
+      ]
+    },
+    {
+      "scene": 3,
+      "beat": 2,
+      "caption": "最后要问的是：可以晚办，还是必须撤回？",
+      "speech": "最后要问的是：可以晚办，还是必须撤回？",
+      "start_sample": 2565165,
+      "end_sample": 2657176,
+      "next_sample": 2662216,
+      "focus": 1,
+      "transfer": null
+    },
+    {
+      "scene": 3,
+      "beat": 2,
+      "caption": "答案决定你需要一只发件箱，一套补偿，还是更严格的共同决定。",
+      "speech": "答案决定你需要一只发件箱，一套补偿，还是更严格的共同决定。",
+      "start_sample": 2662216,
+      "end_sample": 2806812,
+      "next_sample": 2816172,
+      "focus": 1,
+      "transfer": null
+    }
+  ]
+}

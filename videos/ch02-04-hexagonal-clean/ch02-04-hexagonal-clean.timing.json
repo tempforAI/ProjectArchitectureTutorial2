@@ -1,0 +1,328 @@
+{
+  "id": "ch02-04-hexagonal-clean",
+  "model": "kokoro-int8-multi-lang-v1_1",
+  "speaker": 14,
+  "sample_rate": 24000,
+  "total_samples": 2164130,
+  "lines": [
+    {
+      "scene": 0,
+      "beat": 0,
+      "caption": "菜谱要是写“把三号电磁炉调到七档”，换间厨房，这道菜就不会做了。",
+      "speech": "菜谱要是写把三号电磁炉调到七档，换间厨房，这道菜就不会做了。",
+      "start_sample": 0,
+      "end_sample": 147554,
+      "next_sample": 151394,
+      "focus": 0,
+      "transfer": null
+    },
+    {
+      "scene": 0,
+      "beat": 1,
+      "caption": "写成“大火收汁”就不一样。",
+      "speech": "写成大火收汁就不一样。",
+      "start_sample": 151394,
+      "end_sample": 206148,
+      "next_sample": 208668,
+      "focus": 1,
+      "transfer": null
+    },
+    {
+      "scene": 0,
+      "beat": 1,
+      "caption": "菜谱说清要什么，厨师自己选怎么做到。",
+      "speech": "菜谱说清要什么，厨师自己选怎么做到。",
+      "start_sample": 208668,
+      "end_sample": 301256,
+      "next_sample": 305096,
+      "focus": 1,
+      "transfer": null
+    },
+    {
+      "scene": 0,
+      "beat": 2,
+      "caption": "下单规则也可以这样写：我要知道库存，而不是我要连上某款数据库。",
+      "speech": "下单规则也可以这样写：我要知道库存，而不是我要连上某款数据库。",
+      "start_sample": 305096,
+      "end_sample": 466937,
+      "next_sample": 476297,
+      "focus": 0,
+      "transfer": null
+    },
+    {
+      "scene": 1,
+      "beat": 0,
+      "caption": "顾客从网页下单，测试直接在程序里下单，两条路进同一个业务入口。",
+      "speech": "顾客从网页下单，测试直接在程序里下单，两条路进同一个业务入口。",
+      "start_sample": 476297,
+      "end_sample": 640524,
+      "next_sample": 644364,
+      "focus": 0,
+      "transfer": null,
+      "diagram": {
+        "mode": "chain",
+        "paths": [],
+        "timing": "simultaneous",
+        "focus": 0,
+        "animate_this_cue": false
+      }
+    },
+    {
+      "scene": 1,
+      "beat": 1,
+      "caption": "核心检查库存、算满减。",
+      "speech": "核心检查库存、算满减。",
+      "start_sample": 644364,
+      "end_sample": 709052,
+      "next_sample": 711572,
+      "focus": 1,
+      "transfer": [
+        0,
+        1
+      ],
+      "diagram": {
+        "mode": "chain",
+        "paths": [
+          [
+            0,
+            1
+          ]
+        ],
+        "timing": "simultaneous",
+        "focus": 1,
+        "animate_this_cue": true
+      }
+    },
+    {
+      "scene": 1,
+      "beat": 1,
+      "caption": "要存订单时，它只认自己定义的存单接口。",
+      "speech": "要存订单时，它只认自己定义的存单接口。",
+      "start_sample": 711572,
+      "end_sample": 815766,
+      "next_sample": 819606,
+      "focus": 1,
+      "transfer": null,
+      "diagram": {
+        "mode": "chain",
+        "paths": [
+          [
+            0,
+            1
+          ]
+        ],
+        "timing": "simultaneous",
+        "focus": 1,
+        "animate_this_cue": false
+      }
+    },
+    {
+      "scene": 1,
+      "beat": 2,
+      "caption": "数据库那一端来实现这个接口。",
+      "speech": "数据库那一端来实现这个接口。",
+      "start_sample": 819606,
+      "end_sample": 888616,
+      "next_sample": 891136,
+      "focus": 2,
+      "transfer": [
+        1,
+        2
+      ],
+      "diagram": {
+        "mode": "chain",
+        "paths": [
+          [
+            1,
+            2
+          ]
+        ],
+        "timing": "simultaneous",
+        "focus": 2,
+        "animate_this_cue": true
+      }
+    },
+    {
+      "scene": 1,
+      "beat": 2,
+      "caption": "运行时还是向外存，代码却不必认识数据库。",
+      "speech": "运行时还是向外存，代码却不必认识数据库。",
+      "start_sample": 891136,
+      "end_sample": 997730,
+      "next_sample": 1001570,
+      "focus": 2,
+      "transfer": null,
+      "diagram": {
+        "mode": "chain",
+        "paths": [
+          [
+            1,
+            2
+          ]
+        ],
+        "timing": "simultaneous",
+        "focus": 2,
+        "animate_this_cue": false
+      }
+    },
+    {
+      "scene": 1,
+      "beat": 3,
+      "caption": "六边形画几条边并不重要。",
+      "speech": "六边形画几条边并不重要。",
+      "start_sample": 1001570,
+      "end_sample": 1062861,
+      "next_sample": 1065381,
+      "focus": 1,
+      "transfer": null,
+      "diagram": {
+        "mode": "chain",
+        "paths": [],
+        "timing": "simultaneous",
+        "focus": 1,
+        "animate_this_cue": false
+      }
+    },
+    {
+      "scene": 1,
+      "beat": 3,
+      "caption": "看里头的业务代码：拿掉框架，它还认字吗？",
+      "speech": "看里头的业务代码：拿掉框架，它还认字吗？",
+      "start_sample": 1065381,
+      "end_sample": 1161522,
+      "next_sample": 1170882,
+      "focus": 1,
+      "transfer": null,
+      "diagram": {
+        "mode": "chain",
+        "paths": [],
+        "timing": "simultaneous",
+        "focus": 1,
+        "animate_this_cue": false
+      }
+    },
+    {
+      "scene": 2,
+      "beat": 0,
+      "caption": "把存储开关先拨到内存，再拨到数据库，同一篮商品都应付五百六十八。",
+      "speech": "把存储开关先拨到内存，再拨到数据库，同一篮商品都应付五百六十八。",
+      "start_sample": 1170882,
+      "end_sample": 1338226,
+      "next_sample": 1342066,
+      "focus": 0,
+      "transfer": null,
+      "diagram": {
+        "mode": "parallel",
+        "paths": [],
+        "timing": "simultaneous",
+        "focus": 0,
+        "animate_this_cue": false
+      }
+    },
+    {
+      "scene": 2,
+      "beat": 1,
+      "caption": "再故意让第二件商品缺货。",
+      "speech": "再故意让第二件商品缺货。",
+      "start_sample": 1342066,
+      "end_sample": 1404910,
+      "next_sample": 1407430,
+      "focus": 2,
+      "transfer": null,
+      "diagram": {
+        "mode": "parallel",
+        "paths": [],
+        "timing": "simultaneous",
+        "focus": 2,
+        "animate_this_cue": false
+      }
+    },
+    {
+      "scene": 2,
+      "beat": 1,
+      "caption": "无论插哪一端，都不该少掉第一件商品。",
+      "speech": "无论插哪一端，都不该少掉第一件商品。",
+      "start_sample": 1407430,
+      "end_sample": 1500630,
+      "next_sample": 1504470,
+      "focus": 2,
+      "transfer": null,
+      "diagram": {
+        "mode": "parallel",
+        "paths": [],
+        "timing": "simultaneous",
+        "focus": 2,
+        "animate_this_cue": false
+      }
+    },
+    {
+      "scene": 2,
+      "beat": 2,
+      "caption": "重启以后，内存里的单子没了，数据库里的还在。",
+      "speech": "重启以后，内存里的单子没了，数据库里的还在。",
+      "start_sample": 1504470,
+      "end_sample": 1610506,
+      "next_sample": 1613026,
+      "focus": 1,
+      "transfer": null,
+      "diagram": {
+        "mode": "parallel",
+        "paths": [],
+        "timing": "simultaneous",
+        "focus": 1,
+        "animate_this_cue": false
+      }
+    },
+    {
+      "scene": 2,
+      "beat": 2,
+      "caption": "存得多久仍要另测。",
+      "speech": "存得多久仍要另测。",
+      "start_sample": 1613026,
+      "end_sample": 1659083,
+      "next_sample": 1668443,
+      "focus": 1,
+      "transfer": null,
+      "diagram": {
+        "mode": "parallel",
+        "paths": [],
+        "timing": "simultaneous",
+        "focus": 1,
+        "animate_this_cue": false
+      }
+    },
+    {
+      "scene": 3,
+      "beat": 0,
+      "caption": "好处不是文件夹整齐，是不用启动整套服务，也能反复验证生意怎么算。",
+      "speech": "好处不是文件夹整齐，是不用启动整套服务，也能反复验证生意怎么算。",
+      "start_sample": 1668443,
+      "end_sample": 1835129,
+      "next_sample": 1838969,
+      "focus": 0,
+      "transfer": null
+    },
+    {
+      "scene": 3,
+      "beat": 1,
+      "caption": "代价是每个边界都要写接口、做转换，并且另测真实存储能不能履约。",
+      "speech": "代价是每个边界都要写接口、做转换，并且另测真实存储能不能履约。",
+      "start_sample": 1838969,
+      "end_sample": 1990127,
+      "next_sample": 1993967,
+      "focus": 0,
+      "transfer": null
+    },
+    {
+      "scene": 3,
+      "beat": 2,
+      "caption": "只有商品名和价格的登记页，用普通分层就行，别把一张表围成城堡。",
+      "speech": "只有商品名和价格的登记页，用普通分层就行，别把一张表围成城堡。",
+      "start_sample": 1993967,
+      "end_sample": 2154770,
+      "next_sample": 2164130,
+      "focus": 1,
+      "transfer": null
+    }
+  ]
+}
