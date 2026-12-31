@@ -45,7 +45,7 @@
 | 5.4 | [钱扣了，运单却没建成，谁来收尾？](videos/ch05-04-distributed-transactions/ch05-04-distributed-transactions.mp4) | 1:57 | [图文](chapters/ch05-04-distributed-transactions.md) · [字幕](videos/ch05-04-distributed-transactions/ch05-04-distributed-transactions.srt) |
 | 5.5 | [为什么推荐区变慢，连下单都进不去？](videos/ch05-05-rate-limit-circuit-breaker/ch05-05-rate-limit-circuit-breaker.mp4) | 1:44 | [图文](chapters/ch05-05-rate-limit-circuit-breaker.md) · [字幕](videos/ch05-05-rate-limit-circuit-breaker/ch05-05-rate-limit-circuit-breaker.srt) |
 | 5.6 | [“这是哪一单”和“现在谁能改”不是一个问题](videos/ch05-06-distributed-id-lock/ch05-06-distributed-id-lock.mp4) | 2:02 | [图文](chapters/ch05-06-distributed-id-lock.md) · [字幕](videos/ch05-06-distributed-id-lock/ch05-06-distributed-id-lock.srt) |
-| 6.1 | [小店第一天，怎么把第一单卖对？](videos/ch06-01-day-one-monolith/ch06-01-day-one-monolith.mp4) | 1:42 | [图文](chapters/ch06-01-day-one-monolith.md) · [字幕](videos/ch06-01-day-one-monolith/ch06-01-day-one-monolith.srt) |
+| 6.1 | [小店第一天，怎么把第一单卖对？](videos/ch06-01-day-one-monolith/ch06-01-day-one-monolith.mp4) | 1:43 | [图文](chapters/ch06-01-day-one-monolith.md) · [字幕](videos/ch06-01-day-one-monolith/ch06-01-day-one-monolith.srt) |
 | 6.2 | [直播卖火一副耳机，先救哪一段？](videos/ch06-02-add-redis/ch06-02-add-redis.mp4) | 1:44 | [图文](chapters/ch06-02-add-redis.md) · [字幕](videos/ch06-02-add-redis/ch06-02-add-redis.srt) |
 | 6.3 | [钱已经付了，为什么还在等快递员？](videos/ch06-03-add-kafka/ch06-03-add-kafka.mp4) | 1:48 | [图文](chapters/ch06-03-add-kafka.md) · [字幕](videos/ch06-03-add-kafka/ch06-03-add-kafka.srt) |
 | 6.4 | [页面已经快了，为什么还要拆服务？](videos/ch06-04-microservices/ch06-04-microservices.mp4) | 1:55 | [图文](chapters/ch06-04-microservices.md) · [字幕](videos/ch06-04-microservices/ch06-04-microservices.srt) |
@@ -62,7 +62,7 @@ Kokoro v1.1 中文合成，没有克隆个人声音，不加背景音乐。机�
 手机横屏看字段和箭头更清楚。GitHub 内不能播放时，点 **Download raw file**。
 
 [完整文件清单及 SHA-256](videos/index.json) · [逐课原版案例与代码](COURSE.md) · [发音修订依据](course/pronunciation-decisions.json) · [分镜修改说明](course/visual-changes.json) · [制作方式](PRODUCTION.md)
-本合集的实际整合源：51bf90a0622b77d82a5c13c5ca82aa907636c4f1。原始课程固定在 [ProjectArchitectureTutorial](https://github.com/tempforAI/ProjectArchitectureTutorial/tree/1f9e492ddf603499b701d7b5c8834b1b366a485a)，未改动。
+逐句发音修订时的整合源：51bf90a0622b77d82a5c13c5ca82aa907636c4f1。原始课程固定在 [ProjectArchitectureTutorial](https://github.com/tempforAI/ProjectArchitectureTutorial/tree/1f9e492ddf603499b701d7b5c8834b1b366a485a)，未改动。
 
 
 ### 为什么有两次生产记录
@@ -70,4 +70,10 @@ Kokoro v1.1 中文合成，没有克隆个人声音，不加背景音乐。机�
 首轮有一个旧字幕输入测试用了新稿，严格比对正确地停下了。这里保留该次真正成功的批次，只补当时没完成的批次。成功批次的六件媒体和逐句识别记录原样保留；新的整合记录没有把它们说成本轮重新编码。
 逐课实际 producer、原始运行和输入摘要均在 [完整清单](videos/index.json)。
 
-[本次实际视频的自动转写检查](https://github.com/tempforAI/ProjectArchitectureTutorial2/actions/runs/53032086666) 覆盖 42 集、973 句。差异用于定位复核，不是把识别输出当作正确读音。
+[本句改写前的全套自动转写检查](https://github.com/tempforAI/ProjectArchitectureTutorial2/actions/runs/53032086666) 覆盖 42 集、973 句。差异用于定位复核，不是把识别输出当作正确读音。
+
+## 最后一个讲清楚的地方
+
+第 6.1 课的两笔单争最后一副耳机。旧旁白的“只剩零”被两种识别器听写成了别的词；这不等于证实错音，却提示这句话不够清楚。现在直接说：“第一单扣掉最后一副，第二单来时，库存为零，不能再卖。” 这次只重做第 6.1 课，其余 41 课的 246 份文件与上轮逐字节一致。
+
+[最终成片核验记录](https://github.com/tempforAI/ProjectArchitectureTutorial2/actions/runs/53033764432)。源版本：d5da0c91508582ffb28d6c04ff802f20de4c04fe。机器检测不能代替真人试听。
