@@ -6,6 +6,7 @@
     "ch02-02-layered",
     "ch02-03-modular-monolith",
     "ch02-04-hexagonal-clean",
+    "ch02-05-soa-esb",
     "ch02-06-microservices",
     "ch02-07-event-driven",
     "ch02-09-serverless",
@@ -35,7 +36,6 @@
   ],
   "unchanged_ids": [
     "ch02-01-monolith",
-    "ch02-05-soa-esb",
     "ch02-08-cqrs-event-sourcing",
     "ch03-04-when-to-use-patterns",
     "ch04-05-elasticsearch",
@@ -193,12 +193,66 @@
     },
     {
       "id": "ch02-04-hexagonal-clean",
+      "scene_index": 1,
+      "before_title": "核心开的是业务窗口",
+      "title": "核心开的是业务窗口",
+      "reason": "按已核业务边界保留入口、核心、出口的真实路径，移开压过文字的边框。",
+      "route_map": {
+        "mode": "chain",
+        "edges": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            2
+          ]
+        ],
+        "paths": [
+          [],
+          [
+            [
+              0,
+              1
+            ]
+          ],
+          [
+            [
+              1,
+              2
+            ]
+          ],
+          []
+        ],
+        "timing": "simultaneous"
+      }
+    },
+    {
+      "id": "ch02-04-hexagonal-clean",
       "scene_index": 2,
       "before_title": "换插头，不换题目",
       "title": "换插头，不换题目",
       "reason": "内存、数据库是可互换的实现，重启后的保留差异不是数据从内存搬库。",
       "route_map": {
         "mode": "parallel",
+        "edges": [],
+        "paths": [
+          [],
+          [],
+          []
+        ],
+        "timing": "simultaneous"
+      }
+    },
+    {
+      "id": "ch02-05-soa-esb",
+      "scene_index": 1,
+      "before_title": "同一件事，两种表单",
+      "title": "同一件事，两种表单",
+      "reason": "真实MP4第29.145秒五行XML末行下伸笔画遇到底框。保留已验证的同一组字段和回执路径，微调卡片垂直留白，完整显示闭合标签。",
+      "route_map": {
+        "mode": "forms",
         "edges": [],
         "paths": [
           [],
@@ -483,6 +537,37 @@
             ]
           ],
           []
+        ],
+        "timing": "simultaneous"
+      }
+    },
+    {
+      "id": "ch03-01-cohesion-coupling",
+      "scene_index": 1,
+      "before_title": "把常一起变的留下",
+      "title": "把常一起变的留下",
+      "reason": "三个职责不从算价一路转交；明确下单向外发出通知，修复卡片底边压字。",
+      "route_map": {
+        "mode": "directed",
+        "edges": [
+          [
+            1,
+            0
+          ],
+          [
+            1,
+            2
+          ]
+        ],
+        "paths": [
+          [],
+          [],
+          [
+            [
+              1,
+              2
+            ]
+          ]
         ],
         "timing": "simultaneous"
       }
@@ -1309,6 +1394,22 @@
       }
     },
     {
+      "id": "ch05-04-distributed-transactions",
+      "scene_index": 0,
+      "before_title": "一个回滚按钮，按不到隔壁的账",
+      "title": "一个回滚按钮，按不到隔壁的账",
+      "reason": "已记账的服务分别拥有本地事务，确认与运单失败不应表示付款方直接调用物流；修复四卡边框。",
+      "route_map": {
+        "mode": "parallel",
+        "edges": [],
+        "paths": [
+          [],
+          []
+        ],
+        "timing": "simultaneous"
+      }
+    },
+    {
       "id": "ch05-06-distributed-id-lock",
       "scene_index": 1,
       "before_title": "把来处写进号码里",
@@ -1536,92 +1637,8 @@
           }
         ]
       }
-    },
-    {
-      "id": "ch03-01-cohesion-coupling",
-      "scene_index": 1,
-      "before_title": "把常一起变的留下",
-      "title": "把常一起变的留下",
-      "reason": "三个职责不从算价一路转交；明确下单向外发出通知，修复卡片底边压字。",
-      "route_map": {
-        "mode": "directed",
-        "edges": [
-          [
-            1,
-            0
-          ],
-          [
-            1,
-            2
-          ]
-        ],
-        "paths": [
-          [],
-          [],
-          [
-            [
-              1,
-              2
-            ]
-          ]
-        ],
-        "timing": "simultaneous"
-      }
-    },
-    {
-      "id": "ch02-04-hexagonal-clean",
-      "scene_index": 1,
-      "before_title": "核心开的是业务窗口",
-      "title": "核心开的是业务窗口",
-      "reason": "按已核业务边界保留入口、核心、出口的真实路径，移开压过文字的边框。",
-      "route_map": {
-        "mode": "chain",
-        "edges": [
-          [
-            0,
-            1
-          ],
-          [
-            1,
-            2
-          ]
-        ],
-        "paths": [
-          [],
-          [
-            [
-              0,
-              1
-            ]
-          ],
-          [
-            [
-              1,
-              2
-            ]
-          ],
-          []
-        ],
-        "timing": "simultaneous"
-      }
-    },
-    {
-      "id": "ch05-04-distributed-transactions",
-      "scene_index": 0,
-      "before_title": "一个回滚按钮，按不到隔壁的账",
-      "title": "一个回滚按钮，按不到隔壁的账",
-      "reason": "已记账的服务分别拥有本地事务，确认与运单失败不应表示付款方直接调用物流；修复四卡边框。",
-      "route_map": {
-        "mode": "parallel",
-        "edges": [],
-        "paths": [
-          [],
-          []
-        ],
-        "timing": "simultaneous"
-      }
     }
   ],
   "cue_anchored_actions": 34,
-  "design_testing": "对41个实际修改场景的127个讲解节拍重新绘制图卡；对2.7的真实编码，33.592秒“积分暂停、通知还发”及36.2秒“积分恢复”分别抽帧核对两个不同路径。该图示检查不是听感鉴定。"
+  "design_testing": "42个改动镜头共130个讲解节拍；首41场127个已逐拍绘制，另3个表单也按实际文字外框逐一检查。针对2.7两句的实际MP4抽了33.592秒和36.2秒两帧，分别向通知和积分前进。对2.5实际29.145秒发现的边线交叠专门加了字形与底边至少8像素的检查，成片须再验。"
 }

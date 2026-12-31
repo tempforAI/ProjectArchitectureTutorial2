@@ -83,6 +83,25 @@ def plate(lesson,si,bi,caption):
     img,original_centers=b.make_plate(lesson,si,bi,caption);scene=lesson['scenes'][si]
     if 'route_map' not in scene:return img,original_centers,None
     m=scene['route_map'];mode=m['mode'];focus,paths,action=effective(scene,bi,caption);d=ImageDraw.Draw(img);ac,pale=b.colorpair(lesson)
+    if mode=='forms':
+        if lesson['id']!='ch02-05-soa-esb' or si!=1 or len(scene.get('forms',[]))!=2:raise ValueError('unknown form comparison')
+        widths=[775,323] if focus==0 else [323,775];starts=[80,80+widths[0]+23];y=255;bottom=489
+        for i,doc in enumerate(scene['forms']):
+            active=i==focus;x,w=starts[i],widths[i]
+            b.rounded(d,(x,y,x+w,bottom),pale if active else b.PANEL,ac if active else b.LINE,17,3 if active else 1)
+            b.fit(d,(x+21,y+28),doc['name'],28 if active else 22,w-42,b.INK,True)
+            b.line(d,[(x+20,y+56),(x+w-20,y+56)],ac if active else b.LINE,1)
+            if active:
+                spacing=min(37,int(120/max(1,len(doc['rows'])-1)))
+                for k,word in enumerate(doc['rows']):
+                    emphasis=k in doc.get('emphasis',[]);cy=y+81+k*spacing
+                    sz=b.fit(d,(x+24,cy),word,33,w-48,ac if emphasis else b.INK,emphasis)
+                    bbox=d.textbbox((x+24,cy),word,font=b.font(sz,emphasis),anchor='lm')
+                    if bbox[3]>bottom-8 or bbox[1]<y+58:raise ValueError('printed rows crowd the form border')
+            else:
+                b.icon(d,x+w/2,y+108,'订单小票' if i==0 else '消息信封',b.MUTED,1.15)
+                b.fit(d,(x+w/2,y+171),scene['items'][i]['detail'],22,w-26,b.MUTED,False,'mm')
+        return img,original_centers,([],[],False)
     centers,sizes,still,moving=plaque(scene,bi,lesson,paths)
     d.rectangle((45,82,1229,128),fill=b.PAPER);b.txt(d,(48,104),f'{si+1:02} / {len(lesson["scenes"]):02}    '+TITLES[mode],17,ac,True)
     b.rounded(d,(44,200,1236,526),'#FAFAF2',b.LINE,19,1)
