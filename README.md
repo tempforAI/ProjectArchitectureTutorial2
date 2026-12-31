@@ -1,5 +1,7 @@
 # 架构怎么选 · 讲给人听的修订版
 
+**[完整成片目录：42 集，共 71 分 47 秒](https://github.com/tempforAI/ProjectArchitectureTutorial2/tree/bbb24f6b5c096088831f3a0d3e84534f01f266b9)** · [先看 2.5：老 ERP 为什么不能直接读 JSON？](https://raw.githubusercontent.com/tempforAI/ProjectArchitectureTutorial2/bbb24f6b5c096088831f3a0d3e84534f01f266b9/videos/ch02-05-soa-esb/ch02-05-soa-esb.mp4) · [试看 6.1：两单争最后一副耳机](https://raw.githubusercontent.com/tempforAI/ProjectArchitectureTutorial2/bbb24f6b5c096088831f3a0d3e84534f01f266b9/videos/ch06-01-day-one-monolith/ch06-01-day-one-monolith.mp4)
+
 这套课留着[原版](https://github.com/tempforAI/ProjectArchitectureTutorial/tree/1f9e492ddf603499b701d7b5c8834b1b366a485a)的 42 个主题，把镜头、旁白和字幕重新做一遍。目标不是教你背更多名字，而是下次有人说“这里得上微服务”时，你知道该先问什么。
 
 ## 举个例子：订单怎么和老库存系统说上话？
@@ -16,4 +18,4 @@
 
 - [原版目录、图文和可运行例子](https://github.com/tempforAI/ProjectArchitectureTutorial/tree/1f9e492ddf603499b701d7b5c8834b1b366a485a)按固定版本保留；本仓库不修改原仓。
 - 逐集交付配音视频、字幕和配套图解。旁白是合成声音，不冒充真人录音。成片、时长和验收以实际发布记录为准。
-- 正在制作的内容不会标成可观看；下面列出的首个例子是已写好的文字，不是完成视频的声明。
+- 42 集成片和 973 条同步字幕均已发布。视频和声音已经解码核验，也检查过词音和关键画面；这些机器与画面检查不等于真人逐句试听。手机横屏更容易看清图里的小字。
