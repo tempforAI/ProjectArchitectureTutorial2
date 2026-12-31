@@ -183,7 +183,30 @@ def verify_bundle(bundle,source,source_dir):
             and index.get("human_listening_verified") is False
             and [k.get("id") for k in index.get("items",[])]==IDS,"wrong retained bundle identity")
     require(index.get("model")=={"id":"kokoro-int8-multi-lang-v1_1","sha256":"6ea79a9e7384721688b715d0fd4075a057559ca98e82b17760ead993918c777c","speaker":14},"wrong fixed voice model")
-    if source!=BASELINE:
+    if index.get("final_mandarin_caption_revision") is True:
+        import finish_render as final
+        require(index.get("previous_visual_release")=={"commit":json_read(source_dir/final.REQUEST)["prior_release"],"source":final.PRIOR_SOURCE}
+                and index.get("first_release")=={"commit":final.FIRST_RELEASE,"source":final.FIRST_SOURCE},
+                "final provenance does not descend from the actual visual release")
+        prev_sha=index["previous_visual_release"]["commit"];old=source_dir/"_baseline_release"
+        require(git(old,"rev-parse","HEAD")==prev_sha,"need frozen previous media checkout")
+        previous=json_read(old/"videos/index.json")
+        require(previous["render_source"]==final.PRIOR_SOURCE and [it["id"] for it in previous["items"]]==IDS,
+                "wrong previous release for final staging")
+        old_rows={it["id"]:it for it in previous["items"]};counts={k:0 for k in final.KINDS}
+        marked=set(i["id"] for i in json_read(source_dir/final.PHONES)["items"])
+        punct=set(i["id"] for i in json_read(source_dir/final.QUOTES))
+        for item in index["items"]:
+            lid=item["id"];k=final.kind(lid,marked,punct);before=old_rows[lid];counts[k]+=1
+            require(item["correction_class"]==k and item["upstream_release"]==prev_sha and item["previous_media_source"]==before["media_render_source"]
+                    and item["audio_origin"]==(source if k==final.KINDS[0] else before["media_render_source"]),"wrong final voice provenance")
+            origin=before["media_render_source"] if k==final.KINDS[2] else source
+            require(item["media_render_source"]==origin and item["qa_measurement_source"]==origin,"wrong final QA origin")
+            if k==final.KINDS[2]:require(item["files"]==before["files"],"carried release bytes were changed")
+            else:require(item["files"][lid+".mp4"]!=before["files"][lid+".mp4"],"fixed clip did not change")
+        require(counts==index["final_delivery_counts"] and sum(counts.values())==42
+                and index["unchanged_since_first_release"]==sum(it["media_render_source"]==final.FIRST_SOURCE for it in index["items"]),"wrong final counts")
+    elif source!=BASELINE:
         require(index.get("incremental_visual_repair") is True,"non-baseline source lacks incremental provenance")
         counts=index.get("delivery_counts",{});observed={"regenerated":0,"reused":0}
         baseline=index.get("baseline",{})
@@ -257,12 +280,24 @@ def build_objects(source_dir,bundle,inventory,source,token):
         return {"path":rel,"mode":"100644","type":"blob","sha":result["sha"]}
     # Git Data API avoids the original git push failure: no refs endpoint exists here.
     # A low parallelism respects secondary API limits and avoids memory spikes.
-    entries=[];seen={}
+    entries=[];seen={};known=set()
+    # Existing verified public objects need not be posted a second time. Trust only
+    # the tree of the exact prior release read back from this repository, not a cache.
+    old=source_dir/"_baseline_release";manifest=source_dir/"course/finish-request.json"
+    if manifest.is_file():
+        previous=json_read(manifest)["prior_release"]
+        require(re.fullmatch("[a-f0-9]{40}",previous) and git(old,"rev-parse","HEAD")==previous,"wrong prior SHA for object reuse")
+        past=api_request(token,"GET","/git/commits/"+previous)
+        require(past["sha"]==previous and past["tree"]["sha"]==git(old,"rev-parse","HEAD^{tree}"),"previous remote tree differs")
+        for row in git(old,"ls-tree","-r",previous).splitlines():
+            info,rel=row.split("\t",1)
+            mode,kind,sha=info.split()
+            if rel in ALLOWED and mode=="100644" and kind=="blob":known.add(sha)
     for rel in sorted(ALLOWED):
         # At most 48 object-creation requests per minute, under the secondary
         # per-minute content creation budget. Equal Git OIDs need only one post.
         sha1=inventory[rel]["oid"]
-        if sha1 in seen:entries.append({"path":rel,"mode":"100644","type":"blob","sha":sha1})
+        if sha1 in seen or sha1 in known:entries.append({"path":rel,"mode":"100644","type":"blob","sha":sha1})
         else:
             started=time.monotonic();entry=upload(rel);seen[sha1]=True;entries.append(entry)
             time.sleep(max(0,1.25-(time.monotonic()-started)))
@@ -279,7 +314,7 @@ def build_objects(source_dir,bundle,inventory,source,token):
     require(confirmed["sha"]==new and confirmed["tree"]["sha"]==expected_tree
             and [p["sha"] for p in confirmed["parents"]]==[source],"created commit is not exact verified source child")
     return {"commit_sha":new,"tree_sha":expected_tree,"base_tree_sha":initial_tree,"parent_sha":source,
-            "objects_verified":len(entries),"unique_blob_posts":len(seen),"refs_written":False}
+            "objects_verified":len(entries),"unique_blob_posts":len(seen),"previous_objects_reused":sum(e["sha"] in known for e in entries),"refs_written":False}
 def upload(root,source_dir,prepared,output):
     req=request(root);token=os.environ["OBJECT_TOKEN"]
     receipt=json_read(prepared/"receipt.json")
