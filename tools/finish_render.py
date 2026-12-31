@@ -16,6 +16,8 @@ WORDING="course/phrasing-decisions.json"
 WORD_ID="ch06-02-add-redis"
 OLD_WORD="别把剩余库存跟名字捆成一包。"
 NEW_WORD="商品名和剩余库存要分开存。"
+EDITS={"ch02-11-decision-tree":[2,0,12,"这个团购系统没拆服务，照样可以在下单之后发事件，让通知和积分分别接。","这个团购系统没拆服务，照样可以在下单后发个事件，让通知稍后再办。"],"ch06-02-add-redis":[2,0,12,"别把剩余库存跟名字捆成一包。","商品名和剩余库存要分开存。"]}
+
 KINDS=("new_speech_and_picture","corrected_caption_same_audio","unchanged_six_files")
 TOOLS=("draw.py","voice.py","route_draw.py","check_render.py","batch_render.py","repair_render.py")
 def instructions(root):
@@ -46,11 +48,11 @@ def corrected(lines,requests):
     return out
 def smooth(lines,lid):
     lines=copy.deepcopy(lines)
-    if lid==WORD_ID:
-        v=lines[11]
-        require(v["scene"]==2 and v["beat"]==0 and v["speech"]==v["caption"]==OLD_WORD,
+    if lid in EDITS:
+        si,bi,n,old,new=EDITS[lid];v=lines[n-1]
+        require(v["scene"]==si and v["beat"]==bi and v["speech"]==v["caption"]==old,
                 "editorial clarification no longer matches the original cue")
-        v["speech"]=v["caption"]=NEW_WORD
+        v["speech"]=v["caption"]=new
     return lines
 def verify(root,old,all_files=False):
     source,r= instructions(root)
@@ -60,12 +62,14 @@ def verify(root,old,all_files=False):
                 "frozen renderer differs: "+script)
     lessons,seconds=base.load_course(root);old_lessons,old_seconds=base.load_course(old)
     ed=base.read_json(root/WORDING)
-    require(len(ed)==1 and (ed[0]["id"],ed[0]["scene"],ed[0]["beat"],ed[0]["cue"],ed[0]["previous"],ed[0]["revised"])==
-        (WORD_ID,2,0,12,OLD_WORD,NEW_WORD),"unapproved editorial wording")
-    permitted=copy.deepcopy(old_lessons);l=next(y for y in permitted if y["id"]==WORD_ID);beat=l["scenes"][2]["beats"][0]
-    require(beat["say"].count(OLD_WORD)==1 and beat["say"].startswith(OLD_WORD) and "speech" not in beat,"original wording changed")
-    beat["say"]=beat["say"].replace(OLD_WORD,NEW_WORD,1)
-    require(lessons==permitted and seconds==old_seconds,"lesson content/diagram/original duration changed outside one approved positive wording")
+    require(len(ed)==len(EDITS) and {q["id"]:[q["scene"],q["beat"],q["cue"],q["previous"],q["revised"]] for q in ed}==EDITS,
+            "editorial clarifications do not match the reviewed input")
+    permitted=copy.deepcopy(old_lessons)
+    for lid,(si,bi,n,before,after) in EDITS.items():
+        l=next(y for y in permitted if y["id"]==lid);beat=l["scenes"][si]["beats"][bi]
+        require(beat["say"].count(before)==1 and before in beat["say"] and "speech" not in beat,"original wording changed")
+        beat["say"]=beat["say"].replace(before,after,1)
+    require(lessons==permitted and seconds==old_seconds,"lesson content/diagram/duration changed outside reviewed editorial clarifications")
     prev=base.read_json(old/"videos/index.json")
     require(prev.get("render_source")==PRIOR_SOURCE and prev.get("incremental_visual_repair") is True
             and prev.get("delivery_counts")=={"regenerated":31,"reused":11}
@@ -90,7 +94,8 @@ def verify(root,old,all_files=False):
     require({x["proposed_word"] for x in report["items"]}==set(patches),"every added word must have evidence")
     require(0<len(quotes)<=30 and all(set(q)=={"id","index","previous","current","closer"} for q in quotes),"invalid punctuation evidence")
     dic=group(report["items"],"id");marks=group(quotes,"id")
-    require((set(dic)|set(marks))<=set(base.IDS) and WORD_ID in dic,"unknown corrected lesson id or unstaged editorial voice repair")
+    for lid in EDITS:dic.setdefault(lid,[])
+    require((set(dic)|set(marks))<=set(base.IDS),"unknown corrected lesson id")
     require(len(set((q["id"],q["index"]) for q in quotes))==len(quotes),"duplicate subtitle correction")
     for lid in base.IDS:
         item=prev[lid]
@@ -159,14 +164,14 @@ def new_speech(root,oldfolder,dest,workspace,lesson,seconds,tts,marks,fixes):
         require((wav.getframerate(),wav.getnchannels(),wav.getsampwidth())==(24000,1,2),"invalid target synthesis PCM")
         raw=wav.readframes(wav.getnframes())
     signals=[]
-    for nn in sorted({f["cue"] for f in fixes}|({12} if lid==WORD_ID else set())):
+    for nn in sorted({f["cue"] for f in fixes}|({EDITS[lid][2]} if lid in EDITS else set())):
         oc=before["lines"][nn-1];nc=tm["lines"][nn-1]
         early=piece(oldsignal,oc);late=piece(newsignal,nc);generated=piece(raw,nc)
         require(early["sha256"]!=late["sha256"],"target audio not regenerated")
         signals.append({"cue":nn,"old_bounds":[oc["start_sample"],oc["end_sample"]],"new_bounds":[nc["start_sample"],nc["end_sample"]],
                         "original_decoded_24khz":early,"revised_decoded_24khz":late,"revised_raw_synthesis_24khz":generated,
                         "reviewed_phrases":[f["proposed_word"] for f in fixes if f["cue"]==nn],
-                        "editorial_clarification":bool(lid==WORD_ID and nn==12)})
+                        "editorial_clarification":bool(lid in EDITS and nn==EDITS[lid][2])})
     qa["pronunciation_revision"]["actual_target_cue_signals"]=signals
     qa["pronunciation_revision"]["evidence_limit"]="These hashes prove real signals, not audible quality. Pronunciation evidence is the separate exact model frontend replay."
     base.write_json(folder/(lid+".qa.json"),qa)
@@ -239,7 +244,7 @@ def assemble(root,old,artifacts,bundle):
     index.update({"final_mandarin_caption_revision":True,"previous_visual_release":{"commit":r["prior_release"],"source":PRIOR_SOURCE},
         "first_release":{"commit":FIRST_RELEASE,"source":FIRST_SOURCE},"final_delivery_counts":{k:counts[k] for k in KINDS},
         "unchanged_since_first_release":first,"targeted_word_positions":report["word_positions"],
-        "targeted_caption_boundaries":sum(map(len,punc.values())),"one_narrow_editorial_rewording":{"id":WORD_ID,"cue":12,"new":NEW_WORD},
+        "targeted_caption_boundaries":sum(map(len,punc.values())),"editorial_clarifications":[{"id":lid,"cue":rule[2],"new":rule[4]} for lid,rule in EDITS.items()],
         "original_utterances_screened":973})
     index["review_limits"]+=["Source and final phonemes can be inspected in the fixed synthesizer. ASR/phonemes are not human listening.",
         "All carried films keep their six upstream SHA-256 values; subtitle-only corrections reuse the encoded AAC without re-synthesis."]
@@ -255,9 +260,10 @@ def assemble(root,old,artifacts,bundle):
     lines+=["","## 是怎么做的","",
         "先改成能讲出口的短句，再把字和箭头贴到真实声音的时间线上。用表格的“行”、重新选择的“重”，都得按照句子里的意思读。",
         f"末轮修了 {report['word_positions']} 处有实际音素证据的词位，以及 {sum(map(len,punc.values()))} 处挪错位置的闭引号；旁白需要改变的 {counts[KINDS[0]]} 集重新合成、按实测采样点画图和排字幕。只改字幕的 {counts[KINDS[1]]} 集保留原 AAC，另外 {counts[KINDS[2]]} 集与上一轮的六份文件逐字节相同。",
+        "2.11 的事件示意一拍只亮通知，因此旁白只讲让通知稍后再办；查询侧留到下一拍解释。",
         "6.2 还把一句容易被识别成相反意思的话改成了正面说法：“商品名和剩余库存要分开存。”画里的字、外挂字幕和声音一同修改。",
         "Kokoro v1.1 中文合成，没有克隆个人声音，不加背景音乐。机器核对了实际发音输入、字幕时间与音画解码；这不等于真人逐句听审，也不声称每个字都不可能念错。",
-        "GitHub 内不能播放时点 **Download raw file**。","",
+        "手机横屏看字段和箭头更清楚。GitHub 内不能播放时，点 **Download raw file**。","",
         "[完整文件清单及 SHA-256](videos/index.json) · [逐课原版案例与代码](COURSE.md) · [发音修订依据](course/pronunciation-decisions.json) · [分镜修改说明](course/visual-changes.json) · [制作方式](PRODUCTION.md)",
         f"本合集的实际整合源：{source}。原始课程固定在 [ProjectArchitectureTutorial](https://github.com/tempforAI/ProjectArchitectureTutorial/tree/{base.SOURCE_COMMIT})，未改动。",""]
     (bundle/"README.md").write_text("\n".join(lines),encoding="utf-8")

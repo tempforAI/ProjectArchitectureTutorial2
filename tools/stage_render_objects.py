@@ -190,11 +190,17 @@ def verify_bundle(bundle,source,source_dir):
                 "final provenance does not descend from the actual visual release")
         prev_sha=index["previous_visual_release"]["commit"];old=source_dir/"_baseline_release"
         require(git(old,"rev-parse","HEAD")==prev_sha,"need frozen previous media checkout")
+        asr=index.get("machine_speech_review",{})
+        require(asr.get("render_source")==source and asr.get("human_listened") is False
+                and asr.get("model_archive_sha256")=="da92b3db5218c5be53aad53e57d1b6e63e7fc98a0e054fbdd6dbe18e9c6b1450"
+                and asr.get("counts",{}).get("films")==42 and asr.get("counts",{}).get("cues")==973
+                and sum(row.get("machine_speech_screen",{}).get("cues",0) for row in index["items"])==973,
+                "final screening was not bound to the 42 deliverable videos")
         previous=json_read(old/"videos/index.json")
         require(previous["render_source"]==final.PRIOR_SOURCE and [it["id"] for it in previous["items"]]==IDS,
                 "wrong previous release for final staging")
         old_rows={it["id"]:it for it in previous["items"]};counts={k:0 for k in final.KINDS}
-        marked=set(i["id"] for i in json_read(source_dir/final.PHONES)["items"])
+        marked={i["id"] for i in json_read(source_dir/final.PHONES)["items"]}|set(final.EDITS)
         punct=set(i["id"] for i in json_read(source_dir/final.QUOTES))
         for item in index["items"]:
             lid=item["id"];k=final.kind(lid,marked,punct);before=old_rows[lid];counts[k]+=1

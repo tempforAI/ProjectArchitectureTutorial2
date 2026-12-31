@@ -64,7 +64,9 @@ def main():
             parts=j.splitlines();check(len(parts)>=3 and parts[0]==str(n) and "\n".join(parts[2:])==c["caption"],i+" lost or skipped public caption")
             st,en=(stamp(v) for v in parts[1].split(" --> "));check(abs(st-c["start_sample"]/24000)<=.0011 and abs(en-c["end_sample"]/24000)<=.0011,i+" SRT timing differs from raw samples")
             if idx.get("final_mandarin_caption_revision"):check(not c["caption"].startswith(tuple("”’）』」】》")),i+" orphan closer in final captions")
-        if idx.get("final_mandarin_caption_revision") and i=="ch06-02-add-redis":check(tm["lines"][11]["caption"]==tm["lines"][11]["speech"]=="商品名和剩余库存要分开存。","missing agreed positive explanation")
+        for wording in idx.get("editorial_clarifications",[]):
+            if wording["id"]==i:
+                c=tm["lines"][wording["cue"]-1];check(c["caption"]==c["speech"]==wording["new"],"missing reviewed wording or narration")
         vv=str(path/(i+".mp4"));probe=json.loads(subprocess.check_output(["ffprobe","-v","error","-show_entries","format=duration,size:stream=codec_type,codec_name,profile,level,pix_fmt,sample_rate,channels,width,height,r_frame_rate","-of","json",vv]))
         v=[s for s in probe["streams"] if s["codec_type"]=="video"];a=[s for s in probe["streams"] if s["codec_type"]=="audio"]
         check(len(v)==len(a)==1 and (v[0]["width"],v[0]["height"],v[0]["r_frame_rate"],v[0]["codec_name"],a[0]["codec_name"])==(1280,720,"24/1","h264","aac"),i+" codec")

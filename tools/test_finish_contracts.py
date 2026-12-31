@@ -21,6 +21,11 @@ class Contracts(unittest.TestCase):
         self.assertEqual(smooth(lines,"ch04-04-mysql-postgresql"),lines)
         lines[-1]["speech"]="改过的原音。"
         with self.assertRaises(ValueError):smooth(lines,WORD_ID)
+    def test_explanation_names_only_the_active_recipient(self):
+        old="这个团购系统没拆服务，照样可以在下单之后发事件，让通知和积分分别接。"
+        a=[dict(scene=2,beat=0,caption=old,speech=old) for _ in range(12)]
+        b=smooth(a,"ch02-11-decision-tree");self.assertEqual(a[:11],b[:11])
+        self.assertEqual(b[11]["caption"],b[11]["speech"]);self.assertIn("让通知稍后再办",b[11]["caption"]);self.assertNotIn("积分",b[11]["caption"])
     def test_combined_changes_synthesize_once(self):
         self.assertEqual(kind("x",{"x":1},{"x":1}),KINDS[0]);self.assertEqual(kind("x",{},{"x":1}),KINDS[1]);self.assertEqual(kind("x",{},{}),KINDS[2])
 if __name__=="__main__":unittest.main()
