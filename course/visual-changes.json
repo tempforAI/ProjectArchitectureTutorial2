@@ -1,0 +1,1225 @@
+{
+  "source": "b410b9ce02c8c9cbe4a1c61708f10bbbdff89605",
+  "notes": "图示语义复核：有证据的镜头才启用显式连线。以下是图示修订，不是整套视频或真人验听的完成声明。",
+  "repaired_ids": [
+    "ch01-methodology",
+    "ch02-02-layered",
+    "ch02-03-modular-monolith",
+    "ch02-04-hexagonal-clean",
+    "ch02-06-microservices",
+    "ch02-07-event-driven",
+    "ch02-09-serverless",
+    "ch02-10-evolution",
+    "ch02-11-decision-tree",
+    "ch03-01-cohesion-coupling",
+    "ch03-02-solid",
+    "ch03-03-design-patterns",
+    "ch03-05-ddd-tactical",
+    "ch03-06-module-layers",
+    "ch03-07-decision-tree",
+    "ch04-01-redis",
+    "ch04-02-kafka",
+    "ch04-03-rabbitmq-rocketmq",
+    "ch04-04-mysql-postgresql",
+    "ch04-06-mongodb",
+    "ch04-07-nginx-gateway",
+    "ch04-08-nacos-consul",
+    "ch04-10-observability",
+    "ch05-01-cap-base",
+    "ch05-04-distributed-transactions",
+    "ch05-06-distributed-id-lock",
+    "ch06-01-day-one-monolith",
+    "ch06-02-add-redis",
+    "ch06-03-add-kafka",
+    "ch06-04-microservices"
+  ],
+  "unchanged_ids": [
+    "ch02-01-monolith",
+    "ch02-05-soa-esb",
+    "ch02-08-cqrs-event-sourcing",
+    "ch03-04-when-to-use-patterns",
+    "ch04-05-elasticsearch",
+    "ch04-09-docker-kubernetes",
+    "ch04-11-tool-selection",
+    "ch05-02-cache-consistency",
+    "ch05-03-idempotency",
+    "ch05-05-rate-limit-circuit-breaker",
+    "ch06-05-big-sale",
+    "ch06-06-retrospective"
+  ],
+  "scenes": [
+    {
+      "id": "ch01-methodology",
+      "scene_index": 2,
+      "before_title": "打分不是让表格拍板",
+      "title": "打分不是让表格拍板",
+      "reason": "三种方案是打分表的行，不是单体向模块化单体传递请求。",
+      "route_map": {
+        "mode": "parallel",
+        "edges": [],
+        "paths": [
+          [],
+          [],
+          [],
+          []
+        ],
+        "timing": "simultaneous"
+      }
+    },
+    {
+      "id": "ch02-02-layered",
+      "scene_index": 2,
+      "before_title": "缺货不是一个网页概念",
+      "title": "缺货不是一个网页概念",
+      "reason": "报错从仓储交给业务，行为冲突由网页入口翻译；网页不是缺货事实的来源。",
+      "route_map": {
+        "mode": "directed",
+        "edges": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            2
+          ]
+        ],
+        "paths": [
+          [
+            [
+              0,
+              1
+            ]
+          ],
+          [
+            [
+              1,
+              2
+            ]
+          ],
+          []
+        ],
+        "timing": "simultaneous"
+      }
+    },
+    {
+      "id": "ch02-03-modular-monolith",
+      "scene_index": 0,
+      "before_title": "厨房没变大，先分灶台",
+      "title": "厨房没变大，先分灶台",
+      "reason": "库存按订单请求办事；旁边通知模块不自动接在后面。",
+      "route_map": {
+        "mode": "directed",
+        "edges": [
+          [
+            0,
+            1
+          ]
+        ],
+        "paths": [
+          [],
+          [],
+          [
+            [
+              0,
+              1
+            ]
+          ]
+        ],
+        "timing": "simultaneous"
+      }
+    },
+    {
+      "id": "ch02-03-modular-monolith",
+      "scene_index": 1,
+      "before_title": "要不要等，分两种",
+      "title": "要不要等，分两种",
+      "reason": "前两拍是一笔库存请求和回复；通知订阅订单事实，不经过库存。",
+      "route_map": {
+        "mode": "fork",
+        "edges": [
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            2
+          ]
+        ],
+        "paths": [
+          [
+            [
+              0,
+              1
+            ]
+          ],
+          [
+            [
+              1,
+              0
+            ]
+          ],
+          [
+            [
+              0,
+              2
+            ]
+          ]
+        ],
+        "timing": "simultaneous"
+      }
+    },
+    {
+      "id": "ch02-04-hexagonal-clean",
+      "scene_index": 2,
+      "before_title": "换插头，不换题目",
+      "title": "换插头，不换题目",
+      "reason": "内存、数据库是可互换的实现，重启后的保留差异不是数据从内存搬库。",
+      "route_map": {
+        "mode": "parallel",
+        "edges": [],
+        "paths": [
+          [],
+          [],
+          []
+        ],
+        "timing": "simultaneous"
+      }
+    },
+    {
+      "id": "ch02-06-microservices",
+      "scene_index": 1,
+      "before_title": "一笔单子，两份账本",
+      "title": "一笔单子，两份账本",
+      "reason": "b0网关接单，订单申请预留；b1库存办好回订单；b2订单未存好，订单发起库存释放。",
+      "route_map": {
+        "mode": "chain",
+        "edges": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            2
+          ]
+        ],
+        "paths": [
+          [
+            [
+              0,
+              1,
+              2
+            ]
+          ],
+          [
+            [
+              2,
+              1
+            ]
+          ],
+          [
+            [
+              1,
+              2
+            ]
+          ]
+        ],
+        "timing": "simultaneous"
+      }
+    },
+    {
+      "id": "ch02-07-event-driven",
+      "scene_index": 1,
+      "before_title": "一条事实，三份进度",
+      "title": "同一条消息，各组各记各的",
+      "reason": "积分与通知用独立消费组订阅订单日志，物流不由积分转交；去掉传送带和‘先后次序’标签。 原版三组还含库存；本段只演示积分与通知，因此标题不把订单算成第三份消费进度。",
+      "route_map": {
+        "mode": "fork",
+        "edges": [
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            2
+          ]
+        ],
+        "paths": [
+          [],
+          [
+            [
+              0,
+              1
+            ]
+          ],
+          [
+            [
+              0,
+              2
+            ]
+          ]
+        ],
+        "timing": "simultaneous"
+      }
+    },
+    {
+      "id": "ch02-09-serverless",
+      "scene_index": 1,
+      "before_title": "三个活儿，三种叫法",
+      "title": "三个活儿，三种叫法",
+      "reason": "网页请求、消息、定时器分别触发；可在每张卡单独写触发源，绝不能从短信连到定时日报。",
+      "route_map": {
+        "mode": "parallel",
+        "edges": [],
+        "paths": [
+          [],
+          [],
+          []
+        ],
+        "timing": "simultaneous"
+      }
+    },
+    {
+      "id": "ch02-09-serverless",
+      "scene_index": 2,
+      "before_title": "第一位客人为什么等得久",
+      "title": "第一位客人为什么等得久",
+      "reason": "冷启动、已有实例、批量重试是不同条件而非传送带上的三步。",
+      "route_map": {
+        "mode": "parallel",
+        "edges": [],
+        "paths": [
+          [],
+          [],
+          [],
+          []
+        ],
+        "timing": "simultaneous"
+      }
+    },
+    {
+      "id": "ch02-10-evolution",
+      "scene_index": 2,
+      "before_title": "逐步切流量：绞杀者迁移",
+      "title": "逐步切流量：绞杀者迁移",
+      "reason": "网关按比例分到新旧两条支路；回退是让网关重新指向老路，不是新程序转给旧程序。",
+      "route_map": {
+        "mode": "fork",
+        "edges": [
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            2
+          ]
+        ],
+        "paths": [
+          [
+            [
+              0,
+              2
+            ]
+          ],
+          [
+            [
+              0,
+              1
+            ]
+          ],
+          []
+        ],
+        "timing": "simultaneous"
+      }
+    },
+    {
+      "id": "ch02-11-decision-tree",
+      "scene_index": 2,
+      "before_title": "同一个程序里也能选工具",
+      "title": "同一个程序里也能选工具",
+      "reason": "通知和可能独立建设的查询投影都是订单事件的用途，不是通知把数据发给查询侧。",
+      "route_map": {
+        "mode": "fork",
+        "edges": [
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            2
+          ]
+        ],
+        "paths": [
+          [
+            [
+              0,
+              1
+            ]
+          ],
+          [
+            [
+              0,
+              1
+            ]
+          ],
+          []
+        ],
+        "timing": "simultaneous"
+      }
+    },
+    {
+      "id": "ch03-02-solid",
+      "scene_index": 0,
+      "before_title": "谁负责改：单一职责与开闭",
+      "title": "谁负责改：单一职责与开闭",
+      "reason": "财务、运营、归档是职责边界，积分是另一项扩展例，不是下游站点。",
+      "route_map": {
+        "mode": "parallel",
+        "edges": [],
+        "paths": [
+          [],
+          [],
+          [],
+          []
+        ],
+        "timing": "simultaneous"
+      }
+    },
+    {
+      "id": "ch03-02-solid",
+      "scene_index": 2,
+      "before_title": "接口隔离：别假装有冷链",
+      "title": "接口隔离：别假装有冷链",
+      "reason": "普通配送和生鲜配送是不同能力集合，之间没有依赖链。",
+      "route_map": {
+        "mode": "parallel",
+        "edges": [],
+        "paths": [
+          [],
+          [],
+          []
+        ],
+        "timing": "simultaneous"
+      }
+    },
+    {
+      "id": "ch03-02-solid",
+      "scene_index": 3,
+      "before_title": "依赖倒置：汇率由谁提供？",
+      "title": "依赖倒置：汇率由谁提供？",
+      "reason": "定价依赖同一份合同，测试选固定替身、生产选银行，替身绝不去查银行。",
+      "route_map": {
+        "mode": "choice",
+        "edges": [
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            2
+          ]
+        ],
+        "paths": [
+          [
+            [
+              0,
+              2
+            ]
+          ],
+          [
+            [
+              0,
+              1
+            ]
+          ],
+          []
+        ],
+        "timing": "simultaneous"
+      }
+    },
+    {
+      "id": "ch03-03-design-patterns",
+      "scene_index": 0,
+      "before_title": "选一条路，还是把工具装好？",
+      "title": "选一条路，还是把工具装好？",
+      "reason": "策略、工厂、模板方法是三个独立例，不传递工单。",
+      "route_map": {
+        "mode": "parallel",
+        "edges": [],
+        "paths": [
+          [],
+          [],
+          []
+        ],
+        "timing": "simultaneous"
+      }
+    },
+    {
+      "id": "ch03-03-design-patterns",
+      "scene_index": 1,
+      "before_title": "通知和过关不是一回事",
+      "title": "通知和过关不是一回事",
+      "reason": "观察者、责任链、状态机分别回答三类问题。特别是原文说‘订阅者不是下一道关卡’，禁止把三者画成从左到右的流程。",
+      "route_map": {
+        "mode": "parallel",
+        "edges": [],
+        "paths": [
+          [],
+          [],
+          [],
+          []
+        ],
+        "timing": "simultaneous"
+      }
+    },
+    {
+      "id": "ch03-03-design-patterns",
+      "scene_index": 3,
+      "before_title": "最后一招，只翻译不拍板",
+      "title": "最后一招，只翻译不拍板",
+      "reason": "转换器接到订单、把重量换成克再交物流；若路径呈折返，建议按订单/适配器/物流重排并同步索引。",
+      "route_map": {
+        "mode": "chain",
+        "edges": [
+          [
+            0,
+            2
+          ],
+          [
+            2,
+            1
+          ]
+        ],
+        "paths": [
+          [
+            [
+              0,
+              2,
+              1
+            ]
+          ],
+          [],
+          []
+        ],
+        "timing": "simultaneous",
+        "order": [
+          0,
+          2,
+          1
+        ]
+      }
+    },
+    {
+      "id": "ch03-05-ddd-tactical",
+      "scene_index": 0,
+      "before_title": "同一扇门，别留一扇后窗",
+      "title": "同一扇门，别留一扇后窗",
+      "reason": "购物车与赠品入口独立面向同一张订单；不是购物车先调用赠品入口。",
+      "route_map": {
+        "mode": "fan_in",
+        "edges": [
+          [
+            0,
+            2
+          ],
+          [
+            1,
+            2
+          ]
+        ],
+        "paths": [
+          [
+            [
+              1,
+              2
+            ]
+          ],
+          [],
+          []
+        ],
+        "timing": "simultaneous"
+      }
+    },
+    {
+      "id": "ch03-05-ddd-tactical",
+      "scene_index": 1,
+      "before_title": "谁来守规矩：订单聚合",
+      "title": "谁来守规矩：订单聚合",
+      "reason": "金额、订单行和聚合根讲身份及所有权，不宜画成金额→订单行→整单的网络调用。",
+      "route_map": {
+        "mode": "parallel",
+        "edges": [],
+        "paths": [
+          [],
+          [],
+          [],
+          []
+        ],
+        "timing": "simultaneous"
+      }
+    },
+    {
+      "id": "ch03-06-module-layers",
+      "scene_index": 3,
+      "before_title": "给外面看的，不等于里头的账",
+      "title": "给外面看的，不等于里头的账",
+      "reason": "给顾客回什么、内部保留什么是边界，内部成本价不向外传输。",
+      "route_map": {
+        "mode": "parallel",
+        "edges": [],
+        "paths": [
+          [],
+          [],
+          []
+        ],
+        "timing": "simultaneous"
+      }
+    },
+    {
+      "id": "ch03-07-decision-tree",
+      "scene_index": 3,
+      "before_title": "故障指到哪里，办法就用在哪里",
+      "title": "故障指到哪里，办法就用在哪里",
+      "reason": "跨系统字段、散落规则、选型工具是三个角度，不是彼此的上游。",
+      "route_map": {
+        "mode": "parallel",
+        "edges": [],
+        "paths": [
+          [],
+          [],
+          []
+        ],
+        "timing": "simultaneous"
+      }
+    },
+    {
+      "id": "ch04-01-redis",
+      "scene_index": 0,
+      "before_title": "第一位顾客替后面的人问了一次",
+      "title": "第一位顾客替后面的人问了一次",
+      "reason": "b2台词是资料查回后，一份给顾客一份留在缓存；不能继续画缓存→商品库。此图表示应用的数据去向，不代表 Redis 自行查询数据库。",
+      "route_map": {
+        "mode": "fork",
+        "edges": [
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            2
+          ]
+        ],
+        "paths": [
+          [],
+          [
+            [
+              0,
+              1
+            ]
+          ],
+          [
+            [
+              2,
+              1
+            ],
+            [
+              2,
+              0
+            ]
+          ]
+        ],
+        "timing": "simultaneous"
+      }
+    },
+    {
+      "id": "ch04-01-redis",
+      "scene_index": 2,
+      "before_title": "一张热门便签过期了",
+      "title": "一张热门便签过期了",
+      "reason": "同一个热点可合并回填，‘多款商品同时过期’是另个情形，不是回填的下游。",
+      "route_map": {
+        "mode": "separate",
+        "edges": [
+          [
+            0,
+            1
+          ]
+        ],
+        "paths": [
+          [],
+          [
+            [
+              0,
+              1
+            ]
+          ],
+          []
+        ],
+        "timing": "simultaneous"
+      }
+    },
+    {
+      "id": "ch04-02-kafka",
+      "scene_index": 0,
+      "before_title": "下单按钮为什么一直转？",
+      "title": "下单按钮为什么一直转？",
+      "reason": "这是拆解之前的老同步调用链，原稿明确说送积分再发短信，不该对0→2采用绕开中间结点。",
+      "route_map": {
+        "mode": "chain",
+        "edges": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            2
+          ]
+        ],
+        "paths": [
+          [
+            [
+              0,
+              1,
+              2
+            ]
+          ],
+          [
+            [
+              0,
+              1,
+              2
+            ]
+          ],
+          []
+        ],
+        "timing": "simultaneous"
+      }
+    },
+    {
+      "id": "ch04-02-kafka",
+      "scene_index": 1,
+      "before_title": "同一行事件，有两枚书签",
+      "title": "同一行事件，有两枚书签",
+      "reason": "一册事件、两个书签；积分与通知各读一份，不互相传递。",
+      "route_map": {
+        "mode": "fork",
+        "edges": [
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            2
+          ]
+        ],
+        "paths": [
+          [],
+          [
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              2
+            ]
+          ],
+          []
+        ],
+        "timing": "simultaneous"
+      }
+    },
+    {
+      "id": "ch04-03-rabbitmq-rocketmq",
+      "scene_index": 0,
+      "before_title": "先看单子是怎么分出去的",
+      "title": "先看单子是怎么分出去的",
+      "reason": "交换机独立向两条队列投递；去审计不能途经积分队列。",
+      "route_map": {
+        "mode": "fork",
+        "edges": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            1,
+            3
+          ]
+        ],
+        "paths": [
+          [],
+          [
+            [
+              0,
+              1
+            ]
+          ],
+          [
+            [
+              1,
+              2
+            ],
+            [
+              1,
+              3
+            ]
+          ]
+        ],
+        "timing": "simultaneous"
+      }
+    },
+    {
+      "id": "ch04-04-mysql-postgresql",
+      "scene_index": 1,
+      "before_title": "两个收银台都看见了“剩一件”",
+      "title": "两个收银台都看见了“剩一件”",
+      "reason": "两个收银台各查、各写同一仓库；甲没有把自己的查库存结果传给乙。",
+      "route_map": {
+        "mode": "fan_in",
+        "edges": [
+          [
+            0,
+            2
+          ],
+          [
+            1,
+            2
+          ]
+        ],
+        "paths": [
+          [
+            [
+              0,
+              2
+            ],
+            [
+              1,
+              2
+            ]
+          ],
+          [
+            [
+              0,
+              2
+            ],
+            [
+              1,
+              2
+            ]
+          ],
+          []
+        ],
+        "timing": "simultaneous"
+      }
+    },
+    {
+      "id": "ch04-06-mongodb",
+      "scene_index": 1,
+      "before_title": "档案袋也不能越塞越满",
+      "title": "档案袋也不能越塞越满",
+      "reason": "精选摘要可跟随商品；完整评论用商品号查，评论新增时同步的是详情评分统计，不是把完整评论抄进‘精选评论’。建议选中对应卡，不以1↔2报文代替。",
+      "route_map": {
+        "mode": "separate",
+        "edges": [],
+        "paths": [
+          [],
+          [],
+          []
+        ],
+        "timing": "simultaneous"
+      }
+    },
+    {
+      "id": "ch04-07-nginx-gateway",
+      "scene_index": 1,
+      "before_title": "为什么还多一道网关？",
+      "title": "为什么还多一道网关？",
+      "reason": "订单路径和商品路径是网关按请求挑的分支；两类请求不互相转发。",
+      "route_map": {
+        "mode": "choice",
+        "edges": [
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            2
+          ]
+        ],
+        "paths": [
+          [],
+          [
+            [
+              0,
+              1
+            ]
+          ],
+          []
+        ],
+        "timing": "simultaneous"
+      }
+    },
+    {
+      "id": "ch04-07-nginx-gateway",
+      "scene_index": 2,
+      "before_title": "查一次和买一次，不是一种重试",
+      "title": "查一次和买一次，不是一种重试",
+      "reason": "查订单失败转另一个实例是同一读请求；下新单是另个风险例，不从另个实例接入。",
+      "route_map": {
+        "mode": "separate",
+        "edges": [
+          [
+            0,
+            1
+          ]
+        ],
+        "paths": [
+          [
+            [
+              0,
+              1
+            ]
+          ],
+          [],
+          []
+        ],
+        "timing": "simultaneous"
+      }
+    },
+    {
+      "id": "ch04-08-nacos-consul",
+      "scene_index": 0,
+      "before_title": "临时新开的柜台，不能靠人挨个通知",
+      "title": "临时新开的柜台，不能靠人挨个通知",
+      "reason": "库存向注册中心登记，订单方拿到名单，真正业务请求单独直接到库存。禁止把业务流画成经通讯录转发。",
+      "route_map": {
+        "mode": "directory",
+        "edges": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            0
+          ]
+        ],
+        "paths": [
+          [],
+          [
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              2
+            ],
+            [
+              2,
+              0
+            ]
+          ],
+          [
+            [
+              2,
+              0
+            ]
+          ]
+        ],
+        "timing": "sequence"
+      }
+    },
+    {
+      "id": "ch04-10-observability",
+      "scene_index": 1,
+      "before_title": "拿一笔慢订单，把时间摊开",
+      "title": "拿一笔慢订单，把时间摊开",
+      "reason": "870毫秒是总耗时，支付约840是其中一段；宜用总长条内嵌支付段或加‘占总耗时’标签，而非强行宣称支付向‘其他环节’发请求。",
+      "route_map": {
+        "mode": "span",
+        "edges": [],
+        "paths": [
+          [],
+          [],
+          []
+        ],
+        "timing": "simultaneous",
+        "values": [
+          870,
+          840
+        ]
+      }
+    },
+    {
+      "id": "ch05-01-cap-base",
+      "scene_index": 2,
+      "before_title": "三台副本，谁有资格继续？",
+      "title": "三台副本，谁有资格继续？",
+      "reason": "甲乙多数派与丙已经断开；边界画分隔线或断线，规则为说明牌，绝不可画活箭头贯通两侧。",
+      "route_map": {
+        "mode": "partition",
+        "edges": [],
+        "paths": [
+          [],
+          []
+        ],
+        "timing": "simultaneous"
+      }
+    },
+    {
+      "id": "ch05-06-distributed-id-lock",
+      "scene_index": 1,
+      "before_title": "把来处写进号码里",
+      "title": "把来处写进号码里",
+      "reason": "时间、机器编号和序号是同一个长编号的三个字段；画三格一张卡或无连线的并列栏，不画时钟向机器再向序号发报文。",
+      "route_map": {
+        "mode": "fields",
+        "edges": [],
+        "paths": [
+          [],
+          [],
+          []
+        ],
+        "timing": "simultaneous"
+      }
+    },
+    {
+      "id": "ch06-01-day-one-monolith",
+      "scene_index": 1,
+      "before_title": "住在一起，不混账",
+      "title": "住在一起，不混账",
+      "reason": "商品、库存、订单各守自己的账；本例只明确订单请求库存扣一副，不能暗示商品模块还参与本笔扣库存。",
+      "route_map": {
+        "mode": "directed",
+        "edges": [
+          [
+            2,
+            1
+          ]
+        ],
+        "paths": [
+          [],
+          [
+            [
+              2,
+              1
+            ]
+          ],
+          []
+        ],
+        "timing": "simultaneous"
+      }
+    },
+    {
+      "id": "ch06-02-add-redis",
+      "scene_index": 1,
+      "before_title": "把常问的资料放到手边",
+      "title": "把常问的资料放到手边",
+      "reason": "首位顾客先查缓存、未命中后应用查库并回填；第二位直接从副本得到资料，不应从数据库再读一遍。b2的边意为失效通知而非写入缓存。",
+      "route_map": {
+        "mode": "cache_aside",
+        "edges": [
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            2
+          ],
+          [
+            2,
+            1
+          ]
+        ],
+        "paths": [
+          [
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              2
+            ],
+            [
+              2,
+              1
+            ]
+          ],
+          [
+            [
+              1,
+              0
+            ]
+          ],
+          [
+            [
+              2,
+              1
+            ]
+          ]
+        ],
+        "timing": "sequence"
+      }
+    },
+    {
+      "id": "ch06-03-add-kafka",
+      "scene_index": 2,
+      "before_title": "三个小组，各领一份活",
+      "title": "三个小组，各领一份活",
+      "reason": "积分、短信、物流三个消费组独立；无对应源节点时只画并列三卡，或增加上方共享消息再单独连三组。不要画传送带。",
+      "route_map": {
+        "mode": "shared_source",
+        "edges": [],
+        "paths": [
+          [],
+          [],
+          []
+        ],
+        "timing": "simultaneous",
+        "origin": "已支付事件"
+      }
+    },
+    {
+      "id": "ch06-04-microservices",
+      "scene_index": 1,
+      "before_title": "先搬商品，别把全店关了",
+      "title": "先搬商品，别把全店关了",
+      "reason": "入口把详情转新商品服务、热销榜转旧系统，两支分开，绝不经过新商品服务再到旧系统。",
+      "route_map": {
+        "mode": "choice",
+        "edges": [
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            2
+          ]
+        ],
+        "paths": [
+          [
+            [
+              0,
+              1
+            ]
+          ],
+          [
+            [
+              0,
+              2
+            ]
+          ],
+          []
+        ],
+        "timing": "simultaneous"
+      }
+    },
+    {
+      "id": "ch03-01-cohesion-coupling",
+      "scene_index": 1,
+      "before_title": "把常一起变的留下",
+      "title": "把常一起变的留下",
+      "reason": "三个职责不从算价一路转交；明确下单向外发出通知，修复卡片底边压字。",
+      "route_map": {
+        "mode": "directed",
+        "edges": [
+          [
+            1,
+            0
+          ],
+          [
+            1,
+            2
+          ]
+        ],
+        "paths": [
+          [],
+          [],
+          [
+            [
+              1,
+              2
+            ]
+          ]
+        ],
+        "timing": "simultaneous"
+      }
+    },
+    {
+      "id": "ch02-04-hexagonal-clean",
+      "scene_index": 1,
+      "before_title": "核心开的是业务窗口",
+      "title": "核心开的是业务窗口",
+      "reason": "按已核业务边界保留入口、核心、出口的真实路径，移开压过文字的边框。",
+      "route_map": {
+        "mode": "chain",
+        "edges": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            2
+          ]
+        ],
+        "paths": [
+          [],
+          [
+            [
+              0,
+              1
+            ]
+          ],
+          [
+            [
+              1,
+              2
+            ]
+          ],
+          []
+        ],
+        "timing": "simultaneous"
+      }
+    },
+    {
+      "id": "ch05-04-distributed-transactions",
+      "scene_index": 0,
+      "before_title": "一个回滚按钮，按不到隔壁的账",
+      "title": "一个回滚按钮，按不到隔壁的账",
+      "reason": "已记账的服务分别拥有本地事务，确认与运单失败不应表示付款方直接调用物流；修复四卡边框。",
+      "route_map": {
+        "mode": "parallel",
+        "edges": [],
+        "paths": [
+          [],
+          []
+        ],
+        "timing": "simultaneous"
+      }
+    }
+  ]
+}
