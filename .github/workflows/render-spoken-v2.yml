@@ -1,0 +1,136 @@
+name: Render all 42 spoken architecture lessons
+'on':
+  push:
+    branches: [work/spoken-edition]
+    paths: [course/render-request.json]
+permissions:
+  contents: read
+concurrency:
+  group: spoken-v2-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  plan:
+    if: github.repository == 'tempforAI/ProjectArchitectureTutorial2' && github.event.repository.private == false
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    outputs:
+      matrix: ${{ steps.plan.outputs.matrix }}
+      source: ${{ steps.plan.outputs.source }}
+    steps:
+      - name: Read the exact reviewed source
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - name: Use Python 3.12
+        uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.12'
+      - name: Verify all original ids and the explicit render request
+        id: plan
+        run: python -B tools/batch_render.py plan --github-output "$GITHUB_OUTPUT"
+  render:
+    needs: plan
+    runs-on: ubuntu-24.04
+    timeout-minutes: 100
+    strategy:
+      fail-fast: false
+      max-parallel: 6
+      matrix: ${{ fromJSON(needs.plan.outputs.matrix) }}
+    env:
+      PYTHONUNBUFFERED: '1'
+      PYTHONDONTWRITEBYTECODE: '1'
+      PYTHONNOUSERSITE: '1'
+      OMP_NUM_THREADS: '2'
+      OPENBLAS_NUM_THREADS: '1'
+      MKL_NUM_THREADS: '1'
+      NUMEXPR_NUM_THREADS: '1'
+    steps:
+      - name: Check out the same immutable source
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ needs.plan.outputs.source }}
+          persist-credentials: false
+      - name: Use Python 3.12
+        uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.12'
+      - name: Install the video codecs and Chinese fonts
+        run: |
+          set -euo pipefail
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends ffmpeg fonts-noto-cjk fonts-dejavu-core
+          command -v ffmpeg
+          command -v ffprobe
+          test -f /usr/share/fonts/opentype/noto/NotoSansCJK-Regular.ttc
+          test -f /usr/share/fonts/opentype/noto/NotoSansCJK-Bold.ttc
+          test -f /usr/share/fonts/truetype/dejavu/DejaVuSansMono.ttf
+          test -f /usr/share/fonts/truetype/dejavu/DejaVuSansMono-Bold.ttf
+      - name: Install the fixed rendering packages in an isolated environment
+        run: |
+          set -euo pipefail
+          python -m venv "$RUNNER_TEMP/render-venv"
+          "$RUNNER_TEMP/render-venv/bin/python" -m pip --disable-pip-version-check install --only-binary=:all: --no-cache-dir \
+            numpy==2.3.5 pillow==13.0.0 sherpa-onnx==2.0.4 sherpa-onnx-core==2.0.4
+      - name: Download and verify the permitted Chinese speech model
+        run: |
+          set -euo pipefail
+          "$RUNNER_TEMP/render-venv/bin/python" -B tools/batch_render.py model --destination "$RUNNER_TEMP/mandarin-model"
+      - name: Synthesize, animate, decode, and check this six-lesson batch
+        id: render
+        env:
+          BATCH: ${{ matrix.batch }}
+        run: |
+          set -euo pipefail
+          "$RUNNER_TEMP/render-venv/bin/python" -B tools/batch_render.py render \
+            --batch "$BATCH" \
+            --model "$RUNNER_TEMP/mandarin-model/kokoro-int8-multi-lang-v1_1" \
+            --work "$RUNNER_TEMP/rendered" --dist "$GITHUB_WORKSPACE/dist"
+      - name: Retain only the completed batch's six public deliverables per lesson
+        if: steps.render.outcome == 'success'
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: spoken-render-${{ matrix.batch }}
+          path: dist/
+          if-no-files-found: error
+          retention-days: 14
+          compression-level: 0
+  publish:
+    needs: [plan, render]
+    if: needs.render.result == 'success'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    permissions:
+      contents: write
+    steps:
+      - name: Check out the reviewed source without retaining credentials
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ needs.plan.outputs.source }}
+          persist-credentials: false
+      - name: Use Python 3.12
+        uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.12'
+      - name: Download all seven artifacts from this same workflow run
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          pattern: spoken-render-*
+          path: _rendered
+          merge-multiple: true
+      - name: Independently verify 42 identities, actual QA passes, and file hashes
+        run: |
+          set -euo pipefail
+          python -B tools/batch_render.py assemble --artifacts _rendered --bundle _release-tree
+      - name: Retain the complete verified publication bundle
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: complete-spoken-edition
+          path: _release-tree/
+          if-no-files-found: error
+          retention-days: 14
+          compression-level: 0
+      - name: Create one new release branch, never update main
+        env:
+          PUBLISH_TOKEN: ${{ github.token }}
+        run: python -B tools/publish_render.py --bundle _release-tree
