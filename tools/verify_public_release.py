@@ -47,8 +47,18 @@ def main():
             n,h=get(base+"videos/"+i+"/"+name,size,path/name);check((n,h)==(size,sh),i+"/"+name+" content mismatch");total+=n
         meta=json.loads((path/(i+".qa.json")).read_text());tm=json.loads((path/(i+".timing.json")).read_text());srt=(path/(i+".srt")).read_text()
         is_caption=r.get("correction_class")=="corrected_caption_same_audio"
-        check(meta["id"]==tm["id"]==i and meta["passed"] and len(meta["checks"])>=(24 if is_caption else 36)
+        is_ledger=r.get("last_change")=="ledger_picture_only_same_audio"
+        check(meta["id"]==tm["id"]==i and meta["passed"] and len(meta["checks"])>=(24 if (is_caption or is_ledger) else 36)
               and all(x is True for x in meta["checks"].values()),i+" failed objective checks")
+        if is_ledger:
+            proof=meta.get("visual_only_release_proof",{})
+            check(i=="ch06-01-day-one-monolith" and r.get("audio_origin")=="d5da0c91508582ffb28d6c04ff802f20de4c04fe" and r.get("actual_producer_source")==SOURCE and proof.get("source")==SOURCE
+                  and proof.get("original_public_commit")=="0e9d4ec304607f775f29da0d0e77440aa4e92c84" and proof.get("original_qa_sha256")==r.get("ledger_picture_only",{}).get("original_qa_sha256")=="136188e65c17a28ca72e66e69780d6098baa6427612b9cea101c9328e20521aa"
+                  and r["files"][i+".srt"]["sha256"]=="43150f65f30df9b92c086b625b31ce46c6d4c031c95e6c761801fe654b29bf0b" and r["files"][i+".timing.json"]["sha256"]=="bad874eb7974cc3ab1019d3b0e04422acab00cfe6d8063e88bae682aeaa44643" and r["files"][i+"-poster.png"]["sha256"]=="828aca0ff93f9a5c07e83eab1b1bd2fb5c729f6dc0e943a350f3a467ebdabfe3"
+                  and proof.get("original_packets_byte_and_timestamp_identical") is True and proof.get("packet_count")==4831 and re.fullmatch("[a-f0-9]{64}",proof.get("packet_time_and_data_sha256",""))
+                  and proof.get("same_srt_and_timing_bytes") is True and proof.get("same_poster_bytes") is True and proof.get("human_listened") is False
+                  and all(proof.get("entire_pcm_exact",{}).get(rate,{}).get("bytes",0)>0 and re.fullmatch("[a-f0-9]{64}",proof["entire_pcm_exact"][rate]["sha256"]) for rate in ("24000","48000")),
+                i+" unproven picture-only old voice / new picture")
         if is_caption:
             inherited=meta.get("inherited_original_qa",{});cq=meta.get("caption_only",{})
             check(re.fullmatch(r"[a-f0-9]{64}",inherited.get("sha256","")) and meta["checks"].get("decoded_pcm_exact") is True
