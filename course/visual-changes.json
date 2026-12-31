@@ -99,7 +99,28 @@
           ],
           []
         ],
-        "timing": "simultaneous"
+        "timing": "simultaneous",
+        "cue_actions": [
+          {
+            "beat": 0,
+            "cue": 0,
+            "expect": "现在货不够。",
+            "focus": 0,
+            "paths": []
+          },
+          {
+            "beat": 0,
+            "cue": 1,
+            "expect": "业务层说“库存不足”，并让这笔单子的改动回滚。",
+            "focus": 1,
+            "paths": [
+              [
+                0,
+                1
+              ]
+            ]
+          }
+        ]
       }
     },
     {
@@ -226,7 +247,52 @@
             ]
           ]
         ],
-        "timing": "simultaneous"
+        "timing": "simultaneous",
+        "cue_actions": [
+          {
+            "beat": 0,
+            "cue": 0,
+            "expect": "请求先到网关，再到订单服务。",
+            "focus": 1,
+            "paths": [
+              [
+                0,
+                1
+              ]
+            ]
+          },
+          {
+            "beat": 0,
+            "cue": 1,
+            "expect": "订单想留一件货，向库存服务提出预留。",
+            "focus": 2,
+            "paths": [
+              [
+                1,
+                2
+              ]
+            ]
+          },
+          {
+            "beat": 1,
+            "cue": 0,
+            "expect": "不能偷偷去改库存的表。",
+            "focus": 2,
+            "paths": []
+          },
+          {
+            "beat": 1,
+            "cue": 1,
+            "expect": "库存服务办好了，再告诉订单这一侧。",
+            "focus": 1,
+            "paths": [
+              [
+                2,
+                1
+              ]
+            ]
+          }
+        ]
       }
     },
     {
@@ -262,7 +328,56 @@
             ]
           ]
         ],
-        "timing": "simultaneous"
+        "timing": "simultaneous",
+        "cue_actions": [
+          {
+            "beat": 1,
+            "cue": 0,
+            "expect": "积分暂停一会儿，通知还照发。",
+            "focus": 2,
+            "paths": [
+              [
+                0,
+                2
+              ]
+            ]
+          },
+          {
+            "beat": 1,
+            "cue": 1,
+            "expect": "积分恢复，就从自己上回停的地方接着读。",
+            "focus": 1,
+            "paths": [
+              [
+                0,
+                1
+              ]
+            ]
+          },
+          {
+            "beat": 2,
+            "cue": 0,
+            "expect": "同一组里添个同事是分摊活儿；",
+            "focus": 1,
+            "paths": []
+          },
+          {
+            "beat": 2,
+            "cue": 1,
+            "expect": "另开一个订阅组，才是另一拨人都收到。",
+            "focus": 2,
+            "paths": [
+              [
+                0,
+                1
+              ],
+              [
+                0,
+                2
+              ]
+            ]
+          }
+        ]
       }
     },
     {
@@ -440,7 +555,28 @@
           ],
           []
         ],
-        "timing": "simultaneous"
+        "timing": "simultaneous",
+        "cue_actions": [
+          {
+            "beat": 0,
+            "cue": 0,
+            "expect": "定价只问“今天按什么汇率”，由业务定这份合同。",
+            "focus": 0,
+            "paths": []
+          },
+          {
+            "beat": 0,
+            "cue": 1,
+            "expect": "银行的实现从外边接上。",
+            "focus": 2,
+            "paths": [
+              [
+                0,
+                2
+              ]
+            ]
+          }
+        ]
       }
     },
     {
@@ -512,6 +648,28 @@
           0,
           2,
           1
+        ],
+        "cue_actions": [
+          {
+            "beat": 0,
+            "cue": 0,
+            "expect": "另一家物流只认克。",
+            "focus": 1,
+            "paths": []
+          },
+          {
+            "beat": 0,
+            "cue": 1,
+            "expect": "适配器把千克换成克，不负责决定哪家便宜。",
+            "focus": 2,
+            "paths": [
+              [
+                0,
+                2,
+                1
+              ]
+            ]
+          }
         ]
       }
     },
@@ -543,7 +701,28 @@
           [],
           []
         ],
-        "timing": "simultaneous"
+        "timing": "simultaneous",
+        "cue_actions": [
+          {
+            "beat": 0,
+            "cue": 0,
+            "expect": "购物车记得，付过款就不能加商品。",
+            "focus": 0,
+            "paths": []
+          },
+          {
+            "beat": 0,
+            "cue": 1,
+            "expect": "赠品入口却忘了，又往老单子里塞了一件。",
+            "focus": 2,
+            "paths": [
+              [
+                1,
+                2
+              ]
+            ]
+          }
+        ]
       }
     },
     {
@@ -635,7 +814,33 @@
             ]
           ]
         ],
-        "timing": "simultaneous"
+        "timing": "simultaneous",
+        "cue_actions": [
+          {
+            "beat": 1,
+            "cue": 0,
+            "expect": "系统先问一块共享的备忘板：十七号商品，有没有？",
+            "focus": 1,
+            "paths": [
+              [
+                0,
+                1
+              ]
+            ]
+          },
+          {
+            "beat": 1,
+            "cue": 1,
+            "expect": "没有，就去查原件。",
+            "focus": 2,
+            "paths": [
+              [
+                0,
+                2
+              ]
+            ]
+          }
+        ]
       }
     },
     {
@@ -700,7 +905,29 @@
           ],
           []
         ],
-        "timing": "simultaneous"
+        "timing": "simultaneous",
+        "cue_actions": [
+          {
+            "beat": 0,
+            "cue": 0,
+            "expect": "小林买完咖啡，按钮还在转。",
+            "focus": 0,
+            "paths": []
+          },
+          {
+            "beat": 0,
+            "cue": 1,
+            "expect": "原来订单后面串着两件事：送积分，再发短信。",
+            "focus": 2,
+            "paths": [
+              [
+                0,
+                1,
+                2
+              ]
+            ]
+          }
+        ]
       }
     },
     {
@@ -823,7 +1050,32 @@
           ],
           []
         ],
-        "timing": "simultaneous"
+        "timing": "simultaneous",
+        "cue_actions": [
+          {
+            "beat": 0,
+            "cue": 0,
+            "expect": "抢货时问题反过来，错不在找得慢。",
+            "focus": 0,
+            "paths": []
+          },
+          {
+            "beat": 0,
+            "cue": 1,
+            "expect": "甲查到一件，乙也查到一件，都以为能卖。",
+            "focus": 2,
+            "paths": [
+              [
+                0,
+                2
+              ],
+              [
+                1,
+                2
+              ]
+            ]
+          }
+        ]
       }
     },
     {
@@ -871,7 +1123,28 @@
           ],
           []
         ],
-        "timing": "simultaneous"
+        "timing": "simultaneous",
+        "cue_actions": [
+          {
+            "beat": 1,
+            "cue": 0,
+            "expect": "网关把这些通用的事集中起来：先辨认是什么请求，再按路径分流。",
+            "focus": 0,
+            "paths": []
+          },
+          {
+            "beat": 1,
+            "cue": 1,
+            "expect": "查订单就走订单这条路，不管后面有几台。",
+            "focus": 1,
+            "paths": [
+              [
+                0,
+                1
+              ]
+            ]
+          }
+        ]
       }
     },
     {
@@ -946,7 +1219,56 @@
             ]
           ]
         ],
-        "timing": "sequence"
+        "timing": "sequence",
+        "cue_actions": [
+          {
+            "beat": 1,
+            "cue": 0,
+            "expect": "实例启动时，把名字、地址、端口登记到注册中心。",
+            "focus": 1,
+            "paths": [
+              [
+                0,
+                1
+              ]
+            ]
+          },
+          {
+            "beat": 1,
+            "cue": 1,
+            "expect": "订单要查库存，按名字取一份名单，挑一台直接去问。",
+            "focus": 2,
+            "paths": [
+              [
+                1,
+                2
+              ],
+              [
+                2,
+                0
+              ]
+            ]
+          },
+          {
+            "beat": 2,
+            "cue": 0,
+            "expect": "通讯录负责指路，不是传话筒。",
+            "focus": 1,
+            "paths": []
+          },
+          {
+            "beat": 2,
+            "cue": 1,
+            "expect": "真正查库存的请求，通常不用在通讯录里再转一道。",
+            "focus": 0,
+            "paths": [
+              [
+                2,
+                0
+              ]
+            ]
+          }
+        ]
       }
     },
     {
@@ -1035,7 +1357,7 @@
       "scene_index": 1,
       "before_title": "把常问的资料放到手边",
       "title": "把常问的资料放到手边",
-      "reason": "首位顾客先查缓存、未命中后应用查库并回填；第二位直接从副本得到资料，不应从数据库再读一遍。b2的边意为失效通知而非写入缓存。",
+      "reason": "首位顾客先查缓存、未命中后应用查库并回填；第二位直接从副本得到资料，不应从数据库再读一遍。b2的边意为失效通知而非写入缓存。 命中时回给顾客的小票写“商品资料”，不是“留副本”。",
       "route_map": {
         "mode": "cache_aside",
         "edges": [
@@ -1064,6 +1386,10 @@
             ],
             [
               2,
+              0
+            ],
+            [
+              2,
               1
             ]
           ],
@@ -1080,7 +1406,60 @@
             ]
           ]
         ],
-        "timing": "sequence"
+        "timing": "sequence",
+        "cue_actions": [
+          {
+            "beat": 0,
+            "cue": 0,
+            "expect": "第一位顾客来了，缓存里没有。",
+            "focus": 1,
+            "paths": [
+              [
+                0,
+                1
+              ]
+            ]
+          },
+          {
+            "beat": 0,
+            "cue": 1,
+            "expect": "去数据库取资料，给顾客一份，再在缓存里留一份。",
+            "focus": 2,
+            "paths": [
+              [
+                0,
+                2
+              ],
+              [
+                2,
+                0
+              ],
+              [
+                2,
+                1
+              ]
+            ]
+          },
+          {
+            "beat": 1,
+            "cue": 0,
+            "expect": "下一位看的是同款，从副本拿就行。",
+            "focus": 0,
+            "paths": [
+              [
+                1,
+                0
+              ]
+            ]
+          },
+          {
+            "beat": 1,
+            "cue": 1,
+            "expect": "展示能快，不代表它就成了最终账本。",
+            "focus": 1,
+            "paths": []
+          }
+        ]
       }
     },
     {
@@ -1134,7 +1513,28 @@
           ],
           []
         ],
-        "timing": "simultaneous"
+        "timing": "simultaneous",
+        "cue_actions": [
+          {
+            "beat": 0,
+            "cue": 0,
+            "expect": "不必挑一天关店重装。",
+            "focus": 0,
+            "paths": []
+          },
+          {
+            "beat": 0,
+            "cue": 1,
+            "expect": "给原来的入口加个转接点，先把耳机详情交给新服务。",
+            "focus": 1,
+            "paths": [
+              [
+                0,
+                1
+              ]
+            ]
+          }
+        ]
       }
     },
     {
@@ -1221,5 +1621,7 @@
         "timing": "simultaneous"
       }
     }
-  ]
+  ],
+  "cue_anchored_actions": 34,
+  "design_testing": "对41个实际修改场景的127个讲解节拍重新绘制图卡；对2.7的真实编码，33.592秒“积分暂停、通知还发”及36.2秒“积分恢复”分别抽帧核对两个不同路径。该图示检查不是听感鉴定。"
 }

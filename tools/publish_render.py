@@ -37,6 +37,24 @@ def main():
     require(overview.get("render_source")==source and overview.get("lessons")==42
             and overview.get("all_measured_checks_passed") is True and overview.get("human_listening_verified") is False
             and [x.get("id") for x in overview.get("items",[])]==IDS,"incomplete or wrong-source publication")
+    counts={"regenerated":42,"reused":0}
+    if overview.get("incremental_visual_repair") is True:
+        counts=overview.get("delivery_counts",{})
+        require(set(counts)=={"regenerated","reused"} and all(isinstance(v,int) and not isinstance(v,bool) and v>=0 for v in counts.values())
+                and sum(counts.values())==42,"invalid repair delivery counts")
+        baseline=overview.get("baseline",{})
+        require(baseline.get("render_source")=="b410b9ce02c8c9cbe4a1c61708f10bbbdff89605"
+                and re.fullmatch("[0-9a-f]{40}",baseline.get("release_commit","")),"invalid repair baseline")
+        observed_counts={"regenerated":0,"reused":0}
+        for item in overview["items"]:
+            kind=item.get("delivery_classification")
+            require(kind in observed_counts,"unknown delivery classification")
+            observed_counts[kind]+=1
+            origin=source if kind=="regenerated" else baseline["render_source"]
+            require(item.get("media_render_source")==origin and item.get("qa_measurement_source")==origin
+                    and item.get("baseline_release")==baseline["release_commit"],"invalid per-film provenance")
+        require(observed_counts==counts and overview.get("new_measured_qa_films")==counts["regenerated"]
+                and overview.get("baseline_measured_qa_preserved_films")==counts["reused"],"repair totals differ")
     allowed={"README.md","videos/index.json"}|{f"chapters/{lid}.md" for lid in IDS}|{
         f"videos/{lid}/{name}" for lid in IDS for name in public_names(lid)}
     observed=set()
@@ -76,7 +94,7 @@ def main():
         require(staged==allowed,"staged publication differs from complete expected paths")
         git("-c","core.hooksPath=/dev/null","-c","user.name=github-actions[bot]",
             "-c","user.email=41898282+github-actions[bot]@users.noreply.github.com",
-            "commit","-m","Publish all 42 measured spoken architecture lessons from "+source[:10])
+            "commit","-m","Publish 42 verified spoken architecture deliveries from "+source[:10])
         target=git("rev-parse","HEAD").stdout.strip()
         require(git("show","-s","--format=%P",target).stdout.strip()==source,"publication parent changed")
         # An ordinary push, with no force option; a pre-existing branch is refused above.
@@ -85,11 +103,13 @@ def main():
         actual=git("-c","credential.helper=","ls-remote","--heads","origin","refs/heads/"+branch,env=env).stdout.split()
         require(actual and actual[0]==target,"cannot confirm exact published commit")
     url=f"https://github.com/{REPOSITORY}/tree/{branch}"
-    print(json.dumps({"source":source,"published_commit":target,"branch":branch,"url":url,"lessons":42,"main_changed":False},separators=(",",":")))
+    print(json.dumps({"source":source,"published_commit":target,"branch":branch,"url":url,"lessons":42,"main_changed":False,
+                      "new_encoded_films":counts["regenerated"],"reused_baseline_films":counts["reused"]},separators=(",",":")))
     summary=os.environ.get("GITHUB_STEP_SUMMARY")
     if summary:
         with open(summary,"a",encoding="utf-8") as out:
-            out.write("## Published the complete spoken edition\n\n42 / 42 measured renders, not a human-listening certificate.\n\n"
+            out.write("## Published the complete spoken edition\n\n42 / 42 verified deliveries, not a human-listening certificate.\n\n"
+                      f'New encoded films: {counts["regenerated"]}; exact baseline films reused: {counts["reused"]}.\n\n'
                       f"[Open the course]({url})\n\nSource: {source}\n\nPublished: {target}\n\nMain was not updated.\n")
 
 if __name__=="__main__":main()

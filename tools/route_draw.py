@@ -39,6 +39,7 @@ def border(a,c,size):
 def edgepoints(scene,cent,sizes,i,j):
     a,c=cent[i],cent[j];m=scene['route_map'];mode=m['mode']
     # Forks and fan-in have independent lanes; outgoing lines never visit a sibling.
+    if abs(a[0]-c[0])<1:return [border(a,c,sizes[i]),border(c,a,sizes[j])]
     if mode in ('fork','choice','fan_in') and abs(a[1]-c[1])>15:
         f=1 if c[0]>a[0] else -1
         start=(a[0]+f*sizes[i][0]/2,a[1]);end=(c[0]-f*sizes[j][0]/2,c[1]);mx=(start[0]+end[0])*.5
@@ -64,9 +65,16 @@ def labelcard(d,pt,size,it,index,active,col,pale,compact=False):
     if w>=210:b.icon(d,xr-24,top+20,it['label'],col if active else b.MUTED,.47)
     b.fit(d,(x,y-(10 if h>95 else 9)),it['label'],28 if w>=255 else 24,w-38,b.INK,True,'mm')
     b.fit(d,(x,y+(22 if h>95 else 19)),it['detail'],22 if w>=275 else 18,w-25,col if active else b.MUTED,False,'mm')
-def plaque(scene,beat,lesson):
+def effective(scene,beat,caption):
+    m=scene['route_map']
+    matches=[a for a in m.get('cue_actions',[]) if a['beat']==beat and a['expect']==caption]
+    if len(matches)>1:raise ValueError('ambiguous cue action')
+    if matches:return matches[0]['focus'],matches[0]['paths'],True
+    return scene['beats'][beat]['focus'],m['paths'][beat],False
+
+def plaque(scene,beat,lesson,paths):
     m=scene['route_map'];mode=m['mode'];ac,pale=b.colorpair(lesson);n=len(scene['items'])
-    centers,sizes=geometry(scene);paths=m['paths'][beat];ed=set(tuple(q) for q in m['edges'])
+    centers,sizes=geometry(scene);ed=set(tuple(q) for q in m['edges'])
     moving=[(i,j) for p in paths for i,j in zip(p,p[1:])]
     # Suppress the opposite static head while a reply is travelling.
     still=sorted(e for e in ed if e not in moving and (e[1],e[0]) not in moving)
@@ -74,8 +82,8 @@ def plaque(scene,beat,lesson):
 def plate(lesson,si,bi,caption):
     img,original_centers=b.make_plate(lesson,si,bi,caption);scene=lesson['scenes'][si]
     if 'route_map' not in scene:return img,original_centers,None
-    m=scene['route_map'];mode=m['mode'];focus=scene['beats'][bi]['focus'];d=ImageDraw.Draw(img);ac,pale=b.colorpair(lesson)
-    centers,sizes,still,moving=plaque(scene,bi,lesson)
+    m=scene['route_map'];mode=m['mode'];focus,paths,action=effective(scene,bi,caption);d=ImageDraw.Draw(img);ac,pale=b.colorpair(lesson)
+    centers,sizes,still,moving=plaque(scene,bi,lesson,paths)
     d.rectangle((45,82,1229,128),fill=b.PAPER);b.txt(d,(48,104),f'{si+1:02} / {len(lesson["scenes"]):02}    '+TITLES[mode],17,ac,True)
     b.rounded(d,(44,200,1236,526),'#FAFAF2',b.LINE,19,1)
     for y in range(220,520,22):
@@ -88,9 +96,19 @@ def plate(lesson,si,bi,caption):
         b.dashline(d,(640,278),(640,396),b.RUST,3,7);b.fit(d,(640,261),'网络中断',18,150,b.RUST,True,'mm')
     if mode=='shared_source':
         top=(640,292);b.rounded(d,(480,265,800,319),pale,ac,12,2);b.fit(d,top,m.get('origin','同一条已支付消息'),25,300,ac,True,'mm')
-        for k,(x,y) in enumerate(centers):
-            end=(x,y-sizes[k][1]/2);pt=[(640,320),(640,350),(x,350),end]
+        for k in sorted(range(len(centers)),key=lambda k:k==focus):
+            x,y=centers[k];end=(x,y-sizes[k][1]/2);pt=[(640,320),(640,350),(x,350),end]
             static_arrow(d,pt,ac if k==focus else '#94AAA3',k==focus)
+    if mode in ('directory','cache_aside'):
+        names={(0,1):'登记地址',(1,2):'返回名单',(2,0):'业务直连'} if mode=='directory' else {(0,1):'先读副本',(0,2):'未命中再查库',(1,0):'命中即返回',(2,0):'新资料返回',(2,1):('旧副本失效' if bi==2 else '回填副本')}
+        for (a,c),label in names.items():
+            if (a,c) not in still and (a,c) not in moving:continue
+            x,y=point(edgepoints(scene,centers,sizes,a,c),.5)
+            if abs(centers[a][1]-centers[c][1])<5:y+=(-18 if a<c else 18)
+            else:y-=13
+            w=round(d.textlength(label,b.font(17,True)))+15
+            b.rounded(d,(x-w/2,y-12,x+w/2,y+12),'#FAFAF2',None,6)
+            b.txt(d,(x,y),label,17,ac if (a,c) in moving else b.MUTED,True,'mm')
     if mode=='fields':
         b.rounded(d,(83,263,1197,455),None,b.MUTED,18,2);b.fit(d,(105,283),'一张号码牌 · 三个字段合起来是一个编号',18,1030,b.MUTED,True)
     if mode=='span':
@@ -104,8 +122,10 @@ def plate(lesson,si,bi,caption):
     else:
         for i,it in enumerate(scene['items']):labelcard(d,centers[i],sizes[i],it,i,i==focus,ac,pale)
     b.txt(d,(70,505),'正在讲：'+scene['items'][focus]['label'],15,ac,True)
-    if scene.get('terms'):b.fit(d,(1204,505),'图中术语：'+' · '.join(scene['terms']),15,510,b.MUTED,False,'rm')
-    return img,centers,(sizes,m['paths'][bi])
+    note={'cache_aside':'图示应用的读写；缓存不会自己查数据库','directory':'注册中心给地址，不转发业务请求'}.get(mode)
+    if note:b.fit(d,(1204,505),note,17,660,b.MUTED,True,'rm')
+    elif scene.get('terms'):b.fit(d,(1204,505),'图中术语：'+' · '.join(scene['terms']),15,510,b.MUTED,False,'rm')
+    return img,centers,(sizes,paths,action)
 def token(d,pt,ac,label):
     x,y=pt
     if label:
@@ -114,6 +134,11 @@ def token(d,pt,ac,label):
         d.ellipse((x-10,y-10,x+10,y+10),fill=b.PANEL,outline=ac,width=2);d.ellipse((x-4,y-4,x+4,y+4),fill=ac)
 def animate(d,scene,bi,cent,sizes,paths,progress,ac):
     if not 0<progress<1:return
+    if scene['route_map']['mode']=='shared_source' and bi==0:
+        for k,(x,y) in enumerate(cent):
+            points=[(640,320),(640,350),(x,350),(x,y-sizes[k][1]/2)]
+            token(d,point(points,progress*progress*(3-2*progress)),ac,'')
+        return
     for k,path in enumerate(paths):
         t=progress if scene['route_map']['timing']=='simultaneous' else progress*len(paths)-k
         if not 0<t<1:continue
@@ -124,6 +149,19 @@ def animate(d,scene,bi,cent,sizes,paths,progress,ac):
 def render(lesson,out,fps,poster=False):
     if not any('route_map' in s for s in lesson['scenes']):return b.render(lesson,out,fps,poster)
     out=Path(out);tm=json.loads((out/'timing.json').read_text());rate=tm['sample_rate'];ls=tm['lines'];ends=[c['next_sample'] for c in ls];frames=math.ceil(tm['total_samples']/rate*fps);ac,_=b.colorpair(lesson)
+    if not poster:
+        # Keep the exported machine-readable cue metadata honest as well as the picture.
+        # The audio clock is untouched. A long beat may contain several subtitle cues.
+        for idx,c in enumerate(ls):
+            sc=lesson['scenes'][c['scene']];m=sc.get('route_map')
+            if m is None:continue
+            focus,paths,action=effective(sc,c['beat'],c['caption']);c['focus']=focus
+            first=idx==0 or (ls[idx-1]['scene'],ls[idx-1]['beat'])!=(c['scene'],c['beat'])
+            c['diagram']={'mode':m['mode'],'paths':paths,'timing':m['timing'],'focus':focus,'animate_this_cue':bool((first or action) and (paths or (m['mode']=='shared_source' and c['beat']==0)))}
+            if m.get('origin'):c['diagram']['origin']=m['origin'];c['diagram']['destinations']=list(range(len(sc['items'])))
+            # A many-hop or many-copy action cannot be represented by this legacy single edge.
+            c['transfer']=paths[0] if (first or action) and len(paths)==1 and len(paths[0])==2 else None
+        (out/'timing.json').write_text(json.dumps(tm,ensure_ascii=False,indent=2)+'\n')
     if poster:
         c=next((v for v in ls if v['scene']==1),ls[0]);plate(lesson,c['scene'],c['beat'],c['caption'])[0].save(out/(lesson['id']+'-poster.png'));return
     dest=out/(lesson['id']+'.mp4');temp=out/(lesson['id']+'.partial.mp4')
@@ -143,8 +181,8 @@ def render(lesson,out,fps,poster=False):
                 first=idx==0 or (ls[idx-1]['scene'],ls[idx-1]['beat'])!=(si,bi)
                 p=(dt-.20)/max(.58,min(2.7,span-.59))
                 if custom is not None:
-                    sizes,paths=custom
-                    if paths and first:animate(d,sc,bi,cent,sizes,paths,p,ac)
+                    sizes,paths,action=custom
+                    if (first or action) and (paths or (sc['route_map']['mode']=='shared_source' and bi==0)):animate(d,sc,bi,cent,sizes,paths,p,ac)
                 elif c['transfer'] and first:
                     i,j=c['transfer'];b.dot_at(d,cent[i],cent[j],(dt-.21)/max(.6,min(2.4,span-.62)),ac,sc['beats'][bi].get('payload',''),sc['kind'],(i,j))
                 elif .18<dt<1.4:
