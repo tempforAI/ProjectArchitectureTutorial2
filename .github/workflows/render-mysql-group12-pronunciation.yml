@@ -1,0 +1,63 @@
+name: Verify one native MySQL PostgreSQL technical-name paragraph
+on:
+  push:
+    branches: ['work/mysql-group12-pronunciation']
+    paths:
+      - 'course/mysql-group12-pronunciation-request.json'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: v2-single-mysql-group12-pronunciation
+  cancel-in-progress: false
+jobs:
+  actual-one-group:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    env:
+      PYTHONUNBUFFERED: '1'
+      PYTHONDONTWRITEBYTECODE: '1'
+      PYTHONNOUSERSITE: '1'
+      OMP_NUM_THREADS: '4'
+      OPENBLAS_NUM_THREADS: '1'
+      MKL_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: tempforAI/ProjectArchitectureTutorial2
+          ref: 8923960abefc8764d79b79293323ee4e1e0cfb2d
+          path: pinned-source
+          persist-credentials: false
+          fetch-depth: 1
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.12'
+      - name: Fixed original provider and independent ASR dependencies
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends ffmpeg
+          python -m venv "$RUNNER_TEMP/voice-test"
+          "$RUNNER_TEMP/voice-test/bin/python" -m pip --disable-pip-version-check install --only-binary=:all: --no-cache-dir numpy==2.3.5 pillow==13.0.0 sherpa-onnx==2.0.4 sherpa-onnx-core==2.0.4 pypinyin==0.55.0 praat-parselmouth==0.4.7 scipy==1.17.0
+      - name: Obtain exactly the original actual native paragraph artifact
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh api /repos/tempforAI/ProjectArchitectureTutorial2/actions/artifacts/18431033628/zip > "$RUNNER_TEMP/actual-native-11-recovery.zip"
+          echo '19e3570e3688e43a57ebd8a45077820d93e1e708fc1fd4f34fc12453f8796862  '"$RUNNER_TEMP/actual-native-11-recovery.zip" | sha256sum -c -
+      - name: One native same-seed group12 A B and real term verification
+        run: |
+          "$RUNNER_TEMP/voice-test/bin/python" -B tools/mysql_group12_pronunciation.py --request course/mysql-group12-pronunciation-request.json --source pinned-source --archive "$RUNNER_TEMP/actual-native-11-recovery.zip" --models "$RUNNER_TEMP/mysql-provider" --out "$RUNNER_TEMP/mysql-group12-comparison"
+      - name: Preserve original and candidate real native audio and all actual receipts
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: actual-mysql-group12-pronunciation
+          path: ${{ runner.temp }}/mysql-group12-comparison/
+          if-no-files-found: warn
+          retention-days: 7
+          compression-level: 0
