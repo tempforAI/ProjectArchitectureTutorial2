@@ -11,8 +11,12 @@ def need(x,msg):
 def sha(b):return hashlib.sha256(b).hexdigest()
 def digest(p):return sha(p.read_bytes())
 def read(p):return json.loads(p.read_text())
+def native_json(z):
+ if isinstance(z,np.generic):return z.item()
+ if isinstance(z,np.ndarray):return z.tolist()
+ raise TypeError('unexpected non-JSON type '+type(z).__name__)
 def save(p,obj):
- p.parent.mkdir(parents=True,exist_ok=True);p.write_text(json.dumps(obj,ensure_ascii=False,indent=2,allow_nan=False,default=lambda z:z.item() if isinstance(z,np.generic) else str(z))+'\n')
+ p.parent.mkdir(parents=True,exist_ok=True);p.write_text(json.dumps(obj,ensure_ascii=False,indent=2,allow_nan=False,default=native_json)+'\n')
 def pcm(x):return np.rint(np.clip(x,-1,32767/32768)*32768).astype('<i2')
 def wave16(p):
  need(p.is_file() and not p.is_symlink(),'unsafe wave')
@@ -25,14 +29,14 @@ def verify_zip(p,expected):
   p=Path(f.filename);need(not p.is_absolute() and '..' not in p.parts and (f.external_attr>>16&0o170000) in (0,stat.S_IFREG,stat.S_IFDIR),'unsafe ZIP')
  return z
 def prepare(conf,oldzip,pilotzip,proof_file,prior):
- c=conf;old=c['old'];cand=c['candidate'];need(c['schema']=='targeted-successful-lesson/1' and cand['source_group_text_unchanged'] and c['other_groups']['one_actual_generation_per_other_group'],'unsupported targeted replay request')
+ c=conf;old=c['old'];cand=c['candidate'];need(c['schema']=='targeted-successful-lesson/1' and (cand['source_group_text_unchanged'] or c.get('spoken_spacing_change')) and c['other_groups']['one_actual_generation_per_other_group'],'unsupported targeted replay request')
  need(digest(proof_file)==cand['independent_proof_sha256'],'unbound actual independent candidate proof');prf=read(proof_file)
  need(prf['official_artifact']==cand['artifact'] and prf['source_run']==cand['run'] and prf['raw_pcm_sha256']==cand['raw_pcm_sha256'] and prf['used_pcm_sha256']==cand['used_pcm_sha256'] and prf['strict_reconstructed_cuts']==cand['strict_cuts'],'actual independent proof identity mismatch')
  need(prf['old_aac_clips_bound_to_original_mp4'] is True and prf['human_listened'] is False,'improper claim of original native speech')
  prior=Path(prior);prior.mkdir(parents=True,exist_ok=False);target=prior/'targeted';target.mkdir()
  with verify_zip(oldzip,old) as z:
   m=z.read('batch-'+old['batch']+'.json');need(sha(m)==old['batch_manifest_sha256'],'origin batch manifest differs');b=json.loads(m)
-  need(b['source']==old['source'] and b['run']==old['run'] and b['complete'] is True and [q['id'] for q in b['records']]==[old['companion'],old['lesson']],'origin batch membership invalid')
+  need(b['source']==old['source'] and b['run']==old['run'] and b['complete'] is True and len(b['records'])==2 and {q['id'] for q in b['records']}=={old['companion'],old['lesson']},'origin batch membership invalid')
   for record in b['records']:
    lid=record['id'];d=prior/'complete'/lid if lid==old['companion'] else target/'original';d.mkdir(parents=True)
    need(len(record['files'])==8,'must retain exact origin eight-file record')
@@ -43,8 +47,22 @@ def prepare(conf,oldzip,pilotzip,proof_file,prior):
  gs=pro['groups'];profiles=pro['actual_acoustic_profiles'];need(len(gs)==len(profiles)==old['group_count']==c['other_groups']['expected_new_actual_calls']+1,'old group inventory differs')
  g=gs[old['target_group']];v=profiles[old['target_group']];idx=old['target_group']
  need(g['cues']==v['cues']==old['target_cues'] and g['pcm16_sha256']==v['used_pcm_sha256']==old['old_target_used_pcm_sha256'] and v['raw_pcm_sha256']==old['old_target_raw_pcm_sha256'] and v['seed']==old['old_target_seed'] and g['capture_text_sha256']==old['old_target_capture_text_sha256'] and sha(g['text'].encode())==old['old_target_capture_text_sha256'],'wrong actual old selected target group')
- selected=tuple(a['seed'] for a in v['cadence_selection']['candidates']);need(cand['seed'] not in selected,'candidate seed was already tried in the old producer')
+ selected=tuple(a['seed'] for a in v['cadence_selection']['candidates'])
+ spacing=c.get('spoken_spacing_change')
+ if spacing:need(cand['source_group_text_unchanged'] is False and cand['seed']==old['old_target_seed'],'spacing trial must use same previously selected seed with different real input text')
+ else:need(cand['source_group_text_unchanged'] is True and cand['seed'] not in selected,'unchanged-text candidate seed was already tried in the old producer')
  rows=[tm['lines'][n-1] for n in g['cues']];need(sha(json.dumps([a['speech'] for a in rows],ensure_ascii=False,separators=(',',':')).encode())==old['old_target_speech_inventory_sha256'],'old speech inventory changed')
+ if spacing:
+  # Only the one actually user-approved CQRS spelling and no change to letters,
+  # words, punctuation, caption or any other cue is authorized in this mode.
+  need(old['lesson']=='ch02-08-cqrs-event-sourcing' and old['target_cues']==[8,9,10,11] and spacing['cue']==9 and spacing['old']=='这种分工常写成 CQRS。' and spacing['new']=='这种分工常写成 C Q R S。' and spacing['caption']=='这种分工常写成 CQRS。','unreviewed spoken-only spacing change')
+  need(spacing['old'].replace(' ','')==spacing['new'].replace(' ',''),'different source words')
+  hit=[a for a in rows if a['cue']==spacing['cue']]
+  need(len(hit)==1 and hit[0]['speech']==spacing['old'] and hit[0]['caption']==spacing['caption'],'old source spacing preimage differs')
+  expected=[spacing['new'] if a['cue']==spacing['cue'] else a['speech'] for a in rows]
+  need(''.join(expected)==spacing['candidate_input'] and sha(spacing['candidate_input'].encode())==spacing['candidate_capture_text_sha256'] and sha(json.dumps(expected,ensure_ascii=False,separators=(',',':')).encode())==spacing['candidate_speech_inventory_sha256'],'new actual candidate text proof differs')
+  need(prf['candidate_capture_text_sha256']==spacing['candidate_capture_text_sha256'] and prf['candidate_speech_inventory_sha256']==spacing['candidate_speech_inventory_sha256'] and prf['actual_original_captions_unchanged'] and prf['exact_semantic_equivalence_whitespace_only'],'candidate real spacing proof differs')
+
  with verify_zip(pilotzip,cand) as z:
   for k,s in [('raw_file','raw_file_sha256'),('used_file','used_file_sha256')]:
    q=z.read(cand[k]);need(sha(q)==cand[s],'candidate actual WAV differs');(target/cand[k]).write_bytes(q)
@@ -64,7 +82,12 @@ def render_with_replay(root,prior,model,align,asr,work,dist):
    need(ctx['id']==lid,'any other actual synthesis prohibited; companion must use original eight files')
    n=ctx['group'];need(n==len(audit) and n<len(groups),'unexpected group execution/repeated invocation')
    orig=groups[n];op=profiles[n]
-   need(all(ctx[k]==orig[k]==op[k] for k in ('id','group','cues','scene','capture_text_sha256')) and text==orig['text']==op['actual_synthesis_text'] and sha(text.encode())==orig['capture_text_sha256'],'approved grouping or actual spoken words changed; do not replay other content')
+   need(all(ctx[k]==orig[k]==op[k] for k in ('id','group','cues','scene')),'approved grouping changed')
+   spacing=c.get('spoken_spacing_change') if n==old['target_group'] else None
+   expected_capture=spacing['candidate_capture_text_sha256'] if spacing else orig['capture_text_sha256']
+   expected_text=spacing['candidate_input'] if spacing else orig['text']
+   need(ctx['capture_text_sha256']==sha(text.encode())==expected_capture and text==expected_text,'approved actual spoken source changed; no unauthorized new input')
+   need(orig['text']==op['actual_synthesis_text'] and sha(orig['text'].encode())==orig['capture_text_sha256']==op['capture_text_sha256'],'old producer capture source differs')
    started=time.monotonic()
    if n==old['target_group']:
     rr=wave16(target/cand['raw_file']);seed=cand['seed'];rawf=rr.astype(np.float32)/32768;origin_kind='exact actual stock candidate raw from separate official pilot';numcalls=0
@@ -88,6 +111,14 @@ def render_with_replay(root,prior,model,align,asr,work,dist):
  # independent actual ASR, route rendering, original captions, staging inventory.
  os.environ['NATURAL_PRIOR']=str(prior.resolve())
  os.environ['NATURAL_VOICE_BACKEND']='qwen';os.environ['NATURAL_TERM_REPAIR']='preferred-erp-v3'
+ # The actual production source_pairs must permanently include the exact approved
+ # spoken mapping so subsequent verified()/assemble use the same canonical text.
+ oldtm=read(d/(lid+'.timing.json'));spacing=c.get('spoken_spacing_change')
+ expected=[(r['cue'],r['caption'],spacing['new'] if spacing and r['cue']==spacing['cue'] else r['speech'],r['scene'],r['beat']) for r in oldtm['lines']]
+ if spacing:
+  source=next(q for q in read(root/'course/lessons.json') if q['id']==lid)
+  allrows=v.cv.cue_rows(source,v.source_pairs)
+  need([(q['cue'],q['caption'],q['speech'],q['scene'],q['beat']) for q in allrows]==expected,'production source_pairs lacks exact approved CQRS-only spoken mapping, or changed other cue')
  v.make_engine=lambda model,align:TargetedEngine(model,align)
  nr.render(root,old['batch'],model,align,asr,work,dist)
  need(len(audit)==old['group_count'] and sum(q['actual_new_provider_calls'] for q in audit)==c['other_groups']['expected_new_actual_calls'] and [q['group'] for q in audit if q['retained_exact_candidate_pcm']]==[old['target_group']],'incorrect actual provider call inventory')
@@ -95,10 +126,10 @@ def render_with_replay(root,prior,model,align,asr,work,dist):
  a=prior/'complete'/old['companion'];b=dist/old['companion'];need({p.name for p in a.iterdir()}=={p.name for p in b.iterdir()} and all(digest(p)==digest(b/p.name) for p in a.iterdir()),'unrelated completed companion changed')
  final=dist/lid;newpro=read(final/(lid+'.prosody.json'));need(newpro['new_actual_synthesis_calls']==c['other_groups']['expected_new_actual_calls'] and newpro['reused_exact_actual_paragraphs']==1,'wrong actual synthesized/reused counts')
  need(newpro['groups'][old['target_group']]['pcm16_sha256']==cand['used_pcm_sha256'],'delivered candidate group PCM differs')
- oldtm=read(d/(lid+'.timing.json'));tm=read(final/(lid+'.timing.json'));need([(r['cue'],r['caption'],r['speech'],r['scene'],r['beat']) for r in oldtm['lines']]==[(r['cue'],r['caption'],r['speech'],r['scene'],r['beat']) for r in tm['lines']],'caption/spoken source changed')
+ oldtm=read(d/(lid+'.timing.json'));tm=read(final/(lid+'.timing.json'));need(expected==[(r['cue'],r['caption'],r['speech'],r['scene'],r['beat']) for r in tm['lines']],'caption or unapproved spoken source changed')
  oldasr=read(d/(lid+'.asr.json'));newasr=read(final/(lid+'.asr.json'));qa=read(final/(lid+'.qa.json'));need(qa['passed'] is True and len(qa['checks'])==37 and all(qa['checks'].values()),'normal 37 whole-film checks not passed')
  changed=[x['group'] for x in audit if x['actual_new_provider_calls'] and not x['exact_used_equal_to_old']]
- report={'schema':'targeted-successful-lesson-render/1','source_group_text_unchanged':True,'candidate_actual_retained':cand,'original_companion_eight_files_bitwise':True,'actual_other_groups':audit,'actual_new_voice_calls':sum(q['actual_new_provider_calls'] for q in audit),'exact_replayed_other_used_pcm_group_count':sum(q['actual_new_provider_calls'] and q['exact_used_equal_to_old'] for q in audit),'other_groups_with_real_new_pcm':changed,
+ report={'schema':'targeted-successful-lesson-render/1','source_group_text_unchanged':not bool(spacing),'source_group_caption_text_unchanged':True,'approved_spoken_spacing_change':spacing,'candidate_actual_retained':cand,'original_companion_eight_files_bitwise':True,'actual_other_groups':audit,'actual_new_voice_calls':sum(q['actual_new_provider_calls'] for q in audit),'exact_replayed_other_used_pcm_group_count':sum(q['actual_new_provider_calls'] and q['exact_used_equal_to_old'] for q in audit),'other_groups_with_real_new_pcm':changed,
          'other_groups_review_required':bool(changed),'no_claim_of_original_native_pcm_unless_sha_equal':True,'normal_whole_film_37_checks':True,'prior_high_ASR_cues':oldasr['high_review_count'],'new_high_ASR_cues':newasr['high_review_count'],'human_listened':False}
  save(target/'targeted-final-report.json',report)
  print(json.dumps({k:report[k] for k in ['actual_new_voice_calls','exact_replayed_other_used_pcm_group_count','other_groups_with_real_new_pcm','new_high_ASR_cues']},ensure_ascii=False),flush=True)
@@ -115,7 +146,8 @@ def independent_target_review(prior,dist,models,asrdir):
  for obj in k['whisper']['files']:provider.pull('https://huggingface.co/'+k['whisper']['repo']+'/resolve/'+k['whisper']['revision']+'/'+obj['name'],W/obj['name'],obj['bytes'],obj['bytes'],obj['sha256'])
  m=so.OfflineRecognizer.from_whisper(encoder=str(W/'base-encoder.int8.onnx'),decoder=str(W/'base-decoder.int8.onnx'),tokens=str(W/'base-tokens.txt'),language='zh',task='transcribe',num_threads=2);w=m.create_stream();w.set_option('max_tokens_per_second','15');w.set_option('max_context_tokens','420');w.accept_waveform(16000,x);m.decode_stream(w)
  obs={'large':''.join(tokens),'small':s.result.text,'whisper':w.result.text}
- flags={n:{'expected_form':any(v in text for v in k['expected_spoken_forms']),'disputed_form':any(v in text for v in k['disputed_forms'])} for n,text in obs.items()}
+ canonical=lambda t:''.join(v for v in t.casefold() if v.isalnum())
+ flags={n:{'expected_form':any(canonical(v) in canonical(text) for v in k['expected_spoken_forms']),'disputed_form':any(canonical(v) in canonical(text) for v in k['disputed_forms'])} for n,text in obs.items()}
  passed=all(f['expected_form'] and not f['disputed_form'] for f in flags.values())
  save(prior/'targeted/targeted-final-word-actual-AAC.json',{'cue':row['cue'],'caption':row['caption'],'actual_mp4_sha256':digest(f/(lid+'.mp4')),'actual_final_AAC_start_end_samples':[row['start_sample'],row['end_sample']],'recognitions':obs,'flags':flags,'passed':passed,'human_listened':False})
  need(passed,'targeted candidate survived source generation but final AAC independent word check unresolved')
@@ -125,3 +157,4 @@ def main():
  elif a.phase=='render':render_with_replay(a.root.resolve(),a.prior,a.models,a.align,a.asr,a.work,a.dist)
  else:independent_target_review(a.prior,a.dist,a.models,a.asr)
 if __name__=='__main__':main()
+
