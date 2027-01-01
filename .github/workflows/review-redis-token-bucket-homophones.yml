@@ -1,0 +1,61 @@
+name: Independent native Redis pronunciation and cadence review, zero synthesis
+on:
+  push:
+    branches: ['work/redis-token-bucket-homophone-review']
+    paths:
+      - 'course/redis-token-bucket-homophone-review-request.json'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: v2-redis-token-bucket-zero-synthesis-review
+  cancel-in-progress: false
+jobs:
+  independent-native-review:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    env:
+      PYTHONUNBUFFERED: '1'
+      PYTHONDONTWRITEBYTECODE: '1'
+      PYTHONNOUSERSITE: '1'
+      OMP_NUM_THREADS: '4'
+      OPENBLAS_NUM_THREADS: '1'
+      MKL_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: tempforAI/ProjectArchitectureTutorial2
+          ref: 2d358f795d602296666d5dd2a6ed7ee91c5c0ba9
+          path: pinned-source
+          persist-credentials: false
+          fetch-depth: 1
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.12'
+      - name: Independent actual ASR dependencies only, no TTS model or build
+        run: |
+          python -m venv "$RUNNER_TEMP/native-review"
+          "$RUNNER_TEMP/native-review/bin/python" -m pip --disable-pip-version-check install --only-binary=:all: --no-cache-dir numpy==2.3.5 pillow==13.0.0 sherpa-onnx==2.0.4 sherpa-onnx-core==2.0.4 pypinyin==0.55.0 scipy==1.17.0
+      - name: Fetch exact retained RED native pilot, never rerun or alter it
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh api /repos/tempforAI/ProjectArchitectureTutorial2/actions/artifacts/18432922194/zip > "$RUNNER_TEMP/native-red-pilot.zip"
+          echo 'fc1bb5ea5b05d38489fc9f4459d39d0c05cc04f0b2c2f82dd0161d089ed775d6  '"$RUNNER_TEMP/native-red-pilot.zip" | sha256sum -c -
+      - name: Independently verify real same tones, strict clocks and exact sentence-gap exception
+        run: |
+          "$RUNNER_TEMP/native-review/bin/python" -B tools/review_redis_token_bucket_homophones.py --request course/redis-token-bucket-homophone-review-request.json --archive "$RUNNER_TEMP/native-red-pilot.zip" --source pinned-source --models "$RUNNER_TEMP/ASR-only" --out "$RUNNER_TEMP/zero-synthesis-review"
+      - name: Retain actual native zero-synthesis review evidence
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: actual-redis-token-bucket-zero-synthesis-review
+          path: ${{ runner.temp }}/zero-synthesis-review/
+          if-no-files-found: warn
+          retention-days: 7
+          compression-level: 0
