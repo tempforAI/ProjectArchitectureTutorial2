@@ -53,7 +53,7 @@ def prepare(root,engine,batch,out):
                     if m.is_dir():rq(len(p.parts)==1 and p.parts[0] in GROUPS[batch] and mode in (0,stat.S_IFDIR),"unexpected prior folder");continue
                     rq(mode in (0,stat.S_IFREG) and 0<m.file_size<95000000 and str(p) not in seen,"unexpected actual prior file")
                     if kind=="diagnostic":
-                        rq(len(p.parts)==2 and p.parts[0] in GROUPS[batch] and (re.fullmatch(r"group-[0-9]{3}\.(?:wav|json)",p.name) or p.name=="alignment-failures.json"),"unexpected raw actual paragraph path")
+                        rq(len(p.parts)==2 and p.parts[0] in GROUPS[batch] and (re.fullmatch(r"group-[0-9]{3}\.(?:wav|json|cadence\.json)",p.name) or re.fullmatch(r"candidate-group-[0-9]{3}-2027010[123]\.wav",p.name) or p.name=="alignment-failures.json"),"unexpected raw actual paragraph path")
                     else:
                         rq((len(p.parts)==2 and p.parts[0] in GROUPS[batch] and p.name in {p.parts[0]+x for x in SUFFIX}) or (len(p.parts)==1 and p.name in {"batch-"+batch+".json","failed-batch-"+batch+".json"}),"unexpected actual completed media path")
                     dest=target.joinpath(*p.parts);dest.parent.mkdir(exist_ok=True,parents=True)
