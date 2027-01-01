@@ -50,6 +50,16 @@ def verified(folder,l,original,record=None):
     rq(pros["synthetic_calls"]>=1 and pros["synthetic_calls"]<n and pros["continuous_multicue_paragraphs"]>=1,"not a genuine continuous narration improvement")
     rq(pros["inserted_sentence_silence_samples"]==0,"per-subtitle artificial silence reintroduced")
     rq(pros["audio_sample_count"]==tm["total_samples"] and pros["timing_sha256"]==base.digest(folder/(lid+".timing.json")),"paragraph receipt does not match delivered clock")
+    groups=pros["groups"];profiles=pros["actual_acoustic_profiles"];rq(len(groups)==len(profiles)==pros["synthetic_calls"] and sum(len(g["cues"])>1 for g in groups)==pros["continuous_multicue_paragraphs"],"incorrect actual continuous paragraph inventory")
+    pos=0;covered=[]
+    for i,(g,profile) in enumerate(zip(groups,profiles,strict=True)):
+        rq(g["group"]==profile["group"]==i and g["cues"]==profile["cues"] and g["start_sample"]==pos<g["end_sample"] and len(g["boundary_evidence"])==len(g["cues"]) and bool(g["token_timestamps"]),"wrong actual paragraph evidence")
+        rq(g["end_sample"]-g["start_sample"]==profile["samples"],"actual paragraph sample count differs")
+        if "used_pcm_sha256" in profile:rq(profile["used_pcm_sha256"]==g["pcm16_sha256"],"actual paragraph used PCM hash differs")
+        rows=[x for x in tm["lines"] if x["paragraph"]==i]
+        rq([x["cue"] for x in rows]==g["cues"] and rows[0]["start_sample"]==g["start_sample"] and rows[-1]["next_sample"]==g["end_sample"],"caption boundaries do not cover exact actual paragraph")
+        covered.extend(g["cues"]);pos=g["end_sample"]
+    rq(covered==list(range(1,n+1)) and pos==tm["total_samples"],"incomplete or duplicated actual paragraph timeline")
     rq(pros["pcm_sha256"]==qa["inputs"]["wav"]["sha256"],"measured paragraph audio differs from render inputs")
     rq(all(qa["inputs"][key]["sha256"]==base.digest(folder/(lid+ext)) for ext,key in ((".mp4","video"),(".srt","srt"),(".timing.json","timing"))),"checked media differs")
     rq(base.digest(folder/(lid+".contact.png"))==qa["contact_sheet"]["sha256"],"contact sheet differs")
