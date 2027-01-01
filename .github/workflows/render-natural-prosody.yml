@@ -67,14 +67,18 @@ jobs:
           ENGINE: ${{ matrix.engine }}
         run: |
           if [ "$ENGINE" = qwen ]; then
-            bash tools/setup_natural_tts.sh "$RUNNER_TEMP/voice"
+            "$RUNNER_TEMP/natural/bin/python" -B -c 'import sys;from pathlib import Path;sys.path.insert(0,"tools");from natural_voice_provider import prepare;from batch_render import read_json; prepare(Path.cwd(),read_json(Path("course/preferred-erp-voice.json")),Path(sys.argv[1]))' "$RUNNER_TEMP/voice"
             echo "NATURAL_MODEL_ROOT=$RUNNER_TEMP/voice" >> "$GITHUB_ENV"
+            echo "NATURAL_ALIGN_ROOT=$RUNNER_TEMP/voice/aligner" >> "$GITHUB_ENV"
+            echo "NATURAL_ASR_ROOT=$RUNNER_TEMP/voice/sherpa-onnx-paraformer-zh-small-2024-03-09" >> "$GITHUB_ENV"
           else
             bash tools/setup_natural_tts.sh "$RUNNER_TEMP/voice" align-only
             "$RUNNER_TEMP/natural/bin/python" -B tools/batch_render.py model --destination "$RUNNER_TEMP/kokoro"
+            "$RUNNER_TEMP/natural/bin/python" -B -c 'import sys;from pathlib import Path;sys.path.insert(0,"tools");from screen_spoken_v2 import download_model;download_model(Path(sys.argv[1]))' "$RUNNER_TEMP/asr"
             echo "NATURAL_MODEL_ROOT=$RUNNER_TEMP/kokoro/kokoro-int8-multi-lang-v1_1" >> "$GITHUB_ENV"
+            echo "NATURAL_ALIGN_ROOT=$RUNNER_TEMP/voice/sherpa-onnx-paraformer-zh-2023-09-14" >> "$GITHUB_ENV"
+            echo "NATURAL_ASR_ROOT=$RUNNER_TEMP/asr/sherpa-onnx-paraformer-zh-small-2024-03-09" >> "$GITHUB_ENV"
           fi
-          "$RUNNER_TEMP/natural/bin/python" -B -c 'import sys;from pathlib import Path;sys.path.insert(0,"tools");from screen_spoken_v2 import download_model;download_model(Path(sys.argv[1]))' "$RUNNER_TEMP/asr"
       - name: Fully synthesize paragraphs and reanimate actual selected lessons
         env:
           BATCH: ${{ matrix.batch }}
@@ -82,7 +86,7 @@ jobs:
           NATURAL_KOKORO_SCALE: ${{ needs.plan.outputs.scale }}
           NATURAL_TERM_REPAIR: ${{ needs.plan.outputs.term_repair }}
         run: |
-          "$RUNNER_TEMP/natural/bin/python" -B tools/natural_revision.py render --batch "$BATCH" --model "$NATURAL_MODEL_ROOT" --align "$RUNNER_TEMP/voice/sherpa-onnx-paraformer-zh-2023-09-14" --asr "$RUNNER_TEMP/asr/sherpa-onnx-paraformer-zh-small-2024-03-09" --work "$RUNNER_TEMP/rendered" --dist "$GITHUB_WORKSPACE/dist"
+          "$RUNNER_TEMP/natural/bin/python" -B tools/natural_revision.py render --batch "$BATCH" --model "$NATURAL_MODEL_ROOT" --align "$NATURAL_ALIGN_ROOT" --asr "$NATURAL_ASR_ROOT" --work "$RUNNER_TEMP/rendered" --dist "$GITHUB_WORKSPACE/dist"
       - name: Preserve actual completed films even if another lesson failed
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
