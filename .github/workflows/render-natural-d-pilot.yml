@@ -1,0 +1,66 @@
+name: Natural native D Mandarin - complete architecture and ERP sample
+'on':
+  push:
+    branches: [work/natural-prosody-v2]
+    paths: [course/natural-d-pilot-request.json]
+permissions:
+  contents: read
+concurrency:
+  group: natural-prosody-v2-d-pilot
+  cancel-in-progress: false
+jobs:
+  render:
+    if: github.repository == 'tempforAI/ProjectArchitectureTutorial2' && github.event.repository.private == false
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    env:
+      PYTHONUNBUFFERED: '1'
+      PYTHONDONTWRITEBYTECODE: '1'
+      PYTHONNOUSERSITE: '1'
+      OMP_NUM_THREADS: '4'
+      OPENBLAS_NUM_THREADS: '1'
+      MKL_NUM_THREADS: '1'
+      NUMEXPR_NUM_THREADS: '1'
+      NATURAL_VOICE_BACKEND: kokoro
+      NATURAL_KOKORO_SCALE: '1.0'
+      NATURAL_TERM_REPAIR: d-cn-demonstrated
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 48
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.12'
+      - name: Verify the explicit D pilot request and prepare fixed sound/video tools
+        run: |
+          python -B -c 'import json; r=json.load(open("course/natural-d-pilot-request.json")); assert r=={"schema":1,"candidate":"native-D","batch":"02","previous_release":"d1c9c67d1fea17729c4fd6e0143929a6aa4e228a","scope":"complete-lesson-pilot-only"}'
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends ffmpeg fonts-noto-cjk fonts-dejavu-core
+          python -m venv "$RUNNER_TEMP/natural"
+          "$RUNNER_TEMP/natural/bin/python" -m pip --disable-pip-version-check install --only-binary=:all: --no-cache-dir numpy==2.3.5 pillow==13.0.0 sherpa-onnx==2.0.4 sherpa-onnx-core==2.0.4 pypinyin==0.55.0 praat-parselmouth==0.4.7
+      - name: Get exact fixed stock voice and independent timestamp and ASR models
+        run: |
+          bash tools/setup_natural_tts.sh "$RUNNER_TEMP/voice" align-only
+          "$RUNNER_TEMP/natural/bin/python" -B tools/batch_render.py model --destination "$RUNNER_TEMP/kokoro"
+          "$RUNNER_TEMP/natural/bin/python" -B -c 'import sys;from pathlib import Path;sys.path.insert(0,"tools");from screen_spoken_v2 import download_model;download_model(Path(sys.argv[1]))' "$RUNNER_TEMP/asr"
+      - name: Render both complete revised lessons and audit their actual whole-film narration
+        run: |
+          "$RUNNER_TEMP/natural/bin/python" -B tools/natural_revision.py render --batch 02 --model "$RUNNER_TEMP/kokoro/kokoro-int8-multi-lang-v1_1" --align "$RUNNER_TEMP/voice/sherpa-onnx-paraformer-zh-2023-09-14" --asr "$RUNNER_TEMP/asr/sherpa-onnx-paraformer-zh-small-2024-03-09" --work "$RUNNER_TEMP/rendered" --dist "$GITHUB_WORKSPACE/dist"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: natural-d-pilot-media
+          path: dist/
+          if-no-files-found: warn
+          retention-days: 14
+          compression-level: 0
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: failure()
+        with:
+          name: natural-d-pilot-diagnostic
+          path: ${{ runner.temp }}/rendered/paragraph-evidence/
+          if-no-files-found: warn
+          retention-days: 14
+          compression-level: 0
