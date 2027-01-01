@@ -26,7 +26,7 @@ test -x "$PY"; "$PY" -m venv env; source env/bin/activate
 export PIP_DISABLE_PIP_VERSION_CHECK=1 PIP_NO_CACHE_DIR=1
 pip install 'pip==24.3.1' 'setuptools==70.3.0' 'wheel==0.45.1'
 pip install --index-url https://download.pytorch.org/whl/cpu torch==2.6.0 torchaudio==2.6.0
-pip install numpy==1.26.4 scipy==1.13.1 conformer==0.3.2 diffusers==0.29.0 huggingface_hub==0.25.2 transformers==4.40.1  hyperpyyaml==1.2.2 'ruamel.yaml==0.18.6' hydra-core==1.3.2 lightning==2.2.4 pytorch-lightning==2.2.4 torchmetrics==1.4.0.post0  rich==13.7.1 einops==0.8.0 soundfile==0.12.1 tiktoken==0.7.0 numba==0.60.0 more-itertools==10.5.0 tqdm==4.67.1  matplotlib==3.8.4 librosa==0.10.2.post1
+pip install numpy==1.26.4 scipy==1.13.1 conformer==0.3.2 diffusers==0.29.0 huggingface_hub==0.25.2 transformers==4.40.1  hyperpyyaml==1.2.2 'ruamel.yaml==0.18.6' hydra-core==1.3.2 lightning==2.2.4 pytorch-lightning==2.2.4 torchmetrics==1.4.0.post0  gdown==5.1.0 wget==3.2 rich==13.7.1 einops==0.8.0 soundfile==0.12.1 tiktoken==0.7.0 numba==0.60.0 more-itertools==10.5.0 tqdm==4.67.1  matplotlib==3.8.4 librosa==0.10.2.post1
 pip install --no-deps --no-build-isolation openai-whisper==20231117
 pip freeze > "$OUT/dependencies.txt"
 BASE=d1c9c67d1fea17729c4fd6e0143929a6aa4e228a; URL="https://raw.githubusercontent.com/tempforAI/ProjectArchitectureTutorial2/$BASE/videos/ch02-05-soa-esb/ch02-05-soa-esb"
