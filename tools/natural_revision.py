@@ -36,7 +36,7 @@ def plan(root,out):
     selected=[i for i in range(len(GROUPS)) if mode=="full" or i in {2,9}]
     engines=["qwen","kokoro"] if mode=="pilot" else [req["engine"]]
     rq(all(v in {"qwen","kokoro"} for v in engines),"unclear voice engine")
-    scale=".65" if mode=="pilot" else str(req["native_pause_scale"])
+    scale=".65" if mode=="pilot" else "not-applicable"
     repair="none" if mode=="pilot" else req["term_repair"]
     if mode=="full":rq(engines==["qwen"] and repair=="preferred-erp-v3" and req["voice_reference_sha256"]=="4adb084d02f0e317984048ad7620104fb215ae3bf91323a32de8f732e39530da","full production must use the user explicitly preferred real ERP voice")
     matrix={"include":[{"batch":f"{i:02}","ids":GROUPS[i],"engine":e} for e in engines for i in selected]}
