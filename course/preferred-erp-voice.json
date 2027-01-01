@@ -1,0 +1,75 @@
+{
+  "schema": 1,
+  "edition": "spoken-full-v2-user-preferred-erp-voice",
+  "baseline": "d1c9c67d1fea17729c4fd6e0143929a6aa4e228a",
+  "provider": {
+    "id": "Qwen/Qwen3-TTS-12Hz-1.7B-CustomVoice",
+    "speaker": "serena",
+    "license": "Apache-2.0 (original model); MIT (inference code)",
+    "engine_repository": "ServeurpersoCom/qwentts.cpp",
+    "engine_revision": "f7e9ad57e01b2fb6a3f55785d683e09a19cc0153",
+    "ggml_revision": "9b044a1dabb929ba14444fab3fdff5ddebe067ee",
+    "conversion_repository": "Serveurperso/Qwen3-TTS-GGUF",
+    "conversion_revision": "b7ee2e8c7459c3bea99da23e3d178125a7d1713c",
+    "talker": {
+      "file": "qwen-talker-1.7b-customvoice-Q4_K_M.gguf",
+      "bytes": 1182631296,
+      "sha256": "cc328834a631bc08bf9f43e62fa23f8a1383d9b429864ce6690cfb172077fc4a"
+    },
+    "codec": {
+      "file": "qwen-tokenizer-12hz-Q8_0.gguf",
+      "bytes": 291150624,
+      "sha256": "1883beeed99348fc35e23dd225e9082f93f6f8c109330a33d935baa8acdbfd94"
+    },
+    "seed": 20270101,
+    "max_new_tokens": 1100,
+    "sample_rate": 24000,
+    "reference_audio": false,
+    "style": "用自然标准普通话。你在和坐在对面的同事解释一个真实业务例子，说得清楚、亲切。按意思连贯地讲，轻重有别，问句自然，不要朗诵或字字用力。"
+  },
+  "aligner": {
+    "id": "csukuangfj/sherpa-onnx-paraformer-zh-2023-09-14",
+    "revision": "def027084691107096b5ebba69785756d63de6c5",
+    "files": [
+      {
+        "file": "model.int8.onnx",
+        "bytes": 243371218,
+        "sha256": "f36a0433bcf096bd6d6f11b80a3ac8bed110bdca632fe0d731df8d1a84475945"
+      },
+      {
+        "file": "tokens.txt",
+        "bytes": 75756,
+        "sha256": "59aba8873a2ed1e122c25fee421e25f283b63290efbde85c1f01a853d83cb6e6"
+      }
+    ]
+  },
+  "pause_policy": {
+    "id": "excess-near-silence-only-v1",
+    "frame_ms": 10,
+    "rms_dbfs_max": -48,
+    "peak_dbfs_max": -38,
+    "internal_trigger_ms": 850,
+    "edge_trigger_ms": 550,
+    "internal_keep_floor_ms": 550,
+    "internal_keep_ceiling_ms": 800,
+    "edge_keep_floor_ms": 180,
+    "edge_keep_ceiling_ms": 450
+  },
+  "grouping": {
+    "target": 95,
+    "cap": 152,
+    "max_cues": 7
+  },
+  "reference": {
+    "repository": "tempforAI/ProjectArchitectureTutorial3",
+    "source": "3cf5a1666b69183b34a09468f85d904d706213ad",
+    "actual_run": 53203091941,
+    "artifact_id": 18427716021,
+    "artifact_sha256": "82b3e3113f81d0fd3310380f6172b2034ef406c7a1d587cd150d674c52f24b90",
+    "user_preferred_edited_wav_sha256": "4adb084d02f0e317984048ad7620104fb215ae3bf91323a32de8f732e39530da",
+    "seconds": 45.111,
+    "original_raw_pcm_sha256": "57169cc91ab68ebc09e292bb1e284d3de442afd6f046fc24b524fa026efacbd0",
+    "human_sample_preference_confirmed": true,
+    "scope": "Voice and cadence only; V2 retains its own complete approved 42-lesson content."
+  }
+}
