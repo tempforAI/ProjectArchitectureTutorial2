@@ -1,3 +1,4 @@
+// Persistent CPU worker method shared from the user's Tutorial2 experiment, ee6c9c7a133feec121709325f46b60518dcb411c.
 // Local continuous Mandarin TTS worker; public ABI of pinned qwentts.cpp.
 // Each stdin line is one complete semantic paragraph. Binary stdout frames:
 // "QPCM" + little-endian uint32 sample count + signed 16-bit mono PCM at 24 kHz.
@@ -15,11 +16,11 @@ static bool emit_u32(uint32_t n) {
     return std::fwrite(b,1,4,stdout)==4;
 }
 int main(int argc,char **argv) {
-    if(argc!=5){std::fprintf(stderr,"usage: natural-voice TALKER CODEC SPEAKER STYLE\n");return 2;}
+    if(argc!=4){std::fprintf(stderr,"usage: natural-voice TALKER CODEC SPEAKER\n");return 2;}
     qt_init_params init{};qt_init_default_params(&init);init.talker_path=argv[1];init.codec_path=argv[2];init.device="CPU";
     qt_context *q=qt_init(&init);
     if(!q){std::fprintf(stderr,"init error: %s\n",qt_last_error());return 3;}
-    const char *style=argv[4];
+    const char *style="用自然标准普通话。你在和坐在对面的同事解释一个真实业务例子，说得清楚、亲切。按意思连贯地讲，轻重有别，问句自然，不要朗诵或字字用力。";
     std::string paragraph;int status=0;
     while(std::getline(std::cin,paragraph)){
         if(paragraph.empty() || paragraph.size()>2200){status=4;break;}
