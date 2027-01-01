@@ -1,6 +1,6 @@
 """Continuous stock Mandarin voice, real paragraph timestamps, exact original captions."""
 from __future__ import annotations
-import atexit, hashlib, json, os, re, struct, subprocess, sys, time
+import atexit, hashlib, json, os, re, struct, subprocess, sys, time, wave
 from pathlib import Path
 import numpy as np
 import full_revision as fr
@@ -71,11 +71,15 @@ class Engine:
         elapsed=time.monotonic()-start
         q=quiet_profile(x);cv.need(q["rms_dbfs"]>-45,"silent synthetic paragraph")
         self.stats.append({**ctx,"samples":n,"seconds":n/24000,"compute_seconds":elapsed,"rtf":elapsed/(n/24000),**q})
+        # Preserve actual uncut paragraph even if downstream alignment fails.
+        proof=self.debug/("group-%03d.wav"%ctx["group"])
+        with wave.open(str(proof),"wb") as w:w.setnchannels(1);w.setsampwidth(2);w.setframerate(24000);w.writeframes(x.astype("<i2").tobytes())
+        base.write_json(proof.with_suffix(".json"),{"text":text,"profile":self.stats[-1],"wav_sha256":base.digest(proof)})
         print(json.dumps({"id":ctx["id"],"group":ctx["group"],"seconds":n/24000,"rtf":round(elapsed/(n/24000),3),"pause_count":q["internal_pause_count_ge_160ms"]}),flush=True)
         return x,24000
 def make_engine(model,align):return Engine(model,align)
 def narrate(lesson,engine,work):
-    work=Path(work);engine.stats=[]
+    work=Path(work);engine.stats=[];engine.debug=work.parent/"paragraph-evidence"/lesson["id"];engine.debug.mkdir(parents=True,exist_ok=False)
     report=cv.narrate(lesson,engine.synth,engine.align,work,model=MODEL,speaker=MODEL["stock_speaker"],pair_fn=source_pairs,target=112,cap=165,max_cues=8)
     lid=lesson["id"];p=work/"timing.json";tm=base.read_json(p)
     tm["alignment_method"]=cv.BASIS;tm["alignment_uncertainty"]="Estimated lexical token onsets from actual audio, not exact separate synthesis boundaries; ambiguous alignments fail."
