@@ -76,7 +76,13 @@ jobs:
           "$RUNNER_TEMP/natural/bin/python" -m pip --disable-pip-version-check install --only-binary=:all: --no-cache-dir numpy==2.3.5 pillow==13.0.0 sherpa-onnx==2.0.4 sherpa-onnx-core==2.0.4 pypinyin==0.55.0 praat-parselmouth==0.4.7 scipy==1.17.0
       - name: Reuse same pinned candidate and timestamp models
         run: |
-          if [ "$NATURAL_VOICE_BACKEND" = qwen ]; then
+          if [ "$NATURAL_VOICE_BACKEND" = qwen ] && python3 -c 'import json,sys;raise SystemExit(0 if json.load(open(sys.argv[1])).get("replay_only") is True else 1)' "$NATURAL_PRIOR/origin.json"; then
+            "$RUNNER_TEMP/natural/bin/python" -B tools/natural_replay_models.py --destination "$RUNNER_TEMP/voice"
+            echo "NATURAL_REPLAY_ONLY=1" >> "$GITHUB_ENV"
+            echo "NATURAL_MODEL_ROOT=$RUNNER_TEMP/voice" >> "$GITHUB_ENV"
+            echo "NATURAL_ALIGN_ROOT=$RUNNER_TEMP/voice/aligner" >> "$GITHUB_ENV"
+            echo "NATURAL_ASR_ROOT=$RUNNER_TEMP/voice/sherpa-onnx-paraformer-zh-small-2024-03-09" >> "$GITHUB_ENV"
+          elif [ "$NATURAL_VOICE_BACKEND" = qwen ]; then
             "$RUNNER_TEMP/natural/bin/python" -B -c 'import sys;from pathlib import Path;sys.path.insert(0,"tools");from natural_voice_provider import prepare;from batch_render import read_json;prepare(Path.cwd(),read_json(Path("course/preferred-erp-voice.json")),Path(sys.argv[1]))' "$RUNNER_TEMP/voice"
             echo "NATURAL_MODEL_ROOT=$RUNNER_TEMP/voice" >> "$GITHUB_ENV"
             echo "NATURAL_ALIGN_ROOT=$RUNNER_TEMP/voice/aligner" >> "$GITHUB_ENV"
