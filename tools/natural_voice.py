@@ -129,7 +129,7 @@ def previous_raw(engine,text,ctx):
     else:used,edits=trim_abnormal_silence(raw) if origin["engine"]=="qwen" else (raw,[])
     cv.need(len(used)==profile["samples"] and hashlib.sha256(used.astype("<i2").tobytes()).hexdigest()==info["used_pcm_sha256"],"prior actual delivered PCM changed")
     extra={"actual_prior_producer":origin,"retained_exact_prior_pcm":True,"original_compute_seconds":profile["compute_seconds"]}
-    if "pause_reduction" in profile:extra.update(pause_reduction=profile["pause_reduction"],seed=profile["seed"],preferred_provenance=profile["preferred_provenance"])
+    if "pause_reduction" in profile:extra.update(pause_reduction=profile["pause_reduction"],seed=profile["seed"],preferred_provenance=profile["preferred_provenance"],cadence_selection=profile.get("cadence_selection"))
     if "wrapped_phone_tokens" in profile:extra.update(wrapped_phone_tokens=profile["wrapped_phone_tokens"],frontend=profile["frontend"])
     save_debug(engine,text,ctx,raw,used,0.0,edits,extra)
     return used,24000
@@ -152,22 +152,38 @@ class Engine:
         self.worker,_,self.speaker,actual_align,_=preferred.create(root,cfg,m)
         cv.need(Path(align).resolve()==actual_align.resolve(),"wrong selected actual timestamp model path")
         self.align=PreferredAligner(actual_align,root)
-        self.model={**cfg["provider"],"pause_policy":cfg["pause_policy"],"grouping":cfg["grouping"],"reference":cfg["reference"],"redis_group_seed":20270102}
+        from adaptive_cadence import POLICY
+        cv.need(cfg["cadence_policy"]==POLICY,"unverified extreme-cadence policy")
+        self.model={**cfg["provider"],"pause_policy":cfg["pause_policy"],"grouping":cfg["grouping"],"reference":cfg["reference"],"pronunciation_policy":cfg["pronunciation_policy"],"cadence_policy":cfg["cadence_policy"],"redis_reference":cfg["redis_reference"],"redis_group_seed":20270102}
         self.grouping=cfg["grouping"];self.stats=[]
     def close(self):self.worker.close()
     def synth(self,text,ctx):
         text=text.strip();cv.need(text and len(text.encode())<=2200,"paragraph outside bounded worker input")
         cached=previous_raw(self,text,ctx)
         if cached is not None:return cached
-        # User-preferred ERP default seed remains identical. Only the actually
-        # verified explicit Redis spelling uses the separately demonstrated seed.
-        seed=20270102 if "R E D I S" in text else 20270101
-        started=time.monotonic();rawf,rate=self.worker(text,{**ctx,"seed":seed});elapsed=time.monotonic()-started
-        cv.need(rate==24000,"incorrect user-preferred stock voice PCM rate")
+        # User-preferred ERP default seed remains identical. The shared
+        # adaptive code tries a fixed alternative only for a measured severe
+        # pace outlier and accepts no candidate with material lexical loss.
+        from adaptive_cadence import choose
+        actual_takes={}
+        def raw_take(t,c):
+            x,r=self.worker(t,c);actual_takes[c["seed"]]=(pcm16(x),r);return x,r
+        cadence_path=self.debug/("group-%03d.cadence.json"%ctx["group"])
+        started=time.monotonic();rawf,rate=choose(raw_take,self.align,text,ctx,cadence_path);elapsed=time.monotonic()-started
+        decision=base.read_json(cadence_path);seed=decision["selected_seed"]
+        cv.need(rate==24000 and len(actual_takes)==len(decision["candidates"]),"incorrect stock voice rate or candidate count")
         edited,receipt=preferred.reduce_excess_quiet(rawf,rate)
         raw=pcm16(rawf);used=pcm16(edited)
+        cv.need(hashlib.sha256(raw.tobytes()).hexdigest()==decision["selected_raw_pcm16_sha256"],"selected actual cadence waveform differs")
+        # Preserve any alternate real take locally as separate evidence, never
+        # mix parts of different synthesized utterances.
+        if len(actual_takes)>1:
+            for cand,(a,r) in actual_takes.items():
+                if cand==seed:continue
+                p=self.debug/("candidate-group-%03d-%d.wav"%(ctx["group"],cand))
+                with wave.open(str(p),"wb") as w:w.setnchannels(1);w.setsampwidth(2);w.setframerate(r);w.writeframes(a.tobytes())
         save_debug(self,text,ctx,raw,used,elapsed,receipt["removed_quiet_runs"],
-                   {"pause_reduction":receipt,"seed":seed,"preferred_provenance":self.model["reference"]})
+                   {"pause_reduction":receipt,"seed":seed,"preferred_provenance":self.model["reference"],"cadence_selection":decision})
         return used,24000
     def groups(self,rows,**kwargs):return cv.group_plan(rows,**kwargs)
 class MergedKokoro:
@@ -242,7 +258,7 @@ def narrate(lesson,engine,work):
     # actual WAV/timing digest. No fabricated listening or quality score.
     pros={"schema":"v2-continuous-narration-evidence/1","id":lid,"model":engine.model,
         "cue_count":report["all_cues"],"synthetic_calls":report["synthesis_calls"],"continuous_multicue_paragraphs":report["groups_with_multiple_cues"],
-        "new_actual_synthesis_calls":sum(not x.get("retained_exact_prior_pcm",False) for x in engine.stats),"reused_exact_actual_paragraphs":sum(x.get("retained_exact_prior_pcm",False) for x in engine.stats),
+        "new_actual_synthesis_calls":sum(len((x.get("cadence_selection") or {}).get("candidates",[0])) for x in engine.stats if not x.get("retained_exact_prior_pcm",False)),"reused_exact_actual_paragraphs":sum(x.get("retained_exact_prior_pcm",False) for x in engine.stats),
         "inserted_sentence_silence_samples":0,"per_cue_audio_trimming":False,"audio_sample_count":report["total_samples"],
         "pcm_sha256":base.digest(work/"speech.wav"),"wav_pcm16_sha256":report["wav_pcm16_sha256"],"timing_sha256":base.digest(p),
         "all_alignment_checks_passed":True,"human_listening_verified":False,"alignment_basis":report["alignment_basis"],"aligner_hashes":report["aligner_hashes"],
