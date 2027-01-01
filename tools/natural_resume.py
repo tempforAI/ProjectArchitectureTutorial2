@@ -60,6 +60,14 @@ def prepare(root,engine,batch,out):
                     with z.open(m) as src,dest.open("xb") as dst:shutil.copyfileobj(src,dst)
                     rq(dest.stat().st_size==m.file_size,"previous actual file bytes differ");seen.add(str(p))
         print(json.dumps({"kind":kind,"artifact":v["id"],"bytes":v["size_in_bytes"],"digest":v["digest"],"actual_files":len(seen)}),flush=True)
-    base.write_json(out/"origin.json",{"origin_run":run_id,"origin_source":origin_source,"origin_kind":origin_kind,"actual_job":entry["origin_job"],"engine":engine,"batch":batch,"diagnostic":entry["diagnostic"],"completed":entry.get("completed"),"replace_groups":entry.get("replace_groups",[])})
+    hints=entry.get("resegment_hints",[])
+    rq(isinstance(hints,list) and len(hints)<=60,"invalid exact acoustic locator list")
+    for h in hints:
+        rq(h["id"] in GROUPS[batch] and type(h["group"]) is int and 0<=h["group"]<100 and h["cues"]==sorted(set(h["cues"])) and len(h["cues"])>=1 and h["target_cue"] in h["cues"] and h["original_error"].strip(),"invalid exact acoustic locator")
+        rq(all(re.fullmatch(r"[0-9a-f]{64}",h[k]) for k in ("old_raw_sha256","old_meta_sha256","failure_sha256","used_pcm_sha256","speech_inventory_sha256")),"invalid locator hashes")
+        rq(h.get("method","strict-overlap") in ("strict-overlap","reviewed-term-resample-16k"),"unknown actual acoustic locator method")
+        if h.get("method")=="reviewed-term-resample-16k":rq(isinstance(h["term"],str) and h["term"].strip() and isinstance(h["spoken_variant"],str) and h["spoken_variant"].strip() and len(h["crop_starts"])==2 and all(type(x) is int and x>0 for x in h["crop_starts"]) and type(h["expected_early_sample"]) is int and h["expected_early_sample"]>0,"invalid exact reviewed term/crop request")
+    rq(len({(h["id"],h["group"]) for h in hints})==len(hints),"duplicate acoustic locator")
+    base.write_json(out/"origin.json",{"origin_run":run_id,"origin_source":origin_source,"origin_kind":origin_kind,"actual_job":entry["origin_job"],"engine":engine,"batch":batch,"diagnostic":entry["diagnostic"],"completed":entry.get("completed"),"replace_groups":entry.get("replace_groups",[]),"resegment_hints":hints})
 if __name__=="__main__":
     p=argparse.ArgumentParser();p.add_argument("--engine",required=True);p.add_argument("--batch",required=True);p.add_argument("--out",type=Path,required=True);a=p.parse_args();prepare(Path(".").resolve(),a.engine,a.batch,a.out)
