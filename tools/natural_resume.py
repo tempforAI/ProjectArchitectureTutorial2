@@ -25,7 +25,7 @@ def prepare(root,engine,batch,out):
     jobs=objects.api_request(token,"GET","/actions/runs/"+str(run_id)+"/jobs?per_page=100")["jobs"]
     def valid_name(name):
         if origin_kind=="d-pilot":return name=="render"
-        if origin_kind=="recovery":return name=="recover ("+engine+", "+batch+")"
+        if origin_kind=="recovery":return name in {"recover ("+engine+", "+batch+")","recover ("+engine+", "+batch+", preferred-erp-v3, .65)"}
         return name.startswith("render ("+batch+",") and name.endswith(", "+engine+")")
     valid=[x for x in jobs if x["id"]==entry["origin_job"] and valid_name(x["name"]) and x["status"]=="completed" and x["conclusion"]=="failure"]
     rq(len(valid)==1,"origin exact job is not actual terminal failure")
