@@ -1,0 +1,94 @@
+{
+  "schema": "targeted-successful-lesson/1",
+  "old": {
+    "source": "883bf9118264eef778dcd18ea8037901f261b315",
+    "run": 53206603424,
+    "artifact": 18430083076,
+    "zip_bytes": 13596841,
+    "zip_sha256": "964644c7f6523fbea7e6bfb2b35ac3ecded7a0f72bccd32468dcf2739c310746",
+    "batch_manifest_sha256": "d0a900a65174b9682aebdee28ce64aa75ae4c3c81b157bde524f24df65800684",
+    "batch": "02",
+    "lesson": "ch02-05-soa-esb",
+    "companion": "ch02-04-hexagonal-clean",
+    "target_group": 2,
+    "target_cues": [
+      12,
+      13,
+      14,
+      15
+    ],
+    "old_target_seed": 20270102,
+    "old_target_raw_pcm_sha256": "a99ec48e1a2aaea206e4a80f1089ae38b6d5b6388d04ea77db7ec5f1efc92362",
+    "old_target_used_pcm_sha256": "a99ec48e1a2aaea206e4a80f1089ae38b6d5b6388d04ea77db7ec5f1efc92362",
+    "old_target_capture_text_sha256": "c5c6cd69778f602c23638dfb760ab6ad65cbaae99be9500823e613ba80748eac",
+    "old_target_speech_inventory_sha256": "2c363ca1e4612132d72ca6035f60f3eebe317c60beed470716adf9980a1485dd",
+    "group_count": 13
+  },
+  "candidate": {
+    "source": "9d38aa069f3abf463cfd4e066b48886c0ad600b4",
+    "run": 53214072730,
+    "artifact": 18430523627,
+    "zip_bytes": 2870488,
+    "zip_sha256": "7c30144f51bb8eab553eb051cdce9d47d162e158b090880f8527ea468e224720",
+    "seed": 20270103,
+    "raw_file": "B-seed03-raw-group.wav",
+    "used_file": "B-seed03-used-group.wav",
+    "raw_file_sha256": "5c962abc9625dec4d85e0d56617f332d76757ff048369bc5ad48065382fc262f",
+    "used_file_sha256": "0721918dbcfa057ebd9c1fcf711db259934ad4c12f5a6610e952c01e8b86315e",
+    "raw_pcm_sha256": "00f054f0dacb43952dc8958ee7eb83897a96d7df54e0a47e7c4368207d4b3fbc",
+    "used_pcm_sha256": "cda768a2f34eb7087a5be373e578c19a7395f96913b85fa1d2160e4838903e5e",
+    "independent_proof_sha256": "9c0323146ec600c57ae05b09bd34a923e19cfc06b19c87c8d0e1e0a615b5bef1",
+    "strict_cuts": [
+      0,
+      74400,
+      193440,
+      253440
+    ],
+    "expect_new_provider_calls": 0,
+    "source_group_text_unchanged": true
+  },
+  "other_groups": {
+    "replay_exact_previously_selected_seed": true,
+    "one_actual_generation_per_other_group": true,
+    "no_claim_of_original_native_pcm_unless_sha_equal": true,
+    "expected_new_actual_calls": 12
+  },
+  "scope": "Only target lesson new actual film with old exact companion untouched. Preserve same source cue inventory and normal rendering/37 QA. If re-created 12 groups differ, report all actual new audio and QA; no claimed bitwise reuse.",
+  "verification": {
+    "target_cue": 13,
+    "expected_spoken_forms": [
+      "两台",
+      "2台",
+      "二台",
+      "兩台",
+      "兩臺"
+    ],
+    "disputed_forms": [
+      "两排",
+      "2排",
+      "二排",
+      "兩排"
+    ],
+    "whisper": {
+      "repo": "csukuangfj/sherpa-onnx-whisper-base",
+      "revision": "bb53ee204431c90d314c1cc08d28d23e5b7927cc",
+      "files": [
+        {
+          "name": "base-encoder.int8.onnx",
+          "bytes": 29120534,
+          "sha256": "0b8fb1304b6109976038efff5ace81720e00386f3ff6b54ee8c75291ca0a1e11"
+        },
+        {
+          "name": "base-decoder.int8.onnx",
+          "bytes": 130672026,
+          "sha256": "9759d217388a01b3a4c7c15533201067b48ae819c4daafc8624e64b9409dc02d"
+        },
+        {
+          "name": "base-tokens.txt",
+          "bytes": 816730,
+          "sha256": "b34b360dbb493e781e479794586d661700670d65564001f23024971d1f2fa126"
+        }
+      ]
+    }
+  }
+}
