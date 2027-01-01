@@ -1,0 +1,1174 @@
+{
+  "tool": "sherpa-onnx paraformer zh small 2024-03-09",
+  "id": "ch04-09-docker-kubernetes",
+  "screening_only": true,
+  "human_listened": false,
+  "note": "同音词、数字书写及英文简称可能导致误报；命中不证明声调或人类听感。",
+  "edits": 50,
+  "chars": 1142,
+  "raw_character_error_rate": 0.0438,
+  "high_review_count": 2,
+  "cues": [
+    {
+      "cue": 1,
+      "caption": "新同事说：“在我电脑上能跑。”",
+      "recognized": "新同事说在我电脑上能跑",
+      "chars": 11,
+      "edits": 0,
+      "review": false
+    },
+    {
+      "cue": 2,
+      "caption": "上线却缺了一个库。",
+      "recognized": "上线却缺了一个库",
+      "chars": 8,
+      "edits": 0,
+      "review": false
+    },
+    {
+      "cue": 3,
+      "caption": "与其靠人记安装顺序，不如把程序和它运行需要的文件，做成一份镜像。",
+      "recognized": "与其靠人即安装顺序不如把程序和它运行需要的文件做成一份镜像",
+      "chars": 29,
+      "edits": 1,
+      "review": false
+    },
+    {
+      "cue": 4,
+      "caption": "配套例子先在一层里编译，再把编好的程序放进最终镜像。",
+      "recognized": "配套粒子先在一层里编译再把编好的程序放进最终镜像",
+      "chars": 24,
+      "edits": 1,
+      "review": false
+    },
+    {
+      "cue": 5,
+      "caption": "厨师做菜要砧板，端给客人的盘里不用装砧板。",
+      "recognized": "厨师做菜药砧板端给给客人的盘里不用装砧板",
+      "chars": 19,
+      "edits": 2,
+      "review": false
+    },
+    {
+      "cue": 6,
+      "caption": "镜像是一份材料，容器是把它跑起来的实例。",
+      "recognized": "就像是一份材料容器是把它跑起来的实力",
+      "chars": 18,
+      "edits": 2,
+      "review": false
+    },
+    {
+      "cue": 7,
+      "caption": "同一份镜像可以多跑几份；",
+      "recognized": "同一份镜像可以多跑几份",
+      "chars": 11,
+      "edits": 0,
+      "review": false
+    },
+    {
+      "cue": 8,
+      "caption": "容器共用宿主机内核，并非一台台完整虚拟机。",
+      "recognized": "容器共用宿主机内核并非一台台完整虚拟机",
+      "chars": 19,
+      "edits": 0,
+      "review": false
+    },
+    {
+      "cue": 9,
+      "caption": "一台机器有程序需要的运行时，另一台却是旧版，同一份源码不一定能跑。",
+      "recognized": "一台机器有程序需要的运行时另一台却是旧版同一份员马不一定能跑",
+      "chars": 30,
+      "edits": 2,
+      "review": false
+    },
+    {
+      "cue": 10,
+      "caption": "Docker 按制作清单构建镜像。",
+      "recognized": "docker 暗制作清单构建镜像",
+      "chars": 15,
+      "edits": 1,
+      "review": false
+    },
+    {
+      "cue": 11,
+      "caption": "给镜像定好版本，上传到仓库。",
+      "recognized": "给镜像定好版本上传到仓库",
+      "chars": 12,
+      "edits": 0,
+      "review": false
+    },
+    {
+      "cue": 12,
+      "caption": "部署时拉取同一不可变内容，而不是到现场重新挑包。",
+      "recognized": "部数时拉取同一步可变内容而不是到现场重新挑薄",
+      "chars": 22,
+      "edits": 3,
+      "review": false
+    },
+    {
+      "cue": 13,
+      "caption": "镜像是模板，运行中的那一份才叫容器。",
+      "recognized": "镜像是模板运行中的那一份才叫容器",
+      "chars": 16,
+      "edits": 0,
+      "review": false
+    },
+    {
+      "cue": 14,
+      "caption": "示例先用完整环境编译，只把产物和实际运行所需的东西带入最终镜像。",
+      "recognized": "示例先用完整环境编译只把产物和实际运行所需的东西带入最终镜像",
+      "chars": 30,
+      "edits": 0,
+      "review": false
+    },
+    {
+      "cue": 15,
+      "caption": "先复制依赖清单再复制业务代码，改一行代码时，没变的依赖层可以复用。",
+      "recognized": "先复制依赖清单再复制业务代码盖一行代码时没变的依赖层可以复用",
+      "chars": 30,
+      "edits": 1,
+      "review": false
+    },
+    {
+      "cue": 16,
+      "caption": "镜像不是整台电脑；",
+      "recognized": "镜像不是整台电脑",
+      "chars": 8,
+      "edits": 0,
+      "review": false
+    },
+    {
+      "cue": 17,
+      "caption": "容器里的进程通常和宿主共享内核。",
+      "recognized": "容器里的进程通常和宿主共享内核",
+      "chars": 15,
+      "edits": 0,
+      "review": false
+    },
+    {
+      "cue": 18,
+      "caption": "运行时不必给程序管理员身份。",
+      "recognized": "运行时不必给程序管理员身份",
+      "chars": 13,
+      "edits": 0,
+      "review": false
+    },
+    {
+      "cue": 19,
+      "caption": "启动命令也要让真正干活的进程收到停止信号，这样替换旧实例时，它才有机会把手上的请求做完。",
+      "recognized": "启动命令也要让真正干活的进程收到停止信号这样替换旧实力时他才有机会把手上的请求做完",
+      "chars": 41,
+      "edits": 2,
+      "review": false
+    },
+    {
+      "cue": 20,
+      "caption": "能在机器上启动，只解决了上半场。",
+      "recognized": "能在机器上启动只解决了上半场",
+      "chars": 14,
+      "edits": 0,
+      "review": false
+    },
+    {
+      "cue": 21,
+      "caption": "一台机器上把几个容器一起启动，用单机编排就能做。",
+      "recognized": "一台机器上把几个容器一起启动用单机编排就能做",
+      "chars": 22,
+      "edits": 0,
+      "review": false
+    },
+    {
+      "cue": 22,
+      "caption": "难的是服务铺到多台机器后，半夜少了一份，谁去补？",
+      "recognized": "男的是服务铺到多台机器后半夜少了一份谁去补",
+      "chars": 21,
+      "edits": 1,
+      "review": false
+    },
+    {
+      "cue": 23,
+      "caption": "集群编排系统让你先写期望：我要两份。",
+      "recognized": "集群编排系统让你先写期望我要两份",
+      "chars": 16,
+      "edits": 0,
+      "review": false
+    },
+    {
+      "cue": 24,
+      "caption": "控制器反复核对，发现只剩一份，就补一份；",
+      "recognized": "控制器反复核对发现只剩一份就不一份",
+      "chars": 17,
+      "edits": 1,
+      "review": false
+    },
+    {
+      "cue": 25,
+      "caption": "不是把一次启动命令机械地重复执行。",
+      "recognized": "不是把依次启动命令机械的重复执行",
+      "chars": 16,
+      "edits": 2,
+      "review": false
+    },
+    {
+      "cue": 26,
+      "caption": "新版本刚启动，还在预热。",
+      "recognized": "新版本刚启动还在预热",
+      "chars": 10,
+      "edits": 0,
+      "review": false
+    },
+    {
+      "cue": 27,
+      "caption": "要是只看进程在不在，就会把第一批顾客发给一个没准备好的程序。",
+      "recognized": "要是只看进程在不在就会把第一批顾客发给一个没准备好的程序",
+      "chars": 28,
+      "edits": 0,
+      "review": false
+    },
+    {
+      "cue": 28,
+      "caption": "就绪检查问“现在能接单吗”；",
+      "recognized": "就需检查问现在能接单吗",
+      "chars": 11,
+      "edits": 1,
+      "review": false
+    },
+    {
+      "cue": 29,
+      "caption": "没准备好就先别给它流量，不是立刻重启。",
+      "recognized": "没准备好就先别给他流量不是立刻重启",
+      "chars": 17,
+      "edits": 1,
+      "review": false
+    },
+    {
+      "cue": 30,
+      "caption": "存活检查才是问程序有没有卡死。",
+      "recognized": "存活检查才是问程序有没有卡死",
+      "chars": 14,
+      "edits": 0,
+      "review": false
+    },
+    {
+      "cue": 31,
+      "caption": "启动探针回答有没有完成初始化，就绪探针回答现在能不能接流量，存活探针才负责发现进程是不是卡住了。",
+      "recognized": "启动探针回答有没有完成初始化就绪探针回答现在能不能接流量存活探针才负责发现进程是不是卡住了",
+      "chars": 45,
+      "edits": 0,
+      "review": false
+    },
+    {
+      "cue": 32,
+      "caption": "把依赖短暂不可用也当成进程死亡，可能恰好在最忙的时候造成一轮重启。",
+      "recognized": "把依赖短暂不可用也当成进程死亡可能恰好在最忙的时候造成一轮重启",
+      "chars": 31,
+      "edits": 0,
+      "review": false
+    },
+    {
+      "cue": 33,
+      "caption": "新的一份能接单后，再让旧的一份停止接新请求，给手上没办完的请求留出时间。",
+      "recognized": "新的一份能接单后在让旧的一份名只接新请求你手上没办完的请求留出时间",
+      "chars": 33,
+      "edits": 4,
+      "review": false
+    },
+    {
+      "cue": 34,
+      "caption": "关门也有先后。",
+      "recognized": "关门也有先后",
+      "chars": 6,
+      "edits": 0,
+      "review": false
+    },
+    {
+      "cue": 35,
+      "caption": "一个运行单元被替换后，地址可能变。",
+      "recognized": "一个运行单元被替换后地址可能变",
+      "chars": 15,
+      "edits": 0,
+      "review": false
+    },
+    {
+      "cue": 36,
+      "caption": "Kubernetes 给这组实例一个稳定的服务名，把流量送到就绪的副本。",
+      "recognized": "pubernets 给这组实例一个稳定的服务名把流量送到就绪的副本",
+      "chars": 33,
+      "edits": 2,
+      "review": false
+    },
+    {
+      "cue": 37,
+      "caption": "对外入口负责接公网访问，非敏感配置可以独立分发。",
+      "recognized": "对外入口负责结工网访问为敏感配置可以独立分发",
+      "chars": 22,
+      "edits": 3,
+      "review": false
+    },
+    {
+      "cue": 38,
+      "caption": "不要让消费者把临时实例地址写进程序。",
+      "recognized": "不要让消费者把临时实例地址写进程序",
+      "chars": 17,
+      "edits": 0,
+      "review": false
+    },
+    {
+      "cue": 39,
+      "caption": "退出时，停止接新流量不会瞬间传遍所有转发节点。",
+      "recognized": "退出时停止接新流量不会瞬间传遍我有转发节点",
+      "chars": 21,
+      "edits": 1,
+      "review": false
+    },
+    {
+      "cue": 40,
+      "caption": "在演示里留出传播时间，再发停止信号，并给已有请求收尾期限。",
+      "recognized": "在演示里流出传播时间在发庭置信后并给已由请求收尾期限",
+      "chars": 26,
+      "edits": 6,
+      "review": true
+    },
+    {
+      "cue": 41,
+      "caption": "示例中正在处理的两秒请求得以返回，这是验证退场流程的一次观测，并不保证任何故障都不会断请求。",
+      "recognized": "示例中正在处理的杨秒请求得以返回这是验证退场流程的依次观测并不保证任何故障都不会断请求",
+      "chars": 43,
+      "edits": 2,
+      "review": false
+    },
+    {
+      "cue": 42,
+      "caption": "自动扩缩可以按处理器使用率来估算所需副本。",
+      "recognized": "自动扩缩可以按处理器使用率来估算所需副本",
+      "chars": 20,
+      "edits": 0,
+      "review": false
+    },
+    {
+      "cue": 43,
+      "caption": "例子里两台的使用率是一百五十，目标六十，估算需要五台。",
+      "recognized": "b 子里两台的使用率是一百五十目标六十估算需要五台",
+      "chars": 24,
+      "edits": 1,
+      "review": false
+    },
+    {
+      "cue": 44,
+      "caption": "这个百分数是相对于声明的资源请求量；",
+      "recognized": "这个百分数是相对于声明的资源请求量",
+      "chars": 17,
+      "edits": 0,
+      "review": false
+    },
+    {
+      "cue": 45,
+      "caption": "没配置或者没有可用指标，就不能照这个公式办。",
+      "recognized": "没配置或者没有可用指标就不能照这个公式办",
+      "chars": 20,
+      "edits": 0,
+      "review": false
+    },
+    {
+      "cue": 46,
+      "caption": "扩容要能跟上负载，缩容却不宜一降就砍，不然反复增减更不稳。",
+      "recognized": "扩容药能跟上负载缩容却不宜依降就砍不然反复增减更不稳",
+      "chars": 26,
+      "edits": 2,
+      "review": false
+    },
+    {
+      "cue": 47,
+      "caption": "单机部署可以先用组合编排。",
+      "recognized": "单机部署可以先用组合编排",
+      "chars": 12,
+      "edits": 0,
+      "review": false
+    },
+    {
+      "cue": 48,
+      "caption": "确实需要跨机调度而人手少，也可以比较托管集群或托管容器。",
+      "recognized": "确实需要跨基调度而人手少也可以比较托管集群或托管容器",
+      "chars": 26,
+      "edits": 1,
+      "review": false
+    },
+    {
+      "cue": 49,
+      "caption": "数据库的备份与恢复要单独验证，别因为应用上了集群就默认数据安全。",
+      "recognized": "数据库的备份与恢复要单独验证别因为应用上了集群就默认数据安全",
+      "chars": 30,
+      "edits": 0,
+      "review": false
+    },
+    {
+      "cue": 50,
+      "caption": "Compose 适合在一台机器上把应用和配套服务成组拉起；",
+      "recognized": "compose 适合在一台机器上把应用和配套服务重组拉起",
+      "chars": 27,
+      "edits": 1,
+      "review": false
+    },
+    {
+      "cue": 51,
+      "caption": "要多机调度、自动替换和滚动更新，才是集群编排的价值。",
+      "recognized": "要多基调度自动替换和滚动更新才是集群编排的价值",
+      "chars": 23,
+      "edits": 1,
+      "review": false
+    },
+    {
+      "cue": 52,
+      "caption": "环境不一致，先把镜像做好；",
+      "recognized": "环颈部医治先把镜像做好",
+      "chars": 11,
+      "edits": 4,
+      "review": true
+    },
+    {
+      "cue": 53,
+      "caption": "真正要跨机器补位、扩容和滚动发布，再考虑托管集群。",
+      "recognized": "真正要跨机器补位扩容和滚动发布在考虑托管集群",
+      "chars": 22,
+      "edits": 1,
+      "review": false
+    },
+    {
+      "cue": 54,
+      "caption": "团队没人懂集群，却只为了跑两个固定服务就上整套平台，需要照看的东西反而更多。",
+      "recognized": "团队没人懂集群却只为了跑两个固定服务就上整套平台需要照看的东西反而更多",
+      "chars": 35,
+      "edits": 0,
+      "review": false
+    }
+  ],
+  "fixed_model_frontend": {
+    "model_sha256": "6ea79a9e7384721688b715d0fd4075a057559ca98e82b17760ead993918c777c",
+    "all_cues": 54,
+    "human_listened": false,
+    "method": "fixed frontend dictionary trace, not human pronunciation quality",
+    "matched_contextual_override_positions": 2,
+    "actual_oov_words_or_characters": 0,
+    "all_expected_han_covered": true,
+    "han_numeric_normalizations": [],
+    "possible_overlapping_overrides": [],
+    "cues": [
+      {
+        "id": "ch04-09-docker-kubernetes",
+        "cue": 1,
+        "scene": 0,
+        "beat": 0,
+        "caption": "新同事说：“在我电脑上能跑。”",
+        "speech": "新同事说：在我电脑上能跑。",
+        "polyphone_tokens": [],
+        "reviewed_dictionary_tokens": []
+      },
+      {
+        "id": "ch04-09-docker-kubernetes",
+        "cue": 2,
+        "scene": 0,
+        "beat": 0,
+        "caption": "上线却缺了一个库。",
+        "speech": "上线却缺了一个库。",
+        "polyphone_tokens": [],
+        "reviewed_dictionary_tokens": []
+      },
+      {
+        "id": "ch04-09-docker-kubernetes",
+        "cue": 3,
+        "scene": 0,
+        "beat": 0,
+        "caption": "与其靠人记安装顺序，不如把程序和它运行需要的文件，做成一份镜像。",
+        "speech": "与其靠人记安装顺序，不如把程序和它运行需要的文件，做成一份镜像。",
+        "polyphone_tokens": [
+          {
+            "word": "运行",
+            "phones": "云 4 ㄒ 应 2"
+          }
+        ],
+        "reviewed_dictionary_tokens": []
+      },
+      {
+        "id": "ch04-09-docker-kubernetes",
+        "cue": 4,
+        "scene": 0,
+        "beat": 1,
+        "caption": "配套例子先在一层里编译，再把编好的程序放进最终镜像。",
+        "speech": "配套例子先在一层里编译，再把编好的程序放进最终镜像。",
+        "polyphone_tokens": [],
+        "reviewed_dictionary_tokens": []
+      },
+      {
+        "id": "ch04-09-docker-kubernetes",
+        "cue": 5,
+        "scene": 0,
+        "beat": 1,
+        "caption": "厨师做菜要砧板，端给客人的盘里不用装砧板。",
+        "speech": "厨师做菜要砧板，端给客人的盘里不用装砧板。",
+        "polyphone_tokens": [],
+        "reviewed_dictionary_tokens": []
+      },
+      {
+        "id": "ch04-09-docker-kubernetes",
+        "cue": 6,
+        "scene": 0,
+        "beat": 2,
+        "caption": "镜像是一份材料，容器是把它跑起来的实例。",
+        "speech": "镜像是一份材料，容器是把它跑起来的实例。",
+        "polyphone_tokens": [],
+        "reviewed_dictionary_tokens": []
+      },
+      {
+        "id": "ch04-09-docker-kubernetes",
+        "cue": 7,
+        "scene": 0,
+        "beat": 2,
+        "caption": "同一份镜像可以多跑几份；",
+        "speech": "同一份镜像可以多跑几份；",
+        "polyphone_tokens": [],
+        "reviewed_dictionary_tokens": []
+      },
+      {
+        "id": "ch04-09-docker-kubernetes",
+        "cue": 8,
+        "scene": 0,
+        "beat": 2,
+        "caption": "容器共用宿主机内核，并非一台台完整虚拟机。",
+        "speech": "容器共用宿主机内核，并非一台台完整虚拟机。",
+        "polyphone_tokens": [],
+        "reviewed_dictionary_tokens": []
+      },
+      {
+        "id": "ch04-09-docker-kubernetes",
+        "cue": 9,
+        "scene": 1,
+        "beat": 0,
+        "caption": "一台机器有程序需要的运行时，另一台却是旧版，同一份源码不一定能跑。",
+        "speech": "一台机器有程序需要的运行时，另一台却是旧版，同一份源码不一定能跑。",
+        "polyphone_tokens": [
+          {
+            "word": "运行",
+            "phones": "云 4 ㄒ 应 2"
+          }
+        ],
+        "reviewed_dictionary_tokens": []
+      },
+      {
+        "id": "ch04-09-docker-kubernetes",
+        "cue": 10,
+        "scene": 1,
+        "beat": 0,
+        "caption": "Docker 按制作清单构建镜像。",
+        "speech": "Docker 按制作清单构建镜像。",
+        "polyphone_tokens": [],
+        "reviewed_dictionary_tokens": []
+      },
+      {
+        "id": "ch04-09-docker-kubernetes",
+        "cue": 11,
+        "scene": 1,
+        "beat": 0,
+        "caption": "给镜像定好版本，上传到仓库。",
+        "speech": "给镜像定好版本，上传到仓库。",
+        "polyphone_tokens": [
+          {
+            "word": "传",
+            "phones": "ㄔ 万 2"
+          }
+        ],
+        "reviewed_dictionary_tokens": []
+      },
+      {
+        "id": "ch04-09-docker-kubernetes",
+        "cue": 12,
+        "scene": 1,
+        "beat": 0,
+        "caption": "部署时拉取同一不可变内容，而不是到现场重新挑包。",
+        "speech": "部署时拉取同一不可变内容，而不是到现场重新挑包。",
+        "polyphone_tokens": [
+          {
+            "word": "重新",
+            "phones": "ㄔ 中 2 ㄒ 阴 1"
+          }
+        ],
+        "reviewed_dictionary_tokens": []
+      },
+      {
+        "id": "ch04-09-docker-kubernetes",
+        "cue": 13,
+        "scene": 1,
+        "beat": 0,
+        "caption": "镜像是模板，运行中的那一份才叫容器。",
+        "speech": "镜像是模板，运行中的那一份才叫容器。",
+        "polyphone_tokens": [
+          {
+            "word": "运行",
+            "phones": "云 4 ㄒ 应 2"
+          }
+        ],
+        "reviewed_dictionary_tokens": []
+      },
+      {
+        "id": "ch04-09-docker-kubernetes",
+        "cue": 14,
+        "scene": 1,
+        "beat": 1,
+        "caption": "示例先用完整环境编译，只把产物和实际运行所需的东西带入最终镜像。",
+        "speech": "示例先用完整环境编译，只把产物和实际运行所需的东西带入最终镜像。",
+        "polyphone_tokens": [
+          {
+            "word": "运行",
+            "phones": "云 4 ㄒ 应 2"
+          }
+        ],
+        "reviewed_dictionary_tokens": []
+      },
+      {
+        "id": "ch04-09-docker-kubernetes",
+        "cue": 15,
+        "scene": 1,
+        "beat": 1,
+        "caption": "先复制依赖清单再复制业务代码，改一行代码时，没变的依赖层可以复用。",
+        "speech": "先复制依赖清单再复制业务代码，改一行代码时，没变的依赖层可以复用。",
+        "polyphone_tokens": [
+          {
+            "word": "一行",
+            "phones": "ㄧ 4 ㄏ ㄤ 2"
+          }
+        ],
+        "reviewed_dictionary_tokens": [
+          {
+            "word": "一行",
+            "phones": "ㄧ 4 ㄏ ㄤ 2"
+          }
+        ]
+      },
+      {
+        "id": "ch04-09-docker-kubernetes",
+        "cue": 16,
+        "scene": 1,
+        "beat": 1,
+        "caption": "镜像不是整台电脑；",
+        "speech": "镜像不是整台电脑；",
+        "polyphone_tokens": [],
+        "reviewed_dictionary_tokens": []
+      },
+      {
+        "id": "ch04-09-docker-kubernetes",
+        "cue": 17,
+        "scene": 1,
+        "beat": 1,
+        "caption": "容器里的进程通常和宿主共享内核。",
+        "speech": "容器里的进程通常和宿主共享内核。",
+        "polyphone_tokens": [],
+        "reviewed_dictionary_tokens": []
+      },
+      {
+        "id": "ch04-09-docker-kubernetes",
+        "cue": 18,
+        "scene": 1,
+        "beat": 2,
+        "caption": "运行时不必给程序管理员身份。",
+        "speech": "运行时不必给程序管理员身份。",
+        "polyphone_tokens": [
+          {
+            "word": "运行",
+            "phones": "云 4 ㄒ 应 2"
+          }
+        ],
+        "reviewed_dictionary_tokens": []
+      },
+      {
+        "id": "ch04-09-docker-kubernetes",
+        "cue": 19,
+        "scene": 1,
+        "beat": 2,
+        "caption": "启动命令也要让真正干活的进程收到停止信号，这样替换旧实例时，它才有机会把手上的请求做完。",
+        "speech": "启动命令也要让真正干活的进程收到停止信号，这样替换旧实例时，它才有机会把手上的请求做完。",
+        "polyphone_tokens": [],
+        "reviewed_dictionary_tokens": []
+      },
+      {
+        "id": "ch04-09-docker-kubernetes",
+        "cue": 20,
+        "scene": 1,
+        "beat": 2,
+        "caption": "能在机器上启动，只解决了上半场。",
+        "speech": "能在机器上启动，只解决了上半场。",
+        "polyphone_tokens": [
+          {
+            "word": "解决",
+            "phones": "ㄐ ㄝ 3 ㄐ 月 2"
+          }
+        ],
+        "reviewed_dictionary_tokens": []
+      },
+      {
+        "id": "ch04-09-docker-kubernetes",
+        "cue": 21,
+        "scene": 2,
+        "beat": 0,
+        "caption": "一台机器上把几个容器一起启动，用单机编排就能做。",
+        "speech": "一台机器上把几个容器一起启动，用单机编排就能做。",
+        "polyphone_tokens": [],
+        "reviewed_dictionary_tokens": []
+      },
+      {
+        "id": "ch04-09-docker-kubernetes",
+        "cue": 22,
+        "scene": 2,
+        "beat": 0,
+        "caption": "难的是服务铺到多台机器后，半夜少了一份，谁去补？",
+        "speech": "难的是服务铺到多台机器后，半夜少了一份，谁去补？",
+        "polyphone_tokens": [],
+        "reviewed_dictionary_tokens": []
+      },
+      {
+        "id": "ch04-09-docker-kubernetes",
+        "cue": 23,
+        "scene": 2,
+        "beat": 1,
+        "caption": "集群编排系统让你先写期望：我要两份。",
+        "speech": "集群编排系统让你先写期望：我要两份。",
+        "polyphone_tokens": [],
+        "reviewed_dictionary_tokens": []
+      },
+      {
+        "id": "ch04-09-docker-kubernetes",
+        "cue": 24,
+        "scene": 2,
+        "beat": 1,
+        "caption": "控制器反复核对，发现只剩一份，就补一份；",
+        "speech": "控制器反复核对，发现只剩一份，就补一份；",
+        "polyphone_tokens": [],
+        "reviewed_dictionary_tokens": []
+      },
+      {
+        "id": "ch04-09-docker-kubernetes",
+        "cue": 25,
+        "scene": 2,
+        "beat": 1,
+        "caption": "不是把一次启动命令机械地重复执行。",
+        "speech": "不是把一次启动命令机械地重复执行。",
+        "polyphone_tokens": [
+          {
+            "word": "重复",
+            "phones": "ㄔ 中 2 ㄈ ㄨ 4"
+          },
+          {
+            "word": "执行",
+            "phones": "ㄓ 十 2 ㄒ 应 2"
+          }
+        ],
+        "reviewed_dictionary_tokens": []
+      },
+      {
+        "id": "ch04-09-docker-kubernetes",
+        "cue": 26,
+        "scene": 3,
+        "beat": 0,
+        "caption": "新版本刚启动，还在预热。",
+        "speech": "新版本刚启动，还在预热。",
+        "polyphone_tokens": [
+          {
+            "word": "还",
+            "phones": "ㄏ ㄞ 2"
+          }
+        ],
+        "reviewed_dictionary_tokens": []
+      },
+      {
+        "id": "ch04-09-docker-kubernetes",
+        "cue": 27,
+        "scene": 3,
+        "beat": 0,
+        "caption": "要是只看进程在不在，就会把第一批顾客发给一个没准备好的程序。",
+        "speech": "要是只看进程在不在，就会把第一批顾客发给一个没准备好的程序。",
+        "polyphone_tokens": [],
+        "reviewed_dictionary_tokens": []
+      },
+      {
+        "id": "ch04-09-docker-kubernetes",
+        "cue": 28,
+        "scene": 3,
+        "beat": 1,
+        "caption": "就绪检查问“现在能接单吗”；",
+        "speech": "就绪检查问现在能接单吗；",
+        "polyphone_tokens": [],
+        "reviewed_dictionary_tokens": []
+      },
+      {
+        "id": "ch04-09-docker-kubernetes",
+        "cue": 29,
+        "scene": 3,
+        "beat": 1,
+        "caption": "没准备好就先别给它流量，不是立刻重启。",
+        "speech": "没准备好就先别给它流量，不是立刻重启。",
+        "polyphone_tokens": [
+          {
+            "word": "流量",
+            "phones": "ㄌ 又 2 ㄌ 阳 4"
+          },
+          {
+            "word": "重启",
+            "phones": "ㄔ 中 2 ㄑ ㄧ 3"
+          }
+        ],
+        "reviewed_dictionary_tokens": []
+      },
+      {
+        "id": "ch04-09-docker-kubernetes",
+        "cue": 30,
+        "scene": 3,
+        "beat": 1,
+        "caption": "存活检查才是问程序有没有卡死。",
+        "speech": "存活检查才是问程序有没有卡死。",
+        "polyphone_tokens": [],
+        "reviewed_dictionary_tokens": []
+      },
+      {
+        "id": "ch04-09-docker-kubernetes",
+        "cue": 31,
+        "scene": 3,
+        "beat": 1,
+        "caption": "启动探针回答有没有完成初始化，就绪探针回答现在能不能接流量，存活探针才负责发现进程是不是卡住了。",
+        "speech": "启动探针回答有没有完成初始化，就绪探针回答现在能不能接流量，存活探针才负责发现进程是不是卡住了。",
+        "polyphone_tokens": [
+          {
+            "word": "流量",
+            "phones": "ㄌ 又 2 ㄌ 阳 4"
+          }
+        ],
+        "reviewed_dictionary_tokens": []
+      },
+      {
+        "id": "ch04-09-docker-kubernetes",
+        "cue": 32,
+        "scene": 3,
+        "beat": 1,
+        "caption": "把依赖短暂不可用也当成进程死亡，可能恰好在最忙的时候造成一轮重启。",
+        "speech": "把依赖短暂不可用也当成进程死亡，可能恰好在最忙的时候造成一轮重启。",
+        "polyphone_tokens": [
+          {
+            "word": "重启",
+            "phones": "ㄔ 中 2 ㄑ ㄧ 3"
+          }
+        ],
+        "reviewed_dictionary_tokens": []
+      },
+      {
+        "id": "ch04-09-docker-kubernetes",
+        "cue": 33,
+        "scene": 3,
+        "beat": 2,
+        "caption": "新的一份能接单后，再让旧的一份停止接新请求，给手上没办完的请求留出时间。",
+        "speech": "新的一份能接单后，再让旧的一份停止接新请求，给手上没办完的请求留出时间。",
+        "polyphone_tokens": [],
+        "reviewed_dictionary_tokens": []
+      },
+      {
+        "id": "ch04-09-docker-kubernetes",
+        "cue": 34,
+        "scene": 3,
+        "beat": 2,
+        "caption": "关门也有先后。",
+        "speech": "关门也有先后。",
+        "polyphone_tokens": [],
+        "reviewed_dictionary_tokens": []
+      },
+      {
+        "id": "ch04-09-docker-kubernetes",
+        "cue": 35,
+        "scene": 4,
+        "beat": 0,
+        "caption": "一个运行单元被替换后，地址可能变。",
+        "speech": "一个运行单元被替换后，地址可能变。",
+        "polyphone_tokens": [
+          {
+            "word": "运行",
+            "phones": "云 4 ㄒ 应 2"
+          }
+        ],
+        "reviewed_dictionary_tokens": []
+      },
+      {
+        "id": "ch04-09-docker-kubernetes",
+        "cue": 36,
+        "scene": 4,
+        "beat": 0,
+        "caption": "Kubernetes 给这组实例一个稳定的服务名，把流量送到就绪的副本。",
+        "speech": "Kubernetes 给这组实例一个稳定的服务名，把流量送到就绪的副本。",
+        "polyphone_tokens": [
+          {
+            "word": "流量",
+            "phones": "ㄌ 又 2 ㄌ 阳 4"
+          }
+        ],
+        "reviewed_dictionary_tokens": []
+      },
+      {
+        "id": "ch04-09-docker-kubernetes",
+        "cue": 37,
+        "scene": 4,
+        "beat": 0,
+        "caption": "对外入口负责接公网访问，非敏感配置可以独立分发。",
+        "speech": "对外入口负责接公网访问，非敏感配置可以独立分发。",
+        "polyphone_tokens": [],
+        "reviewed_dictionary_tokens": []
+      },
+      {
+        "id": "ch04-09-docker-kubernetes",
+        "cue": 38,
+        "scene": 4,
+        "beat": 0,
+        "caption": "不要让消费者把临时实例地址写进程序。",
+        "speech": "不要让消费者把临时实例地址写进程序。",
+        "polyphone_tokens": [],
+        "reviewed_dictionary_tokens": []
+      },
+      {
+        "id": "ch04-09-docker-kubernetes",
+        "cue": 39,
+        "scene": 4,
+        "beat": 1,
+        "caption": "退出时，停止接新流量不会瞬间传遍所有转发节点。",
+        "speech": "退出时，停止接新流量不会瞬间传遍所有转发节点。",
+        "polyphone_tokens": [
+          {
+            "word": "流量",
+            "phones": "ㄌ 又 2 ㄌ 阳 4"
+          },
+          {
+            "word": "传",
+            "phones": "ㄔ 万 2"
+          },
+          {
+            "word": "转发",
+            "phones": "ㄓ 万 3 ㄈ ㄚ 1"
+          }
+        ],
+        "reviewed_dictionary_tokens": []
+      },
+      {
+        "id": "ch04-09-docker-kubernetes",
+        "cue": 40,
+        "scene": 4,
+        "beat": 1,
+        "caption": "在演示里留出传播时间，再发停止信号，并给已有请求收尾期限。",
+        "speech": "在演示里留出传播时间，再发停止信号，并给已有请求收尾期限。",
+        "polyphone_tokens": [
+          {
+            "word": "传播",
+            "phones": "ㄔ 万 2 ㄅ ㄛ 1"
+          }
+        ],
+        "reviewed_dictionary_tokens": []
+      },
+      {
+        "id": "ch04-09-docker-kubernetes",
+        "cue": 41,
+        "scene": 4,
+        "beat": 1,
+        "caption": "示例中正在处理的两秒请求得以返回，这是验证退场流程的一次观测，并不保证任何故障都不会断请求。",
+        "speech": "示例中正在处理的两秒请求得以返回，这是验证退场流程的一次观测，并不保证任何故障都不会断请求。",
+        "polyphone_tokens": [
+          {
+            "word": "处理",
+            "phones": "ㄔ ㄨ 2 ㄌ ㄧ 3"
+          },
+          {
+            "word": "得以",
+            "phones": "ㄉ ㄜ 2 ㄧ 3"
+          }
+        ],
+        "reviewed_dictionary_tokens": [
+          {
+            "word": "得以",
+            "phones": "ㄉ ㄜ 2 ㄧ 3"
+          }
+        ]
+      },
+      {
+        "id": "ch04-09-docker-kubernetes",
+        "cue": 42,
+        "scene": 4,
+        "beat": 2,
+        "caption": "自动扩缩可以按处理器使用率来估算所需副本。",
+        "speech": "自动扩缩可以按处理器使用率来估算所需副本。",
+        "polyphone_tokens": [
+          {
+            "word": "处理",
+            "phones": "ㄔ ㄨ 2 ㄌ ㄧ 3"
+          }
+        ],
+        "reviewed_dictionary_tokens": []
+      },
+      {
+        "id": "ch04-09-docker-kubernetes",
+        "cue": 43,
+        "scene": 4,
+        "beat": 2,
+        "caption": "例子里两台的使用率是一百五十，目标六十，估算需要五台。",
+        "speech": "例子里两台的使用率是一百五十，目标六十，估算需要五台。",
+        "polyphone_tokens": [],
+        "reviewed_dictionary_tokens": []
+      },
+      {
+        "id": "ch04-09-docker-kubernetes",
+        "cue": 44,
+        "scene": 4,
+        "beat": 2,
+        "caption": "这个百分数是相对于声明的资源请求量；",
+        "speech": "这个百分数是相对于声明的资源请求量；",
+        "polyphone_tokens": [
+          {
+            "word": "百分数",
+            "phones": "ㄅ ㄞ 3 ㄈ ㄣ 1 ㄕ ㄨ 4"
+          },
+          {
+            "word": "量",
+            "phones": "ㄌ 阳 4"
+          }
+        ],
+        "reviewed_dictionary_tokens": []
+      },
+      {
+        "id": "ch04-09-docker-kubernetes",
+        "cue": 45,
+        "scene": 4,
+        "beat": 2,
+        "caption": "没配置或者没有可用指标，就不能照这个公式办。",
+        "speech": "没配置或者没有可用指标，就不能照这个公式办。",
+        "polyphone_tokens": [],
+        "reviewed_dictionary_tokens": []
+      },
+      {
+        "id": "ch04-09-docker-kubernetes",
+        "cue": 46,
+        "scene": 4,
+        "beat": 3,
+        "caption": "扩容要能跟上负载，缩容却不宜一降就砍，不然反复增减更不稳。",
+        "speech": "扩容要能跟上负载，缩容却不宜一降就砍，不然反复增减更不稳。",
+        "polyphone_tokens": [],
+        "reviewed_dictionary_tokens": []
+      },
+      {
+        "id": "ch04-09-docker-kubernetes",
+        "cue": 47,
+        "scene": 4,
+        "beat": 3,
+        "caption": "单机部署可以先用组合编排。",
+        "speech": "单机部署可以先用组合编排。",
+        "polyphone_tokens": [],
+        "reviewed_dictionary_tokens": []
+      },
+      {
+        "id": "ch04-09-docker-kubernetes",
+        "cue": 48,
+        "scene": 4,
+        "beat": 3,
+        "caption": "确实需要跨机调度而人手少，也可以比较托管集群或托管容器。",
+        "speech": "确实需要跨机调度而人手少，也可以比较托管集群或托管容器。",
+        "polyphone_tokens": [
+          {
+            "word": "调度",
+            "phones": "ㄉ 要 4 ㄉ ㄨ 4"
+          }
+        ],
+        "reviewed_dictionary_tokens": []
+      },
+      {
+        "id": "ch04-09-docker-kubernetes",
+        "cue": 49,
+        "scene": 4,
+        "beat": 3,
+        "caption": "数据库的备份与恢复要单独验证，别因为应用上了集群就默认数据安全。",
+        "speech": "数据库的备份与恢复要单独验证，别因为应用上了集群就默认数据安全。",
+        "polyphone_tokens": [
+          {
+            "word": "数据库",
+            "phones": "ㄕ ㄨ 4 ㄐ ㄩ 4 ㄎ ㄨ 4"
+          },
+          {
+            "word": "因为",
+            "phones": "阴 1 为 4"
+          },
+          {
+            "word": "应用",
+            "phones": "应 4 用 4"
+          },
+          {
+            "word": "数据",
+            "phones": "ㄕ ㄨ 4 ㄐ ㄩ 4"
+          }
+        ],
+        "reviewed_dictionary_tokens": []
+      },
+      {
+        "id": "ch04-09-docker-kubernetes",
+        "cue": 50,
+        "scene": 4,
+        "beat": 3,
+        "caption": "Compose 适合在一台机器上把应用和配套服务成组拉起；",
+        "speech": "Compose 适合在一台机器上把应用和配套服务成组拉起；",
+        "polyphone_tokens": [
+          {
+            "word": "应用",
+            "phones": "应 4 用 4"
+          }
+        ],
+        "reviewed_dictionary_tokens": []
+      },
+      {
+        "id": "ch04-09-docker-kubernetes",
+        "cue": 51,
+        "scene": 4,
+        "beat": 3,
+        "caption": "要多机调度、自动替换和滚动更新，才是集群编排的价值。",
+        "speech": "要多机调度、自动替换和滚动更新，才是集群编排的价值。",
+        "polyphone_tokens": [
+          {
+            "word": "调度",
+            "phones": "ㄉ 要 4 ㄉ ㄨ 4"
+          }
+        ],
+        "reviewed_dictionary_tokens": []
+      },
+      {
+        "id": "ch04-09-docker-kubernetes",
+        "cue": 52,
+        "scene": 5,
+        "beat": 0,
+        "caption": "环境不一致，先把镜像做好；",
+        "speech": "环境不一致，先把镜像做好；",
+        "polyphone_tokens": [],
+        "reviewed_dictionary_tokens": []
+      },
+      {
+        "id": "ch04-09-docker-kubernetes",
+        "cue": 53,
+        "scene": 5,
+        "beat": 0,
+        "caption": "真正要跨机器补位、扩容和滚动发布，再考虑托管集群。",
+        "speech": "真正要跨机器补位、扩容和滚动发布，再考虑托管集群。",
+        "polyphone_tokens": [],
+        "reviewed_dictionary_tokens": []
+      },
+      {
+        "id": "ch04-09-docker-kubernetes",
+        "cue": 54,
+        "scene": 5,
+        "beat": 1,
+        "caption": "团队没人懂集群，却只为了跑两个固定服务就上整套平台，需要照看的东西反而更多。",
+        "speech": "团队没人懂集群，却只为了跑两个固定服务就上整套平台，需要照看的东西反而更多。",
+        "polyphone_tokens": [
+          {
+            "word": "为了",
+            "phones": "为 4 ㄌ ㄜ 5"
+          }
+        ],
+        "reviewed_dictionary_tokens": []
+      }
+    ]
+  }
+}

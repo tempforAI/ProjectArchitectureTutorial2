@@ -1,0 +1,1221 @@
+{
+  "tool": "sherpa-onnx paraformer zh small 2024-03-09",
+  "id": "ch04-03-rabbitmq-rocketmq",
+  "screening_only": true,
+  "human_listened": false,
+  "note": "同音词、数字书写及英文简称可能导致误报；命中不证明声调或人类听感。",
+  "edits": 59,
+  "chars": 1042,
+  "raw_character_error_rate": 0.0566,
+  "high_review_count": 2,
+  "cues": [
+    {
+      "cue": 1,
+      "caption": "这个订单刚付完款。",
+      "recognized": "这个订单刚付完款",
+      "chars": 8,
+      "edits": 0,
+      "review": false
+    },
+    {
+      "cue": 2,
+      "caption": "积分部门要加分，审计部门也得留记录。",
+      "recognized": "积分部门要加分审计部门也得留记录",
+      "chars": 16,
+      "edits": 0,
+      "review": false
+    },
+    {
+      "cue": 3,
+      "caption": "不能谁拿走单子，另一边就没得看。",
+      "recognized": "不能谁拿走单子另一边就没得看",
+      "chars": 14,
+      "edits": 0,
+      "review": false
+    },
+    {
+      "cue": 4,
+      "caption": "这里先把单子交给消息系统里的交换机。",
+      "recognized": "这里先把单子交给消息系统里的交换机",
+      "chars": 17,
+      "edits": 0,
+      "review": false
+    },
+    {
+      "cue": 5,
+      "caption": "它看单子上的路由标签，照事先约好的规则投进队列。",
+      "recognized": "他看单子上的路由标签照事先约好的规则投径队列",
+      "chars": 22,
+      "edits": 2,
+      "review": false
+    },
+    {
+      "cue": 6,
+      "caption": "积分和审计各有自己的队列，两边的规则都对上，就各得一份。",
+      "recognized": "积分和审计各有自己的队列量边的规则都对上就各得一份",
+      "chars": 25,
+      "edits": 1,
+      "review": false
+    },
+    {
+      "cue": 7,
+      "caption": "同一队列里的几个同事，则是分着干，不是人手一份。",
+      "recognized": "同一对列里的几个同事则是分着干不是人手一份",
+      "chars": 21,
+      "edits": 1,
+      "review": false
+    },
+    {
+      "cue": 8,
+      "caption": "RabbitMQ 认消息上的路由键，像分拣员认单子上的标签。",
+      "recognized": "rabbit mq 任消息上的路由件像分检员认单子上的标签",
+      "chars": 27,
+      "edits": 3,
+      "review": false
+    },
+    {
+      "cue": 9,
+      "caption": "交换机像分拣台，按规则把它交给队列，而不是自己留着等人来取。",
+      "recognized": "交换机向分拣台按规则把它交给队列而不是自己留着等人来取",
+      "chars": 27,
+      "edits": 1,
+      "review": false
+    },
+    {
+      "cue": 10,
+      "caption": "直接匹配适合指定一种任务；",
+      "recognized": "直接匹配式和指定一种任务",
+      "chars": 12,
+      "edits": 2,
+      "review": false
+    },
+    {
+      "cue": 11,
+      "caption": "广播则让所有绑定的队列各拿一份。",
+      "recognized": "广播则让所有绑定的队列各拿一份",
+      "chars": 15,
+      "edits": 0,
+      "review": false
+    },
+    {
+      "cue": 12,
+      "caption": "比如订单、已付、中国区这三段。",
+      "recognized": "比如订单已付中国区这三段",
+      "chars": 12,
+      "edits": 0,
+      "review": false
+    },
+    {
+      "cue": 13,
+      "caption": "按主题匹配，付款队列和中国区队列都能收到；",
+      "recognized": "按主题匹配付款队列和中国区队列都能收到",
+      "chars": 19,
+      "edits": 0,
+      "review": false
+    },
+    {
+      "cue": 14,
+      "caption": "审计队列可以按通配规则全收。",
+      "recognized": "阵计队列可以按通配规则权授",
+      "chars": 13,
+      "edits": 3,
+      "review": true
+    },
+    {
+      "cue": 15,
+      "caption": "不同队列各一份，同一队列的工人分着拿。",
+      "recognized": "不同队列各一份同一队列的工人分着呢",
+      "chars": 17,
+      "edits": 1,
+      "review": false
+    },
+    {
+      "cue": 16,
+      "caption": "还有一种方法是按消息头里的属性筛。",
+      "recognized": "还有一种方法是 n 消息头里的属性筛",
+      "chars": 16,
+      "edits": 1,
+      "review": false
+    },
+    {
+      "cue": 17,
+      "caption": "生产者拿到发布确认，解决的是代理是否接受了这条消息。",
+      "recognized": "生产者拿到发布确认解决的是代理是否接受了这条消息",
+      "chars": 24,
+      "edits": 0,
+      "review": false
+    },
+    {
+      "cue": 18,
+      "caption": "规则没配对，它还是可能找不到队列。",
+      "recognized": "规则没配对他还是可能找不到队列",
+      "chars": 15,
+      "edits": 1,
+      "review": false
+    },
+    {
+      "cue": 19,
+      "caption": "需要知道这件事，就开启无法路由时的退回处理。",
+      "recognized": "需要知道这件事就开启无法路由时的退回处理",
+      "chars": 20,
+      "edits": 0,
+      "review": false
+    },
+    {
+      "cue": 20,
+      "caption": "队列和消息要配置持久化，还要选好副本策略。",
+      "recognized": "队列核消息要配置持久化还要选好副本策略",
+      "chars": 19,
+      "edits": 1,
+      "review": false
+    },
+    {
+      "cue": 21,
+      "caption": "发送方要分清：交换机收到没有，和有没有路能投进队列，不是一回事。",
+      "recognized": "八送方药分情交换机收到没有可有没有路能投进队列不是一回事",
+      "chars": 28,
+      "edits": 4,
+      "review": false
+    },
+    {
+      "cue": 22,
+      "caption": "找不到队列的消息要能退回来。",
+      "recognized": "找不到队列的消息要能退回来",
+      "chars": 13,
+      "edits": 0,
+      "review": false
+    },
+    {
+      "cue": 23,
+      "caption": "到了积分这边，等记账成功再确认。",
+      "recognized": "到了积分这边等记账成功再确认",
+      "chars": 14,
+      "edits": 0,
+      "review": false
+    },
+    {
+      "cue": 24,
+      "caption": "确认前断了线，单子可能再来；",
+      "recognized": "确认钱断了线单子可能再来",
+      "chars": 12,
+      "edits": 1,
+      "review": false
+    },
+    {
+      "cue": 25,
+      "caption": "同一笔付款可不能加两次分。",
+      "recognized": "同一笔付款可不能加两次分",
+      "chars": 12,
+      "edits": 0,
+      "review": false
+    },
+    {
+      "cue": 26,
+      "caption": "做完再确认；",
+      "recognized": "做完再确认",
+      "chars": 5,
+      "edits": 0,
+      "review": false
+    },
+    {
+      "cue": 27,
+      "caption": "没收到确认的任务可能再派一次，所以要用业务编号防重。",
+      "recognized": "没收到确认的任务可能再派一次所以要用业务编号防虫",
+      "chars": 24,
+      "edits": 1,
+      "review": false
+    },
+    {
+      "cue": 28,
+      "caption": "总也处理不了的单子，记下原因，转到专门的待查队列。",
+      "recognized": "总也处理不了的单子即下原因转到专门的待查队列",
+      "chars": 22,
+      "edits": 1,
+      "review": false
+    },
+    {
+      "cue": 29,
+      "caption": "别一直塞回队首，让后面的人干等。",
+      "recognized": "别一直塞回对手让后面的人干等",
+      "chars": 14,
+      "edits": 2,
+      "review": false
+    },
+    {
+      "cue": 30,
+      "caption": "待排查区要留着失败原因和原编号，修好才能补办。",
+      "recognized": "待排查区要留着失败离英和园编号修好才能补办",
+      "chars": 21,
+      "edits": 3,
+      "review": false
+    },
+    {
+      "cue": 31,
+      "caption": "还有种单子现在不办：付款期限到了，再回头看看。",
+      "recognized": "还有种单子现在不办付款期限到了再回头看看",
+      "chars": 20,
+      "edits": 0,
+      "review": false
+    },
+    {
+      "cue": 32,
+      "caption": "原例用等待队列让消息到期，再转给处理程序。",
+      "recognized": "人力用等待队列让消息到期再转给处理程序",
+      "chars": 19,
+      "edits": 2,
+      "review": false
+    },
+    {
+      "cue": 33,
+      "caption": "半小时后来的只是提醒，不是“必须取消”。",
+      "recognized": "半小时后来的只是提醒不是必须取消",
+      "chars": 16,
+      "edits": 0,
+      "review": false
+    },
+    {
+      "cue": 34,
+      "caption": "此刻如果已经付过款，什么也别改。",
+      "recognized": "此刻如果已经付过款什么也别改",
+      "chars": 14,
+      "edits": 0,
+      "review": false
+    },
+    {
+      "cue": 35,
+      "caption": "另一种工具还可以直接发定时消息。",
+      "recognized": "另一种工具还可以直接发定时消息",
+      "chars": 15,
+      "edits": 0,
+      "review": false
+    },
+    {
+      "cue": 36,
+      "caption": "它也能先挂起一条待确认的消息，等订单的本地提交有了结果，再决定让不让下游看。",
+      "recognized": "他也能先挂起一条带确认的消息等订单的本地提交有了结果再决定让不让下游看",
+      "chars": 35,
+      "edits": 2,
+      "review": false
+    },
+    {
+      "cue": 37,
+      "caption": "要让系统过半小时检查一次，可以让等待队列里的消息到期后转入死信交换机，再送给处理超时的队列。",
+      "recognized": "要让系统过半小时检查依次可以让等待队列里的消息到期后转入死性交换 g 再送给处理超时的队列",
+      "chars": 43,
+      "edits": 3,
+      "review": false
+    },
+    {
+      "cue": 38,
+      "caption": "真正被处理的时刻可能略晚，不是精确的闹钟。",
+      "recognized": "真正被处理的时刻可能略晚不是精确的闹钟",
+      "chars": 19,
+      "edits": 0,
+      "review": false
+    },
+    {
+      "cue": 39,
+      "caption": "提醒到了先查订单，只有仍待支付的那笔才能取消，不能把已经到账的钱当没付。",
+      "recognized": "提醒到了先查订单只有人待支付的那笔才能取消不能把已经到账的钱当没付",
+      "chars": 33,
+      "edits": 1,
+      "review": false
+    },
+    {
+      "cue": 40,
+      "caption": "订单入库后，发消息时断网了，怎么办？",
+      "recognized": "订单入库后发消息时断网了怎么办",
+      "chars": 15,
+      "edits": 0,
+      "review": false
+    },
+    {
+      "cue": 41,
+      "caption": "RocketMQ 的事务消息先在代理里留一条暂不可见的记录。",
+      "recognized": "rocket mte 的事务消息先在代理里留一条暂不可见的记录",
+      "chars": 28,
+      "edits": 2,
+      "review": false
+    },
+    {
+      "cue": 42,
+      "caption": "订单服务办本地事务；",
+      "recognized": "订单服务办本地事务",
+      "chars": 9,
+      "edits": 0,
+      "review": false
+    },
+    {
+      "cue": 43,
+      "caption": "办成就确认这条消息，确定没办成才通知撤销。",
+      "recognized": "办成就确认这条消息确定没办成才通知撤销",
+      "chars": 19,
+      "edits": 0,
+      "review": false
+    },
+    {
+      "cue": 44,
+      "caption": "本地已经提交，服务却在回信前重启，消息代理并不知道结果。",
+      "recognized": "本地已经提交服务却在回信前重启消息代理并不知道结果",
+      "chars": 25,
+      "edits": 0,
+      "review": false
+    },
+    {
+      "cue": 45,
+      "caption": "它会回头询问。",
+      "recognized": "他会回头询问",
+      "chars": 6,
+      "edits": 1,
+      "review": false
+    },
+    {
+      "cue": 46,
+      "caption": "订单服务要按同一笔业务的可靠记录作答；",
+      "recognized": "订单服务要按同一笔业务的可靠记录作答",
+      "chars": 18,
+      "edits": 0,
+      "review": false
+    },
+    {
+      "cue": 47,
+      "caption": "暂时分不清就继续核实，不能因为一次没查到就随便说失败。",
+      "recognized": "但时分不清就继续核实不能因为一次没查到就随便说失败",
+      "chars": 25,
+      "edits": 1,
+      "review": false
+    },
+    {
+      "cue": 48,
+      "caption": "后面的库存或积分也仍然要防重复。",
+      "recognized": "后面的库存或积分也仍然要房重复",
+      "chars": 15,
+      "edits": 1,
+      "review": false
+    },
+    {
+      "cue": 49,
+      "caption": "大量流水要回放，看 Kafka；",
+      "recognized": "大量流水要回放 chkafga",
+      "chars": 13,
+      "edits": 3,
+      "review": true
+    },
+    {
+      "cue": 50,
+      "caption": "按条件派任务，看 RabbitMQ；",
+      "recognized": "按条件派任务看 rabbit mtu",
+      "chars": 15,
+      "edits": 2,
+      "review": false
+    },
+    {
+      "cue": 51,
+      "caption": "订单和通知需要事务配合，看 RocketMQ。",
+      "recognized": "订单和通知需要事务配合看 rocket mtu",
+      "chars": 20,
+      "edits": 2,
+      "review": false
+    },
+    {
+      "cue": 52,
+      "caption": "任务少，先用一张任务表。",
+      "recognized": "任务上先用一张任务表",
+      "chars": 10,
+      "edits": 1,
+      "review": false
+    },
+    {
+      "cue": 53,
+      "caption": "订单写好了，确认消息时却断线？",
+      "recognized": "订单写好了确认消息时却断线",
+      "chars": 13,
+      "edits": 0,
+      "review": false
+    },
+    {
+      "cue": 54,
+      "caption": "事务消息的做法，是回头问订单方，以它持久保存的结果为准。",
+      "recognized": "事物消息的做法是回头问定单方以他持久保存的结果为准",
+      "chars": 25,
+      "edits": 3,
+      "review": false
+    },
+    {
+      "cue": 55,
+      "caption": "它不替下游做完业务。",
+      "recognized": "趴步替下游做完业务",
+      "chars": 9,
+      "edits": 2,
+      "review": false
+    },
+    {
+      "cue": 56,
+      "caption": "先说清要解决的是分拣、定时，还是回放。",
+      "recognized": "先说清药解决的是分拣定时还是回放",
+      "chars": 16,
+      "edits": 1,
+      "review": false
+    },
+    {
+      "cue": 57,
+      "caption": "如果一天只有几笔超时单，定时扫一张任务表反倒清楚。",
+      "recognized": "如果一天值有几笔超时单并实扫一张任务表反倒清楚",
+      "chars": 23,
+      "edits": 3,
+      "review": false
+    }
+  ],
+  "fixed_model_frontend": {
+    "model_sha256": "6ea79a9e7384721688b715d0fd4075a057559ca98e82b17760ead993918c777c",
+    "all_cues": 57,
+    "human_listened": false,
+    "method": "fixed frontend dictionary trace, not human pronunciation quality",
+    "matched_contextual_override_positions": 7,
+    "actual_oov_words_or_characters": 0,
+    "all_expected_han_covered": true,
+    "han_numeric_normalizations": [],
+    "possible_overlapping_overrides": [],
+    "cues": [
+      {
+        "id": "ch04-03-rabbitmq-rocketmq",
+        "cue": 1,
+        "scene": 0,
+        "beat": 0,
+        "caption": "这个订单刚付完款。",
+        "speech": "这个订单刚付完款。",
+        "polyphone_tokens": [],
+        "reviewed_dictionary_tokens": []
+      },
+      {
+        "id": "ch04-03-rabbitmq-rocketmq",
+        "cue": 2,
+        "scene": 0,
+        "beat": 0,
+        "caption": "积分部门要加分，审计部门也得留记录。",
+        "speech": "积分部门要加分，审计部门也得留记录。",
+        "polyphone_tokens": [
+          {
+            "word": "得留",
+            "phones": "ㄉ ㄟ 3 ㄌ 又 2"
+          }
+        ],
+        "reviewed_dictionary_tokens": [
+          {
+            "word": "得留",
+            "phones": "ㄉ ㄟ 3 ㄌ 又 2"
+          }
+        ]
+      },
+      {
+        "id": "ch04-03-rabbitmq-rocketmq",
+        "cue": 3,
+        "scene": 0,
+        "beat": 0,
+        "caption": "不能谁拿走单子，另一边就没得看。",
+        "speech": "不能谁拿走单子，另一边就没得看。",
+        "polyphone_tokens": [
+          {
+            "word": "得",
+            "phones": "ㄉ ㄜ 5"
+          }
+        ],
+        "reviewed_dictionary_tokens": []
+      },
+      {
+        "id": "ch04-03-rabbitmq-rocketmq",
+        "cue": 4,
+        "scene": 0,
+        "beat": 1,
+        "caption": "这里先把单子交给消息系统里的交换机。",
+        "speech": "这里先把单子交给消息系统里的交换机。",
+        "polyphone_tokens": [],
+        "reviewed_dictionary_tokens": []
+      },
+      {
+        "id": "ch04-03-rabbitmq-rocketmq",
+        "cue": 5,
+        "scene": 0,
+        "beat": 1,
+        "caption": "它看单子上的路由标签，照事先约好的规则投进队列。",
+        "speech": "它看单子上的路由标签，照事先约好的规则投进队列。",
+        "polyphone_tokens": [],
+        "reviewed_dictionary_tokens": []
+      },
+      {
+        "id": "ch04-03-rabbitmq-rocketmq",
+        "cue": 6,
+        "scene": 0,
+        "beat": 2,
+        "caption": "积分和审计各有自己的队列，两边的规则都对上，就各得一份。",
+        "speech": "积分和审计各有自己的队列，两边的规则都对上，就各得一份。",
+        "polyphone_tokens": [
+          {
+            "word": "各得",
+            "phones": "ㄍ ㄜ 4 ㄉ ㄜ 2"
+          }
+        ],
+        "reviewed_dictionary_tokens": [
+          {
+            "word": "各得",
+            "phones": "ㄍ ㄜ 4 ㄉ ㄜ 2"
+          }
+        ]
+      },
+      {
+        "id": "ch04-03-rabbitmq-rocketmq",
+        "cue": 7,
+        "scene": 0,
+        "beat": 2,
+        "caption": "同一队列里的几个同事，则是分着干，不是人手一份。",
+        "speech": "同一队列里的几个同事，则是分着干，不是人手一份。",
+        "polyphone_tokens": [],
+        "reviewed_dictionary_tokens": []
+      },
+      {
+        "id": "ch04-03-rabbitmq-rocketmq",
+        "cue": 8,
+        "scene": 1,
+        "beat": 0,
+        "caption": "RabbitMQ 认消息上的路由键，像分拣员认单子上的标签。",
+        "speech": "Rabbit M Q 认消息上的路由键，像分拣员认单子上的标签。",
+        "polyphone_tokens": [],
+        "reviewed_dictionary_tokens": []
+      },
+      {
+        "id": "ch04-03-rabbitmq-rocketmq",
+        "cue": 9,
+        "scene": 1,
+        "beat": 0,
+        "caption": "交换机像分拣台，按规则把它交给队列，而不是自己留着等人来取。",
+        "speech": "交换机像分拣台，按规则把它交给队列，而不是自己留着等人来取。",
+        "polyphone_tokens": [],
+        "reviewed_dictionary_tokens": []
+      },
+      {
+        "id": "ch04-03-rabbitmq-rocketmq",
+        "cue": 10,
+        "scene": 1,
+        "beat": 0,
+        "caption": "直接匹配适合指定一种任务；",
+        "speech": "直接匹配适合指定一种任务；",
+        "polyphone_tokens": [],
+        "reviewed_dictionary_tokens": []
+      },
+      {
+        "id": "ch04-03-rabbitmq-rocketmq",
+        "cue": 11,
+        "scene": 1,
+        "beat": 0,
+        "caption": "广播则让所有绑定的队列各拿一份。",
+        "speech": "广播则让所有绑定的队列各拿一份。",
+        "polyphone_tokens": [],
+        "reviewed_dictionary_tokens": []
+      },
+      {
+        "id": "ch04-03-rabbitmq-rocketmq",
+        "cue": 12,
+        "scene": 1,
+        "beat": 1,
+        "caption": "比如订单、已付、中国区这三段。",
+        "speech": "比如订单、已付、中国区这三段。",
+        "polyphone_tokens": [],
+        "reviewed_dictionary_tokens": []
+      },
+      {
+        "id": "ch04-03-rabbitmq-rocketmq",
+        "cue": 13,
+        "scene": 1,
+        "beat": 1,
+        "caption": "按主题匹配，付款队列和中国区队列都能收到；",
+        "speech": "按主题匹配，付款队列和中国区队列都能收到；",
+        "polyphone_tokens": [],
+        "reviewed_dictionary_tokens": []
+      },
+      {
+        "id": "ch04-03-rabbitmq-rocketmq",
+        "cue": 14,
+        "scene": 1,
+        "beat": 1,
+        "caption": "审计队列可以按通配规则全收。",
+        "speech": "审计队列可以按通配规则全收。",
+        "polyphone_tokens": [],
+        "reviewed_dictionary_tokens": []
+      },
+      {
+        "id": "ch04-03-rabbitmq-rocketmq",
+        "cue": 15,
+        "scene": 1,
+        "beat": 1,
+        "caption": "不同队列各一份，同一队列的工人分着拿。",
+        "speech": "不同队列各一份，同一队列的工人分着拿。",
+        "polyphone_tokens": [],
+        "reviewed_dictionary_tokens": []
+      },
+      {
+        "id": "ch04-03-rabbitmq-rocketmq",
+        "cue": 16,
+        "scene": 1,
+        "beat": 1,
+        "caption": "还有一种方法是按消息头里的属性筛。",
+        "speech": "还有一种方法是按消息头里的属性筛。",
+        "polyphone_tokens": [
+          {
+            "word": "还",
+            "phones": "ㄏ ㄞ 2"
+          }
+        ],
+        "reviewed_dictionary_tokens": []
+      },
+      {
+        "id": "ch04-03-rabbitmq-rocketmq",
+        "cue": 17,
+        "scene": 1,
+        "beat": 2,
+        "caption": "生产者拿到发布确认，解决的是代理是否接受了这条消息。",
+        "speech": "生产者拿到发布确认，解决的是代理是否接受了这条消息。",
+        "polyphone_tokens": [
+          {
+            "word": "解决",
+            "phones": "ㄐ ㄝ 3 ㄐ 月 2"
+          }
+        ],
+        "reviewed_dictionary_tokens": []
+      },
+      {
+        "id": "ch04-03-rabbitmq-rocketmq",
+        "cue": 18,
+        "scene": 1,
+        "beat": 2,
+        "caption": "规则没配对，它还是可能找不到队列。",
+        "speech": "规则没配对，它还是可能找不到队列。",
+        "polyphone_tokens": [
+          {
+            "word": "还是",
+            "phones": "ㄏ ㄞ 2 ㄕ 十 4"
+          }
+        ],
+        "reviewed_dictionary_tokens": []
+      },
+      {
+        "id": "ch04-03-rabbitmq-rocketmq",
+        "cue": 19,
+        "scene": 1,
+        "beat": 2,
+        "caption": "需要知道这件事，就开启无法路由时的退回处理。",
+        "speech": "需要知道这件事，就开启无法路由时的退回处理。",
+        "polyphone_tokens": [
+          {
+            "word": "处理",
+            "phones": "ㄔ ㄨ 2 ㄌ ㄧ 3"
+          }
+        ],
+        "reviewed_dictionary_tokens": []
+      },
+      {
+        "id": "ch04-03-rabbitmq-rocketmq",
+        "cue": 20,
+        "scene": 1,
+        "beat": 2,
+        "caption": "队列和消息要配置持久化，还要选好副本策略。",
+        "speech": "队列和消息要配置持久化，还要选好副本策略。",
+        "polyphone_tokens": [
+          {
+            "word": "还",
+            "phones": "ㄏ ㄞ 2"
+          }
+        ],
+        "reviewed_dictionary_tokens": []
+      },
+      {
+        "id": "ch04-03-rabbitmq-rocketmq",
+        "cue": 21,
+        "scene": 2,
+        "beat": 0,
+        "caption": "发送方要分清：交换机收到没有，和有没有路能投进队列，不是一回事。",
+        "speech": "发送方要分清：交换机收到没有，和有没有路能投进队列，不是一回事。",
+        "polyphone_tokens": [],
+        "reviewed_dictionary_tokens": []
+      },
+      {
+        "id": "ch04-03-rabbitmq-rocketmq",
+        "cue": 22,
+        "scene": 2,
+        "beat": 0,
+        "caption": "找不到队列的消息要能退回来。",
+        "speech": "找不到队列的消息要能退回来。",
+        "polyphone_tokens": [],
+        "reviewed_dictionary_tokens": []
+      },
+      {
+        "id": "ch04-03-rabbitmq-rocketmq",
+        "cue": 23,
+        "scene": 2,
+        "beat": 1,
+        "caption": "到了积分这边，等记账成功再确认。",
+        "speech": "到了积分这边，等记账成功再确认。",
+        "polyphone_tokens": [],
+        "reviewed_dictionary_tokens": []
+      },
+      {
+        "id": "ch04-03-rabbitmq-rocketmq",
+        "cue": 24,
+        "scene": 2,
+        "beat": 1,
+        "caption": "确认前断了线，单子可能再来；",
+        "speech": "确认前断了线，单子可能再来；",
+        "polyphone_tokens": [],
+        "reviewed_dictionary_tokens": []
+      },
+      {
+        "id": "ch04-03-rabbitmq-rocketmq",
+        "cue": 25,
+        "scene": 2,
+        "beat": 1,
+        "caption": "同一笔付款可不能加两次分。",
+        "speech": "同一笔付款可不能加两次分。",
+        "polyphone_tokens": [],
+        "reviewed_dictionary_tokens": []
+      },
+      {
+        "id": "ch04-03-rabbitmq-rocketmq",
+        "cue": 26,
+        "scene": 2,
+        "beat": 1,
+        "caption": "做完再确认；",
+        "speech": "做完再确认；",
+        "polyphone_tokens": [],
+        "reviewed_dictionary_tokens": []
+      },
+      {
+        "id": "ch04-03-rabbitmq-rocketmq",
+        "cue": 27,
+        "scene": 2,
+        "beat": 1,
+        "caption": "没收到确认的任务可能再派一次，所以要用业务编号防重。",
+        "speech": "没收到确认的任务可能再派一次，所以要用业务编号防重。",
+        "polyphone_tokens": [
+          {
+            "word": "防重",
+            "phones": "ㄈ ㄤ 2 ㄔ 中 2"
+          }
+        ],
+        "reviewed_dictionary_tokens": [
+          {
+            "word": "防重",
+            "phones": "ㄈ ㄤ 2 ㄔ 中 2"
+          }
+        ]
+      },
+      {
+        "id": "ch04-03-rabbitmq-rocketmq",
+        "cue": 28,
+        "scene": 2,
+        "beat": 2,
+        "caption": "总也处理不了的单子，记下原因，转到专门的待查队列。",
+        "speech": "总也处理不了的单子，记下原因，转到专门的待查队列。",
+        "polyphone_tokens": [
+          {
+            "word": "处理",
+            "phones": "ㄔ ㄨ 2 ㄌ ㄧ 3"
+          },
+          {
+            "word": "转",
+            "phones": "ㄓ 万 3"
+          }
+        ],
+        "reviewed_dictionary_tokens": []
+      },
+      {
+        "id": "ch04-03-rabbitmq-rocketmq",
+        "cue": 29,
+        "scene": 2,
+        "beat": 2,
+        "caption": "别一直塞回队首，让后面的人干等。",
+        "speech": "别一直塞回队首，让后面的人干等。",
+        "polyphone_tokens": [],
+        "reviewed_dictionary_tokens": [
+          {
+            "word": "干等",
+            "phones": "ㄍ ㄢ 1 ㄉ ㄥ 3"
+          }
+        ]
+      },
+      {
+        "id": "ch04-03-rabbitmq-rocketmq",
+        "cue": 30,
+        "scene": 2,
+        "beat": 2,
+        "caption": "待排查区要留着失败原因和原编号，修好才能补办。",
+        "speech": "待排查区要留着失败原因和原编号，修好才能补办。",
+        "polyphone_tokens": [],
+        "reviewed_dictionary_tokens": []
+      },
+      {
+        "id": "ch04-03-rabbitmq-rocketmq",
+        "cue": 31,
+        "scene": 3,
+        "beat": 0,
+        "caption": "还有种单子现在不办：付款期限到了，再回头看看。",
+        "speech": "还有种单子现在不办：付款期限到了，再回头看看。",
+        "polyphone_tokens": [
+          {
+            "word": "还",
+            "phones": "ㄏ ㄞ 2"
+          }
+        ],
+        "reviewed_dictionary_tokens": []
+      },
+      {
+        "id": "ch04-03-rabbitmq-rocketmq",
+        "cue": 32,
+        "scene": 3,
+        "beat": 0,
+        "caption": "原例用等待队列让消息到期，再转给处理程序。",
+        "speech": "原例用等待队列让消息到期，再转给处理程序。",
+        "polyphone_tokens": [
+          {
+            "word": "转",
+            "phones": "ㄓ 万 3"
+          },
+          {
+            "word": "处理",
+            "phones": "ㄔ ㄨ 2 ㄌ ㄧ 3"
+          }
+        ],
+        "reviewed_dictionary_tokens": []
+      },
+      {
+        "id": "ch04-03-rabbitmq-rocketmq",
+        "cue": 33,
+        "scene": 3,
+        "beat": 1,
+        "caption": "半小时后来的只是提醒，不是“必须取消”。",
+        "speech": "半小时后来的只是提醒，不是必须取消。",
+        "polyphone_tokens": [],
+        "reviewed_dictionary_tokens": []
+      },
+      {
+        "id": "ch04-03-rabbitmq-rocketmq",
+        "cue": 34,
+        "scene": 3,
+        "beat": 1,
+        "caption": "此刻如果已经付过款，什么也别改。",
+        "speech": "此刻如果已经付过款，什么也别改。",
+        "polyphone_tokens": [],
+        "reviewed_dictionary_tokens": []
+      },
+      {
+        "id": "ch04-03-rabbitmq-rocketmq",
+        "cue": 35,
+        "scene": 3,
+        "beat": 2,
+        "caption": "另一种工具还可以直接发定时消息。",
+        "speech": "另一种工具还可以直接发定时消息。",
+        "polyphone_tokens": [
+          {
+            "word": "还",
+            "phones": "ㄏ ㄞ 2"
+          }
+        ],
+        "reviewed_dictionary_tokens": []
+      },
+      {
+        "id": "ch04-03-rabbitmq-rocketmq",
+        "cue": 36,
+        "scene": 3,
+        "beat": 2,
+        "caption": "它也能先挂起一条待确认的消息，等订单的本地提交有了结果，再决定让不让下游看。",
+        "speech": "它也能先挂起一条待确认的消息，等订单的本地提交有了结果，再决定让不让下游看。",
+        "polyphone_tokens": [
+          {
+            "word": "有了结果",
+            "phones": "又 3 ㄌ ㄜ 5 ㄐ ㄝ 2 ㄍ 我 3"
+          }
+        ],
+        "reviewed_dictionary_tokens": [
+          {
+            "word": "有了结果",
+            "phones": "又 3 ㄌ ㄜ 5 ㄐ ㄝ 2 ㄍ 我 3"
+          }
+        ]
+      },
+      {
+        "id": "ch04-03-rabbitmq-rocketmq",
+        "cue": 37,
+        "scene": 4,
+        "beat": 0,
+        "caption": "要让系统过半小时检查一次，可以让等待队列里的消息到期后转入死信交换机，再送给处理超时的队列。",
+        "speech": "要让系统过半小时检查一次，可以让等待队列里的消息到期后转入死信交换机，再送给处理超时的队列。",
+        "polyphone_tokens": [
+          {
+            "word": "转入",
+            "phones": "ㄓ 万 3 ㄖ ㄨ 4"
+          },
+          {
+            "word": "处理",
+            "phones": "ㄔ ㄨ 2 ㄌ ㄧ 3"
+          }
+        ],
+        "reviewed_dictionary_tokens": []
+      },
+      {
+        "id": "ch04-03-rabbitmq-rocketmq",
+        "cue": 38,
+        "scene": 4,
+        "beat": 0,
+        "caption": "真正被处理的时刻可能略晚，不是精确的闹钟。",
+        "speech": "真正被处理的时刻可能略晚，不是精确的闹钟。",
+        "polyphone_tokens": [
+          {
+            "word": "处理",
+            "phones": "ㄔ ㄨ 2 ㄌ ㄧ 3"
+          }
+        ],
+        "reviewed_dictionary_tokens": []
+      },
+      {
+        "id": "ch04-03-rabbitmq-rocketmq",
+        "cue": 39,
+        "scene": 4,
+        "beat": 0,
+        "caption": "提醒到了先查订单，只有仍待支付的那笔才能取消，不能把已经到账的钱当没付。",
+        "speech": "提醒到了先查订单，只有仍待支付的那笔才能取消，不能把已经到账的钱当没付。",
+        "polyphone_tokens": [],
+        "reviewed_dictionary_tokens": []
+      },
+      {
+        "id": "ch04-03-rabbitmq-rocketmq",
+        "cue": 40,
+        "scene": 4,
+        "beat": 1,
+        "caption": "订单入库后，发消息时断网了，怎么办？",
+        "speech": "订单入库后，发消息时断网了，怎么办？",
+        "polyphone_tokens": [],
+        "reviewed_dictionary_tokens": []
+      },
+      {
+        "id": "ch04-03-rabbitmq-rocketmq",
+        "cue": 41,
+        "scene": 4,
+        "beat": 1,
+        "caption": "RocketMQ 的事务消息先在代理里留一条暂不可见的记录。",
+        "speech": "Rocket M Q 的事务消息先在代理里留一条暂不可见的记录。",
+        "polyphone_tokens": [],
+        "reviewed_dictionary_tokens": []
+      },
+      {
+        "id": "ch04-03-rabbitmq-rocketmq",
+        "cue": 42,
+        "scene": 4,
+        "beat": 1,
+        "caption": "订单服务办本地事务；",
+        "speech": "订单服务办本地事务；",
+        "polyphone_tokens": [],
+        "reviewed_dictionary_tokens": []
+      },
+      {
+        "id": "ch04-03-rabbitmq-rocketmq",
+        "cue": 43,
+        "scene": 4,
+        "beat": 1,
+        "caption": "办成就确认这条消息，确定没办成才通知撤销。",
+        "speech": "办成就确认这条消息，确定没办成才通知撤销。",
+        "polyphone_tokens": [],
+        "reviewed_dictionary_tokens": []
+      },
+      {
+        "id": "ch04-03-rabbitmq-rocketmq",
+        "cue": 44,
+        "scene": 4,
+        "beat": 2,
+        "caption": "本地已经提交，服务却在回信前重启，消息代理并不知道结果。",
+        "speech": "本地已经提交，服务却在回信前重启，消息代理并不知道结果。",
+        "polyphone_tokens": [
+          {
+            "word": "重启",
+            "phones": "ㄔ 中 2 ㄑ ㄧ 3"
+          },
+          {
+            "word": "结果",
+            "phones": "ㄐ ㄝ 2 ㄍ 我 3"
+          }
+        ],
+        "reviewed_dictionary_tokens": []
+      },
+      {
+        "id": "ch04-03-rabbitmq-rocketmq",
+        "cue": 45,
+        "scene": 4,
+        "beat": 2,
+        "caption": "它会回头询问。",
+        "speech": "它会回头询问。",
+        "polyphone_tokens": [],
+        "reviewed_dictionary_tokens": []
+      },
+      {
+        "id": "ch04-03-rabbitmq-rocketmq",
+        "cue": 46,
+        "scene": 4,
+        "beat": 2,
+        "caption": "订单服务要按同一笔业务的可靠记录作答；",
+        "speech": "订单服务要按同一笔业务的可靠记录作答；",
+        "polyphone_tokens": [],
+        "reviewed_dictionary_tokens": []
+      },
+      {
+        "id": "ch04-03-rabbitmq-rocketmq",
+        "cue": 47,
+        "scene": 4,
+        "beat": 2,
+        "caption": "暂时分不清就继续核实，不能因为一次没查到就随便说失败。",
+        "speech": "暂时分不清就继续核实，不能因为一次没查到就随便说失败。",
+        "polyphone_tokens": [
+          {
+            "word": "因为",
+            "phones": "阴 1 为 4"
+          }
+        ],
+        "reviewed_dictionary_tokens": []
+      },
+      {
+        "id": "ch04-03-rabbitmq-rocketmq",
+        "cue": 48,
+        "scene": 4,
+        "beat": 2,
+        "caption": "后面的库存或积分也仍然要防重复。",
+        "speech": "后面的库存或积分也仍然要防重复。",
+        "polyphone_tokens": [
+          {
+            "word": "防重",
+            "phones": "ㄈ ㄤ 2 ㄔ 中 2"
+          }
+        ],
+        "reviewed_dictionary_tokens": [
+          {
+            "word": "防重",
+            "phones": "ㄈ ㄤ 2 ㄔ 中 2"
+          }
+        ]
+      },
+      {
+        "id": "ch04-03-rabbitmq-rocketmq",
+        "cue": 49,
+        "scene": 4,
+        "beat": 3,
+        "caption": "大量流水要回放，看 Kafka；",
+        "speech": "大量流水要回放，看 Kafka；",
+        "polyphone_tokens": [
+          {
+            "word": "大量",
+            "phones": "ㄉ ㄚ 4 ㄌ 阳 4"
+          }
+        ],
+        "reviewed_dictionary_tokens": []
+      },
+      {
+        "id": "ch04-03-rabbitmq-rocketmq",
+        "cue": 50,
+        "scene": 4,
+        "beat": 3,
+        "caption": "按条件派任务，看 RabbitMQ；",
+        "speech": "按条件派任务，看 Rabbit M Q；",
+        "polyphone_tokens": [],
+        "reviewed_dictionary_tokens": []
+      },
+      {
+        "id": "ch04-03-rabbitmq-rocketmq",
+        "cue": 51,
+        "scene": 4,
+        "beat": 3,
+        "caption": "订单和通知需要事务配合，看 RocketMQ。",
+        "speech": "订单和通知需要事务配合，看 Rocket M Q。",
+        "polyphone_tokens": [],
+        "reviewed_dictionary_tokens": []
+      },
+      {
+        "id": "ch04-03-rabbitmq-rocketmq",
+        "cue": 52,
+        "scene": 4,
+        "beat": 3,
+        "caption": "任务少，先用一张任务表。",
+        "speech": "任务少，先用一张任务表。",
+        "polyphone_tokens": [],
+        "reviewed_dictionary_tokens": []
+      },
+      {
+        "id": "ch04-03-rabbitmq-rocketmq",
+        "cue": 53,
+        "scene": 5,
+        "beat": 0,
+        "caption": "订单写好了，确认消息时却断线？",
+        "speech": "订单写好了，确认消息时却断线？",
+        "polyphone_tokens": [],
+        "reviewed_dictionary_tokens": []
+      },
+      {
+        "id": "ch04-03-rabbitmq-rocketmq",
+        "cue": 54,
+        "scene": 5,
+        "beat": 0,
+        "caption": "事务消息的做法，是回头问订单方，以它持久保存的结果为准。",
+        "speech": "事务消息的做法，是回头问订单方，以它持久保存的结果为准。",
+        "polyphone_tokens": [
+          {
+            "word": "结果",
+            "phones": "ㄐ ㄝ 2 ㄍ 我 3"
+          },
+          {
+            "word": "为准",
+            "phones": "为 2 ㄓ 文 3"
+          }
+        ],
+        "reviewed_dictionary_tokens": [
+          {
+            "word": "为准",
+            "phones": "为 2 ㄓ 文 3"
+          }
+        ]
+      },
+      {
+        "id": "ch04-03-rabbitmq-rocketmq",
+        "cue": 55,
+        "scene": 5,
+        "beat": 0,
+        "caption": "它不替下游做完业务。",
+        "speech": "它不替下游做完业务。",
+        "polyphone_tokens": [],
+        "reviewed_dictionary_tokens": []
+      },
+      {
+        "id": "ch04-03-rabbitmq-rocketmq",
+        "cue": 56,
+        "scene": 5,
+        "beat": 1,
+        "caption": "先说清要解决的是分拣、定时，还是回放。",
+        "speech": "先说清要解决的是分拣、定时，还是回放。",
+        "polyphone_tokens": [
+          {
+            "word": "解决",
+            "phones": "ㄐ ㄝ 3 ㄐ 月 2"
+          },
+          {
+            "word": "还是",
+            "phones": "ㄏ ㄞ 2 ㄕ 十 4"
+          }
+        ],
+        "reviewed_dictionary_tokens": []
+      },
+      {
+        "id": "ch04-03-rabbitmq-rocketmq",
+        "cue": 57,
+        "scene": 5,
+        "beat": 1,
+        "caption": "如果一天只有几笔超时单，定时扫一张任务表反倒清楚。",
+        "speech": "如果一天只有几笔超时单，定时扫一张任务表反倒清楚。",
+        "polyphone_tokens": [],
+        "reviewed_dictionary_tokens": []
+      }
+    ]
+  }
+}

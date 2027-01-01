@@ -1,0 +1,1049 @@
+{
+  "tool": "sherpa-onnx paraformer zh small 2024-03-09",
+  "id": "ch02-04-hexagonal-clean",
+  "screening_only": true,
+  "human_listened": false,
+  "note": "同音词、数字书写及英文简称可能导致误报；命中不证明声调或人类听感。",
+  "edits": 55,
+  "chars": 996,
+  "raw_character_error_rate": 0.0552,
+  "high_review_count": 2,
+  "cues": [
+    {
+      "cue": 1,
+      "caption": "菜谱要是写“把三号电磁炉调到七档”，换间厨房，这道菜就不会做了。",
+      "recognized": "菜谱钥是写把三号电磁炉调到七档万间厨房这道菜就不会做了",
+      "chars": 27,
+      "edits": 2,
+      "review": false
+    },
+    {
+      "cue": 2,
+      "caption": "这不是炉子的错。",
+      "recognized": "这不是炉子的错",
+      "chars": 7,
+      "edits": 0,
+      "review": false
+    },
+    {
+      "cue": 3,
+      "caption": "问题是总店把特定炉子的用法，当成了每家分店都必须遵守的菜谱。",
+      "recognized": "问题是总店把特定炉子的用法当成了每家分店都必须遵守的菜谱",
+      "chars": 28,
+      "edits": 0,
+      "review": false
+    },
+    {
+      "cue": 4,
+      "caption": "写成“大火收汁”就不一样。",
+      "recognized": "写成大火收支就不一样",
+      "chars": 10,
+      "edits": 1,
+      "review": false
+    },
+    {
+      "cue": 5,
+      "caption": "菜谱说清要什么，厨师自己选怎么做到。",
+      "recognized": "菜普说清要什么厨师自己选怎么做到",
+      "chars": 16,
+      "edits": 1,
+      "review": false
+    },
+    {
+      "cue": 6,
+      "caption": "点菜也一样，电话、网页、店员面对的是不同入口，到了厨房应该变成同一张标准单。",
+      "recognized": "变菜野阴阳电话网页店员面对的是不同入口到了厨房应该变成同一张标准蛋",
+      "chars": 33,
+      "edits": 5,
+      "review": false
+    },
+    {
+      "cue": 7,
+      "caption": "下单规则也可以这样写：我要知道库存，而不是我要连上某款数据库。",
+      "recognized": "下单规则也可以这样写我要知道库存而不是我要连上某款数据库",
+      "chars": 28,
+      "edits": 0,
+      "review": false
+    },
+    {
+      "cue": 8,
+      "caption": "普通分层有时让业务直接依赖数据库实现。",
+      "recognized": "不通分层有时让业务直接依赖数据库实现",
+      "chars": 18,
+      "edits": 1,
+      "review": false
+    },
+    {
+      "cue": 9,
+      "caption": "结果哪怕只想测一个满减门槛，也要先启动数据库、配连接、造测试表。",
+      "recognized": "结果哪怕只想测一个满减门槛也要先启动数据库配连接造测试表",
+      "chars": 28,
+      "edits": 0,
+      "review": false
+    },
+    {
+      "cue": 10,
+      "caption": "顾客从网页下单，测试直接在程序里下单，两条路进同一个业务入口。",
+      "recognized": "顾客从网页下单测试直接在程序里下单两条路进同一个业务入口",
+      "chars": 28,
+      "edits": 0,
+      "review": false
+    },
+    {
+      "cue": 11,
+      "caption": "这种供别人驱动核心的窗口叫入站端口。",
+      "recognized": "这种攻别人驱动核心的 uncle 叫入站端口",
+      "chars": 17,
+      "edits": 6,
+      "review": true
+    },
+    {
+      "cue": 12,
+      "caption": "网页和命令行都是适配器，只负责把外面的说法翻成同一份下单要求。",
+      "recognized": "网页和命令行都事试配弃只负责把外面的说法翻成同一份下单要求",
+      "chars": 29,
+      "edits": 3,
+      "review": false
+    },
+    {
+      "cue": 13,
+      "caption": "核心检查库存、算满减。",
+      "recognized": "核心检查库存算满减",
+      "chars": 9,
+      "edits": 0,
+      "review": false
+    },
+    {
+      "cue": 14,
+      "caption": "要存订单时，它只认自己定义的存单接口。",
+      "recognized": "要存订单时他只认自己定义的存单接口",
+      "chars": 17,
+      "edits": 1,
+      "review": false
+    },
+    {
+      "cue": 15,
+      "caption": "出站端口反过来，是业务向外面要东西。",
+      "recognized": "出站端口反过来是业务向外面要东西",
+      "chars": 16,
+      "edits": 0,
+      "review": false
+    },
+    {
+      "cue": 16,
+      "caption": "比如取库存和存订单，名字用生意里的话，不要把数据库表名或网页状态码写进合同。",
+      "recognized": "比如取库存和存订单名字用生意理的话不要把数据库表明或 v 页状态码写进合同",
+      "chars": 35,
+      "edits": 3,
+      "review": false
+    },
+    {
+      "cue": 17,
+      "caption": "数据库那一端来实现这个接口。",
+      "recognized": "数据库哪一端来实现这个接口",
+      "chars": 13,
+      "edits": 1,
+      "review": false
+    },
+    {
+      "cue": 18,
+      "caption": "运行时还是向外存，代码却不必认识数据库。",
+      "recognized": "运行时还是向外存代码却不必认识数据库",
+      "chars": 18,
+      "edits": 0,
+      "review": false
+    },
+    {
+      "cue": 19,
+      "caption": "有个容易看反的箭头：运行时业务必须等存储返回，可写代码时是存储模块去认识业务的接口。",
+      "recognized": "有个容易看反的箭头运行时业务必须等存储返回可写代码实示存储模块去认识业务的接口",
+      "chars": 39,
+      "edits": 2,
+      "review": false
+    },
+    {
+      "cue": 20,
+      "caption": "核心不需要导入存储框架。",
+      "recognized": "核心不需要导入存储框架",
+      "chars": 11,
+      "edits": 0,
+      "review": false
+    },
+    {
+      "cue": 21,
+      "caption": "六边形画几条边并不重要。",
+      "recognized": "六边形化几条边并不重要",
+      "chars": 11,
+      "edits": 1,
+      "review": false
+    },
+    {
+      "cue": 22,
+      "caption": "看里头的业务代码：拿掉框架，它还认字吗？",
+      "recognized": "看里头的业务代码拿掉框架他还认字吗",
+      "chars": 17,
+      "edits": 1,
+      "review": false
+    },
+    {
+      "cue": 23,
+      "caption": "六边形、洋葱和整洁架构的细节不全相同，但这条依赖朝向核心的原则能帮你读懂三种图。",
+      "recognized": "六边形洋葱盒整洁架构的细节不全相同但这条依赖朝向核心的原则能帮你读懂三种图",
+      "chars": 37,
+      "edits": 1,
+      "review": false
+    },
+    {
+      "cue": 24,
+      "caption": "边数不是要求写六个接口。",
+      "recognized": "边数不是要求写六个接口",
+      "chars": 11,
+      "edits": 0,
+      "review": false
+    },
+    {
+      "cue": 25,
+      "caption": "把存储开关先拨到内存，再拨到数据库，同一篮商品都应付五百六十八。",
+      "recognized": "把存储开关先拨到内存再拨到数据库同一栏商品都应付五百六十八",
+      "chars": 29,
+      "edits": 1,
+      "review": false
+    },
+    {
+      "cue": 26,
+      "caption": "组装程序是选插头的地方。",
+      "recognized": "组装程序是选插头的地方",
+      "chars": 11,
+      "edits": 0,
+      "review": false
+    },
+    {
+      "cue": 27,
+      "caption": "配套例子用一项配置选择存内存还是数据库，下单方法从头到尾不知道拨到了哪一边。",
+      "recognized": "配套例子用一项配置选择存内文还是数据库下单方法从头到尾不知道拨到了哪一边",
+      "chars": 36,
+      "edits": 1,
+      "review": false
+    },
+    {
+      "cue": 28,
+      "caption": "再故意让第二件商品缺货。",
+      "recognized": "在故意让第二件商品缺货",
+      "chars": 11,
+      "edits": 1,
+      "review": false
+    },
+    {
+      "cue": 29,
+      "caption": "无论插哪一端，都不该少掉第一件商品。",
+      "recognized": "无论插哪一端都不该少掉第一件商品",
+      "chars": 16,
+      "edits": 0,
+      "review": false
+    },
+    {
+      "cue": 30,
+      "caption": "把同一组题交给两种实现：够货时能否算对总价，缺货时能否回滚第一件。",
+      "recognized": "把同一组提交给两种实现购货时能否算对总价缺货时能否回滚第一件",
+      "chars": 30,
+      "edits": 2,
+      "review": false
+    },
+    {
+      "cue": 31,
+      "caption": "这叫检验同一份合同，而不是只看两个类的方法是不是同名。",
+      "recognized": "这叫检验同一份合同而不是只看两个类的方法是不是同名",
+      "chars": 25,
+      "edits": 0,
+      "review": false
+    },
+    {
+      "cue": 32,
+      "caption": "重启以后，内存里的单子没了，数据库里的还在。",
+      "recognized": "重启以后内存里的单子没了数据库里的还在",
+      "chars": 19,
+      "edits": 0,
+      "review": false
+    },
+    {
+      "cue": 33,
+      "caption": "存得多久仍要另测。",
+      "recognized": "存的多久仍要令策",
+      "chars": 8,
+      "edits": 3,
+      "review": true
+    },
+    {
+      "cue": 34,
+      "caption": "短信也能接一个只记消息、不真正发送的替身。",
+      "recognized": "短信也能接一个纸记消息不真正发送的 t 身",
+      "chars": 19,
+      "edits": 2,
+      "review": false
+    },
+    {
+      "cue": 35,
+      "caption": "这样断网也能测业务。",
+      "recognized": "这样断网也能测业务",
+      "chars": 9,
+      "edits": 0,
+      "review": false
+    },
+    {
+      "cue": 36,
+      "caption": "真数据库的事务和真短信的提交格式，则要用适配器测试另行证明。",
+      "recognized": "真数据库的事物和真短信的移交格式则要用适配器测试另行证明",
+      "chars": 28,
+      "edits": 2,
+      "review": false
+    },
+    {
+      "cue": 37,
+      "caption": "好处不是文件夹整齐，是不用启动整套服务，也能反复验证生意怎么算。",
+      "recognized": "好处不是文件夹整齐是不用启动整套服务也能反复验证生意怎么算",
+      "chars": 29,
+      "edits": 0,
+      "review": false
+    },
+    {
+      "cue": 38,
+      "caption": "交易必须一起成功，是业务要求；",
+      "recognized": "交易必须一起成功是业务要求",
+      "chars": 13,
+      "edits": 0,
+      "review": false
+    },
+    {
+      "cue": 39,
+      "caption": "怎么打开和提交事务，可以由外面的实现接手。",
+      "recognized": "怎么打开和提交事务可以由外面的实现接手",
+      "chars": 19,
+      "edits": 0,
+      "review": false
+    },
+    {
+      "cue": 40,
+      "caption": "有人把框架专用注解直接写回核心，测试就会被框架绑住。",
+      "recognized": "有人把框架专用住借直接写回核心测试就会被框架绑住",
+      "chars": 24,
+      "edits": 2,
+      "review": false
+    },
+    {
+      "cue": 41,
+      "caption": "代价是每个边界都要写接口、做转换，并且另测真实存储能不能履约。",
+      "recognized": "代驾是每个边界都要写接口做转换并且另测真实存储能不能履约",
+      "chars": 28,
+      "edits": 1,
+      "review": false
+    },
+    {
+      "cue": 42,
+      "caption": "所以例子还有依赖方向检查。",
+      "recognized": "所以例子还有依赖方向检查",
+      "chars": 12,
+      "edits": 0,
+      "review": false
+    },
+    {
+      "cue": 43,
+      "caption": "Java 的测试禁止核心引用数据库和框架。",
+      "recognized": "java 的测试禁止和新引用数据库和框架",
+      "chars": 19,
+      "edits": 2,
+      "review": false
+    },
+    {
+      "cue": 44,
+      "caption": "Python 的导入规则还能禁止两个适配器互相牵连。",
+      "recognized": "python 导入规则还能禁止两个适配气户相牵连",
+      "chars": 24,
+      "edits": 3,
+      "review": false
+    },
+    {
+      "cue": 45,
+      "caption": "只有商品名和价格的登记页，用普通分层就行，别把一张表围成城堡。",
+      "recognized": "只有商品名和价格的登记页用普通分层就行也把一张表为成成宝",
+      "chars": 28,
+      "edits": 4,
+      "review": false
+    },
+    {
+      "cue": 46,
+      "caption": "在同一个商城里，规则常变的订单用端口，简单商品目录仍用普通分层。",
+      "recognized": "在同一个商城里规则常变的订单用端口见单商品目录仍用普通分层",
+      "chars": 29,
+      "edits": 1,
+      "review": false
+    },
+    {
+      "cue": 47,
+      "caption": "决定范围的是哪段代码需要独立验证，不是哪种图看起来更整齐。",
+      "recognized": "决定范围的是哪段代码需要独立验证不是哪种图看起来更正齐",
+      "chars": 27,
+      "edits": 1,
+      "review": false
+    }
+  ],
+  "fixed_model_frontend": {
+    "model_sha256": "6ea79a9e7384721688b715d0fd4075a057559ca98e82b17760ead993918c777c",
+    "all_cues": 47,
+    "human_listened": false,
+    "method": "fixed frontend dictionary trace, not human pronunciation quality",
+    "matched_contextual_override_positions": 3,
+    "actual_oov_words_or_characters": 0,
+    "all_expected_han_covered": true,
+    "han_numeric_normalizations": [],
+    "possible_overlapping_overrides": [],
+    "cues": [
+      {
+        "id": "ch02-04-hexagonal-clean",
+        "cue": 1,
+        "scene": 0,
+        "beat": 0,
+        "caption": "菜谱要是写“把三号电磁炉调到七档”，换间厨房，这道菜就不会做了。",
+        "speech": "菜谱要是写把三号电磁炉调到七档，换间厨房，这道菜就不会做了。",
+        "polyphone_tokens": [
+          {
+            "word": "调到",
+            "phones": "ㄊ 要 2 ㄉ ㄠ 4"
+          }
+        ],
+        "reviewed_dictionary_tokens": [
+          {
+            "word": "调到",
+            "phones": "ㄊ 要 2 ㄉ ㄠ 4"
+          }
+        ]
+      },
+      {
+        "id": "ch02-04-hexagonal-clean",
+        "cue": 2,
+        "scene": 0,
+        "beat": 0,
+        "caption": "这不是炉子的错。",
+        "speech": "这不是炉子的错。",
+        "polyphone_tokens": [],
+        "reviewed_dictionary_tokens": []
+      },
+      {
+        "id": "ch02-04-hexagonal-clean",
+        "cue": 3,
+        "scene": 0,
+        "beat": 0,
+        "caption": "问题是总店把特定炉子的用法，当成了每家分店都必须遵守的菜谱。",
+        "speech": "问题是总店把特定炉子的用法，当成了每家分店都必须遵守的菜谱。",
+        "polyphone_tokens": [],
+        "reviewed_dictionary_tokens": []
+      },
+      {
+        "id": "ch02-04-hexagonal-clean",
+        "cue": 4,
+        "scene": 0,
+        "beat": 1,
+        "caption": "写成“大火收汁”就不一样。",
+        "speech": "写成大火收汁就不一样。",
+        "polyphone_tokens": [],
+        "reviewed_dictionary_tokens": []
+      },
+      {
+        "id": "ch02-04-hexagonal-clean",
+        "cue": 5,
+        "scene": 0,
+        "beat": 1,
+        "caption": "菜谱说清要什么，厨师自己选怎么做到。",
+        "speech": "菜谱说清要什么，厨师自己选怎么做到。",
+        "polyphone_tokens": [],
+        "reviewed_dictionary_tokens": []
+      },
+      {
+        "id": "ch02-04-hexagonal-clean",
+        "cue": 6,
+        "scene": 0,
+        "beat": 1,
+        "caption": "点菜也一样，电话、网页、店员面对的是不同入口，到了厨房应该变成同一张标准单。",
+        "speech": "点菜也一样，电话、网页、店员面对的是不同入口，到了厨房应该变成同一张标准单。",
+        "polyphone_tokens": [
+          {
+            "word": "应该",
+            "phones": "应 1 ㄍ ㄞ 1"
+          }
+        ],
+        "reviewed_dictionary_tokens": []
+      },
+      {
+        "id": "ch02-04-hexagonal-clean",
+        "cue": 7,
+        "scene": 0,
+        "beat": 2,
+        "caption": "下单规则也可以这样写：我要知道库存，而不是我要连上某款数据库。",
+        "speech": "下单规则也可以这样写：我要知道库存，而不是我要连上某款数据库。",
+        "polyphone_tokens": [
+          {
+            "word": "数据库",
+            "phones": "ㄕ ㄨ 4 ㄐ ㄩ 4 ㄎ ㄨ 4"
+          }
+        ],
+        "reviewed_dictionary_tokens": []
+      },
+      {
+        "id": "ch02-04-hexagonal-clean",
+        "cue": 8,
+        "scene": 0,
+        "beat": 2,
+        "caption": "普通分层有时让业务直接依赖数据库实现。",
+        "speech": "普通分层有时让业务直接依赖数据库实现。",
+        "polyphone_tokens": [
+          {
+            "word": "数据库",
+            "phones": "ㄕ ㄨ 4 ㄐ ㄩ 4 ㄎ ㄨ 4"
+          }
+        ],
+        "reviewed_dictionary_tokens": []
+      },
+      {
+        "id": "ch02-04-hexagonal-clean",
+        "cue": 9,
+        "scene": 0,
+        "beat": 2,
+        "caption": "结果哪怕只想测一个满减门槛，也要先启动数据库、配连接、造测试表。",
+        "speech": "结果哪怕只想测一个满减门槛，也要先启动数据库、配连接、造测试表。",
+        "polyphone_tokens": [
+          {
+            "word": "结果",
+            "phones": "ㄐ ㄝ 2 ㄍ 我 3"
+          },
+          {
+            "word": "数据库",
+            "phones": "ㄕ ㄨ 4 ㄐ ㄩ 4 ㄎ ㄨ 4"
+          }
+        ],
+        "reviewed_dictionary_tokens": []
+      },
+      {
+        "id": "ch02-04-hexagonal-clean",
+        "cue": 10,
+        "scene": 1,
+        "beat": 0,
+        "caption": "顾客从网页下单，测试直接在程序里下单，两条路进同一个业务入口。",
+        "speech": "顾客从网页下单，测试直接在程序里下单，两条路进同一个业务入口。",
+        "polyphone_tokens": [],
+        "reviewed_dictionary_tokens": []
+      },
+      {
+        "id": "ch02-04-hexagonal-clean",
+        "cue": 11,
+        "scene": 1,
+        "beat": 0,
+        "caption": "这种供别人驱动核心的窗口叫入站端口。",
+        "speech": "这种供别人驱动核心的窗口叫入站端口。",
+        "polyphone_tokens": [],
+        "reviewed_dictionary_tokens": []
+      },
+      {
+        "id": "ch02-04-hexagonal-clean",
+        "cue": 12,
+        "scene": 1,
+        "beat": 0,
+        "caption": "网页和命令行都是适配器，只负责把外面的说法翻成同一份下单要求。",
+        "speech": "网页和命令行都是适配器，只负责把外面的说法翻成同一份下单要求。",
+        "polyphone_tokens": [
+          {
+            "word": "命令行",
+            "phones": "ㄇ 应 4 ㄌ 应 4 ㄏ ㄤ 2"
+          }
+        ],
+        "reviewed_dictionary_tokens": [
+          {
+            "word": "命令行",
+            "phones": "ㄇ 应 4 ㄌ 应 4 ㄏ ㄤ 2"
+          }
+        ]
+      },
+      {
+        "id": "ch02-04-hexagonal-clean",
+        "cue": 13,
+        "scene": 1,
+        "beat": 1,
+        "caption": "核心检查库存、算满减。",
+        "speech": "核心检查库存、算满减。",
+        "polyphone_tokens": [],
+        "reviewed_dictionary_tokens": []
+      },
+      {
+        "id": "ch02-04-hexagonal-clean",
+        "cue": 14,
+        "scene": 1,
+        "beat": 1,
+        "caption": "要存订单时，它只认自己定义的存单接口。",
+        "speech": "要存订单时，它只认自己定义的存单接口。",
+        "polyphone_tokens": [],
+        "reviewed_dictionary_tokens": []
+      },
+      {
+        "id": "ch02-04-hexagonal-clean",
+        "cue": 15,
+        "scene": 1,
+        "beat": 1,
+        "caption": "出站端口反过来，是业务向外面要东西。",
+        "speech": "出站端口反过来，是业务向外面要东西。",
+        "polyphone_tokens": [],
+        "reviewed_dictionary_tokens": []
+      },
+      {
+        "id": "ch02-04-hexagonal-clean",
+        "cue": 16,
+        "scene": 1,
+        "beat": 1,
+        "caption": "比如取库存和存订单，名字用生意里的话，不要把数据库表名或网页状态码写进合同。",
+        "speech": "比如取库存和存订单，名字用生意里的话，不要把数据库表名或网页状态码写进合同。",
+        "polyphone_tokens": [
+          {
+            "word": "数据库",
+            "phones": "ㄕ ㄨ 4 ㄐ ㄩ 4 ㄎ ㄨ 4"
+          }
+        ],
+        "reviewed_dictionary_tokens": []
+      },
+      {
+        "id": "ch02-04-hexagonal-clean",
+        "cue": 17,
+        "scene": 1,
+        "beat": 2,
+        "caption": "数据库那一端来实现这个接口。",
+        "speech": "数据库那一端来实现这个接口。",
+        "polyphone_tokens": [
+          {
+            "word": "数据库",
+            "phones": "ㄕ ㄨ 4 ㄐ ㄩ 4 ㄎ ㄨ 4"
+          }
+        ],
+        "reviewed_dictionary_tokens": []
+      },
+      {
+        "id": "ch02-04-hexagonal-clean",
+        "cue": 18,
+        "scene": 1,
+        "beat": 2,
+        "caption": "运行时还是向外存，代码却不必认识数据库。",
+        "speech": "运行时还是向外存，代码却不必认识数据库。",
+        "polyphone_tokens": [
+          {
+            "word": "运行",
+            "phones": "云 4 ㄒ 应 2"
+          },
+          {
+            "word": "还是",
+            "phones": "ㄏ ㄞ 2 ㄕ 十 4"
+          },
+          {
+            "word": "数据库",
+            "phones": "ㄕ ㄨ 4 ㄐ ㄩ 4 ㄎ ㄨ 4"
+          }
+        ],
+        "reviewed_dictionary_tokens": []
+      },
+      {
+        "id": "ch02-04-hexagonal-clean",
+        "cue": 19,
+        "scene": 1,
+        "beat": 2,
+        "caption": "有个容易看反的箭头：运行时业务必须等存储返回，可写代码时是存储模块去认识业务的接口。",
+        "speech": "有个容易看反的箭头：运行时业务必须等存储返回，可写代码时是存储模块去认识业务的接口。",
+        "polyphone_tokens": [
+          {
+            "word": "运行",
+            "phones": "云 4 ㄒ 应 2"
+          }
+        ],
+        "reviewed_dictionary_tokens": []
+      },
+      {
+        "id": "ch02-04-hexagonal-clean",
+        "cue": 20,
+        "scene": 1,
+        "beat": 2,
+        "caption": "核心不需要导入存储框架。",
+        "speech": "核心不需要导入存储框架。",
+        "polyphone_tokens": [],
+        "reviewed_dictionary_tokens": []
+      },
+      {
+        "id": "ch02-04-hexagonal-clean",
+        "cue": 21,
+        "scene": 1,
+        "beat": 3,
+        "caption": "六边形画几条边并不重要。",
+        "speech": "六边形画几条边并不重要。",
+        "polyphone_tokens": [
+          {
+            "word": "不重要",
+            "phones": "ㄅ ㄨ 2 ㄓ 中 4 要 4"
+          }
+        ],
+        "reviewed_dictionary_tokens": []
+      },
+      {
+        "id": "ch02-04-hexagonal-clean",
+        "cue": 22,
+        "scene": 1,
+        "beat": 3,
+        "caption": "看里头的业务代码：拿掉框架，它还认字吗？",
+        "speech": "看里头的业务代码：拿掉框架，它还认字吗？",
+        "polyphone_tokens": [
+          {
+            "word": "还",
+            "phones": "ㄏ ㄞ 2"
+          }
+        ],
+        "reviewed_dictionary_tokens": []
+      },
+      {
+        "id": "ch02-04-hexagonal-clean",
+        "cue": 23,
+        "scene": 1,
+        "beat": 3,
+        "caption": "六边形、洋葱和整洁架构的细节不全相同，但这条依赖朝向核心的原则能帮你读懂三种图。",
+        "speech": "六边形、洋葱和整洁架构的细节不全相同，但这条依赖朝向核心的原则能帮你读懂三种图。",
+        "polyphone_tokens": [
+          {
+            "word": "朝向",
+            "phones": "ㄔ ㄠ 2 ㄒ 阳 4"
+          }
+        ],
+        "reviewed_dictionary_tokens": []
+      },
+      {
+        "id": "ch02-04-hexagonal-clean",
+        "cue": 24,
+        "scene": 1,
+        "beat": 3,
+        "caption": "边数不是要求写六个接口。",
+        "speech": "边数不是要求写六个接口。",
+        "polyphone_tokens": [
+          {
+            "word": "数",
+            "phones": "ㄕ ㄨ 4"
+          }
+        ],
+        "reviewed_dictionary_tokens": []
+      },
+      {
+        "id": "ch02-04-hexagonal-clean",
+        "cue": 25,
+        "scene": 2,
+        "beat": 0,
+        "caption": "把存储开关先拨到内存，再拨到数据库，同一篮商品都应付五百六十八。",
+        "speech": "把存储开关先拨到内存，再拨到数据库，同一篮商品都应付五百六十八。",
+        "polyphone_tokens": [
+          {
+            "word": "数据库",
+            "phones": "ㄕ ㄨ 4 ㄐ ㄩ 4 ㄎ ㄨ 4"
+          },
+          {
+            "word": "应付五百",
+            "phones": "应 1 ㄈ ㄨ 4 ㄨ 2 ㄅ ㄞ 3"
+          }
+        ],
+        "reviewed_dictionary_tokens": [
+          {
+            "word": "应付五百",
+            "phones": "应 1 ㄈ ㄨ 4 ㄨ 2 ㄅ ㄞ 3"
+          }
+        ]
+      },
+      {
+        "id": "ch02-04-hexagonal-clean",
+        "cue": 26,
+        "scene": 2,
+        "beat": 0,
+        "caption": "组装程序是选插头的地方。",
+        "speech": "组装程序是选插头的地方。",
+        "polyphone_tokens": [],
+        "reviewed_dictionary_tokens": []
+      },
+      {
+        "id": "ch02-04-hexagonal-clean",
+        "cue": 27,
+        "scene": 2,
+        "beat": 0,
+        "caption": "配套例子用一项配置选择存内存还是数据库，下单方法从头到尾不知道拨到了哪一边。",
+        "speech": "配套例子用一项配置选择存内存还是数据库，下单方法从头到尾不知道拨到了哪一边。",
+        "polyphone_tokens": [
+          {
+            "word": "还是",
+            "phones": "ㄏ ㄞ 2 ㄕ 十 4"
+          },
+          {
+            "word": "数据库",
+            "phones": "ㄕ ㄨ 4 ㄐ ㄩ 4 ㄎ ㄨ 4"
+          }
+        ],
+        "reviewed_dictionary_tokens": []
+      },
+      {
+        "id": "ch02-04-hexagonal-clean",
+        "cue": 28,
+        "scene": 2,
+        "beat": 1,
+        "caption": "再故意让第二件商品缺货。",
+        "speech": "再故意让第二件商品缺货。",
+        "polyphone_tokens": [],
+        "reviewed_dictionary_tokens": []
+      },
+      {
+        "id": "ch02-04-hexagonal-clean",
+        "cue": 29,
+        "scene": 2,
+        "beat": 1,
+        "caption": "无论插哪一端，都不该少掉第一件商品。",
+        "speech": "无论插哪一端，都不该少掉第一件商品。",
+        "polyphone_tokens": [],
+        "reviewed_dictionary_tokens": []
+      },
+      {
+        "id": "ch02-04-hexagonal-clean",
+        "cue": 30,
+        "scene": 2,
+        "beat": 1,
+        "caption": "把同一组题交给两种实现：够货时能否算对总价，缺货时能否回滚第一件。",
+        "speech": "把同一组题交给两种实现：够货时能否算对总价，缺货时能否回滚第一件。",
+        "polyphone_tokens": [],
+        "reviewed_dictionary_tokens": []
+      },
+      {
+        "id": "ch02-04-hexagonal-clean",
+        "cue": 31,
+        "scene": 2,
+        "beat": 1,
+        "caption": "这叫检验同一份合同，而不是只看两个类的方法是不是同名。",
+        "speech": "这叫检验同一份合同，而不是只看两个类的方法是不是同名。",
+        "polyphone_tokens": [],
+        "reviewed_dictionary_tokens": []
+      },
+      {
+        "id": "ch02-04-hexagonal-clean",
+        "cue": 32,
+        "scene": 2,
+        "beat": 2,
+        "caption": "重启以后，内存里的单子没了，数据库里的还在。",
+        "speech": "重启以后，内存里的单子没了，数据库里的还在。",
+        "polyphone_tokens": [
+          {
+            "word": "重启",
+            "phones": "ㄔ 中 2 ㄑ ㄧ 3"
+          },
+          {
+            "word": "数据库",
+            "phones": "ㄕ ㄨ 4 ㄐ ㄩ 4 ㄎ ㄨ 4"
+          },
+          {
+            "word": "还",
+            "phones": "ㄏ ㄞ 2"
+          }
+        ],
+        "reviewed_dictionary_tokens": []
+      },
+      {
+        "id": "ch02-04-hexagonal-clean",
+        "cue": 33,
+        "scene": 2,
+        "beat": 2,
+        "caption": "存得多久仍要另测。",
+        "speech": "存得多久仍要另测。",
+        "polyphone_tokens": [
+          {
+            "word": "得",
+            "phones": "ㄉ ㄜ 5"
+          }
+        ],
+        "reviewed_dictionary_tokens": []
+      },
+      {
+        "id": "ch02-04-hexagonal-clean",
+        "cue": 34,
+        "scene": 2,
+        "beat": 2,
+        "caption": "短信也能接一个只记消息、不真正发送的替身。",
+        "speech": "短信也能接一个只记消息、不真正发送的替身。",
+        "polyphone_tokens": [],
+        "reviewed_dictionary_tokens": []
+      },
+      {
+        "id": "ch02-04-hexagonal-clean",
+        "cue": 35,
+        "scene": 2,
+        "beat": 2,
+        "caption": "这样断网也能测业务。",
+        "speech": "这样断网也能测业务。",
+        "polyphone_tokens": [],
+        "reviewed_dictionary_tokens": []
+      },
+      {
+        "id": "ch02-04-hexagonal-clean",
+        "cue": 36,
+        "scene": 2,
+        "beat": 2,
+        "caption": "真数据库的事务和真短信的提交格式，则要用适配器测试另行证明。",
+        "speech": "真数据库的事务和真短信的提交格式，则要用适配器测试另行证明。",
+        "polyphone_tokens": [
+          {
+            "word": "真数",
+            "phones": "ㄓ ㄣ 1 ㄕ ㄨ 4"
+          },
+          {
+            "word": "另行",
+            "phones": "ㄌ 应 4 ㄒ 应 2"
+          }
+        ],
+        "reviewed_dictionary_tokens": []
+      },
+      {
+        "id": "ch02-04-hexagonal-clean",
+        "cue": 37,
+        "scene": 3,
+        "beat": 0,
+        "caption": "好处不是文件夹整齐，是不用启动整套服务，也能反复验证生意怎么算。",
+        "speech": "好处不是文件夹整齐，是不用启动整套服务，也能反复验证生意怎么算。",
+        "polyphone_tokens": [
+          {
+            "word": "好处",
+            "phones": "ㄏ ㄠ 3 ㄔ ㄨ 4"
+          }
+        ],
+        "reviewed_dictionary_tokens": []
+      },
+      {
+        "id": "ch02-04-hexagonal-clean",
+        "cue": 38,
+        "scene": 3,
+        "beat": 0,
+        "caption": "交易必须一起成功，是业务要求；",
+        "speech": "交易必须一起成功，是业务要求；",
+        "polyphone_tokens": [],
+        "reviewed_dictionary_tokens": []
+      },
+      {
+        "id": "ch02-04-hexagonal-clean",
+        "cue": 39,
+        "scene": 3,
+        "beat": 0,
+        "caption": "怎么打开和提交事务，可以由外面的实现接手。",
+        "speech": "怎么打开和提交事务，可以由外面的实现接手。",
+        "polyphone_tokens": [],
+        "reviewed_dictionary_tokens": []
+      },
+      {
+        "id": "ch02-04-hexagonal-clean",
+        "cue": 40,
+        "scene": 3,
+        "beat": 0,
+        "caption": "有人把框架专用注解直接写回核心，测试就会被框架绑住。",
+        "speech": "有人把框架专用注解直接写回核心，测试就会被框架绑住。",
+        "polyphone_tokens": [
+          {
+            "word": "注解",
+            "phones": "ㄓ ㄨ 4 ㄐ ㄝ 3"
+          }
+        ],
+        "reviewed_dictionary_tokens": []
+      },
+      {
+        "id": "ch02-04-hexagonal-clean",
+        "cue": 41,
+        "scene": 3,
+        "beat": 1,
+        "caption": "代价是每个边界都要写接口、做转换，并且另测真实存储能不能履约。",
+        "speech": "代价是每个边界都要写接口、做转换，并且另测真实存储能不能履约。",
+        "polyphone_tokens": [
+          {
+            "word": "转换",
+            "phones": "ㄓ 万 3 ㄏ 万 4"
+          }
+        ],
+        "reviewed_dictionary_tokens": []
+      },
+      {
+        "id": "ch02-04-hexagonal-clean",
+        "cue": 42,
+        "scene": 3,
+        "beat": 1,
+        "caption": "所以例子还有依赖方向检查。",
+        "speech": "所以例子还有依赖方向检查。",
+        "polyphone_tokens": [
+          {
+            "word": "还",
+            "phones": "ㄏ ㄞ 2"
+          }
+        ],
+        "reviewed_dictionary_tokens": []
+      },
+      {
+        "id": "ch02-04-hexagonal-clean",
+        "cue": 43,
+        "scene": 3,
+        "beat": 1,
+        "caption": "Java 的测试禁止核心引用数据库和框架。",
+        "speech": "Java 的测试禁止核心引用数据库和框架。",
+        "polyphone_tokens": [
+          {
+            "word": "数据库",
+            "phones": "ㄕ ㄨ 4 ㄐ ㄩ 4 ㄎ ㄨ 4"
+          }
+        ],
+        "reviewed_dictionary_tokens": []
+      },
+      {
+        "id": "ch02-04-hexagonal-clean",
+        "cue": 44,
+        "scene": 3,
+        "beat": 1,
+        "caption": "Python 的导入规则还能禁止两个适配器互相牵连。",
+        "speech": "Python 的导入规则还能禁止两个适配器互相牵连。",
+        "polyphone_tokens": [
+          {
+            "word": "还",
+            "phones": "ㄏ ㄞ 2"
+          }
+        ],
+        "reviewed_dictionary_tokens": []
+      },
+      {
+        "id": "ch02-04-hexagonal-clean",
+        "cue": 45,
+        "scene": 3,
+        "beat": 2,
+        "caption": "只有商品名和价格的登记页，用普通分层就行，别把一张表围成城堡。",
+        "speech": "只有商品名和价格的登记页，用普通分层就行，别把一张表围成城堡。",
+        "polyphone_tokens": [
+          {
+            "word": "行",
+            "phones": "ㄒ 应 2"
+          }
+        ],
+        "reviewed_dictionary_tokens": []
+      },
+      {
+        "id": "ch02-04-hexagonal-clean",
+        "cue": 46,
+        "scene": 3,
+        "beat": 2,
+        "caption": "在同一个商城里，规则常变的订单用端口，简单商品目录仍用普通分层。",
+        "speech": "在同一个商城里，规则常变的订单用端口，简单商品目录仍用普通分层。",
+        "polyphone_tokens": [],
+        "reviewed_dictionary_tokens": []
+      },
+      {
+        "id": "ch02-04-hexagonal-clean",
+        "cue": 47,
+        "scene": 3,
+        "beat": 2,
+        "caption": "决定范围的是哪段代码需要独立验证，不是哪种图看起来更整齐。",
+        "speech": "决定范围的是哪段代码需要独立验证，不是哪种图看起来更整齐。",
+        "polyphone_tokens": [],
+        "reviewed_dictionary_tokens": []
+      }
+    ]
+  }
+}

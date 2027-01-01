@@ -1,0 +1,929 @@
+{
+  "tool": "sherpa-onnx paraformer zh small 2024-03-09",
+  "id": "ch04-06-mongodb",
+  "screening_only": true,
+  "human_listened": false,
+  "note": "同音词、数字书写及英文简称可能导致误报；命中不证明声调或人类听感。",
+  "edits": 53,
+  "chars": 920,
+  "raw_character_error_rate": 0.0576,
+  "high_review_count": 2,
+  "cues": [
+    {
+      "cue": 1,
+      "caption": "采购新上了一袋咖啡豆。",
+      "recognized": "采购新上了一袋咖啡豆",
+      "chars": 10,
+      "edits": 0,
+      "review": false
+    },
+    {
+      "cue": 2,
+      "caption": "现成的表里有“芯片”和“尺码”，把“烘焙度”写进哪一格？",
+      "recognized": "现成的表里有芯片核尺码大烘焙度写进哪一格",
+      "chars": 20,
+      "edits": 2,
+      "review": false
+    },
+    {
+      "cue": 3,
+      "caption": "关系型数据库当然能存，另建属性表或用一个灵活的字段都行。",
+      "recognized": "关系型数据库当然能存并件属性表或用一个灵活的字段都行",
+      "chars": 26,
+      "edits": 2,
+      "review": false
+    },
+    {
+      "cue": 4,
+      "caption": "文档数据库换了个起点：一件商品一份档案。",
+      "recognized": "文档数据库换了个起点一件商品一份档案",
+      "chars": 18,
+      "edits": 0,
+      "review": false
+    },
+    {
+      "cue": 5,
+      "caption": "于是手机文档有芯片，咖啡豆文档有产地。",
+      "recognized": "于是手机纹档有芯片咖啡豆纹当有产地",
+      "chars": 17,
+      "edits": 3,
+      "review": false
+    },
+    {
+      "cue": 6,
+      "caption": "页面打开时，平常总要一起读的资料，可以一次取出来。",
+      "recognized": "页面打开时平常总要一起读的资料可以依次取出来",
+      "chars": 22,
+      "edits": 1,
+      "review": false
+    },
+    {
+      "cue": 7,
+      "caption": "用 MongoDB，一份商品文档里可以放多张小卡片，每张写属性名和值。",
+      "recognized": "用 mongo d b 一份商品文档里可以放多张小卡片每张写属性名和值",
+      "chars": 31,
+      "edits": 0,
+      "review": false
+    },
+    {
+      "cue": 8,
+      "caption": "新品类加了一个字段，不必给整张关系表都添一列。",
+      "recognized": "新品类加了一个字段不必给整张关系表都添依列",
+      "chars": 21,
+      "edits": 1,
+      "review": false
+    },
+    {
+      "cue": 9,
+      "caption": "但金额单位和字段类型仍要统一。",
+      "recognized": "但金额单位和字段类型仍要统一",
+      "chars": 14,
+      "edits": 0,
+      "review": false
+    },
+    {
+      "cue": 10,
+      "caption": "规格只有几个，详情页总是一起读，就适合随商品嵌进去。",
+      "recognized": "规格只有几个详情页总是一起读就适合随商品嵌进去",
+      "chars": 23,
+      "edits": 0,
+      "review": false
+    },
+    {
+      "cue": 11,
+      "caption": "若商品、属性、规格分在不同表里，需要关联或分次读取。",
+      "recognized": "若商品属性规格分在不同表里需要关联或分次读取",
+      "chars": 22,
+      "edits": 0,
+      "review": false
+    },
+    {
+      "cue": 12,
+      "caption": "选哪种存法，要看哪些内容真是成套使用。",
+      "recognized": "选哪种存法要看哪些内容真是成套使用",
+      "chars": 17,
+      "edits": 0,
+      "review": false
+    },
+    {
+      "cue": 13,
+      "caption": "评分次数和平均分可以预先维护，不必每次从第一条评论重新算。",
+      "recognized": "评分次数和平均份可以预先维护不必每次从第一条评论重新算",
+      "chars": 27,
+      "edits": 1,
+      "review": false
+    },
+    {
+      "cue": 14,
+      "caption": "首页只展示最近三条评论，就把这三条的摘要放在商品文档里。",
+      "recognized": "首页只展示最近三条评论就把这三条的摘要放在商品文档里",
+      "chars": 26,
+      "edits": 0,
+      "review": false
+    },
+    {
+      "cue": 15,
+      "caption": "用户再往下翻，才按商品号去完整评论集合分页取。",
+      "recognized": "用户再往下翻还按商品号去完整评论级和分页去",
+      "chars": 21,
+      "edits": 4,
+      "review": false
+    },
+    {
+      "cue": 16,
+      "caption": "要不要把评论也塞进去？",
+      "recognized": "要不要把评论也塞进去",
+      "chars": 10,
+      "edits": 0,
+      "review": false
+    },
+    {
+      "cue": 17,
+      "caption": "三种颜色、几个尺码，数量有上限，放一起很顺。",
+      "recognized": "三种颜色几个尺码数量有上限放一起很顺",
+      "chars": 18,
+      "edits": 0,
+      "review": false
+    },
+    {
+      "cue": 18,
+      "caption": "评论呢，今天十条，明年可能十万条。",
+      "recognized": "评论呢今天十条明年可能十万条",
+      "chars": 14,
+      "edits": 0,
+      "review": false
+    },
+    {
+      "cue": 19,
+      "caption": "示例只把最近三条摘要随商品带走。",
+      "recognized": "智力直把最近三条摘要为商品带走",
+      "chars": 15,
+      "edits": 4,
+      "review": true
+    },
+    {
+      "cue": 20,
+      "caption": "顾客点“看全部”，才按商品编号去另一处一页页翻。",
+      "recognized": "顾客点看全部才按商品编号去另一处一夜夜番",
+      "chars": 20,
+      "edits": 3,
+      "review": false
+    },
+    {
+      "cue": 21,
+      "caption": "有人打了五星，不仅要存这条评价，详情页的评分统计也要跟着变。",
+      "recognized": "有人打了五星不仅要存这条评价详情页的评分统计也要跟着变",
+      "chars": 27,
+      "edits": 0,
+      "review": false
+    },
+    {
+      "cue": 22,
+      "caption": "例子把两处写入放在同一次事务里。",
+      "recognized": "例字把两处写入放在同一次事物里",
+      "chars": 15,
+      "edits": 2,
+      "review": false
+    },
+    {
+      "cue": 23,
+      "caption": "评论全塞进文档，还可能碰到十六兆的大小上限。",
+      "recognized": "评论全塞进文档还可能碰到十六兆的大小上限",
+      "chars": 20,
+      "edits": 0,
+      "review": false
+    },
+    {
+      "cue": 24,
+      "caption": "现在找装麒麟芯片的手机。",
+      "recognized": "现在找装麒麟芯片的手机",
+      "chars": 11,
+      "edits": 0,
+      "review": false
+    },
+    {
+      "cue": 25,
+      "caption": "一个文档可能有许多对“属性名、属性值”，光看里面有没有这两个词，还不够。",
+      "recognized": "一个文档可能有许多对属性名属性值光看里面有没有这两个词还不够",
+      "chars": 30,
+      "edits": 0,
+      "review": false
+    },
+    {
+      "cue": 26,
+      "caption": "得看“芯片”这张卡自己的值是不是“麒麟”。",
+      "recognized": "被看芯片这张卡自己的值是不是麒麟",
+      "chars": 16,
+      "edits": 1,
+      "review": false
+    },
+    {
+      "cue": 27,
+      "caption": "不能把芯片那张卡的名字，接到别张卡的值上。",
+      "recognized": "不能把芯片那张卡的名字接到别张卡的纸上",
+      "chars": 19,
+      "edits": 1,
+      "review": false
+    },
+    {
+      "cue": 28,
+      "caption": "示例用同一元素匹配，再配索引缩小查找范围。",
+      "recognized": "致力用同一元素匹配在配锁隐缩小查找范围",
+      "chars": 19,
+      "edits": 5,
+      "review": true
+    },
+    {
+      "cue": 29,
+      "caption": "结构能变，不等于查询不用设计，也不等于漏填关键字段没关系。",
+      "recognized": "结构能变不等于查询不用设计也不等于漏填关键字段没关系",
+      "chars": 26,
+      "edits": 0,
+      "review": false
+    },
+    {
+      "cue": 30,
+      "caption": "挑三千元内的指定芯片手机，除了条件写对，也要看索引。",
+      "recognized": "高三千元内的指定芯片手机除了条件写对也要看索引",
+      "chars": 23,
+      "edits": 1,
+      "review": false
+    },
+    {
+      "cue": 31,
+      "caption": "原演示查三千份文档，不用索引要挨个看，合适的复合索引只检查了约两百多份。",
+      "recognized": "远眼视察三千份文档不用索引要挨个看合适的复合所以只检查了约两百多份",
+      "chars": 33,
+      "edits": 6,
+      "review": false
+    },
+    {
+      "cue": 32,
+      "caption": "这是那批样例数据，不是固定提速倍数。",
+      "recognized": "这是那批样例数据不是固定提速倍数",
+      "chars": 16,
+      "edits": 0,
+      "review": false
+    },
+    {
+      "cue": 33,
+      "caption": "发评论要新增一条评论，还要改商品的评分统计。",
+      "recognized": "八评论要新增一条评论还要改商品的评分统计",
+      "chars": 20,
+      "edits": 1,
+      "review": false
+    },
+    {
+      "cue": 34,
+      "caption": "它们在两个集合里，中间失败会让评论条数和显示分数对不上。",
+      "recognized": "他们在两个集合里中间失败会让评论条数和显示分数对布上",
+      "chars": 26,
+      "edits": 2,
+      "review": false
+    },
+    {
+      "cue": 35,
+      "caption": "如果业务要求一起成功，就用支持事务的部署，让两处修改一并提交或撤回。",
+      "recognized": "如果业务要求一起成功就用支持事务的部署张量处修改一并提交或撤回",
+      "chars": 31,
+      "edits": 2,
+      "review": false
+    },
+    {
+      "cue": 36,
+      "caption": "单文档更新的原子性管不到另一个文档。",
+      "recognized": "单文档更新的原子性管不到另一个文档",
+      "chars": 17,
+      "edits": 0,
+      "review": false
+    },
+    {
+      "cue": 37,
+      "caption": "如果本来就有关系库，只是少数商品属性经常变，先试它的文档字段。",
+      "recognized": "如果本来就有关系库只是少数商品属性经常变先是它的文档字段",
+      "chars": 28,
+      "edits": 1,
+      "review": false
+    },
+    {
+      "cue": 38,
+      "caption": "要是大部分操作都围着完整档案读写，文档库才更有吸引力。",
+      "recognized": "要是大部分操作都围着完整档案读写文档库材更有吸引力",
+      "chars": 25,
+      "edits": 1,
+      "review": false
+    },
+    {
+      "cue": 39,
+      "caption": "横跨许多类记录的关联报表、严格的财务账，则不该只为表面上灵活就整仓搬家。",
+      "recognized": "能跨许多类记录的关联报表严格的财务账则不该只为表面上灵活就整仓搬家",
+      "chars": 33,
+      "edits": 1,
+      "review": false
+    },
+    {
+      "cue": 40,
+      "caption": "如果只是少数属性经常变，先试试原来的库能不能存这种灵活字段。",
+      "recognized": "如果只是少数属性经常变先是试原来的 cu 呢不能存这种灵活字段",
+      "chars": 28,
+      "edits": 4,
+      "review": false
+    },
+    {
+      "cue": 41,
+      "caption": "订单、库存还得频繁一起记账，别为了咖啡豆搬整个库。",
+      "recognized": "订单库存还得频繁一起记账别为了咖啡豆搬整个库",
+      "chars": 22,
+      "edits": 0,
+      "review": false
+    },
+    {
+      "cue": 42,
+      "caption": "当大多数访问都围着一份完整档案转，属性确实常变，团队也养得起另一套库，再考虑专门的文档数据库。",
+      "recognized": "当大多数访问都围着一份完整档案传主性确实常变团队也养得起令一套库在考虑专门的文档数据库",
+      "chars": 43,
+      "edits": 4,
+      "review": false
+    }
+  ],
+  "fixed_model_frontend": {
+    "model_sha256": "6ea79a9e7384721688b715d0fd4075a057559ca98e82b17760ead993918c777c",
+    "all_cues": 42,
+    "human_listened": false,
+    "method": "fixed frontend dictionary trace, not human pronunciation quality",
+    "matched_contextual_override_positions": 4,
+    "actual_oov_words_or_characters": 0,
+    "all_expected_han_covered": true,
+    "han_numeric_normalizations": [],
+    "possible_overlapping_overrides": [],
+    "cues": [
+      {
+        "id": "ch04-06-mongodb",
+        "cue": 1,
+        "scene": 0,
+        "beat": 0,
+        "caption": "采购新上了一袋咖啡豆。",
+        "speech": "采购新上了一袋咖啡豆。",
+        "polyphone_tokens": [],
+        "reviewed_dictionary_tokens": []
+      },
+      {
+        "id": "ch04-06-mongodb",
+        "cue": 2,
+        "scene": 0,
+        "beat": 0,
+        "caption": "现成的表里有“芯片”和“尺码”，把“烘焙度”写进哪一格？",
+        "speech": "现成的表里有芯片和尺码，把烘焙度写进哪一格？",
+        "polyphone_tokens": [],
+        "reviewed_dictionary_tokens": []
+      },
+      {
+        "id": "ch04-06-mongodb",
+        "cue": 3,
+        "scene": 0,
+        "beat": 1,
+        "caption": "关系型数据库当然能存，另建属性表或用一个灵活的字段都行。",
+        "speech": "关系型数据库当然能存，另建属性表或用一个灵活的字段都行。",
+        "polyphone_tokens": [
+          {
+            "word": "数据库",
+            "phones": "ㄕ ㄨ 4 ㄐ ㄩ 4 ㄎ ㄨ 4"
+          },
+          {
+            "word": "行",
+            "phones": "ㄒ 应 2"
+          }
+        ],
+        "reviewed_dictionary_tokens": []
+      },
+      {
+        "id": "ch04-06-mongodb",
+        "cue": 4,
+        "scene": 0,
+        "beat": 1,
+        "caption": "文档数据库换了个起点：一件商品一份档案。",
+        "speech": "文档数据库换了个起点：一件商品一份档案。",
+        "polyphone_tokens": [
+          {
+            "word": "数据库",
+            "phones": "ㄕ ㄨ 4 ㄐ ㄩ 4 ㄎ ㄨ 4"
+          }
+        ],
+        "reviewed_dictionary_tokens": []
+      },
+      {
+        "id": "ch04-06-mongodb",
+        "cue": 5,
+        "scene": 0,
+        "beat": 2,
+        "caption": "于是手机文档有芯片，咖啡豆文档有产地。",
+        "speech": "于是手机文档有芯片，咖啡豆文档有产地。",
+        "polyphone_tokens": [],
+        "reviewed_dictionary_tokens": []
+      },
+      {
+        "id": "ch04-06-mongodb",
+        "cue": 6,
+        "scene": 0,
+        "beat": 2,
+        "caption": "页面打开时，平常总要一起读的资料，可以一次取出来。",
+        "speech": "页面打开时，平常总要一起读的资料，可以一次取出来。",
+        "polyphone_tokens": [],
+        "reviewed_dictionary_tokens": []
+      },
+      {
+        "id": "ch04-06-mongodb",
+        "cue": 7,
+        "scene": 1,
+        "beat": 0,
+        "caption": "用 MongoDB，一份商品文档里可以放多张小卡片，每张写属性名和值。",
+        "speech": "用 Mongo D B，一份商品文档里可以放多张小卡片，每张写属性名和值。",
+        "polyphone_tokens": [],
+        "reviewed_dictionary_tokens": []
+      },
+      {
+        "id": "ch04-06-mongodb",
+        "cue": 8,
+        "scene": 1,
+        "beat": 0,
+        "caption": "新品类加了一个字段，不必给整张关系表都添一列。",
+        "speech": "新品类加了一个字段，不必给整张关系表都添一列。",
+        "polyphone_tokens": [],
+        "reviewed_dictionary_tokens": []
+      },
+      {
+        "id": "ch04-06-mongodb",
+        "cue": 9,
+        "scene": 1,
+        "beat": 0,
+        "caption": "但金额单位和字段类型仍要统一。",
+        "speech": "但金额单位和字段类型仍要统一。",
+        "polyphone_tokens": [],
+        "reviewed_dictionary_tokens": []
+      },
+      {
+        "id": "ch04-06-mongodb",
+        "cue": 10,
+        "scene": 1,
+        "beat": 1,
+        "caption": "规格只有几个，详情页总是一起读，就适合随商品嵌进去。",
+        "speech": "规格只有几个，详情页总是一起读，就适合随商品嵌进去。",
+        "polyphone_tokens": [],
+        "reviewed_dictionary_tokens": []
+      },
+      {
+        "id": "ch04-06-mongodb",
+        "cue": 11,
+        "scene": 1,
+        "beat": 1,
+        "caption": "若商品、属性、规格分在不同表里，需要关联或分次读取。",
+        "speech": "若商品、属性、规格分在不同表里，需要关联或分次读取。",
+        "polyphone_tokens": [],
+        "reviewed_dictionary_tokens": []
+      },
+      {
+        "id": "ch04-06-mongodb",
+        "cue": 12,
+        "scene": 1,
+        "beat": 1,
+        "caption": "选哪种存法，要看哪些内容真是成套使用。",
+        "speech": "选哪种存法，要看哪些内容真是成套使用。",
+        "polyphone_tokens": [],
+        "reviewed_dictionary_tokens": []
+      },
+      {
+        "id": "ch04-06-mongodb",
+        "cue": 13,
+        "scene": 1,
+        "beat": 2,
+        "caption": "评分次数和平均分可以预先维护，不必每次从第一条评论重新算。",
+        "speech": "评分次数和平均分可以预先维护，不必每次从第一条评论重新算。",
+        "polyphone_tokens": [
+          {
+            "word": "次数",
+            "phones": "ㄘ ㄭ 4 ㄕ ㄨ 4"
+          },
+          {
+            "word": "重新",
+            "phones": "ㄔ 中 2 ㄒ 阴 1"
+          }
+        ],
+        "reviewed_dictionary_tokens": []
+      },
+      {
+        "id": "ch04-06-mongodb",
+        "cue": 14,
+        "scene": 1,
+        "beat": 2,
+        "caption": "首页只展示最近三条评论，就把这三条的摘要放在商品文档里。",
+        "speech": "首页只展示最近三条评论，就把这三条的摘要放在商品文档里。",
+        "polyphone_tokens": [],
+        "reviewed_dictionary_tokens": []
+      },
+      {
+        "id": "ch04-06-mongodb",
+        "cue": 15,
+        "scene": 1,
+        "beat": 2,
+        "caption": "用户再往下翻，才按商品号去完整评论集合分页取。",
+        "speech": "用户再往下翻，才按商品号去完整评论集合分页取。",
+        "polyphone_tokens": [],
+        "reviewed_dictionary_tokens": []
+      },
+      {
+        "id": "ch04-06-mongodb",
+        "cue": 16,
+        "scene": 2,
+        "beat": 0,
+        "caption": "要不要把评论也塞进去？",
+        "speech": "要不要把评论也塞进去？",
+        "polyphone_tokens": [],
+        "reviewed_dictionary_tokens": []
+      },
+      {
+        "id": "ch04-06-mongodb",
+        "cue": 17,
+        "scene": 2,
+        "beat": 0,
+        "caption": "三种颜色、几个尺码，数量有上限，放一起很顺。",
+        "speech": "三种颜色、几个尺码，数量有上限，放一起很顺。",
+        "polyphone_tokens": [
+          {
+            "word": "数量",
+            "phones": "ㄕ ㄨ 4 ㄌ 阳 4"
+          }
+        ],
+        "reviewed_dictionary_tokens": []
+      },
+      {
+        "id": "ch04-06-mongodb",
+        "cue": 18,
+        "scene": 2,
+        "beat": 0,
+        "caption": "评论呢，今天十条，明年可能十万条。",
+        "speech": "评论呢，今天十条，明年可能十万条。",
+        "polyphone_tokens": [],
+        "reviewed_dictionary_tokens": []
+      },
+      {
+        "id": "ch04-06-mongodb",
+        "cue": 19,
+        "scene": 2,
+        "beat": 1,
+        "caption": "示例只把最近三条摘要随商品带走。",
+        "speech": "示例只把最近三条摘要随商品带走。",
+        "polyphone_tokens": [],
+        "reviewed_dictionary_tokens": []
+      },
+      {
+        "id": "ch04-06-mongodb",
+        "cue": 20,
+        "scene": 2,
+        "beat": 1,
+        "caption": "顾客点“看全部”，才按商品编号去另一处一页页翻。",
+        "speech": "顾客点看全部，才按商品编号去另一处一页页翻。",
+        "polyphone_tokens": [
+          {
+            "word": "处",
+            "phones": "ㄔ ㄨ 4"
+          }
+        ],
+        "reviewed_dictionary_tokens": []
+      },
+      {
+        "id": "ch04-06-mongodb",
+        "cue": 21,
+        "scene": 2,
+        "beat": 2,
+        "caption": "有人打了五星，不仅要存这条评价，详情页的评分统计也要跟着变。",
+        "speech": "有人打了五星，不仅要存这条评价，详情页的评分统计也要跟着变。",
+        "polyphone_tokens": [],
+        "reviewed_dictionary_tokens": []
+      },
+      {
+        "id": "ch04-06-mongodb",
+        "cue": 22,
+        "scene": 2,
+        "beat": 2,
+        "caption": "例子把两处写入放在同一次事务里。",
+        "speech": "例子把两处写入放在同一次事务里。",
+        "polyphone_tokens": [
+          {
+            "word": "处",
+            "phones": "ㄔ ㄨ 4"
+          }
+        ],
+        "reviewed_dictionary_tokens": []
+      },
+      {
+        "id": "ch04-06-mongodb",
+        "cue": 23,
+        "scene": 2,
+        "beat": 2,
+        "caption": "评论全塞进文档，还可能碰到十六兆的大小上限。",
+        "speech": "评论全塞进文档，还可能碰到十六兆的大小上限。",
+        "polyphone_tokens": [
+          {
+            "word": "还",
+            "phones": "ㄏ ㄞ 2"
+          }
+        ],
+        "reviewed_dictionary_tokens": []
+      },
+      {
+        "id": "ch04-06-mongodb",
+        "cue": 24,
+        "scene": 3,
+        "beat": 0,
+        "caption": "现在找装麒麟芯片的手机。",
+        "speech": "现在找装麒麟芯片的手机。",
+        "polyphone_tokens": [],
+        "reviewed_dictionary_tokens": []
+      },
+      {
+        "id": "ch04-06-mongodb",
+        "cue": 25,
+        "scene": 3,
+        "beat": 0,
+        "caption": "一个文档可能有许多对“属性名、属性值”，光看里面有没有这两个词，还不够。",
+        "speech": "一个文档可能有许多对属性名、属性值，光看里面有没有这两个词，还不够。",
+        "polyphone_tokens": [
+          {
+            "word": "还",
+            "phones": "ㄏ ㄞ 2"
+          }
+        ],
+        "reviewed_dictionary_tokens": []
+      },
+      {
+        "id": "ch04-06-mongodb",
+        "cue": 26,
+        "scene": 3,
+        "beat": 1,
+        "caption": "得看“芯片”这张卡自己的值是不是“麒麟”。",
+        "speech": "得看芯片这张卡自己的值是不是麒麟。",
+        "polyphone_tokens": [
+          {
+            "word": "得看芯",
+            "phones": "ㄉ ㄟ 3 ㄎ ㄢ 4 ㄒ 阴 1"
+          }
+        ],
+        "reviewed_dictionary_tokens": [
+          {
+            "word": "得看芯",
+            "phones": "ㄉ ㄟ 3 ㄎ ㄢ 4 ㄒ 阴 1"
+          }
+        ]
+      },
+      {
+        "id": "ch04-06-mongodb",
+        "cue": 27,
+        "scene": 3,
+        "beat": 1,
+        "caption": "不能把芯片那张卡的名字，接到别张卡的值上。",
+        "speech": "不能把芯片那张卡的名字，接到别张卡的值上。",
+        "polyphone_tokens": [],
+        "reviewed_dictionary_tokens": []
+      },
+      {
+        "id": "ch04-06-mongodb",
+        "cue": 28,
+        "scene": 3,
+        "beat": 2,
+        "caption": "示例用同一元素匹配，再配索引缩小查找范围。",
+        "speech": "示例用同一元素匹配，再配索引缩小查找范围。",
+        "polyphone_tokens": [],
+        "reviewed_dictionary_tokens": []
+      },
+      {
+        "id": "ch04-06-mongodb",
+        "cue": 29,
+        "scene": 3,
+        "beat": 2,
+        "caption": "结构能变，不等于查询不用设计，也不等于漏填关键字段没关系。",
+        "speech": "结构能变，不等于查询不用设计，也不等于漏填关键字段没关系。",
+        "polyphone_tokens": [
+          {
+            "word": "结构",
+            "phones": "ㄐ ㄝ 2 ㄍ ㄡ 4"
+          }
+        ],
+        "reviewed_dictionary_tokens": []
+      },
+      {
+        "id": "ch04-06-mongodb",
+        "cue": 30,
+        "scene": 4,
+        "beat": 0,
+        "caption": "挑三千元内的指定芯片手机，除了条件写对，也要看索引。",
+        "speech": "挑三千元内的指定芯片手机，除了条件写对，也要看索引。",
+        "polyphone_tokens": [],
+        "reviewed_dictionary_tokens": []
+      },
+      {
+        "id": "ch04-06-mongodb",
+        "cue": 31,
+        "scene": 4,
+        "beat": 0,
+        "caption": "原演示查三千份文档，不用索引要挨个看，合适的复合索引只检查了约两百多份。",
+        "speech": "原演示查三千份文档，不用索引要挨个看，合适的复合索引只检查了约两百多份。",
+        "polyphone_tokens": [],
+        "reviewed_dictionary_tokens": []
+      },
+      {
+        "id": "ch04-06-mongodb",
+        "cue": 32,
+        "scene": 4,
+        "beat": 0,
+        "caption": "这是那批样例数据，不是固定提速倍数。",
+        "speech": "这是那批样例数据，不是固定提速倍数。",
+        "polyphone_tokens": [
+          {
+            "word": "数据",
+            "phones": "ㄕ ㄨ 4 ㄐ ㄩ 4"
+          },
+          {
+            "word": "倍数",
+            "phones": "ㄅ ㄟ 4 ㄕ ㄨ 4"
+          }
+        ],
+        "reviewed_dictionary_tokens": []
+      },
+      {
+        "id": "ch04-06-mongodb",
+        "cue": 33,
+        "scene": 4,
+        "beat": 1,
+        "caption": "发评论要新增一条评论，还要改商品的评分统计。",
+        "speech": "发评论要新增一条评论，还要改商品的评分统计。",
+        "polyphone_tokens": [
+          {
+            "word": "还",
+            "phones": "ㄏ ㄞ 2"
+          }
+        ],
+        "reviewed_dictionary_tokens": []
+      },
+      {
+        "id": "ch04-06-mongodb",
+        "cue": 34,
+        "scene": 4,
+        "beat": 1,
+        "caption": "它们在两个集合里，中间失败会让评论条数和显示分数对不上。",
+        "speech": "它们在两个集合里，中间失败会让评论条数和显示分数对不上。",
+        "polyphone_tokens": [
+          {
+            "word": "数",
+            "phones": "ㄕ ㄨ 4"
+          },
+          {
+            "word": "分数",
+            "phones": "ㄈ ㄣ 1 ㄕ ㄨ 4"
+          }
+        ],
+        "reviewed_dictionary_tokens": []
+      },
+      {
+        "id": "ch04-06-mongodb",
+        "cue": 35,
+        "scene": 4,
+        "beat": 1,
+        "caption": "如果业务要求一起成功，就用支持事务的部署，让两处修改一并提交或撤回。",
+        "speech": "如果业务要求一起成功，就用支持事务的部署，让两处修改一并提交或撤回。",
+        "polyphone_tokens": [
+          {
+            "word": "处",
+            "phones": "ㄔ ㄨ 4"
+          }
+        ],
+        "reviewed_dictionary_tokens": []
+      },
+      {
+        "id": "ch04-06-mongodb",
+        "cue": 36,
+        "scene": 4,
+        "beat": 1,
+        "caption": "单文档更新的原子性管不到另一个文档。",
+        "speech": "单文档更新的原子性管不到另一个文档。",
+        "polyphone_tokens": [],
+        "reviewed_dictionary_tokens": [
+          {
+            "word": "原子",
+            "phones": "元 2 ㄗ ㄭ 3"
+          }
+        ]
+      },
+      {
+        "id": "ch04-06-mongodb",
+        "cue": 37,
+        "scene": 4,
+        "beat": 2,
+        "caption": "如果本来就有关系库，只是少数商品属性经常变，先试它的文档字段。",
+        "speech": "如果本来就有关系库，只是少数商品属性经常变，先试它的文档字段。",
+        "polyphone_tokens": [
+          {
+            "word": "少数",
+            "phones": "ㄕ ㄠ 3 ㄕ ㄨ 4"
+          }
+        ],
+        "reviewed_dictionary_tokens": []
+      },
+      {
+        "id": "ch04-06-mongodb",
+        "cue": 38,
+        "scene": 4,
+        "beat": 2,
+        "caption": "要是大部分操作都围着完整档案读写，文档库才更有吸引力。",
+        "speech": "要是大部分操作都围着完整档案读写，文档库才更有吸引力。",
+        "polyphone_tokens": [],
+        "reviewed_dictionary_tokens": []
+      },
+      {
+        "id": "ch04-06-mongodb",
+        "cue": 39,
+        "scene": 4,
+        "beat": 2,
+        "caption": "横跨许多类记录的关联报表、严格的财务账，则不该只为表面上灵活就整仓搬家。",
+        "speech": "横跨许多类记录的关联报表、严格的财务账，则不该只为表面上灵活就整仓搬家。",
+        "polyphone_tokens": [
+          {
+            "word": "为",
+            "phones": "为 4"
+          }
+        ],
+        "reviewed_dictionary_tokens": []
+      },
+      {
+        "id": "ch04-06-mongodb",
+        "cue": 40,
+        "scene": 5,
+        "beat": 0,
+        "caption": "如果只是少数属性经常变，先试试原来的库能不能存这种灵活字段。",
+        "speech": "如果只是少数属性经常变，先试试原来的库能不能存这种灵活字段。",
+        "polyphone_tokens": [
+          {
+            "word": "少数",
+            "phones": "ㄕ ㄠ 3 ㄕ ㄨ 4"
+          }
+        ],
+        "reviewed_dictionary_tokens": []
+      },
+      {
+        "id": "ch04-06-mongodb",
+        "cue": 41,
+        "scene": 5,
+        "beat": 0,
+        "caption": "订单、库存还得频繁一起记账，别为了咖啡豆搬整个库。",
+        "speech": "订单、库存还得频繁一起记账，别为了咖啡豆搬整个库。",
+        "polyphone_tokens": [
+          {
+            "word": "还得",
+            "phones": "ㄏ ㄞ 2 ㄉ ㄟ 3"
+          },
+          {
+            "word": "为了",
+            "phones": "为 4 ㄌ ㄜ 5"
+          }
+        ],
+        "reviewed_dictionary_tokens": [
+          {
+            "word": "还得",
+            "phones": "ㄏ ㄞ 2 ㄉ ㄟ 3"
+          }
+        ]
+      },
+      {
+        "id": "ch04-06-mongodb",
+        "cue": 42,
+        "scene": 5,
+        "beat": 1,
+        "caption": "当大多数访问都围着一份完整档案转，属性确实常变，团队也养得起另一套库，再考虑专门的文档数据库。",
+        "speech": "当大多数访问都围着一份完整档案转，属性确实常变，团队也养得起另一套库，再考虑专门的文档数据库。",
+        "polyphone_tokens": [
+          {
+            "word": "大多数",
+            "phones": "ㄉ ㄚ 4 ㄉ 我 1 ㄕ ㄨ 4"
+          },
+          {
+            "word": "档案转",
+            "phones": "ㄉ ㄤ 4 ㄢ 4 ㄓ 万 4"
+          },
+          {
+            "word": "得",
+            "phones": "ㄉ ㄜ 5"
+          },
+          {
+            "word": "数据库",
+            "phones": "ㄕ ㄨ 4 ㄐ ㄩ 4 ㄎ ㄨ 4"
+          }
+        ],
+        "reviewed_dictionary_tokens": [
+          {
+            "word": "档案转",
+            "phones": "ㄉ ㄤ 4 ㄢ 4 ㄓ 万 4"
+          }
+        ]
+      }
+    ]
+  }
+}

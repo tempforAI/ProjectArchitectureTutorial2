@@ -1,0 +1,1429 @@
+{
+  "tool": "sherpa-onnx paraformer zh small 2024-03-09",
+  "id": "ch05-03-idempotency",
+  "screening_only": true,
+  "human_listened": false,
+  "note": "同音词、数字书写及英文简称可能导致误报；命中不证明声调或人类听感。",
+  "edits": 74,
+  "chars": 1169,
+  "raw_character_error_rate": 0.0633,
+  "high_review_count": 3,
+  "cues": [
+    {
+      "cue": 1,
+      "caption": "顾客只点了一次买咖啡。",
+      "recognized": "顾客只点了一次买咖啡",
+      "chars": 10,
+      "edits": 0,
+      "review": false
+    },
+    {
+      "cue": 2,
+      "caption": "后台已经建好单，回信慢了一步，手机只看到“网络繁忙”。",
+      "recognized": "后台已经建号单回信慢了一博手机只看到网络繁忙",
+      "chars": 22,
+      "edits": 2,
+      "review": false
+    },
+    {
+      "cue": 3,
+      "caption": "它能知道订单没建吗？",
+      "recognized": "他能知道订单没见吗",
+      "chars": 9,
+      "edits": 2,
+      "review": false
+    },
+    {
+      "cue": 4,
+      "caption": "不能。",
+      "recognized": "不能",
+      "chars": 2,
+      "edits": 0,
+      "review": false
+    },
+    {
+      "cue": 5,
+      "caption": "只知道自己没等到答复。",
+      "recognized": "只知道自己没等到答复",
+      "chars": 10,
+      "edits": 0,
+      "review": false
+    },
+    {
+      "cue": 6,
+      "caption": "再发一次是合理的；",
+      "recognized": "再发一次是合理的",
+      "chars": 8,
+      "edits": 0,
+      "review": false
+    },
+    {
+      "cue": 7,
+      "caption": "把同一次购买做成两单，就不合理了。",
+      "recognized": "把同一次购买做成两单就不合理了",
+      "chars": 15,
+      "edits": 0,
+      "review": false
+    },
+    {
+      "cue": 8,
+      "caption": "把按钮变灰，拦得住再点一下，拦不住网络重试和后台重复投递。",
+      "recognized": "把按钮变回懒得住在点一下拦不住网络重适合后还重复投递",
+      "chars": 26,
+      "edits": 6,
+      "review": true
+    },
+    {
+      "cue": 9,
+      "caption": "判断得放在真正建单的地方。",
+      "recognized": "判断得放在真正简单的地方",
+      "chars": 12,
+      "edits": 1,
+      "review": false
+    },
+    {
+      "cue": 10,
+      "caption": "原例里服务花三秒回话，入口两秒已经超时。",
+      "recognized": "袁丽丽服务花三秒回话入口两秒已经超时",
+      "chars": 18,
+      "edits": 3,
+      "review": false
+    },
+    {
+      "cue": 11,
+      "caption": "第一笔订单可以已经提交了，只是手机没等到结果。",
+      "recognized": "第一笔订单可以已经提交了只是手机没等到结果",
+      "chars": 21,
+      "edits": 0,
+      "review": false
+    },
+    {
+      "cue": 12,
+      "caption": "支付通知、后台任务和消息消费也都可能重来。",
+      "recognized": "支付通知后台任务和消息消费也都可能重来",
+      "chars": 19,
+      "edits": 0,
+      "review": false
+    },
+    {
+      "cue": 13,
+      "caption": "正确性不能建立在网络恰好只送一次这个假设上。",
+      "recognized": "正确性不能建立在网络恰好只送一次这个假设上",
+      "chars": 21,
+      "edits": 0,
+      "review": false
+    },
+    {
+      "cue": 14,
+      "caption": "甲和乙带同一编号，几乎同时去查有没有记录。",
+      "recognized": "甲和乙代同一编号几乎同时去查有没有记录",
+      "chars": 19,
+      "edits": 1,
+      "review": false
+    },
+    {
+      "cue": 15,
+      "caption": "两人都查到没有，接着便各插入一条。",
+      "recognized": "两人都查到没有接着便个插入一条",
+      "chars": 15,
+      "edits": 1,
+      "review": false
+    },
+    {
+      "cue": 16,
+      "caption": "就算每次查询都很准，两步之间仍能有人抢先。",
+      "recognized": "就算每次查询都很准量不之间仍能有人抢先",
+      "chars": 19,
+      "edits": 2,
+      "review": false
+    },
+    {
+      "cue": 17,
+      "caption": "要让数据库把唯一性判断和写入合在一次竞争里。",
+      "recognized": "要让数据库把唯一性判断而写入而再依次竞争力",
+      "chars": 21,
+      "edits": 5,
+      "review": true
+    },
+    {
+      "cue": 18,
+      "caption": "在调用方第一次提交时保留下那个编号，超时重试也不要重生成。",
+      "recognized": "在调用方第一次移交时保留下那个编号超时重试也不要重生成",
+      "chars": 27,
+      "edits": 1,
+      "review": false
+    },
+    {
+      "cue": 19,
+      "caption": "成功创建订单的一方保存结果；",
+      "recognized": "成功创建订单的一方保存结果",
+      "chars": 13,
+      "edits": 0,
+      "review": false
+    },
+    {
+      "cue": 20,
+      "caption": "相同意图再来，取得原订单。",
+      "recognized": "相同意图再来取得原订单",
+      "chars": 11,
+      "edits": 0,
+      "review": false
+    },
+    {
+      "cue": 21,
+      "caption": "若编号一样却换了商品、数量或用户，应该报告冲突，不能把别人的购买结果送过去。",
+      "recognized": "若编号一样切换了商品数量或用户应该报告冲突不能把别人的购买结果送过去",
+      "chars": 34,
+      "edits": 1,
+      "review": false
+    },
+    {
+      "cue": 22,
+      "caption": "顾客决定买这一杯时，就领一个请求编号。",
+      "recognized": "顾客决定买这一杯时就令一个请求编号",
+      "chars": 17,
+      "edits": 1,
+      "review": false
+    },
+    {
+      "cue": 23,
+      "caption": "网络重发仍用三十七；",
+      "recognized": "网络重发仍用三十期",
+      "chars": 9,
+      "edits": 1,
+      "review": false
+    },
+    {
+      "cue": 24,
+      "caption": "明天他真想再买一杯，才换新号。",
+      "recognized": "明天他真想再买一杯才换新豪",
+      "chars": 13,
+      "edits": 1,
+      "review": false
+    },
+    {
+      "cue": 25,
+      "caption": "别先查“有没有三十七”，没有再写。",
+      "recognized": "别先查有没有三十器没有再写",
+      "chars": 13,
+      "edits": 1,
+      "review": false
+    },
+    {
+      "cue": 26,
+      "caption": "两个请求可能同时查到没有，又各写一份。",
+      "recognized": "两个请求可能同时查到没有又各写一份",
+      "chars": 17,
+      "edits": 0,
+      "review": false
+    },
+    {
+      "cue": 27,
+      "caption": "示例让数据库在写入时就保证编号唯一。",
+      "recognized": "致力让数据库在写入时就保证编号为一",
+      "chars": 17,
+      "edits": 3,
+      "review": false
+    },
+    {
+      "cue": 28,
+      "caption": "若同一意图已经落单，就拿回原单号；",
+      "recognized": "若同一意图已经落单就拿回原单号",
+      "chars": 15,
+      "edits": 0,
+      "review": false
+    },
+    {
+      "cue": 29,
+      "caption": "同号却换了购买内容，不能当作同一请求照办。",
+      "recognized": "同号却换了购买内容不能当做同一请求照办",
+      "chars": 19,
+      "edits": 1,
+      "review": false
+    },
+    {
+      "cue": 30,
+      "caption": "原例让十个请求一起抢写。",
+      "recognized": "袁力让十个请求一起抢写",
+      "chars": 11,
+      "edits": 2,
+      "review": false
+    },
+    {
+      "cue": 31,
+      "caption": "不是让十个人排队各自查一次，而是同一个唯一键只能占到一个位置。",
+      "recognized": "不是让十个人排队各自查一次而是同一个唯一键只能占到一个位置",
+      "chars": 29,
+      "edits": 0,
+      "review": false
+    },
+    {
+      "cue": 32,
+      "caption": "最后大家拿的是同一张订单的编号，不是十次都得到了一个看似成功的提示。",
+      "recognized": "最后大家拿的是同一张订单的编号不是十次都得到了一个看似成功的提示",
+      "chars": 32,
+      "edits": 0,
+      "review": false
+    },
+    {
+      "cue": 33,
+      "caption": "支付平台也可能重发通知。",
+      "recognized": "支付平台也可能重发通知",
+      "chars": 11,
+      "edits": 0,
+      "review": false
+    },
+    {
+      "cue": 34,
+      "caption": "把更新条件写成“目前仍待支付”，第一次改变状态，后来的那次就改不到了。",
+      "recognized": "把更新条件解成目前仍代支付第一次改变状态后来的那次就改不到了",
+      "chars": 30,
+      "edits": 2,
+      "review": false
+    },
+    {
+      "cue": 35,
+      "caption": "后续发货只跟那次真正成功的状态变化走，并可靠记下待办。",
+      "recognized": "后续发货只跟那次真正成功的状态变化走并可靠记下代办",
+      "chars": 25,
+      "edits": 1,
+      "review": false
+    },
+    {
+      "cue": 36,
+      "caption": "不然订单没多一张，包裹却可能多发一个。",
+      "recognized": "不然订单没多一张包裹却可能多发一个",
+      "chars": 17,
+      "edits": 0,
+      "review": false
+    },
+    {
+      "cue": 37,
+      "caption": "若是加积分，就把“这个事件已处理”和“积分加上”一起提交。",
+      "recognized": "若是加积分就把这个事件以处理和积分加上一起提交",
+      "chars": 23,
+      "edits": 1,
+      "review": false
+    },
+    {
+      "cue": 38,
+      "caption": "光记前者，半路停机会漏加；",
+      "recognized": "光记前者半路停机会漏家",
+      "chars": 11,
+      "edits": 1,
+      "review": false
+    },
+    {
+      "cue": 39,
+      "caption": "只做后者，会多加。",
+      "recognized": "只做后者会多家",
+      "chars": 7,
+      "edits": 1,
+      "review": false
+    },
+    {
+      "cue": 40,
+      "caption": "打开下单页时先领一张牌，提交时用一个原子动作消耗它，就能拦下几次连点。",
+      "recognized": "大开下单页时先领一张牌提交实用一个原子动作消耗它就能拦下几次连点",
+      "chars": 32,
+      "edits": 2,
+      "review": false
+    },
+    {
+      "cue": 41,
+      "caption": "如果先查牌在不在，再另发动作删除，仍会撞车。",
+      "recognized": "如果先查牌在不在再另发动作删除仍会撞车",
+      "chars": 19,
+      "edits": 0,
+      "review": false
+    },
+    {
+      "cue": 42,
+      "caption": "牌已经耗掉、业务却失败怎么办？",
+      "recognized": "牌已经耗掉业务却失败怎么办",
+      "chars": 13,
+      "edits": 0,
+      "review": false
+    },
+    {
+      "cue": 43,
+      "caption": "这种做法没有自然保存结果的地方，更适合前台表单，不够独立担保一笔钱。",
+      "recognized": "这种做法没有自然保存结果的地方更适合前台表单不够独立担保一笔钱",
+      "chars": 31,
+      "edits": 0,
+      "review": false
+    },
+    {
+      "cue": 44,
+      "caption": "比如同一张牌连交五次，只能有一次成功消耗它。",
+      "recognized": "比如同一张牌连交五次只能有一次成功消耗它",
+      "chars": 20,
+      "edits": 0,
+      "review": false
+    },
+    {
+      "cue": 45,
+      "caption": "但请求超时了，再递同一张牌只会说没牌，未必能告诉顾客上次到底付没付。",
+      "recognized": "但请球超时了在地同一张牌只会说没牌未必能告诉顾客上此到底付没付",
+      "chars": 31,
+      "edits": 4,
+      "review": false
+    },
+    {
+      "cue": 46,
+      "caption": "这正是令牌和可查询的幂等结果之间的区别。",
+      "recognized": "这正是令排和 a 查询的 me 等结果之间的区别",
+      "chars": 19,
+      "edits": 4,
+      "review": false
+    },
+    {
+      "cue": 47,
+      "caption": "订单允许从待支付改为已支付。",
+      "recognized": "订单允许从贷支付改为已支付",
+      "chars": 13,
+      "edits": 1,
+      "review": false
+    },
+    {
+      "cue": 48,
+      "caption": "原例把多个相同通知同时送达，只有一次满足原状态并改成功。",
+      "recognized": "原力把多个相同通知同时送达只有依次满足原状态并改成功",
+      "chars": 26,
+      "edits": 2,
+      "review": false
+    },
+    {
+      "cue": 49,
+      "caption": "影响记录数为零时要辨认是已经办过，还是根本找不到订单；",
+      "recognized": "影响记录数位零时药便认识已经办过还是根本找不到订单",
+      "chars": 25,
+      "edits": 4,
+      "review": false
+    },
+    {
+      "cue": 50,
+      "caption": "仅仅没有异常不能推出付款成功。",
+      "recognized": "进金没有异常不能推出付款成功",
+      "chars": 14,
+      "edits": 2,
+      "review": false
+    },
+    {
+      "cue": 51,
+      "caption": "可交付的后续工作跟着真正的状态变化走。",
+      "recognized": "各交付的后续工作跟着真正的状态变化走",
+      "chars": 18,
+      "edits": 1,
+      "review": false
+    },
+    {
+      "cue": 52,
+      "caption": "积分从一百加到一百一十，重复做一次就变成一百二十，不像设置固定地址。",
+      "recognized": "积分从一百加到一百一十重复做一次就变成一百二十不像设置固定地址",
+      "chars": 31,
+      "edits": 0,
+      "review": false
+    },
+    {
+      "cue": 53,
+      "caption": "每笔加分要有同一事件编号对应的流水，业务记录和去重记录一起提交。",
+      "recognized": "每笔加分要有同一事件编号对应的流水业务记录和去重记录一起提交",
+      "chars": 30,
+      "edits": 0,
+      "review": false
+    },
+    {
+      "cue": 54,
+      "caption": "消费完成再确认，重启后读到旧消息仍能判断并正常结束。",
+      "recognized": "消费完成再确认重启后读到就消息仍能判断并正常结束",
+      "chars": 24,
+      "edits": 1,
+      "review": false
+    },
+    {
+      "cue": 55,
+      "caption": "想想两种中断。",
+      "recognized": "想想两种中断",
+      "chars": 6,
+      "edits": 0,
+      "review": false
+    },
+    {
+      "cue": 56,
+      "caption": "先做积分再记编号，程序在中间停了，重来会多加。",
+      "recognized": "先做积分再记编号程序在中坚停了重来会多夹",
+      "chars": 20,
+      "edits": 2,
+      "review": false
+    },
+    {
+      "cue": 57,
+      "caption": "顺序调过来，先记编号却没加分，重来又会跳过。",
+      "recognized": "顺序调过来先记编号却没加粉重来又会跳过",
+      "chars": 19,
+      "edits": 1,
+      "review": false
+    },
+    {
+      "cue": 58,
+      "caption": "这就是为什么不能只挑一个看似保险的先后次序，必须靠同一事务一起生效。",
+      "recognized": "这就是为什么不能只挑一个看视保险的先后次 u 必须靠同一事务一起生效",
+      "chars": 32,
+      "edits": 2,
+      "review": false
+    },
+    {
+      "cue": 59,
+      "caption": "幂等说的是同一操作来几遍，业务效果还像一遍。",
+      "recognized": "midden 说的是同一操作来几遍业务效果还像一遍",
+      "chars": 20,
+      "edits": 6,
+      "review": true
+    },
+    {
+      "cue": 60,
+      "caption": "它不是规定一个人一天只能买一杯。",
+      "recognized": "他不是规定一个人一天只能买一杯",
+      "chars": 15,
+      "edits": 1,
+      "review": false
+    },
+    {
+      "cue": 61,
+      "caption": "先判断会不会产生副作用。",
+      "recognized": "先判断会不会产生副作用",
+      "chars": 11,
+      "edits": 0,
+      "review": false
+    },
+    {
+      "cue": 62,
+      "caption": "单纯查价通常不必认这次查询；",
+      "recognized": "单纯查价通常不必认这次查询",
+      "chars": 13,
+      "edits": 0,
+      "review": false
+    },
+    {
+      "cue": 63,
+      "caption": "建单、扣余额、加积分，则先说清什么叫“同一件事”。",
+      "recognized": "建单扣余额加积分则先说清什么叫同一件事",
+      "chars": 19,
+      "edits": 0,
+      "review": false
+    }
+  ],
+  "fixed_model_frontend": {
+    "model_sha256": "6ea79a9e7384721688b715d0fd4075a057559ca98e82b17760ead993918c777c",
+    "all_cues": 63,
+    "human_listened": false,
+    "method": "fixed frontend dictionary trace, not human pronunciation quality",
+    "matched_contextual_override_positions": 15,
+    "actual_oov_words_or_characters": 0,
+    "all_expected_han_covered": true,
+    "han_numeric_normalizations": [],
+    "possible_overlapping_overrides": [
+      {
+        "id": "ch05-03-idempotency",
+        "cue": 32,
+        "word": "都得",
+        "speech": "最后大家拿的是同一张订单的编号，不是十次都得到了一个看似成功的提示。",
+        "observed": [
+          [
+            "都得到",
+            "ㄉ ㄡ 1 ㄉ ㄜ 2 ㄉ ㄠ 4"
+          ]
+        ]
+      },
+      {
+        "id": "ch05-03-idempotency",
+        "cue": 32,
+        "word": "得到",
+        "speech": "最后大家拿的是同一张订单的编号，不是十次都得到了一个看似成功的提示。",
+        "observed": [
+          [
+            "都得到",
+            "ㄉ ㄡ 1 ㄉ ㄜ 2 ㄉ ㄠ 4"
+          ]
+        ]
+      }
+    ],
+    "cues": [
+      {
+        "id": "ch05-03-idempotency",
+        "cue": 1,
+        "scene": 0,
+        "beat": 0,
+        "caption": "顾客只点了一次买咖啡。",
+        "speech": "顾客只点了一次买咖啡。",
+        "polyphone_tokens": [],
+        "reviewed_dictionary_tokens": []
+      },
+      {
+        "id": "ch05-03-idempotency",
+        "cue": 2,
+        "scene": 0,
+        "beat": 0,
+        "caption": "后台已经建好单，回信慢了一步，手机只看到“网络繁忙”。",
+        "speech": "后台已经建好单，回信慢了一步，手机只看到网络繁忙。",
+        "polyphone_tokens": [],
+        "reviewed_dictionary_tokens": []
+      },
+      {
+        "id": "ch05-03-idempotency",
+        "cue": 3,
+        "scene": 0,
+        "beat": 1,
+        "caption": "它能知道订单没建吗？",
+        "speech": "它能知道订单没建吗？",
+        "polyphone_tokens": [],
+        "reviewed_dictionary_tokens": []
+      },
+      {
+        "id": "ch05-03-idempotency",
+        "cue": 4,
+        "scene": 0,
+        "beat": 1,
+        "caption": "不能。",
+        "speech": "不能。",
+        "polyphone_tokens": [],
+        "reviewed_dictionary_tokens": []
+      },
+      {
+        "id": "ch05-03-idempotency",
+        "cue": 5,
+        "scene": 0,
+        "beat": 1,
+        "caption": "只知道自己没等到答复。",
+        "speech": "只知道自己没等到答复。",
+        "polyphone_tokens": [],
+        "reviewed_dictionary_tokens": []
+      },
+      {
+        "id": "ch05-03-idempotency",
+        "cue": 6,
+        "scene": 0,
+        "beat": 1,
+        "caption": "再发一次是合理的；",
+        "speech": "再发一次是合理的；",
+        "polyphone_tokens": [],
+        "reviewed_dictionary_tokens": []
+      },
+      {
+        "id": "ch05-03-idempotency",
+        "cue": 7,
+        "scene": 0,
+        "beat": 1,
+        "caption": "把同一次购买做成两单，就不合理了。",
+        "speech": "把同一次购买做成两单，就不合理了。",
+        "polyphone_tokens": [],
+        "reviewed_dictionary_tokens": []
+      },
+      {
+        "id": "ch05-03-idempotency",
+        "cue": 8,
+        "scene": 0,
+        "beat": 2,
+        "caption": "把按钮变灰，拦得住再点一下，拦不住网络重试和后台重复投递。",
+        "speech": "把按钮变灰，拦得住再点一下，拦不住网络重试和后台重复投递。",
+        "polyphone_tokens": [
+          {
+            "word": "得",
+            "phones": "ㄉ ㄜ 5"
+          },
+          {
+            "word": "重试",
+            "phones": "ㄔ 中 2 ㄕ 十 4"
+          },
+          {
+            "word": "重复",
+            "phones": "ㄔ 中 2 ㄈ ㄨ 4"
+          }
+        ],
+        "reviewed_dictionary_tokens": [
+          {
+            "word": "重试",
+            "phones": "ㄔ 中 2 ㄕ 十 4"
+          }
+        ]
+      },
+      {
+        "id": "ch05-03-idempotency",
+        "cue": 9,
+        "scene": 0,
+        "beat": 2,
+        "caption": "判断得放在真正建单的地方。",
+        "speech": "判断得放在真正建单的地方。",
+        "polyphone_tokens": [
+          {
+            "word": "得放",
+            "phones": "ㄉ ㄟ 3 ㄈ ㄤ 4"
+          }
+        ],
+        "reviewed_dictionary_tokens": [
+          {
+            "word": "得放",
+            "phones": "ㄉ ㄟ 3 ㄈ ㄤ 4"
+          }
+        ]
+      },
+      {
+        "id": "ch05-03-idempotency",
+        "cue": 10,
+        "scene": 1,
+        "beat": 0,
+        "caption": "原例里服务花三秒回话，入口两秒已经超时。",
+        "speech": "原例里服务花三秒回话，入口两秒已经超时。",
+        "polyphone_tokens": [],
+        "reviewed_dictionary_tokens": []
+      },
+      {
+        "id": "ch05-03-idempotency",
+        "cue": 11,
+        "scene": 1,
+        "beat": 0,
+        "caption": "第一笔订单可以已经提交了，只是手机没等到结果。",
+        "speech": "第一笔订单可以已经提交了，只是手机没等到结果。",
+        "polyphone_tokens": [
+          {
+            "word": "结果",
+            "phones": "ㄐ ㄝ 2 ㄍ 我 3"
+          }
+        ],
+        "reviewed_dictionary_tokens": []
+      },
+      {
+        "id": "ch05-03-idempotency",
+        "cue": 12,
+        "scene": 1,
+        "beat": 0,
+        "caption": "支付通知、后台任务和消息消费也都可能重来。",
+        "speech": "支付通知、后台任务和消息消费也都可能重来。",
+        "polyphone_tokens": [
+          {
+            "word": "重来",
+            "phones": "ㄔ 中 2 ㄌ ㄞ 2"
+          }
+        ],
+        "reviewed_dictionary_tokens": [
+          {
+            "word": "重来",
+            "phones": "ㄔ 中 2 ㄌ ㄞ 2"
+          }
+        ]
+      },
+      {
+        "id": "ch05-03-idempotency",
+        "cue": 13,
+        "scene": 1,
+        "beat": 0,
+        "caption": "正确性不能建立在网络恰好只送一次这个假设上。",
+        "speech": "正确性不能建立在网络恰好只送一次这个假设上。",
+        "polyphone_tokens": [],
+        "reviewed_dictionary_tokens": []
+      },
+      {
+        "id": "ch05-03-idempotency",
+        "cue": 14,
+        "scene": 1,
+        "beat": 1,
+        "caption": "甲和乙带同一编号，几乎同时去查有没有记录。",
+        "speech": "甲和乙带同一编号，几乎同时去查有没有记录。",
+        "polyphone_tokens": [],
+        "reviewed_dictionary_tokens": []
+      },
+      {
+        "id": "ch05-03-idempotency",
+        "cue": 15,
+        "scene": 1,
+        "beat": 1,
+        "caption": "两人都查到没有，接着便各插入一条。",
+        "speech": "两人都查到没有，接着便各插入一条。",
+        "polyphone_tokens": [],
+        "reviewed_dictionary_tokens": []
+      },
+      {
+        "id": "ch05-03-idempotency",
+        "cue": 16,
+        "scene": 1,
+        "beat": 1,
+        "caption": "就算每次查询都很准，两步之间仍能有人抢先。",
+        "speech": "就算每次查询都很准，两步之间仍能有人抢先。",
+        "polyphone_tokens": [],
+        "reviewed_dictionary_tokens": []
+      },
+      {
+        "id": "ch05-03-idempotency",
+        "cue": 17,
+        "scene": 1,
+        "beat": 1,
+        "caption": "要让数据库把唯一性判断和写入合在一次竞争里。",
+        "speech": "要让数据库把唯一性判断和写入合在一次竞争里。",
+        "polyphone_tokens": [
+          {
+            "word": "数据库",
+            "phones": "ㄕ ㄨ 4 ㄐ ㄩ 4 ㄎ ㄨ 4"
+          }
+        ],
+        "reviewed_dictionary_tokens": []
+      },
+      {
+        "id": "ch05-03-idempotency",
+        "cue": 18,
+        "scene": 1,
+        "beat": 2,
+        "caption": "在调用方第一次提交时保留下那个编号，超时重试也不要重生成。",
+        "speech": "在调用方第一次提交时保留下那个编号，超时重试也不要重生成。",
+        "polyphone_tokens": [
+          {
+            "word": "调用",
+            "phones": "ㄉ 要 4 用 4"
+          },
+          {
+            "word": "重试",
+            "phones": "ㄔ 中 2 ㄕ 十 4"
+          },
+          {
+            "word": "重生",
+            "phones": "ㄔ 中 2 ㄕ ㄥ 1"
+          }
+        ],
+        "reviewed_dictionary_tokens": [
+          {
+            "word": "重试",
+            "phones": "ㄔ 中 2 ㄕ 十 4"
+          }
+        ]
+      },
+      {
+        "id": "ch05-03-idempotency",
+        "cue": 19,
+        "scene": 1,
+        "beat": 2,
+        "caption": "成功创建订单的一方保存结果；",
+        "speech": "成功创建订单的一方保存结果；",
+        "polyphone_tokens": [
+          {
+            "word": "结果",
+            "phones": "ㄐ ㄝ 2 ㄍ 我 3"
+          }
+        ],
+        "reviewed_dictionary_tokens": []
+      },
+      {
+        "id": "ch05-03-idempotency",
+        "cue": 20,
+        "scene": 1,
+        "beat": 2,
+        "caption": "相同意图再来，取得原订单。",
+        "speech": "相同意图再来，取得原订单。",
+        "polyphone_tokens": [
+          {
+            "word": "取得",
+            "phones": "ㄑ ㄩ 3 ㄉ ㄜ 2"
+          }
+        ],
+        "reviewed_dictionary_tokens": [
+          {
+            "word": "取得",
+            "phones": "ㄑ ㄩ 3 ㄉ ㄜ 2"
+          }
+        ]
+      },
+      {
+        "id": "ch05-03-idempotency",
+        "cue": 21,
+        "scene": 1,
+        "beat": 2,
+        "caption": "若编号一样却换了商品、数量或用户，应该报告冲突，不能把别人的购买结果送过去。",
+        "speech": "若编号一样却换了商品、数量或用户，应该报告冲突，不能把别人的购买结果送过去。",
+        "polyphone_tokens": [
+          {
+            "word": "数量",
+            "phones": "ㄕ ㄨ 4 ㄌ 阳 4"
+          },
+          {
+            "word": "应该",
+            "phones": "应 1 ㄍ ㄞ 1"
+          },
+          {
+            "word": "结果",
+            "phones": "ㄐ ㄝ 2 ㄍ 我 3"
+          }
+        ],
+        "reviewed_dictionary_tokens": []
+      },
+      {
+        "id": "ch05-03-idempotency",
+        "cue": 22,
+        "scene": 2,
+        "beat": 0,
+        "caption": "顾客决定买这一杯时，就领一个请求编号。",
+        "speech": "顾客决定买这一杯时，就领一个请求编号。",
+        "polyphone_tokens": [],
+        "reviewed_dictionary_tokens": []
+      },
+      {
+        "id": "ch05-03-idempotency",
+        "cue": 23,
+        "scene": 2,
+        "beat": 0,
+        "caption": "网络重发仍用三十七；",
+        "speech": "网络重发仍用三十七；",
+        "polyphone_tokens": [
+          {
+            "word": "重发",
+            "phones": "ㄔ 中 2 ㄈ ㄚ 1"
+          }
+        ],
+        "reviewed_dictionary_tokens": [
+          {
+            "word": "重发",
+            "phones": "ㄔ 中 2 ㄈ ㄚ 1"
+          }
+        ]
+      },
+      {
+        "id": "ch05-03-idempotency",
+        "cue": 24,
+        "scene": 2,
+        "beat": 0,
+        "caption": "明天他真想再买一杯，才换新号。",
+        "speech": "明天他真想再买一杯，才换新号。",
+        "polyphone_tokens": [],
+        "reviewed_dictionary_tokens": []
+      },
+      {
+        "id": "ch05-03-idempotency",
+        "cue": 25,
+        "scene": 2,
+        "beat": 1,
+        "caption": "别先查“有没有三十七”，没有再写。",
+        "speech": "别先查有没有三十七，没有再写。",
+        "polyphone_tokens": [],
+        "reviewed_dictionary_tokens": []
+      },
+      {
+        "id": "ch05-03-idempotency",
+        "cue": 26,
+        "scene": 2,
+        "beat": 1,
+        "caption": "两个请求可能同时查到没有，又各写一份。",
+        "speech": "两个请求可能同时查到没有，又各写一份。",
+        "polyphone_tokens": [],
+        "reviewed_dictionary_tokens": []
+      },
+      {
+        "id": "ch05-03-idempotency",
+        "cue": 27,
+        "scene": 2,
+        "beat": 2,
+        "caption": "示例让数据库在写入时就保证编号唯一。",
+        "speech": "示例让数据库在写入时就保证编号唯一。",
+        "polyphone_tokens": [
+          {
+            "word": "数据库",
+            "phones": "ㄕ ㄨ 4 ㄐ ㄩ 4 ㄎ ㄨ 4"
+          }
+        ],
+        "reviewed_dictionary_tokens": []
+      },
+      {
+        "id": "ch05-03-idempotency",
+        "cue": 28,
+        "scene": 2,
+        "beat": 2,
+        "caption": "若同一意图已经落单，就拿回原单号；",
+        "speech": "若同一意图已经落单，就拿回原单号；",
+        "polyphone_tokens": [],
+        "reviewed_dictionary_tokens": []
+      },
+      {
+        "id": "ch05-03-idempotency",
+        "cue": 29,
+        "scene": 2,
+        "beat": 2,
+        "caption": "同号却换了购买内容，不能当作同一请求照办。",
+        "speech": "同号却换了购买内容，不能当作同一请求照办。",
+        "polyphone_tokens": [],
+        "reviewed_dictionary_tokens": []
+      },
+      {
+        "id": "ch05-03-idempotency",
+        "cue": 30,
+        "scene": 2,
+        "beat": 2,
+        "caption": "原例让十个请求一起抢写。",
+        "speech": "原例让十个请求一起抢写。",
+        "polyphone_tokens": [],
+        "reviewed_dictionary_tokens": []
+      },
+      {
+        "id": "ch05-03-idempotency",
+        "cue": 31,
+        "scene": 2,
+        "beat": 2,
+        "caption": "不是让十个人排队各自查一次，而是同一个唯一键只能占到一个位置。",
+        "speech": "不是让十个人排队各自查一次，而是同一个唯一键只能占到一个位置。",
+        "polyphone_tokens": [],
+        "reviewed_dictionary_tokens": []
+      },
+      {
+        "id": "ch05-03-idempotency",
+        "cue": 32,
+        "scene": 2,
+        "beat": 2,
+        "caption": "最后大家拿的是同一张订单的编号，不是十次都得到了一个看似成功的提示。",
+        "speech": "最后大家拿的是同一张订单的编号，不是十次都得到了一个看似成功的提示。",
+        "polyphone_tokens": [
+          {
+            "word": "都得到",
+            "phones": "ㄉ ㄡ 1 ㄉ ㄜ 2 ㄉ ㄠ 4"
+          }
+        ],
+        "reviewed_dictionary_tokens": [
+          {
+            "word": "都得到",
+            "phones": "ㄉ ㄡ 1 ㄉ ㄜ 2 ㄉ ㄠ 4"
+          }
+        ]
+      },
+      {
+        "id": "ch05-03-idempotency",
+        "cue": 33,
+        "scene": 3,
+        "beat": 0,
+        "caption": "支付平台也可能重发通知。",
+        "speech": "支付平台也可能重发通知。",
+        "polyphone_tokens": [
+          {
+            "word": "重发",
+            "phones": "ㄔ 中 2 ㄈ ㄚ 1"
+          }
+        ],
+        "reviewed_dictionary_tokens": [
+          {
+            "word": "重发",
+            "phones": "ㄔ 中 2 ㄈ ㄚ 1"
+          }
+        ]
+      },
+      {
+        "id": "ch05-03-idempotency",
+        "cue": 34,
+        "scene": 3,
+        "beat": 0,
+        "caption": "把更新条件写成“目前仍待支付”，第一次改变状态，后来的那次就改不到了。",
+        "speech": "把更新条件写成目前仍待支付，第一次改变状态，后来的那次就改不到了。",
+        "polyphone_tokens": [],
+        "reviewed_dictionary_tokens": []
+      },
+      {
+        "id": "ch05-03-idempotency",
+        "cue": 35,
+        "scene": 3,
+        "beat": 1,
+        "caption": "后续发货只跟那次真正成功的状态变化走，并可靠记下待办。",
+        "speech": "后续发货只跟那次真正成功的状态变化走，并可靠记下待办。",
+        "polyphone_tokens": [],
+        "reviewed_dictionary_tokens": []
+      },
+      {
+        "id": "ch05-03-idempotency",
+        "cue": 36,
+        "scene": 3,
+        "beat": 1,
+        "caption": "不然订单没多一张，包裹却可能多发一个。",
+        "speech": "不然订单没多一张，包裹却可能多发一个。",
+        "polyphone_tokens": [],
+        "reviewed_dictionary_tokens": []
+      },
+      {
+        "id": "ch05-03-idempotency",
+        "cue": 37,
+        "scene": 3,
+        "beat": 2,
+        "caption": "若是加积分，就把“这个事件已处理”和“积分加上”一起提交。",
+        "speech": "若是加积分，就把这个事件已处理和积分加上一起提交。",
+        "polyphone_tokens": [
+          {
+            "word": "处理",
+            "phones": "ㄔ ㄨ 2 ㄌ ㄧ 3"
+          }
+        ],
+        "reviewed_dictionary_tokens": []
+      },
+      {
+        "id": "ch05-03-idempotency",
+        "cue": 38,
+        "scene": 3,
+        "beat": 2,
+        "caption": "光记前者，半路停机会漏加；",
+        "speech": "光记前者，半路停机会漏加；",
+        "polyphone_tokens": [],
+        "reviewed_dictionary_tokens": []
+      },
+      {
+        "id": "ch05-03-idempotency",
+        "cue": 39,
+        "scene": 3,
+        "beat": 2,
+        "caption": "只做后者，会多加。",
+        "speech": "只做后者，会多加。",
+        "polyphone_tokens": [],
+        "reviewed_dictionary_tokens": []
+      },
+      {
+        "id": "ch05-03-idempotency",
+        "cue": 40,
+        "scene": 4,
+        "beat": 0,
+        "caption": "打开下单页时先领一张牌，提交时用一个原子动作消耗它，就能拦下几次连点。",
+        "speech": "打开下单页时先领一张牌，提交时用一个原子动作消耗它，就能拦下几次连点。",
+        "polyphone_tokens": [],
+        "reviewed_dictionary_tokens": [
+          {
+            "word": "原子",
+            "phones": "元 2 ㄗ ㄭ 3"
+          }
+        ]
+      },
+      {
+        "id": "ch05-03-idempotency",
+        "cue": 41,
+        "scene": 4,
+        "beat": 0,
+        "caption": "如果先查牌在不在，再另发动作删除，仍会撞车。",
+        "speech": "如果先查牌在不在，再另发动作删除，仍会撞车。",
+        "polyphone_tokens": [],
+        "reviewed_dictionary_tokens": []
+      },
+      {
+        "id": "ch05-03-idempotency",
+        "cue": 42,
+        "scene": 4,
+        "beat": 0,
+        "caption": "牌已经耗掉、业务却失败怎么办？",
+        "speech": "牌已经耗掉、业务却失败怎么办？",
+        "polyphone_tokens": [],
+        "reviewed_dictionary_tokens": []
+      },
+      {
+        "id": "ch05-03-idempotency",
+        "cue": 43,
+        "scene": 4,
+        "beat": 0,
+        "caption": "这种做法没有自然保存结果的地方，更适合前台表单，不够独立担保一笔钱。",
+        "speech": "这种做法没有自然保存结果的地方，更适合前台表单，不够独立担保一笔钱。",
+        "polyphone_tokens": [
+          {
+            "word": "结果",
+            "phones": "ㄐ ㄝ 2 ㄍ 我 3"
+          }
+        ],
+        "reviewed_dictionary_tokens": []
+      },
+      {
+        "id": "ch05-03-idempotency",
+        "cue": 44,
+        "scene": 4,
+        "beat": 0,
+        "caption": "比如同一张牌连交五次，只能有一次成功消耗它。",
+        "speech": "比如同一张牌连交五次，只能有一次成功消耗它。",
+        "polyphone_tokens": [],
+        "reviewed_dictionary_tokens": []
+      },
+      {
+        "id": "ch05-03-idempotency",
+        "cue": 45,
+        "scene": 4,
+        "beat": 0,
+        "caption": "但请求超时了，再递同一张牌只会说没牌，未必能告诉顾客上次到底付没付。",
+        "speech": "但请求超时了，再递同一张牌只会说没牌，未必能告诉顾客上次到底付没付。",
+        "polyphone_tokens": [],
+        "reviewed_dictionary_tokens": []
+      },
+      {
+        "id": "ch05-03-idempotency",
+        "cue": 46,
+        "scene": 4,
+        "beat": 0,
+        "caption": "这正是令牌和可查询的幂等结果之间的区别。",
+        "speech": "这正是令牌和可查询的幂等结果之间的区别。",
+        "polyphone_tokens": [
+          {
+            "word": "结果",
+            "phones": "ㄐ ㄝ 2 ㄍ 我 3"
+          }
+        ],
+        "reviewed_dictionary_tokens": [
+          {
+            "word": "幂等",
+            "phones": "ㄇ ㄧ 4 ㄉ ㄥ 3"
+          }
+        ]
+      },
+      {
+        "id": "ch05-03-idempotency",
+        "cue": 47,
+        "scene": 4,
+        "beat": 1,
+        "caption": "订单允许从待支付改为已支付。",
+        "speech": "订单允许从待支付改为已支付。",
+        "polyphone_tokens": [
+          {
+            "word": "改为",
+            "phones": "ㄍ ㄞ 3 为 2"
+          }
+        ],
+        "reviewed_dictionary_tokens": []
+      },
+      {
+        "id": "ch05-03-idempotency",
+        "cue": 48,
+        "scene": 4,
+        "beat": 1,
+        "caption": "原例把多个相同通知同时送达，只有一次满足原状态并改成功。",
+        "speech": "原例把多个相同通知同时送达，只有一次满足原状态并改成功。",
+        "polyphone_tokens": [],
+        "reviewed_dictionary_tokens": []
+      },
+      {
+        "id": "ch05-03-idempotency",
+        "cue": 49,
+        "scene": 4,
+        "beat": 1,
+        "caption": "影响记录数为零时要辨认是已经办过，还是根本找不到订单；",
+        "speech": "影响记录数为零时要辨认是已经办过，还是根本找不到订单；",
+        "polyphone_tokens": [
+          {
+            "word": "数",
+            "phones": "ㄕ ㄨ 4"
+          },
+          {
+            "word": "为零",
+            "phones": "为 2 ㄌ 应 2"
+          },
+          {
+            "word": "还是",
+            "phones": "ㄏ ㄞ 2 ㄕ 十 4"
+          }
+        ],
+        "reviewed_dictionary_tokens": [
+          {
+            "word": "为零",
+            "phones": "为 2 ㄌ 应 2"
+          }
+        ]
+      },
+      {
+        "id": "ch05-03-idempotency",
+        "cue": 50,
+        "scene": 4,
+        "beat": 1,
+        "caption": "仅仅没有异常不能推出付款成功。",
+        "speech": "仅仅没有异常不能推出付款成功。",
+        "polyphone_tokens": [],
+        "reviewed_dictionary_tokens": []
+      },
+      {
+        "id": "ch05-03-idempotency",
+        "cue": 51,
+        "scene": 4,
+        "beat": 1,
+        "caption": "可交付的后续工作跟着真正的状态变化走。",
+        "speech": "可交付的后续工作跟着真正的状态变化走。",
+        "polyphone_tokens": [],
+        "reviewed_dictionary_tokens": []
+      },
+      {
+        "id": "ch05-03-idempotency",
+        "cue": 52,
+        "scene": 4,
+        "beat": 2,
+        "caption": "积分从一百加到一百一十，重复做一次就变成一百二十，不像设置固定地址。",
+        "speech": "积分从一百加到一百一十，重复做一次就变成一百二十，不像设置固定地址。",
+        "polyphone_tokens": [
+          {
+            "word": "重复",
+            "phones": "ㄔ 中 2 ㄈ ㄨ 4"
+          }
+        ],
+        "reviewed_dictionary_tokens": []
+      },
+      {
+        "id": "ch05-03-idempotency",
+        "cue": 53,
+        "scene": 4,
+        "beat": 2,
+        "caption": "每笔加分要有同一事件编号对应的流水，业务记录和去重记录一起提交。",
+        "speech": "每笔加分要有同一事件编号对应的流水，业务记录和去重记录一起提交。",
+        "polyphone_tokens": [
+          {
+            "word": "对应",
+            "phones": "ㄉ 为 4 应 4"
+          },
+          {
+            "word": "去重",
+            "phones": "ㄑ ㄩ 4 ㄔ 中 2"
+          }
+        ],
+        "reviewed_dictionary_tokens": [
+          {
+            "word": "去重",
+            "phones": "ㄑ ㄩ 4 ㄔ 中 2"
+          }
+        ]
+      },
+      {
+        "id": "ch05-03-idempotency",
+        "cue": 54,
+        "scene": 4,
+        "beat": 2,
+        "caption": "消费完成再确认，重启后读到旧消息仍能判断并正常结束。",
+        "speech": "消费完成再确认，重启后读到旧消息仍能判断并正常结束。",
+        "polyphone_tokens": [
+          {
+            "word": "重启",
+            "phones": "ㄔ 中 2 ㄑ ㄧ 3"
+          },
+          {
+            "word": "结束",
+            "phones": "ㄐ ㄝ 2 ㄕ ㄨ 4"
+          }
+        ],
+        "reviewed_dictionary_tokens": []
+      },
+      {
+        "id": "ch05-03-idempotency",
+        "cue": 55,
+        "scene": 4,
+        "beat": 2,
+        "caption": "想想两种中断。",
+        "speech": "想想两种中断。",
+        "polyphone_tokens": [],
+        "reviewed_dictionary_tokens": []
+      },
+      {
+        "id": "ch05-03-idempotency",
+        "cue": 56,
+        "scene": 4,
+        "beat": 2,
+        "caption": "先做积分再记编号，程序在中间停了，重来会多加。",
+        "speech": "先做积分再记编号，程序在中间停了，重来会多加。",
+        "polyphone_tokens": [
+          {
+            "word": "重来",
+            "phones": "ㄔ 中 2 ㄌ ㄞ 2"
+          }
+        ],
+        "reviewed_dictionary_tokens": [
+          {
+            "word": "重来",
+            "phones": "ㄔ 中 2 ㄌ ㄞ 2"
+          }
+        ]
+      },
+      {
+        "id": "ch05-03-idempotency",
+        "cue": 57,
+        "scene": 4,
+        "beat": 2,
+        "caption": "顺序调过来，先记编号却没加分，重来又会跳过。",
+        "speech": "顺序调过来，先记编号却没加分，重来又会跳过。",
+        "polyphone_tokens": [
+          {
+            "word": "调",
+            "phones": "ㄉ 要 4"
+          },
+          {
+            "word": "重来",
+            "phones": "ㄔ 中 2 ㄌ ㄞ 2"
+          }
+        ],
+        "reviewed_dictionary_tokens": [
+          {
+            "word": "重来",
+            "phones": "ㄔ 中 2 ㄌ ㄞ 2"
+          }
+        ]
+      },
+      {
+        "id": "ch05-03-idempotency",
+        "cue": 58,
+        "scene": 4,
+        "beat": 2,
+        "caption": "这就是为什么不能只挑一个看似保险的先后次序，必须靠同一事务一起生效。",
+        "speech": "这就是为什么不能只挑一个看似保险的先后次序，必须靠同一事务一起生效。",
+        "polyphone_tokens": [
+          {
+            "word": "为什么",
+            "phones": "为 4 ㄕ ㄣ 2 ㄇ ㄜ 5"
+          }
+        ],
+        "reviewed_dictionary_tokens": []
+      },
+      {
+        "id": "ch05-03-idempotency",
+        "cue": 59,
+        "scene": 5,
+        "beat": 0,
+        "caption": "幂等说的是同一操作来几遍，业务效果还像一遍。",
+        "speech": "幂等说的是同一操作来几遍，业务效果还像一遍。",
+        "polyphone_tokens": [
+          {
+            "word": "还",
+            "phones": "ㄏ ㄞ 2"
+          }
+        ],
+        "reviewed_dictionary_tokens": [
+          {
+            "word": "幂等",
+            "phones": "ㄇ ㄧ 4 ㄉ ㄥ 3"
+          }
+        ]
+      },
+      {
+        "id": "ch05-03-idempotency",
+        "cue": 60,
+        "scene": 5,
+        "beat": 0,
+        "caption": "它不是规定一个人一天只能买一杯。",
+        "speech": "它不是规定一个人一天只能买一杯。",
+        "polyphone_tokens": [],
+        "reviewed_dictionary_tokens": []
+      },
+      {
+        "id": "ch05-03-idempotency",
+        "cue": 61,
+        "scene": 5,
+        "beat": 1,
+        "caption": "先判断会不会产生副作用。",
+        "speech": "先判断会不会产生副作用。",
+        "polyphone_tokens": [],
+        "reviewed_dictionary_tokens": []
+      },
+      {
+        "id": "ch05-03-idempotency",
+        "cue": 62,
+        "scene": 5,
+        "beat": 1,
+        "caption": "单纯查价通常不必认这次查询；",
+        "speech": "单纯查价通常不必认这次查询；",
+        "polyphone_tokens": [],
+        "reviewed_dictionary_tokens": []
+      },
+      {
+        "id": "ch05-03-idempotency",
+        "cue": 63,
+        "scene": 5,
+        "beat": 1,
+        "caption": "建单、扣余额、加积分，则先说清什么叫“同一件事”。",
+        "speech": "建单、扣余额、加积分，则先说清什么叫同一件事。",
+        "polyphone_tokens": [],
+        "reviewed_dictionary_tokens": []
+      }
+    ]
+  }
+}

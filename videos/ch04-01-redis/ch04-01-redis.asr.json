@@ -1,0 +1,1792 @@
+{
+  "tool": "sherpa-onnx paraformer zh small 2024-03-09",
+  "id": "ch04-01-redis",
+  "screening_only": true,
+  "human_listened": false,
+  "note": "同音词、数字书写及英文简称可能导致误报；命中不证明声调或人类听感。",
+  "edits": 103,
+  "chars": 1535,
+  "raw_character_error_rate": 0.0671,
+  "high_review_count": 2,
+  "cues": [
+    {
+      "cue": 1,
+      "caption": "小李点开一款电饭煲。",
+      "recognized": "小李点开一款电饭煲",
+      "chars": 9,
+      "edits": 0,
+      "review": false
+    },
+    {
+      "cue": 2,
+      "caption": "商品名、图片地址、说明书，都得从商品库取。",
+      "recognized": "商品名图片地址说明书都得从商品库去",
+      "chars": 17,
+      "edits": 1,
+      "review": false
+    },
+    {
+      "cue": 3,
+      "caption": "系统先问一块共享的备忘板：十七号商品，有没有？",
+      "recognized": "系统先问一块共享的备忘版十七号商品又没有",
+      "chars": 20,
+      "edits": 2,
+      "review": false
+    },
+    {
+      "cue": 4,
+      "caption": "没有，就去查原件。",
+      "recognized": "没有就去查原件",
+      "chars": 7,
+      "edits": 0,
+      "review": false
+    },
+    {
+      "cue": 5,
+      "caption": "查回来的资料一份给小李，一份留在板上。",
+      "recognized": "查回来的资料一份给小李一份留在板上",
+      "chars": 17,
+      "edits": 0,
+      "review": false
+    },
+    {
+      "cue": 6,
+      "caption": "这里用 Redis 放这份副本，这就是商品缓存。",
+      "recognized": "这里用 redis 放这份副本这就是商品换存",
+      "chars": 20,
+      "edits": 1,
+      "review": false
+    },
+    {
+      "cue": 7,
+      "caption": "普通命令按顺序执行，配合一套机制照看许多网络连接。",
+      "recognized": "普通命令按顺序执行配合一套机制找看许多网络连接",
+      "chars": 23,
+      "edits": 1,
+      "review": false
+    },
+    {
+      "cue": 8,
+      "caption": "好处是少抢资源；",
+      "recognized": "好处是少抢资源",
+      "chars": 7,
+      "edits": 0,
+      "review": false
+    },
+    {
+      "cue": 9,
+      "caption": "坏处是一个特别慢的命令也会挡住后面的人。",
+      "recognized": "外出是一个特别慢的命令也会挡住后面的人",
+      "chars": 19,
+      "edits": 2,
+      "review": false
+    },
+    {
+      "cue": 10,
+      "caption": "生产环境别用全量遍历找一个键，太大的值也要拆。",
+      "recognized": "生产环境别用全量便利找一个件太大的指也要拆",
+      "chars": 21,
+      "edits": 4,
+      "review": false
+    },
+    {
+      "cue": 11,
+      "caption": "把商品库想成地下仓，把缓存想成灶台旁的备菜台。",
+      "recognized": "把商品库享成地下仓把换存想成灶台旁的备菜台",
+      "chars": 21,
+      "edits": 2,
+      "review": false
+    },
+    {
+      "cue": 12,
+      "caption": "葱花伸手就能拿到，因为刚才已经有人切好放上来了。",
+      "recognized": "葱花伸手就能拿到因为刚才已经有人切好放上来了",
+      "chars": 22,
+      "edits": 0,
+      "review": false
+    },
+    {
+      "cue": 13,
+      "caption": "台面再快，也放不下整个仓库。",
+      "recognized": "排面再快也放不下整个仓库",
+      "chars": 12,
+      "edits": 1,
+      "review": false
+    },
+    {
+      "cue": 14,
+      "caption": "程序用货号当作键，把对应的商品资料当作值。",
+      "recognized": "程序用或 how 当作键啊对应的商品资料当作值",
+      "chars": 19,
+      "edits": 5,
+      "review": true
+    },
+    {
+      "cue": 15,
+      "caption": "要查十七号，就按十七号去找，不必逐件翻货。",
+      "recognized": "要查十七后就按十七号去找不必逐渐翻货",
+      "chars": 18,
+      "edits": 2,
+      "review": false
+    },
+    {
+      "cue": 16,
+      "caption": "柜子里也能分小格。",
+      "recognized": "柜子里也能分小格",
+      "chars": 8,
+      "edits": 0,
+      "review": false
+    },
+    {
+      "cue": 17,
+      "caption": "整份资料适合放进一个字符串；",
+      "recognized": "整份资料是呃放进一个字符串",
+      "chars": 13,
+      "edits": 2,
+      "review": false
+    },
+    {
+      "cue": 18,
+      "caption": "只想给会员加一点积分，可以单独改哈希表里的那个字段。",
+      "recognized": "只想给会员加一点积粉可以单独改哈希表里的那个字段",
+      "chars": 24,
+      "edits": 1,
+      "review": false
+    },
+    {
+      "cue": 19,
+      "caption": "要按入队先后拿任务，用列表。",
+      "recognized": "要按入队先后拿任务用列表",
+      "chars": 12,
+      "edits": 0,
+      "review": false
+    },
+    {
+      "cue": 20,
+      "caption": "只想知道谁点过赞，用集合，同一个人来两次还是一个名字。",
+      "recognized": "只想知道水点过赞用集合同一个人来两次还是一个名字",
+      "chars": 24,
+      "edits": 1,
+      "review": false
+    },
+    {
+      "cue": 21,
+      "caption": "销量榜的要求又不一样。",
+      "recognized": "销量榜的要求又不一样",
+      "chars": 10,
+      "edits": 0,
+      "review": false
+    },
+    {
+      "cue": 22,
+      "caption": "不光要记谁卖过，还要随时知道前十名。",
+      "recognized": "不光要寄水卖过还要随时知道前十名",
+      "chars": 16,
+      "edits": 2,
+      "review": false
+    },
+    {
+      "cue": 23,
+      "caption": "用有序集合给每件商品记一个分数，卖出一件就加一分。",
+      "recognized": "拥有续集合给每件商品记一个分数卖出一件就加一分",
+      "chars": 23,
+      "edits": 2,
+      "review": false
+    },
+    {
+      "cue": 24,
+      "caption": "这里赢的不只是内存快，还有整理数据的办法正好对口。",
+      "recognized": "这里赢的不只是内存块还有整理数据的办法正好对口",
+      "chars": 23,
+      "edits": 1,
+      "review": false
+    },
+    {
+      "cue": 25,
+      "caption": "复杂的跨表统计还是交给商品库，别把每件事都搬上台面。",
+      "recognized": "复杂的跨表统计还是交给商品库也把每件事都搬上台面",
+      "chars": 24,
+      "edits": 1,
+      "review": false
+    },
+    {
+      "cue": 26,
+      "caption": "同一条命令很快，不等于整个页面一定快。",
+      "recognized": "同一条命令很快不等于整个页面一定快",
+      "chars": 17,
+      "edits": 0,
+      "review": false
+    },
+    {
+      "cue": 27,
+      "caption": "程序还要走网络，还可能在队列里等。",
+      "recognized": "程序还要走网络还可能再对列里等",
+      "chars": 15,
+      "edits": 2,
+      "review": false
+    },
+    {
+      "cue": 28,
+      "caption": "先看慢查询是不是少了索引，再量量有多少人反复读同一份资料。",
+      "recognized": "先看慢查询是不是少了索引在量良有多少人反复读同一份资料",
+      "chars": 27,
+      "edits": 2,
+      "review": false
+    },
+    {
+      "cue": 29,
+      "caption": "单台应用能用一小块本机内存解决，就没必要先养一台服务器。",
+      "recognized": "单台应用能用一小块本机内存解决就没必要先养一台服务器",
+      "chars": 26,
+      "edits": 0,
+      "review": false
+    },
+    {
+      "cue": 30,
+      "caption": "多台应用要共享这批热点，才有了用共享缓存的理由。",
+      "recognized": "博台应用要共享这批热点才有了用共享缓存的理由",
+      "chars": 22,
+      "edits": 1,
+      "review": false
+    },
+    {
+      "cue": 31,
+      "caption": "下一位也看这款，板上一找就有。",
+      "recognized": "夏衣卫也看这款但上衣找旧有",
+      "chars": 13,
+      "edits": 6,
+      "review": true
+    },
+    {
+      "cue": 32,
+      "caption": "省下的是一次重复查库，不是所有查询都凭空变快。",
+      "recognized": "整下的是依次重复查库不是所有查询都凭空变快",
+      "chars": 21,
+      "edits": 2,
+      "review": false
+    },
+    {
+      "cue": 33,
+      "caption": "店长改价怎么办？",
+      "recognized": "店长改价怎么办",
+      "chars": 7,
+      "edits": 0,
+      "review": false
+    },
+    {
+      "cue": 34,
+      "caption": "先把商品库里的价格改好，再擦掉板上那份。",
+      "recognized": "先把商品库里的价格改好再擦掉板上那份",
+      "chars": 18,
+      "edits": 0,
+      "review": false
+    },
+    {
+      "cue": 35,
+      "caption": "随后再有人点开，才按新价抄回来。",
+      "recognized": "随后再有人点开才按心假钞回来",
+      "chars": 14,
+      "edits": 3,
+      "review": false
+    },
+    {
+      "cue": 36,
+      "caption": "两步之间可能有人看见旧价，所以结账别拿这张便签当凭证。",
+      "recognized": "两步之间可能有人看见救驾所以结账别拿这张便签当凭证",
+      "chars": 25,
+      "edits": 2,
+      "review": false
+    },
+    {
+      "cue": 37,
+      "caption": "为什么删，不直接更新？",
+      "recognized": "为什么删不直接更新",
+      "chars": 9,
+      "edits": 0,
+      "review": false
+    },
+    {
+      "cue": 38,
+      "caption": "两个人先后改了价格，较早那次更新缓存反倒可能最后到。",
+      "recognized": "两个人先后改了价格较早那次更新缓存反倒可能最后到",
+      "chars": 24,
+      "edits": 0,
+      "review": false
+    },
+    {
+      "cue": 39,
+      "caption": "缓存设好有效期，是给旧副本兜底；",
+      "recognized": "缓存社好有效期是给旧副本兜底",
+      "chars": 14,
+      "edits": 1,
+      "review": false
+    },
+    {
+      "cue": 40,
+      "caption": "要查一次绝对准确的成交价，不能靠等它过期。",
+      "recognized": "调查依次绝对准确的成交价不能靠等它过期",
+      "chars": 19,
+      "edits": 2,
+      "review": false
+    },
+    {
+      "cue": 41,
+      "caption": "演示里让许多人同时点同一款。",
+      "recognized": "演示里让许多人同时点同一款",
+      "chars": 13,
+      "edits": 0,
+      "review": false
+    },
+    {
+      "cue": 42,
+      "caption": "要是便签刚过期，人人都会掉头去问同一个库。",
+      "recognized": "要是便签刚过期人人都会掉头去问同一个库",
+      "chars": 19,
+      "edits": 0,
+      "review": false
+    },
+    {
+      "cue": 43,
+      "caption": "可以让一个请求先去取，其他人稍等，再来看刚补上的副本。",
+      "recognized": "可以让一个请求先去取其他人稍等再来看刚补上的副本",
+      "chars": 24,
+      "edits": 0,
+      "review": false
+    },
+    {
+      "cue": 44,
+      "caption": "这挡的是一个热门商品失效。",
+      "recognized": "这当的是一个热门商品失效",
+      "chars": 12,
+      "edits": 1,
+      "review": false
+    },
+    {
+      "cue": 45,
+      "caption": "等到允许回填时再看一眼缓存。",
+      "recognized": "等到允许回填时再看一眼缓存",
+      "chars": 13,
+      "edits": 0,
+      "review": false
+    },
+    {
+      "cue": 46,
+      "caption": "也许别人已经补好了，这一趟数据库就不必去。",
+      "recognized": "也许别人已经补好了这一趟数据库就不必去",
+      "chars": 19,
+      "edits": 0,
+      "review": false
+    },
+    {
+      "cue": 47,
+      "caption": "演示里一百个请求查同一个过期键，合并后只有一次真正查库。",
+      "recognized": "演示里一百个请求查同一个过期件合并后只有依次真正查库",
+      "chars": 26,
+      "edits": 2,
+      "review": false
+    },
+    {
+      "cue": 48,
+      "caption": "若是一批商品同一刻失效，就把到期时刻错开；",
+      "recognized": "若是一批商品同一可失晓就把到期时刻错开",
+      "chars": 19,
+      "edits": 2,
+      "review": false
+    },
+    {
+      "cue": 49,
+      "caption": "总有人查不存在的货号，则短暂记个“没有”。",
+      "recognized": "总有人查不存在的货号则短暂几个没有",
+      "chars": 17,
+      "edits": 1,
+      "review": false
+    },
+    {
+      "cue": 50,
+      "caption": "这三种情况别混。",
+      "recognized": "这三种情况别混",
+      "chars": 7,
+      "edits": 0,
+      "review": false
+    },
+    {
+      "cue": 51,
+      "caption": "总问不存在的货号叫穿透，短期空值或维护好的布隆过滤器能挡一部分。",
+      "recognized": "总问不存在的或嚎叫穿透断期空值或维护好的布隆过滤器能挡一部分",
+      "chars": 30,
+      "edits": 3,
+      "review": false
+    },
+    {
+      "cue": 52,
+      "caption": "大家同时等一件热货叫击穿。",
+      "recognized": "大家同时等一件热货较机穿",
+      "chars": 12,
+      "edits": 2,
+      "review": false
+    },
+    {
+      "cue": 53,
+      "caption": "成片失效叫雪崩，像六百秒有效期再随机错开一两分钟。",
+      "recognized": "成片失效降雪崩降六百秒有效期在雷机错开一两分钟",
+      "chars": 23,
+      "edits": 4,
+      "review": false
+    },
+    {
+      "cue": 54,
+      "caption": "要是整套缓存不可用，还要限制回源的流量。",
+      "recognized": "要是整套缓存不可用还要限制回原的流量",
+      "chars": 18,
+      "edits": 1,
+      "review": false
+    },
+    {
+      "cue": 55,
+      "caption": "假设五十个人同时抢十件东西。",
+      "recognized": "假设五十个人同时抢十件东西",
+      "chars": 13,
+      "edits": 0,
+      "review": false
+    },
+    {
+      "cue": 56,
+      "caption": "先看有货，再发一条扣减命令，中间能插进别人。",
+      "recognized": "先看有货再发一条扣减命令中间能插进别人",
+      "chars": 19,
+      "edits": 0,
+      "review": false
+    },
+    {
+      "cue": 57,
+      "caption": "可以让服务端一次执行一段小脚本：看买家是否已抢过，再查名额，符合条件才扣一份、登记买家。",
+      "recognized": "可以让服务端依次执行一段小脚本看买家是否已抢过再查明额符合条件才扣一份登记买家",
+      "chars": 39,
+      "edits": 2,
+      "review": false
+    },
+    {
+      "cue": 58,
+      "caption": "原例十个请求拿到名额；",
+      "recognized": "原力十个请求拿到名额",
+      "chars": 10,
+      "edits": 1,
+      "review": false
+    },
+    {
+      "cue": 59,
+      "caption": "真正的订单仍要可靠地落库。",
+      "recognized": "真正的订单仍要可靠的落库",
+      "chars": 12,
+      "edits": 1,
+      "review": false
+    },
+    {
+      "cue": 60,
+      "caption": "另一个用处是让多台应用争同一把短期钥匙。",
+      "recognized": "另一个用处是让多台应用蒸筒一把短期钥匙",
+      "chars": 19,
+      "edits": 2,
+      "review": false
+    },
+    {
+      "cue": 61,
+      "caption": "键还不存在才能设进去，同时写好过期时间，免得持有人退出后没人能接手。",
+      "recognized": "键还不存在才能射进去同时写好过期时间免得持有人退出后没人能接受",
+      "chars": 31,
+      "edits": 2,
+      "review": false
+    },
+    {
+      "cue": 62,
+      "caption": "交还时要核对自己的标记，再删除，两步不能被打断。",
+      "recognized": "交换时要核对自己的标记再删除两步不能被打断",
+      "chars": 21,
+      "edits": 1,
+      "review": false
+    },
+    {
+      "cue": 63,
+      "caption": "仅靠它不能替你保证付款只扣一次，支付流水本身也要防止重复扣款。",
+      "recognized": "仅靠他不能替你保证付款只扣一次支付流水本身也要防止重复扣款",
+      "chars": 29,
+      "edits": 1,
+      "review": false
+    },
+    {
+      "cue": 64,
+      "caption": "例如规定一个访问来源十秒内最多查五次，可以给这个时间窗设个计数器。",
+      "recognized": "例如规定一个访问来原十秒内最多查五次可以给这个时间窗设个计数器",
+      "chars": 31,
+      "edits": 1,
+      "review": false
+    },
+    {
+      "cue": 65,
+      "caption": "每收到一个请求，就对计数器做一次原子加一。",
+      "recognized": "每收到一个气球就对计数器做一次原子加一",
+      "chars": 19,
+      "edits": 2,
+      "review": false
+    },
+    {
+      "cue": 66,
+      "caption": "也就是说，加一这个操作不能被别的请求打断。",
+      "recognized": "也就是说加一这个操作不能被别的请求打断",
+      "chars": 19,
+      "edits": 0,
+      "review": false
+    },
+    {
+      "cue": 67,
+      "caption": "计数器还要到期。",
+      "recognized": "计数器还要到期",
+      "chars": 7,
+      "edits": 0,
+      "review": false
+    },
+    {
+      "cue": 68,
+      "caption": "卡着两个窗口的交界，短时间内仍可能进来不少人。",
+      "recognized": "怕着两个窗口的交界观时间内仍可能进来不少人",
+      "chars": 21,
+      "edits": 2,
+      "review": false
+    },
+    {
+      "cue": 69,
+      "caption": "需要平滑些，就改用滑动窗口或令牌桶。",
+      "recognized": "需要平滑些就盖用滑动窗口或令排桶",
+      "chars": 16,
+      "edits": 2,
+      "review": false
+    },
+    {
+      "cue": 70,
+      "caption": "内存满了是报错还是淘汰，要看配置。",
+      "recognized": "内存满了是报错还是淘汰要看配置",
+      "chars": 15,
+      "edits": 0,
+      "review": false
+    },
+    {
+      "cue": 71,
+      "caption": "做纯缓存可以优先淘汰很久没用的键。",
+      "recognized": "做纯缓存可以优先淘汰很久没用得见",
+      "chars": 16,
+      "edits": 2,
+      "review": false
+    },
+    {
+      "cue": 72,
+      "caption": "快照像定时给账本拍照，追加日志像把每次修改记下来；",
+      "recognized": "快照相定时给账本拍照追加日志项把每次修改记下来",
+      "chars": 23,
+      "edits": 2,
+      "review": false
+    },
+    {
+      "cue": 73,
+      "caption": "故障时可能找不回最后一段写入。",
+      "recognized": "故障时可能找不为最后一段写入",
+      "chars": 14,
+      "edits": 1,
+      "review": false
+    },
+    {
+      "cue": 74,
+      "caption": "主从复制和哨兵能帮助切换，也不等于不丢数据。",
+      "recognized": "主从复制和绍并能帮助切换也不等于不丢数据",
+      "chars": 20,
+      "edits": 2,
+      "review": false
+    },
+    {
+      "cue": 75,
+      "caption": "单机容量仍不够，才考虑把数据分到多个主节点。",
+      "recognized": "单机容量仍不够才考虑把数据分到多个主节点",
+      "chars": 20,
+      "edits": 0,
+      "review": false
+    },
+    {
+      "cue": 76,
+      "caption": "哨兵负责在主节点失效时帮助切换；",
+      "recognized": "赵兵负责在主节点失效时帮助切换",
+      "chars": 15,
+      "edits": 1,
+      "review": false
+    },
+    {
+      "cue": 77,
+      "caption": "集群则把键分布到不同节点，解决一台机器装不下的问题。",
+      "recognized": "集群则把件分布到不同节点解决一台机器装不下的问题",
+      "chars": 24,
+      "edits": 1,
+      "review": false
+    },
+    {
+      "cue": 78,
+      "caption": "一个是接班，一个是分摊，别把两种方案混成同一件事。",
+      "recognized": "一个世街板一个是分坛别把两种方案混成同一件事",
+      "chars": 22,
+      "edits": 4,
+      "review": false
+    },
+    {
+      "cue": 79,
+      "caption": "想决定用不用，先看慢在哪儿。",
+      "recognized": "想决定用不用先看慢在哪儿",
+      "chars": 12,
+      "edits": 0,
+      "review": false
+    },
+    {
+      "cue": 80,
+      "caption": "若每次是搜错字段、翻错页，修查询和索引更便宜。",
+      "recognized": "若每次是搜错字段安错页修查询和索引更便宜",
+      "chars": 20,
+      "edits": 1,
+      "review": false
+    },
+    {
+      "cue": 81,
+      "caption": "资料反复被读，多台应用都用得上，也能接受偶尔晚一拍，这块共享备忘板才划算。",
+      "recognized": "资料反复被读多台应用都用得上也能接受偶尔晚一排这块共享被忘版才划算",
+      "chars": 33,
+      "edits": 3,
+      "review": false
+    },
+    {
+      "cue": 82,
+      "caption": "这块板还会排榜：每卖一件就给商品加一分，按分数就能查热销榜。",
+      "recognized": "这快板还会排榜每卖一件就给商品加一分按分数就能查热销榜",
+      "chars": 27,
+      "edits": 1,
+      "review": false
+    },
+    {
+      "cue": 83,
+      "caption": "至于余额够不够扣，还是得问管账的库。",
+      "recognized": "至于余额够不够扣还是得问管账的库",
+      "chars": 16,
+      "edits": 0,
+      "review": false
+    }
+  ],
+  "fixed_model_frontend": {
+    "model_sha256": "6ea79a9e7384721688b715d0fd4075a057559ca98e82b17760ead993918c777c",
+    "all_cues": 83,
+    "human_listened": false,
+    "method": "fixed frontend dictionary trace, not human pronunciation quality",
+    "matched_contextual_override_positions": 5,
+    "actual_oov_words_or_characters": 0,
+    "all_expected_han_covered": true,
+    "han_numeric_normalizations": [],
+    "possible_overlapping_overrides": [
+      {
+        "id": "ch04-01-redis",
+        "cue": 28,
+        "word": "再量",
+        "speech": "先看慢查询是不是少了索引，再量量有多少人反复读同一份资料。",
+        "observed": [
+          [
+            "再量量",
+            "ㄗ ㄞ 4 ㄌ 阳 2 ㄌ 阳 5"
+          ]
+        ]
+      }
+    ],
+    "cues": [
+      {
+        "id": "ch04-01-redis",
+        "cue": 1,
+        "scene": 0,
+        "beat": 0,
+        "caption": "小李点开一款电饭煲。",
+        "speech": "小李点开一款电饭煲。",
+        "polyphone_tokens": [],
+        "reviewed_dictionary_tokens": []
+      },
+      {
+        "id": "ch04-01-redis",
+        "cue": 2,
+        "scene": 0,
+        "beat": 0,
+        "caption": "商品名、图片地址、说明书，都得从商品库取。",
+        "speech": "商品名、图片地址、说明书，都得从商品库取。",
+        "polyphone_tokens": [
+          {
+            "word": "都得",
+            "phones": "ㄉ ㄡ 1 ㄉ ㄟ 3"
+          }
+        ],
+        "reviewed_dictionary_tokens": [
+          {
+            "word": "都得",
+            "phones": "ㄉ ㄡ 1 ㄉ ㄟ 3"
+          }
+        ]
+      },
+      {
+        "id": "ch04-01-redis",
+        "cue": 3,
+        "scene": 0,
+        "beat": 1,
+        "caption": "系统先问一块共享的备忘板：十七号商品，有没有？",
+        "speech": "系统先问一块共享的备忘板：十七号商品，有没有？",
+        "polyphone_tokens": [],
+        "reviewed_dictionary_tokens": []
+      },
+      {
+        "id": "ch04-01-redis",
+        "cue": 4,
+        "scene": 0,
+        "beat": 1,
+        "caption": "没有，就去查原件。",
+        "speech": "没有，就去查原件。",
+        "polyphone_tokens": [],
+        "reviewed_dictionary_tokens": []
+      },
+      {
+        "id": "ch04-01-redis",
+        "cue": 5,
+        "scene": 0,
+        "beat": 2,
+        "caption": "查回来的资料一份给小李，一份留在板上。",
+        "speech": "查回来的资料一份给小李，一份留在板上。",
+        "polyphone_tokens": [],
+        "reviewed_dictionary_tokens": []
+      },
+      {
+        "id": "ch04-01-redis",
+        "cue": 6,
+        "scene": 0,
+        "beat": 2,
+        "caption": "这里用 Redis 放这份副本，这就是商品缓存。",
+        "speech": "这里用 Redis 放这份副本，这就是商品缓存。",
+        "polyphone_tokens": [],
+        "reviewed_dictionary_tokens": []
+      },
+      {
+        "id": "ch04-01-redis",
+        "cue": 7,
+        "scene": 0,
+        "beat": 2,
+        "caption": "普通命令按顺序执行，配合一套机制照看许多网络连接。",
+        "speech": "普通命令按顺序执行，配合一套机制照看许多网络连接。",
+        "polyphone_tokens": [
+          {
+            "word": "执行",
+            "phones": "ㄓ 十 2 ㄒ 应 2"
+          }
+        ],
+        "reviewed_dictionary_tokens": []
+      },
+      {
+        "id": "ch04-01-redis",
+        "cue": 8,
+        "scene": 0,
+        "beat": 2,
+        "caption": "好处是少抢资源；",
+        "speech": "好处是少抢资源；",
+        "polyphone_tokens": [
+          {
+            "word": "好处",
+            "phones": "ㄏ ㄠ 3 ㄔ ㄨ 4"
+          }
+        ],
+        "reviewed_dictionary_tokens": []
+      },
+      {
+        "id": "ch04-01-redis",
+        "cue": 9,
+        "scene": 0,
+        "beat": 2,
+        "caption": "坏处是一个特别慢的命令也会挡住后面的人。",
+        "speech": "坏处是一个特别慢的命令也会挡住后面的人。",
+        "polyphone_tokens": [
+          {
+            "word": "坏处",
+            "phones": "ㄏ 外 4 ㄔ ㄨ 4"
+          }
+        ],
+        "reviewed_dictionary_tokens": []
+      },
+      {
+        "id": "ch04-01-redis",
+        "cue": 10,
+        "scene": 0,
+        "beat": 2,
+        "caption": "生产环境别用全量遍历找一个键，太大的值也要拆。",
+        "speech": "生产环境别用全量遍历找一个键，太大的值也要拆。",
+        "polyphone_tokens": [
+          {
+            "word": "量",
+            "phones": "ㄌ 阳 4"
+          }
+        ],
+        "reviewed_dictionary_tokens": []
+      },
+      {
+        "id": "ch04-01-redis",
+        "cue": 11,
+        "scene": 1,
+        "beat": 0,
+        "caption": "把商品库想成地下仓，把缓存想成灶台旁的备菜台。",
+        "speech": "把商品库想成地下仓，把缓存想成灶台旁的备菜台。",
+        "polyphone_tokens": [],
+        "reviewed_dictionary_tokens": []
+      },
+      {
+        "id": "ch04-01-redis",
+        "cue": 12,
+        "scene": 1,
+        "beat": 0,
+        "caption": "葱花伸手就能拿到，因为刚才已经有人切好放上来了。",
+        "speech": "葱花伸手就能拿到，因为刚才已经有人切好放上来了。",
+        "polyphone_tokens": [
+          {
+            "word": "因为",
+            "phones": "阴 1 为 4"
+          }
+        ],
+        "reviewed_dictionary_tokens": []
+      },
+      {
+        "id": "ch04-01-redis",
+        "cue": 13,
+        "scene": 1,
+        "beat": 0,
+        "caption": "台面再快，也放不下整个仓库。",
+        "speech": "台面再快，也放不下整个仓库。",
+        "polyphone_tokens": [],
+        "reviewed_dictionary_tokens": []
+      },
+      {
+        "id": "ch04-01-redis",
+        "cue": 14,
+        "scene": 1,
+        "beat": 0,
+        "caption": "程序用货号当作键，把对应的商品资料当作值。",
+        "speech": "程序用货号当作键，把对应的商品资料当作值。",
+        "polyphone_tokens": [
+          {
+            "word": "对应",
+            "phones": "ㄉ 为 4 应 4"
+          }
+        ],
+        "reviewed_dictionary_tokens": []
+      },
+      {
+        "id": "ch04-01-redis",
+        "cue": 15,
+        "scene": 1,
+        "beat": 0,
+        "caption": "要查十七号，就按十七号去找，不必逐件翻货。",
+        "speech": "要查十七号，就按十七号去找，不必逐件翻货。",
+        "polyphone_tokens": [],
+        "reviewed_dictionary_tokens": []
+      },
+      {
+        "id": "ch04-01-redis",
+        "cue": 16,
+        "scene": 1,
+        "beat": 1,
+        "caption": "柜子里也能分小格。",
+        "speech": "柜子里也能分小格。",
+        "polyphone_tokens": [],
+        "reviewed_dictionary_tokens": []
+      },
+      {
+        "id": "ch04-01-redis",
+        "cue": 17,
+        "scene": 1,
+        "beat": 1,
+        "caption": "整份资料适合放进一个字符串；",
+        "speech": "整份资料适合放进一个字符串；",
+        "polyphone_tokens": [],
+        "reviewed_dictionary_tokens": []
+      },
+      {
+        "id": "ch04-01-redis",
+        "cue": 18,
+        "scene": 1,
+        "beat": 1,
+        "caption": "只想给会员加一点积分，可以单独改哈希表里的那个字段。",
+        "speech": "只想给会员加一点积分，可以单独改哈希表里的那个字段。",
+        "polyphone_tokens": [],
+        "reviewed_dictionary_tokens": []
+      },
+      {
+        "id": "ch04-01-redis",
+        "cue": 19,
+        "scene": 1,
+        "beat": 1,
+        "caption": "要按入队先后拿任务，用列表。",
+        "speech": "要按入队先后拿任务，用列表。",
+        "polyphone_tokens": [],
+        "reviewed_dictionary_tokens": []
+      },
+      {
+        "id": "ch04-01-redis",
+        "cue": 20,
+        "scene": 1,
+        "beat": 1,
+        "caption": "只想知道谁点过赞，用集合，同一个人来两次还是一个名字。",
+        "speech": "只想知道谁点过赞，用集合，同一个人来两次还是一个名字。",
+        "polyphone_tokens": [
+          {
+            "word": "还是",
+            "phones": "ㄏ ㄞ 2 ㄕ 十 4"
+          }
+        ],
+        "reviewed_dictionary_tokens": []
+      },
+      {
+        "id": "ch04-01-redis",
+        "cue": 21,
+        "scene": 1,
+        "beat": 2,
+        "caption": "销量榜的要求又不一样。",
+        "speech": "销量榜的要求又不一样。",
+        "polyphone_tokens": [
+          {
+            "word": "销量",
+            "phones": "ㄒ 要 1 ㄌ 阳 4"
+          }
+        ],
+        "reviewed_dictionary_tokens": []
+      },
+      {
+        "id": "ch04-01-redis",
+        "cue": 22,
+        "scene": 1,
+        "beat": 2,
+        "caption": "不光要记谁卖过，还要随时知道前十名。",
+        "speech": "不光要记谁卖过，还要随时知道前十名。",
+        "polyphone_tokens": [
+          {
+            "word": "还",
+            "phones": "ㄏ ㄞ 2"
+          }
+        ],
+        "reviewed_dictionary_tokens": []
+      },
+      {
+        "id": "ch04-01-redis",
+        "cue": 23,
+        "scene": 1,
+        "beat": 2,
+        "caption": "用有序集合给每件商品记一个分数，卖出一件就加一分。",
+        "speech": "用有序集合给每件商品记一个分数，卖出一件就加一分。",
+        "polyphone_tokens": [
+          {
+            "word": "分数",
+            "phones": "ㄈ ㄣ 1 ㄕ ㄨ 4"
+          }
+        ],
+        "reviewed_dictionary_tokens": []
+      },
+      {
+        "id": "ch04-01-redis",
+        "cue": 24,
+        "scene": 1,
+        "beat": 2,
+        "caption": "这里赢的不只是内存快，还有整理数据的办法正好对口。",
+        "speech": "这里赢的不只是内存快，还有整理数据的办法正好对口。",
+        "polyphone_tokens": [
+          {
+            "word": "还",
+            "phones": "ㄏ ㄞ 2"
+          },
+          {
+            "word": "数据",
+            "phones": "ㄕ ㄨ 4 ㄐ ㄩ 4"
+          }
+        ],
+        "reviewed_dictionary_tokens": []
+      },
+      {
+        "id": "ch04-01-redis",
+        "cue": 25,
+        "scene": 1,
+        "beat": 2,
+        "caption": "复杂的跨表统计还是交给商品库，别把每件事都搬上台面。",
+        "speech": "复杂的跨表统计还是交给商品库，别把每件事都搬上台面。",
+        "polyphone_tokens": [
+          {
+            "word": "还是",
+            "phones": "ㄏ ㄞ 2 ㄕ 十 4"
+          }
+        ],
+        "reviewed_dictionary_tokens": []
+      },
+      {
+        "id": "ch04-01-redis",
+        "cue": 26,
+        "scene": 1,
+        "beat": 3,
+        "caption": "同一条命令很快，不等于整个页面一定快。",
+        "speech": "同一条命令很快，不等于整个页面一定快。",
+        "polyphone_tokens": [],
+        "reviewed_dictionary_tokens": []
+      },
+      {
+        "id": "ch04-01-redis",
+        "cue": 27,
+        "scene": 1,
+        "beat": 3,
+        "caption": "程序还要走网络，还可能在队列里等。",
+        "speech": "程序还要走网络，还可能在队列里等。",
+        "polyphone_tokens": [
+          {
+            "word": "还",
+            "phones": "ㄏ ㄞ 2"
+          },
+          {
+            "word": "还",
+            "phones": "ㄏ ㄞ 2"
+          }
+        ],
+        "reviewed_dictionary_tokens": []
+      },
+      {
+        "id": "ch04-01-redis",
+        "cue": 28,
+        "scene": 1,
+        "beat": 3,
+        "caption": "先看慢查询是不是少了索引，再量量有多少人反复读同一份资料。",
+        "speech": "先看慢查询是不是少了索引，再量量有多少人反复读同一份资料。",
+        "polyphone_tokens": [
+          {
+            "word": "再量量",
+            "phones": "ㄗ ㄞ 4 ㄌ 阳 2 ㄌ 阳 5"
+          }
+        ],
+        "reviewed_dictionary_tokens": [
+          {
+            "word": "再量量",
+            "phones": "ㄗ ㄞ 4 ㄌ 阳 2 ㄌ 阳 5"
+          }
+        ]
+      },
+      {
+        "id": "ch04-01-redis",
+        "cue": 29,
+        "scene": 1,
+        "beat": 3,
+        "caption": "单台应用能用一小块本机内存解决，就没必要先养一台服务器。",
+        "speech": "单台应用能用一小块本机内存解决，就没必要先养一台服务器。",
+        "polyphone_tokens": [
+          {
+            "word": "应用",
+            "phones": "应 4 用 4"
+          },
+          {
+            "word": "解决",
+            "phones": "ㄐ ㄝ 3 ㄐ 月 2"
+          }
+        ],
+        "reviewed_dictionary_tokens": []
+      },
+      {
+        "id": "ch04-01-redis",
+        "cue": 30,
+        "scene": 1,
+        "beat": 3,
+        "caption": "多台应用要共享这批热点，才有了用共享缓存的理由。",
+        "speech": "多台应用要共享这批热点，才有了用共享缓存的理由。",
+        "polyphone_tokens": [
+          {
+            "word": "应用",
+            "phones": "应 4 用 4"
+          }
+        ],
+        "reviewed_dictionary_tokens": []
+      },
+      {
+        "id": "ch04-01-redis",
+        "cue": 31,
+        "scene": 2,
+        "beat": 0,
+        "caption": "下一位也看这款，板上一找就有。",
+        "speech": "下一位也看这款，板上一找就有。",
+        "polyphone_tokens": [],
+        "reviewed_dictionary_tokens": []
+      },
+      {
+        "id": "ch04-01-redis",
+        "cue": 32,
+        "scene": 2,
+        "beat": 0,
+        "caption": "省下的是一次重复查库，不是所有查询都凭空变快。",
+        "speech": "省下的是一次重复查库，不是所有查询都凭空变快。",
+        "polyphone_tokens": [
+          {
+            "word": "重复",
+            "phones": "ㄔ 中 2 ㄈ ㄨ 4"
+          }
+        ],
+        "reviewed_dictionary_tokens": []
+      },
+      {
+        "id": "ch04-01-redis",
+        "cue": 33,
+        "scene": 2,
+        "beat": 1,
+        "caption": "店长改价怎么办？",
+        "speech": "店长改价怎么办？",
+        "polyphone_tokens": [
+          {
+            "word": "店长",
+            "phones": "ㄉ 言 4 ㄓ ㄤ 3"
+          }
+        ],
+        "reviewed_dictionary_tokens": []
+      },
+      {
+        "id": "ch04-01-redis",
+        "cue": 34,
+        "scene": 2,
+        "beat": 1,
+        "caption": "先把商品库里的价格改好，再擦掉板上那份。",
+        "speech": "先把商品库里的价格改好，再擦掉板上那份。",
+        "polyphone_tokens": [],
+        "reviewed_dictionary_tokens": []
+      },
+      {
+        "id": "ch04-01-redis",
+        "cue": 35,
+        "scene": 2,
+        "beat": 2,
+        "caption": "随后再有人点开，才按新价抄回来。",
+        "speech": "随后再有人点开，才按新价抄回来。",
+        "polyphone_tokens": [],
+        "reviewed_dictionary_tokens": []
+      },
+      {
+        "id": "ch04-01-redis",
+        "cue": 36,
+        "scene": 2,
+        "beat": 2,
+        "caption": "两步之间可能有人看见旧价，所以结账别拿这张便签当凭证。",
+        "speech": "两步之间可能有人看见旧价，所以结账别拿这张便签当凭证。",
+        "polyphone_tokens": [
+          {
+            "word": "结账",
+            "phones": "ㄐ ㄝ 2 ㄓ ㄤ 4"
+          }
+        ],
+        "reviewed_dictionary_tokens": []
+      },
+      {
+        "id": "ch04-01-redis",
+        "cue": 37,
+        "scene": 2,
+        "beat": 2,
+        "caption": "为什么删，不直接更新？",
+        "speech": "为什么删，不直接更新？",
+        "polyphone_tokens": [
+          {
+            "word": "为什么",
+            "phones": "为 4 ㄕ ㄣ 2 ㄇ ㄜ 5"
+          }
+        ],
+        "reviewed_dictionary_tokens": []
+      },
+      {
+        "id": "ch04-01-redis",
+        "cue": 38,
+        "scene": 2,
+        "beat": 2,
+        "caption": "两个人先后改了价格，较早那次更新缓存反倒可能最后到。",
+        "speech": "两个人先后改了价格，较早那次更新缓存反倒可能最后到。",
+        "polyphone_tokens": [],
+        "reviewed_dictionary_tokens": []
+      },
+      {
+        "id": "ch04-01-redis",
+        "cue": 39,
+        "scene": 2,
+        "beat": 2,
+        "caption": "缓存设好有效期，是给旧副本兜底；",
+        "speech": "缓存设好有效期，是给旧副本兜底；",
+        "polyphone_tokens": [],
+        "reviewed_dictionary_tokens": []
+      },
+      {
+        "id": "ch04-01-redis",
+        "cue": 40,
+        "scene": 2,
+        "beat": 2,
+        "caption": "要查一次绝对准确的成交价，不能靠等它过期。",
+        "speech": "要查一次绝对准确的成交价，不能靠等它过期。",
+        "polyphone_tokens": [],
+        "reviewed_dictionary_tokens": []
+      },
+      {
+        "id": "ch04-01-redis",
+        "cue": 41,
+        "scene": 3,
+        "beat": 0,
+        "caption": "演示里让许多人同时点同一款。",
+        "speech": "演示里让许多人同时点同一款。",
+        "polyphone_tokens": [],
+        "reviewed_dictionary_tokens": []
+      },
+      {
+        "id": "ch04-01-redis",
+        "cue": 42,
+        "scene": 3,
+        "beat": 0,
+        "caption": "要是便签刚过期，人人都会掉头去问同一个库。",
+        "speech": "要是便签刚过期，人人都会掉头去问同一个库。",
+        "polyphone_tokens": [],
+        "reviewed_dictionary_tokens": []
+      },
+      {
+        "id": "ch04-01-redis",
+        "cue": 43,
+        "scene": 3,
+        "beat": 1,
+        "caption": "可以让一个请求先去取，其他人稍等，再来看刚补上的副本。",
+        "speech": "可以让一个请求先去取，其他人稍等，再来看刚补上的副本。",
+        "polyphone_tokens": [],
+        "reviewed_dictionary_tokens": []
+      },
+      {
+        "id": "ch04-01-redis",
+        "cue": 44,
+        "scene": 3,
+        "beat": 1,
+        "caption": "这挡的是一个热门商品失效。",
+        "speech": "这挡的是一个热门商品失效。",
+        "polyphone_tokens": [],
+        "reviewed_dictionary_tokens": []
+      },
+      {
+        "id": "ch04-01-redis",
+        "cue": 45,
+        "scene": 3,
+        "beat": 1,
+        "caption": "等到允许回填时再看一眼缓存。",
+        "speech": "等到允许回填时再看一眼缓存。",
+        "polyphone_tokens": [],
+        "reviewed_dictionary_tokens": []
+      },
+      {
+        "id": "ch04-01-redis",
+        "cue": 46,
+        "scene": 3,
+        "beat": 1,
+        "caption": "也许别人已经补好了，这一趟数据库就不必去。",
+        "speech": "也许别人已经补好了，这一趟数据库就不必去。",
+        "polyphone_tokens": [
+          {
+            "word": "数据库",
+            "phones": "ㄕ ㄨ 4 ㄐ ㄩ 4 ㄎ ㄨ 4"
+          }
+        ],
+        "reviewed_dictionary_tokens": []
+      },
+      {
+        "id": "ch04-01-redis",
+        "cue": 47,
+        "scene": 3,
+        "beat": 1,
+        "caption": "演示里一百个请求查同一个过期键，合并后只有一次真正查库。",
+        "speech": "演示里一百个请求查同一个过期键，合并后只有一次真正查库。",
+        "polyphone_tokens": [],
+        "reviewed_dictionary_tokens": []
+      },
+      {
+        "id": "ch04-01-redis",
+        "cue": 48,
+        "scene": 3,
+        "beat": 2,
+        "caption": "若是一批商品同一刻失效，就把到期时刻错开；",
+        "speech": "若是一批商品同一刻失效，就把到期时刻错开；",
+        "polyphone_tokens": [],
+        "reviewed_dictionary_tokens": []
+      },
+      {
+        "id": "ch04-01-redis",
+        "cue": 49,
+        "scene": 3,
+        "beat": 2,
+        "caption": "总有人查不存在的货号，则短暂记个“没有”。",
+        "speech": "总有人查不存在的货号，则短暂记个没有。",
+        "polyphone_tokens": [],
+        "reviewed_dictionary_tokens": []
+      },
+      {
+        "id": "ch04-01-redis",
+        "cue": 50,
+        "scene": 3,
+        "beat": 2,
+        "caption": "这三种情况别混。",
+        "speech": "这三种情况别混。",
+        "polyphone_tokens": [],
+        "reviewed_dictionary_tokens": []
+      },
+      {
+        "id": "ch04-01-redis",
+        "cue": 51,
+        "scene": 3,
+        "beat": 2,
+        "caption": "总问不存在的货号叫穿透，短期空值或维护好的布隆过滤器能挡一部分。",
+        "speech": "总问不存在的货号叫穿透，短期空值或维护好的布隆过滤器能挡一部分。",
+        "polyphone_tokens": [],
+        "reviewed_dictionary_tokens": []
+      },
+      {
+        "id": "ch04-01-redis",
+        "cue": 52,
+        "scene": 3,
+        "beat": 2,
+        "caption": "大家同时等一件热货叫击穿。",
+        "speech": "大家同时等一件热货叫击穿。",
+        "polyphone_tokens": [],
+        "reviewed_dictionary_tokens": []
+      },
+      {
+        "id": "ch04-01-redis",
+        "cue": 53,
+        "scene": 3,
+        "beat": 2,
+        "caption": "成片失效叫雪崩，像六百秒有效期再随机错开一两分钟。",
+        "speech": "成片失效叫雪崩，像六百秒有效期再随机错开一两分钟。",
+        "polyphone_tokens": [],
+        "reviewed_dictionary_tokens": []
+      },
+      {
+        "id": "ch04-01-redis",
+        "cue": 54,
+        "scene": 3,
+        "beat": 2,
+        "caption": "要是整套缓存不可用，还要限制回源的流量。",
+        "speech": "要是整套缓存不可用，还要限制回源的流量。",
+        "polyphone_tokens": [
+          {
+            "word": "还",
+            "phones": "ㄏ ㄞ 2"
+          },
+          {
+            "word": "流量",
+            "phones": "ㄌ 又 2 ㄌ 阳 4"
+          }
+        ],
+        "reviewed_dictionary_tokens": []
+      },
+      {
+        "id": "ch04-01-redis",
+        "cue": 55,
+        "scene": 4,
+        "beat": 0,
+        "caption": "假设五十个人同时抢十件东西。",
+        "speech": "假设五十个人同时抢十件东西。",
+        "polyphone_tokens": [],
+        "reviewed_dictionary_tokens": []
+      },
+      {
+        "id": "ch04-01-redis",
+        "cue": 56,
+        "scene": 4,
+        "beat": 0,
+        "caption": "先看有货，再发一条扣减命令，中间能插进别人。",
+        "speech": "先看有货，再发一条扣减命令，中间能插进别人。",
+        "polyphone_tokens": [],
+        "reviewed_dictionary_tokens": []
+      },
+      {
+        "id": "ch04-01-redis",
+        "cue": 57,
+        "scene": 4,
+        "beat": 0,
+        "caption": "可以让服务端一次执行一段小脚本：看买家是否已抢过，再查名额，符合条件才扣一份、登记买家。",
+        "speech": "可以让服务端一次执行一段小脚本：看买家是否已抢过，再查名额，符合条件才扣一份、登记买家。",
+        "polyphone_tokens": [
+          {
+            "word": "执行",
+            "phones": "ㄓ 十 2 ㄒ 应 2"
+          }
+        ],
+        "reviewed_dictionary_tokens": []
+      },
+      {
+        "id": "ch04-01-redis",
+        "cue": 58,
+        "scene": 4,
+        "beat": 0,
+        "caption": "原例十个请求拿到名额；",
+        "speech": "原例十个请求拿到名额；",
+        "polyphone_tokens": [],
+        "reviewed_dictionary_tokens": []
+      },
+      {
+        "id": "ch04-01-redis",
+        "cue": 59,
+        "scene": 4,
+        "beat": 0,
+        "caption": "真正的订单仍要可靠地落库。",
+        "speech": "真正的订单仍要可靠地落库。",
+        "polyphone_tokens": [],
+        "reviewed_dictionary_tokens": []
+      },
+      {
+        "id": "ch04-01-redis",
+        "cue": 60,
+        "scene": 4,
+        "beat": 1,
+        "caption": "另一个用处是让多台应用争同一把短期钥匙。",
+        "speech": "另一个用处是让多台应用争同一把短期钥匙。",
+        "polyphone_tokens": [
+          {
+            "word": "用处",
+            "phones": "用 4 ㄔ ㄨ 4"
+          },
+          {
+            "word": "应用",
+            "phones": "应 4 用 4"
+          }
+        ],
+        "reviewed_dictionary_tokens": [
+          {
+            "word": "用处",
+            "phones": "用 4 ㄔ ㄨ 4"
+          }
+        ]
+      },
+      {
+        "id": "ch04-01-redis",
+        "cue": 61,
+        "scene": 4,
+        "beat": 1,
+        "caption": "键还不存在才能设进去，同时写好过期时间，免得持有人退出后没人能接手。",
+        "speech": "键还不存在才能设进去，同时写好过期时间，免得持有人退出后没人能接手。",
+        "polyphone_tokens": [
+          {
+            "word": "还",
+            "phones": "ㄏ ㄞ 2"
+          },
+          {
+            "word": "免得",
+            "phones": "ㄇ 言 3 ㄉ ㄜ 5"
+          }
+        ],
+        "reviewed_dictionary_tokens": []
+      },
+      {
+        "id": "ch04-01-redis",
+        "cue": 62,
+        "scene": 4,
+        "beat": 1,
+        "caption": "交还时要核对自己的标记，再删除，两步不能被打断。",
+        "speech": "交还时要核对自己的标记，再删除，两步不能被打断。",
+        "polyphone_tokens": [
+          {
+            "word": "交还",
+            "phones": "ㄐ 要 1 ㄏ 万 2"
+          }
+        ],
+        "reviewed_dictionary_tokens": []
+      },
+      {
+        "id": "ch04-01-redis",
+        "cue": 63,
+        "scene": 4,
+        "beat": 1,
+        "caption": "仅靠它不能替你保证付款只扣一次，支付流水本身也要防止重复扣款。",
+        "speech": "仅靠它不能替你保证付款只扣一次，支付流水本身也要防止重复扣款。",
+        "polyphone_tokens": [
+          {
+            "word": "重复",
+            "phones": "ㄔ 中 2 ㄈ ㄨ 4"
+          }
+        ],
+        "reviewed_dictionary_tokens": []
+      },
+      {
+        "id": "ch04-01-redis",
+        "cue": 64,
+        "scene": 4,
+        "beat": 2,
+        "caption": "例如规定一个访问来源十秒内最多查五次，可以给这个时间窗设个计数器。",
+        "speech": "例如规定一个访问来源十秒内最多查五次，可以给这个时间窗设个计数器。",
+        "polyphone_tokens": [
+          {
+            "word": "数",
+            "phones": "ㄕ ㄨ 4"
+          }
+        ],
+        "reviewed_dictionary_tokens": []
+      },
+      {
+        "id": "ch04-01-redis",
+        "cue": 65,
+        "scene": 4,
+        "beat": 2,
+        "caption": "每收到一个请求，就对计数器做一次原子加一。",
+        "speech": "每收到一个请求，就对计数器做一次原子加一。",
+        "polyphone_tokens": [
+          {
+            "word": "数",
+            "phones": "ㄕ ㄨ 4"
+          }
+        ],
+        "reviewed_dictionary_tokens": [
+          {
+            "word": "原子",
+            "phones": "元 2 ㄗ ㄭ 3"
+          }
+        ]
+      },
+      {
+        "id": "ch04-01-redis",
+        "cue": 66,
+        "scene": 4,
+        "beat": 2,
+        "caption": "也就是说，加一这个操作不能被别的请求打断。",
+        "speech": "也就是说，加一这个操作不能被别的请求打断。",
+        "polyphone_tokens": [],
+        "reviewed_dictionary_tokens": []
+      },
+      {
+        "id": "ch04-01-redis",
+        "cue": 67,
+        "scene": 4,
+        "beat": 2,
+        "caption": "计数器还要到期。",
+        "speech": "计数器还要到期。",
+        "polyphone_tokens": [
+          {
+            "word": "数",
+            "phones": "ㄕ ㄨ 4"
+          },
+          {
+            "word": "还",
+            "phones": "ㄏ ㄞ 2"
+          }
+        ],
+        "reviewed_dictionary_tokens": []
+      },
+      {
+        "id": "ch04-01-redis",
+        "cue": 68,
+        "scene": 4,
+        "beat": 2,
+        "caption": "卡着两个窗口的交界，短时间内仍可能进来不少人。",
+        "speech": "卡着两个窗口的交界，短时间内仍可能进来不少人。",
+        "polyphone_tokens": [],
+        "reviewed_dictionary_tokens": []
+      },
+      {
+        "id": "ch04-01-redis",
+        "cue": 69,
+        "scene": 4,
+        "beat": 2,
+        "caption": "需要平滑些，就改用滑动窗口或令牌桶。",
+        "speech": "需要平滑些，就改用滑动窗口或令牌桶。",
+        "polyphone_tokens": [],
+        "reviewed_dictionary_tokens": []
+      },
+      {
+        "id": "ch04-01-redis",
+        "cue": 70,
+        "scene": 4,
+        "beat": 3,
+        "caption": "内存满了是报错还是淘汰，要看配置。",
+        "speech": "内存满了是报错还是淘汰，要看配置。",
+        "polyphone_tokens": [
+          {
+            "word": "还是",
+            "phones": "ㄏ ㄞ 2 ㄕ 十 4"
+          }
+        ],
+        "reviewed_dictionary_tokens": []
+      },
+      {
+        "id": "ch04-01-redis",
+        "cue": 71,
+        "scene": 4,
+        "beat": 3,
+        "caption": "做纯缓存可以优先淘汰很久没用的键。",
+        "speech": "做纯缓存可以优先淘汰很久没用的键。",
+        "polyphone_tokens": [],
+        "reviewed_dictionary_tokens": []
+      },
+      {
+        "id": "ch04-01-redis",
+        "cue": 72,
+        "scene": 4,
+        "beat": 3,
+        "caption": "快照像定时给账本拍照，追加日志像把每次修改记下来；",
+        "speech": "快照像定时给账本拍照，追加日志像把每次修改记下来；",
+        "polyphone_tokens": [],
+        "reviewed_dictionary_tokens": []
+      },
+      {
+        "id": "ch04-01-redis",
+        "cue": 73,
+        "scene": 4,
+        "beat": 3,
+        "caption": "故障时可能找不回最后一段写入。",
+        "speech": "故障时可能找不回最后一段写入。",
+        "polyphone_tokens": [],
+        "reviewed_dictionary_tokens": []
+      },
+      {
+        "id": "ch04-01-redis",
+        "cue": 74,
+        "scene": 4,
+        "beat": 3,
+        "caption": "主从复制和哨兵能帮助切换，也不等于不丢数据。",
+        "speech": "主从复制和哨兵能帮助切换，也不等于不丢数据。",
+        "polyphone_tokens": [
+          {
+            "word": "数据",
+            "phones": "ㄕ ㄨ 4 ㄐ ㄩ 4"
+          }
+        ],
+        "reviewed_dictionary_tokens": []
+      },
+      {
+        "id": "ch04-01-redis",
+        "cue": 75,
+        "scene": 4,
+        "beat": 3,
+        "caption": "单机容量仍不够，才考虑把数据分到多个主节点。",
+        "speech": "单机容量仍不够，才考虑把数据分到多个主节点。",
+        "polyphone_tokens": [
+          {
+            "word": "容量",
+            "phones": "ㄖ 中 2 ㄌ 阳 4"
+          },
+          {
+            "word": "数据",
+            "phones": "ㄕ ㄨ 4 ㄐ ㄩ 4"
+          }
+        ],
+        "reviewed_dictionary_tokens": []
+      },
+      {
+        "id": "ch04-01-redis",
+        "cue": 76,
+        "scene": 4,
+        "beat": 3,
+        "caption": "哨兵负责在主节点失效时帮助切换；",
+        "speech": "哨兵负责在主节点失效时帮助切换；",
+        "polyphone_tokens": [],
+        "reviewed_dictionary_tokens": []
+      },
+      {
+        "id": "ch04-01-redis",
+        "cue": 77,
+        "scene": 4,
+        "beat": 3,
+        "caption": "集群则把键分布到不同节点，解决一台机器装不下的问题。",
+        "speech": "集群则把键分布到不同节点，解决一台机器装不下的问题。",
+        "polyphone_tokens": [
+          {
+            "word": "解决",
+            "phones": "ㄐ ㄝ 3 ㄐ 月 2"
+          }
+        ],
+        "reviewed_dictionary_tokens": []
+      },
+      {
+        "id": "ch04-01-redis",
+        "cue": 78,
+        "scene": 4,
+        "beat": 3,
+        "caption": "一个是接班，一个是分摊，别把两种方案混成同一件事。",
+        "speech": "一个是接班，一个是分摊，别把两种方案混成同一件事。",
+        "polyphone_tokens": [],
+        "reviewed_dictionary_tokens": []
+      },
+      {
+        "id": "ch04-01-redis",
+        "cue": 79,
+        "scene": 5,
+        "beat": 0,
+        "caption": "想决定用不用，先看慢在哪儿。",
+        "speech": "想决定用不用，先看慢在哪儿。",
+        "polyphone_tokens": [],
+        "reviewed_dictionary_tokens": []
+      },
+      {
+        "id": "ch04-01-redis",
+        "cue": 80,
+        "scene": 5,
+        "beat": 0,
+        "caption": "若每次是搜错字段、翻错页，修查询和索引更便宜。",
+        "speech": "若每次是搜错字段、翻错页，修查询和索引更便宜。",
+        "polyphone_tokens": [],
+        "reviewed_dictionary_tokens": []
+      },
+      {
+        "id": "ch04-01-redis",
+        "cue": 81,
+        "scene": 5,
+        "beat": 1,
+        "caption": "资料反复被读，多台应用都用得上，也能接受偶尔晚一拍，这块共享备忘板才划算。",
+        "speech": "资料反复被读，多台应用都用得上，也能接受偶尔晚一拍，这块共享备忘板才划算。",
+        "polyphone_tokens": [
+          {
+            "word": "应用",
+            "phones": "应 4 用 4"
+          },
+          {
+            "word": "得",
+            "phones": "ㄉ ㄜ 5"
+          }
+        ],
+        "reviewed_dictionary_tokens": []
+      },
+      {
+        "id": "ch04-01-redis",
+        "cue": 82,
+        "scene": 5,
+        "beat": 2,
+        "caption": "这块板还会排榜：每卖一件就给商品加一分，按分数就能查热销榜。",
+        "speech": "这块板还会排榜：每卖一件就给商品加一分，按分数就能查热销榜。",
+        "polyphone_tokens": [
+          {
+            "word": "还",
+            "phones": "ㄏ ㄞ 2"
+          },
+          {
+            "word": "分数",
+            "phones": "ㄈ ㄣ 1 ㄕ ㄨ 4"
+          }
+        ],
+        "reviewed_dictionary_tokens": []
+      },
+      {
+        "id": "ch04-01-redis",
+        "cue": 83,
+        "scene": 5,
+        "beat": 2,
+        "caption": "至于余额够不够扣，还是得问管账的库。",
+        "speech": "至于余额够不够扣，还是得问管账的库。",
+        "polyphone_tokens": [
+          {
+            "word": "还是",
+            "phones": "ㄏ ㄞ 2 ㄕ 十 4"
+          },
+          {
+            "word": "得问",
+            "phones": "ㄉ ㄟ 3 文 4"
+          }
+        ],
+        "reviewed_dictionary_tokens": [
+          {
+            "word": "得问",
+            "phones": "ㄉ ㄟ 3 文 4"
+          }
+        ]
+      }
+    ]
+  }
+}
