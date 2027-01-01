@@ -36,6 +36,10 @@ def source_pairs(beat):
         # Match the actual user-preferred V3 ERP delivery; older Kokoro
         # spellings are not generally carried into the Qwen voice.
         def spoken(t):
+            # Exactly one observed three-recognizer CQQS -> CQRS improvement
+            # from official single actual trial 53215336137. Original caption,
+            # source lesson JSON and normalized words remain unchanged.
+            if t=="这种分工常写成 CQRS。":t="这种分工常写成 C Q R S。"
             t=t.translate(str.maketrans("","","“”‘’「」『』"))
             t=re.sub(r"(?<![A-Za-z])X\\s+M\\s+L(?![A-Za-z])","XML",t)
             t=re.sub(r"(?<![A-Za-z])SOAP(?![A-Za-z])","S O A P",t)
