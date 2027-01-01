@@ -138,7 +138,8 @@ def check_render(out: Path, lesson_id: str, source_seconds: float, report: dict,
     report["timing"] = {
         "sample_rate": rate, "total_samples": total, "seconds": round(expected_seconds, 6),
         "utterances": len(lines), "model": timing.get("model"), "speaker": timing.get("speaker"),
-        "alignment_basis": "Measured synthesized-utterance sample boundaries, not ASR word alignment.",
+        "alignment_basis": timing.get("alignment_method", "Measured synthesized-utterance sample boundaries, not ASR word alignment."),
+        "subtitle_boundary_uncertainty": timing.get("alignment_uncertainty", "Original single-utterance boundaries."),
     }
 
     previous = 0
