@@ -297,6 +297,23 @@ class Engine:
                    {"pause_reduction":receipt,"seed":seed,"preferred_provenance":self.model["reference"],"cadence_selection":decision})
         return used,24000
     def groups(self,rows,**kwargs):return cv.group_plan(rows,**kwargs)
+class ReplayEngine(Engine):
+    """Origin-verified, zero-new-model-call rendering of saved actual waveforms."""
+    def __init__(self,model,align):
+        cv.need(os.environ.get("NATURAL_PRIOR") and os.environ.get("NATURAL_REPLAY_ONLY")=="1","replay-only must be explicitly proven")
+        p=Path(os.environ["NATURAL_PRIOR"]);origin=base.read_json(p/"origin.json")
+        cv.need(origin["engine"]=="qwen" and origin.get("replay_only") is True and all("saved_alternate" in r for r in origin.get("replace_groups",[])),"replay-only cannot synthesize missing or new requested takes")
+        root=Path(__file__).resolve().parent.parent;cfg=base.read_json(root/"course/preferred-erp-voice.json");preferred.validate_lock(cfg)
+        self.speaker=cfg["provider"]["speaker"];self.align=PreferredAligner(Path(align),root)
+        from adaptive_cadence import POLICY
+        cv.need(cfg["cadence_policy"]==POLICY,"unverified extreme-cadence policy")
+        self.model={**cfg["provider"],"pause_policy":cfg["pause_policy"],"grouping":cfg["grouping"],"reference":cfg["reference"],"pronunciation_policy":cfg["pronunciation_policy"],"cadence_policy":cfg["cadence_policy"],"redis_reference":cfg["redis_reference"],"redis_group_seed":20270102}
+        self.grouping=cfg["grouping"];self.stats=[]
+    def close(self):pass
+    def synth(self,text,ctx):
+        text=text.strip();cached=previous_raw(self,text,ctx)
+        cv.need(cached is not None,"replay-only exact archived paragraph missing; new synthesis forbidden")
+        return cached
 class MergedKokoro:
     def __init__(self,model,align):
         import sherpa_onnx as sk
@@ -351,6 +368,9 @@ class MergedKokoro:
 def make_engine(model,align):
     name=os.environ.get("NATURAL_VOICE_BACKEND","qwen")
     cv.need(name in {"qwen","kokoro"},"unrecognized explicitly selected voice engine")
+    if os.environ.get("NATURAL_REPLAY_ONLY")=="1":
+        cv.need(name=="qwen","only preferred fixed voice may replay saved audio")
+        return ReplayEngine(model,align)
     return Engine(model,align) if name=="qwen" else MergedKokoro(model,align)
 def narrate(lesson,engine,work):
     work=Path(work);engine.stats=[];engine.debug=work.parent/"paragraph-evidence"/lesson["id"];engine.debug.mkdir(parents=True,exist_ok=False)
