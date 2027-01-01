@@ -1,0 +1,58 @@
+name: Independently download and decode complete public natural narration release
+'on':
+  push:
+    branches: [work/natural-prosody-v2]
+    paths: [course/natural-public-verify-request.json]
+permissions:
+  contents: read
+concurrency:
+  group: verify-natural-public-release-${{ github.sha }}
+  cancel-in-progress: false
+jobs:
+  public-readback:
+    if: github.repository == 'tempforAI/ProjectArchitectureTutorial2' && github.event.repository.private == false
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    env:
+      PYTHONUNBUFFERED: '1'
+      PYTHONDONTWRITEBYTECODE: '1'
+      OMP_NUM_THREADS: '1'
+      OPENBLAS_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 256
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.12'
+      - name: Fixed independent media decoder
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends ffmpeg
+          python -m pip --disable-pip-version-check install --only-binary=:all: --no-cache-dir numpy==2.3.5
+      - name: Verify public release ref resolves exact approved immutable SHA without credentials
+        run: |
+          python - <<'PY'
+          import json,re,subprocess,os
+          r=json.load(open('course/natural-public-verify-request.json'));ref=r['release_ref'];sha=r['release_sha']
+          assert re.fullmatch(r'refs/heads/release/natural-v2-[0-9a-f]{10,40}',ref) and re.fullmatch(r'[0-9a-f]{40}',sha)
+          actual=subprocess.check_output(['git','ls-remote','https://github.com/tempforAI/ProjectArchitectureTutorial2.git',ref],text=True).strip().split('\t')
+          assert actual==[sha,ref]
+          with open(os.environ['GITHUB_ENV'],'a') as f:f.write('NATURAL_PUBLIC_RELEASE='+sha+'\n')
+          PY
+      - name: Independently download all 336 actual course files from public immutable URLs and decode every frame and audio track
+        run: python -B tools/verify_natural_release.py "$NATURAL_PUBLIC_RELEASE" --out "$RUNNER_TEMP/public-download"
+      - name: Aggregate actual public cadence and recognition evidence without subjective listening claims
+        run: python -B tools/natural_course_review.py --media "$RUNNER_TEMP/public-download" --out "$RUNNER_TEMP/public-download/course-objective-review.json"
+      - name: Preserve actual independently verified public result and acoustic audit only
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: verified-natural-public-release
+          path: |
+            ${{ runner.temp }}/public-download/public-acceptance.json
+            ${{ runner.temp }}/public-download/course-objective-review.json
+          if-no-files-found: warn
+          retention-days: 14
