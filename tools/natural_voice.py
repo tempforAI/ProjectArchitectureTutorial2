@@ -6,7 +6,8 @@ import numpy as np
 import full_revision as fr
 import continuous_voice as cv
 import batch_render as base
-MODEL={
+import natural_voice_provider as preferred
+LEGACY_COMPARISON_MODEL={
     "name":"Qwen3-TTS-12Hz-1.7B-CustomVoice",
     "implementation":"ServeurpersoCom/qwentts.cpp",
     "implementation_commit":"f7e9ad57e01b2fb6a3f55785d683e09a19cc0153",
@@ -29,7 +30,17 @@ def source_pairs(beat):
     cv.need(len(a)==len(b)>0,"caption and approved spoken source diverge")
     # A narrow, actual dual-ASR-disputed transition from this very course.
     b=["外面两层标签，是 SOAP 的信封和正文，里面是办业务要填的字段。" if t=="外面两层标签示意 SOAP 信封和正文，里面是办业务要填的字段。" else t for t in b]
-    if os.environ.get("NATURAL_TERM_REPAIR")=="d-cn-demonstrated":b=[TERM_REPAIRS.get(t,t) for t in b]
+    policy=os.environ.get("NATURAL_TERM_REPAIR")
+    if policy=="d-cn-demonstrated":b=[TERM_REPAIRS.get(t,t) for t in b]
+    elif policy=="preferred-erp-v3":
+        # Match the actual user-preferred V3 ERP delivery; older Kokoro
+        # spellings are not generally carried into the Qwen voice.
+        def spoken(t):
+            t=t.translate(str.maketrans("","","“”‘’「」『』"))
+            t=re.sub(r"(?<![A-Za-z])X\\s+M\\s+L(?![A-Za-z])","XML",t)
+            t=re.sub(r"(?<![A-Za-z])SOAP(?![A-Za-z])","S O A P",t)
+            return re.sub(r"(?<![A-Za-z])Redis(?![A-Za-z])","R E D I S",t)
+        b=[spoken(t) for t in b]
     return list(zip(a,b))
 def timing_check(lesson,tm):
     wanted=[(r["scene"],r["beat"],r["caption"],r["speech"]) for r in cv.cue_rows(lesson,source_pairs)]
@@ -111,40 +122,53 @@ def previous_raw(engine,text,ctx):
         cv.need(w.getframerate()==24000 and w.getnchannels()==1 and w.getsampwidth()==2,"prior raw waveform format differs")
         raw=np.frombuffer(w.readframes(w.getnframes()),dtype="<i2").copy()
     cv.need(len(raw)==profile["raw_samples"],"prior actual raw sample count differs")
-    used,edits=trim_abnormal_silence(raw) if origin["engine"]=="qwen" else (raw,[])
+    if origin["engine"]=="qwen" and "pause_reduction" in profile:
+        edited,pauses=preferred.reduce_excess_quiet(raw.astype(np.float32)/32768,24000)
+        used=pcm16(edited);edits=pauses["removed_quiet_runs"]
+        cv.need(pauses==profile["pause_reduction"],"exact preferred pause receipt changed")
+    else:used,edits=trim_abnormal_silence(raw) if origin["engine"]=="qwen" else (raw,[])
     cv.need(len(used)==profile["samples"] and hashlib.sha256(used.astype("<i2").tobytes()).hexdigest()==info["used_pcm_sha256"],"prior actual delivered PCM changed")
     extra={"actual_prior_producer":origin,"retained_exact_prior_pcm":True,"original_compute_seconds":profile["compute_seconds"]}
+    if "pause_reduction" in profile:extra.update(pause_reduction=profile["pause_reduction"],seed=profile["seed"],preferred_provenance=profile["preferred_provenance"])
     if "wrapped_phone_tokens" in profile:extra.update(wrapped_phone_tokens=profile["wrapped_phone_tokens"],frontend=profile["frontend"])
     save_debug(engine,text,ctx,raw,used,0.0,edits,extra)
     return used,24000
+def pcm16(a):return np.rint(np.clip(a,-1,32767/32768)*32768).astype("<i2")
+class PreferredAligner(cv.ParaformerAnchorAligner):
+    def __init__(self,align,root):
+        super().__init__(align,threads=2);self.inventory=base.read_json(root/"course/natural-technical-audit.json")["items"];self.lesson_id=None
+    def align(self,x,rate,rows):
+        from term_prefix_anchor import align_with_term_anchors
+        from natural_audit import TERMS
+        terms={v["cue"]:v["terms"] for v in self.inventory if v["id"]==self.lesson_id}
+        tokens,times=self.observe(x,rate)
+        # Explicitly recognized equivalents, with exact left/right context and
+        # actual BPE token onset. This is alignment evidence, never pronunciation proof.
+        return align_with_term_anchors(cv.acoustic_boundaries,rows,tokens,times,len(x),rate,audio=x,term_occurrences=terms,variants=TERMS)
 class Engine:
     def __init__(self,model,align):
+        root=Path(__file__).resolve().parent.parent;cfg=base.read_json(root/"course/preferred-erp-voice.json");preferred.validate_lock(cfg)
         m=Path(model)
-        talk=m/"qwen-talker-1.7b-customvoice-Q4_K_M.gguf";codec=m/"qwen-tokenizer-12hz-Q8_0.gguf"
-        cv.need(base.digest(talk)==MODEL["talker_sha256"] and base.digest(codec)==MODEL["codec_sha256"],"incorrect pinned weight bytes")
-        self.model=MODEL;self.speaker=MODEL["stock_speaker"];self.align=cv.ParaformerAnchorAligner(align,threads=2);self.proc=subprocess.Popen([str(m/"build/natural-voice"),str(talk),str(codec),self.speaker,MODEL["style"]],stdin=subprocess.PIPE,stdout=subprocess.PIPE,stderr=None)
-        atexit.register(self.close);self.stats=[]
-    def close(self):
-        proc=self.proc
-        if proc.poll() is None:
-            proc.stdin.close()
-            try:proc.wait(timeout=10)
-            except subprocess.TimeoutExpired:proc.terminate();proc.wait(timeout=10)
+        self.worker,_,self.speaker,actual_align,_=preferred.create(root,cfg,m)
+        cv.need(Path(align).resolve()==actual_align.resolve(),"wrong selected actual timestamp model path")
+        self.align=PreferredAligner(actual_align,root)
+        self.model={**cfg["provider"],"pause_policy":cfg["pause_policy"],"grouping":cfg["grouping"],"reference":cfg["reference"],"redis_group_seed":20270102}
+        self.grouping=cfg["grouping"];self.stats=[]
+    def close(self):self.worker.close()
     def synth(self,text,ctx):
-        # Raw quoted speech retains its actual syntactic boundary. Only line
-        # breaks are normalized for the framed persistent worker.
-        text=text.replace("\n"," ").strip()
-        cv.need(text and len(text.encode())<=2200,"paragraph outside bounded worker input")
+        text=text.strip();cv.need(text and len(text.encode())<=2200,"paragraph outside bounded worker input")
         cached=previous_raw(self,text,ctx)
         if cached is not None:return cached
-        start=time.monotonic();self.proc.stdin.write(text.encode()+b"\n");self.proc.stdin.flush()
-        h=read_exact(self.proc.stdout,8);cv.need(h[:4]==b"QPCM","invalid worker PCM frame")
-        n=struct.unpack("<I",h[4:])[0];cv.need(2400<=n<=2170000,"invalid bounded waveform size")
-        x=np.frombuffer(read_exact(self.proc.stdout,n*2),dtype="<i2").copy()
-        elapsed=time.monotonic()-start
-        edited,edits=trim_abnormal_silence(x)
-        save_debug(self,text,ctx,x,edited,elapsed,edits)
-        return edited,24000
+        # User-preferred ERP default seed remains identical. Only the actually
+        # verified explicit Redis spelling uses the separately demonstrated seed.
+        seed=20270102 if "R E D I S" in text else 20270101
+        started=time.monotonic();rawf,rate=self.worker(text,{**ctx,"seed":seed});elapsed=time.monotonic()-started
+        cv.need(rate==24000,"incorrect user-preferred stock voice PCM rate")
+        edited,receipt=preferred.reduce_excess_quiet(rawf,rate)
+        raw=pcm16(rawf);used=pcm16(edited)
+        save_debug(self,text,ctx,raw,used,elapsed,receipt["removed_quiet_runs"],
+                   {"pause_reduction":receipt,"seed":seed,"preferred_provenance":self.model["reference"]})
+        return used,24000
     def groups(self,rows,**kwargs):return cv.group_plan(rows,**kwargs)
 class MergedKokoro:
     def __init__(self,model,align):
@@ -203,7 +227,9 @@ def make_engine(model,align):
     return Engine(model,align) if name=="qwen" else MergedKokoro(model,align)
 def narrate(lesson,engine,work):
     work=Path(work);engine.stats=[];engine.debug=work.parent/"paragraph-evidence"/lesson["id"];engine.debug.mkdir(parents=True,exist_ok=False)
-    try:report=cv.narrate(lesson,engine.synth,engine.align,work,model=engine.model,speaker=engine.speaker,pair_fn=source_pairs,target=112,cap=165,max_cues=8,group_fn=engine.groups)
+    if isinstance(engine,Engine):engine.align.lesson_id=lesson["id"]
+    g=getattr(engine,"grouping",{"target":112,"cap":165,"max_cues":8})
+    try:report=cv.narrate(lesson,engine.synth,engine.align,work,model=engine.model,speaker=engine.speaker,pair_fn=source_pairs,target=g["target"],cap=g["cap"],max_cues=g["max_cues"],group_fn=engine.groups)
     except ValueError:
         failure=work/(lesson["id"]+".alignment-failure.json")
         if failure.is_file():base.write_json(engine.debug/"alignment-failures.json",base.read_json(failure))
