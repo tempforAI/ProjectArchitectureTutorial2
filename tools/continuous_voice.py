@@ -189,6 +189,31 @@ def acoustic_boundaries(rows,tokens,times,n,rate,audio=None):
                         events=[k for k in range(hit[0][1]+1,hit[1][1]) if abs(time_map[k]-ee/rate)<.16]
                         if events:
                             boundary=ee;record.update(source="corrected early repeated ASR token using measured pause and next observed token",breath_end_sample=ee,breath_ms=round(1000*(ee-ss)/rate))
+            # When a lexical token's frame fires late, prefer the measured end of an
+            # immediately preceding substantial pause. No detected pause = leave the
+            # lexical timestamp untouched (do not search for a convenient arbitrary dip).
+            if audio is not None and "breath_end_sample" not in record:
+                hop=max(1,round(.005*rate)); low=max(bounds[-1]+int(.15*rate),boundary-round(.43*rate))
+                hi=min(n,boundary+round(.045*rate));window=audio[low:hi]
+                levels=np.array([float(np.sqrt(np.mean(window[k:k+hop]**2))) for k in range(0,len(window)-hop+1,hop)])
+                if len(levels)>25:
+                    threshold=max(.002,min(.007,.045*float(np.max(levels))));quiet=levels<threshold
+                    spans=[];begin=None
+                    for k2,z in enumerate(np.r_[quiet,False]):
+                        if z and begin is None:begin=k2
+                        if not z and begin is not None:
+                            # Light initial consonants may last 35–65ms before the vowel.
+                            # Keep the measured onset, do not snap forward into the vowel.
+                            if k2-begin>=15 and k2+6<=len(levels) and np.max(levels[k2:min(k2+13,len(levels))])>=threshold*2.5:
+                                edge=low+k2*hop
+                                if boundary-round(.28*rate)<=edge<=boundary+round(.015*rate):
+                                    spans.append((edge,k2-begin))
+                            begin=None
+                    if len(spans)==1:
+                        edge,frames=spans[0]
+                        record.update(original_lexical_anchor_sample=boundary,voicing_onset_sample=edge,
+                            measured_preceding_quiet_ms=round(frames*hop*1000/rate,2),onset_refinement="observed 5ms frame RMS transition")
+                        boundary=edge
             record.update(chosen_actual_token=tokens[k],chosen_token_onset=round(time_map[first],4),boundary_sample=boundary);need(bounds[-1]+int(.15*rate)<boundary,"overlap or implausibly short acoustic span");bounds.append(boundary)
         ev.append(record);base+=len(part)
     need(n-bounds[-1]>=.15*rate,"missing final spoken cue")
@@ -247,8 +272,6 @@ def narrate(lesson,synthesizer,aligner,work,*,model,speaker,pair_fn=raw_pairs,ta
         rate=fs
         try:cuts,receipt=aligner.align(y,fs,group)
         except ValueError as error:
-            # Continue collecting authentic paragraph waveforms for this lesson, but
-            # do not export a video/clock at all if one boundary cannot be proved.
             alignment_failures.append({**ctx,"actual_samples":len(pcm),"error":str(error)})
             parts.append(pcm);pos+=len(pcm);continue
         need(len(cuts)==len(group) and len(receipt["boundary_evidence"])==len(group) and all(e["cue"]==r["cue"] for e,r in zip(receipt["boundary_evidence"],group)) and cuts[0]==0 and all(isinstance(c,int) for c in cuts) and all(b>a for a,b in zip(cuts,cuts[1:])) and cuts[-1]<len(pcm),"incomplete paragraph evidence")
@@ -262,7 +285,7 @@ def narrate(lesson,synthesizer,aligner,work,*,model,speaker,pair_fn=raw_pairs,ta
     need(rate and len(lines)==len(rows) and [r["cue"] for r in lines]==list(range(1,len(rows)+1)),"incomplete assembled course")
     dtype=np.dtype("<i2");combined=np.concatenate(parts).astype(dtype,copy=False)
     with wave.open(str(outputs[0]),"wb") as f:f.setnchannels(1);f.setsampwidth(2);f.setframerate(rate);f.writeframes(combined.tobytes())
-    write_json(outputs[1],dict(id=lid,model=model,speaker=speaker,sample_rate=rate,total_samples=pos,lines=lines))
+    write_json(outputs[1],dict(id=lid,model=model,speaker=speaker,alignment_basis=aligner.basis,sample_rate=rate,total_samples=pos,lines=lines))
     outputs[2].write_text("\n\n".join(f'{i}\n{stamp(r["start_sample"],rate)} --> {stamp(r["end_sample"],rate)}\n{r["caption"]}' for i,r in enumerate(lines,1))+"\n",encoding="utf8")
     report={"schema":"v3-continuous-narration-evidence/1","id":lid,"model":model,"speaker":speaker,"alignment_basis":aligner.basis,
          "aligner_hashes":HASHES if isinstance(aligner,ParaformerAnchorAligner) else None,"all_cues":len(rows),"all_cues_aligned":True,
@@ -271,4 +294,3 @@ def narrate(lesson,synthesizer,aligner,work,*,model,speaker,pair_fn=raw_pairs,ta
          "inserted_silence_samples":0,"per_cue_audio_trimming":False,"human_listened":False,"wav_pcm16_sha256":sha(combined.tobytes()),
          "sample_rate":rate,"total_samples":pos,"groups":records}
     write_json(outputs[3],report);return report
-
