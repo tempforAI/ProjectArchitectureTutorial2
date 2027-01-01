@@ -86,6 +86,27 @@ def save_debug(engine,text,ctx,raw,used,elapsed,edits,extra=None):
     with wave.open(str(proof),"wb") as w:w.setnchannels(1);w.setsampwidth(2);w.setframerate(24000);w.writeframes(raw.astype("<i2").tobytes())
     base.write_json(proof.with_suffix(".json"),{"text":text,"profile":profile,"raw_wav_sha256":base.digest(proof),"used_pcm_sha256":hashlib.sha256(used.astype("<i2").tobytes()).hexdigest()})
     print(json.dumps({"id":ctx["id"],"group":ctx["group"],"seconds":len(used)/24000,"rtf":round(profile["rtf"],3),"pause_edits":len(edits)}),flush=True)
+def previous_raw(engine,text,ctx):
+    """Re-use only the exact official prior paragraph with the same spoken input and cue group."""
+    prior=os.environ.get("NATURAL_PRIOR")
+    if not prior:return None
+    p=Path(prior);origin=base.read_json(p/"origin.json")
+    target=p/"raw"/ctx["id"]/("group-%03d.wav"%ctx["group"]);meta=target.with_suffix(".json")
+    if not target.exists() and not meta.exists():return None
+    cv.need(target.is_file() and meta.is_file() and not target.is_symlink() and not meta.is_symlink(),"incomplete actual prior paragraph")
+    info=base.read_json(meta);profile=info["profile"]
+    cv.need(info["text"]==text and all(profile[k]==ctx[k] for k in ("id","group","cues","scene","capture_text_sha256")),"prior actual paragraph text or group changed; not reusing incorrect media")
+    cv.need(base.digest(target)==info["raw_wav_sha256"],"prior actual raw WAV hash mismatch")
+    with wave.open(str(target),"rb") as w:
+        cv.need(w.getframerate()==24000 and w.getnchannels()==1 and w.getsampwidth()==2,"prior raw waveform format differs")
+        raw=np.frombuffer(w.readframes(w.getnframes()),dtype="<i2").copy()
+    cv.need(len(raw)==profile["raw_samples"],"prior actual raw sample count differs")
+    used,edits=trim_abnormal_silence(raw) if origin["engine"]=="qwen" else (raw,[])
+    cv.need(len(used)==profile["samples"] and hashlib.sha256(used.astype("<i2").tobytes()).hexdigest()==info["used_pcm_sha256"],"prior actual delivered PCM changed")
+    extra={"actual_prior_producer":origin,"retained_exact_prior_pcm":True,"original_compute_seconds":profile["compute_seconds"]}
+    if "wrapped_phone_tokens" in profile:extra.update(wrapped_phone_tokens=profile["wrapped_phone_tokens"],frontend=profile["frontend"])
+    save_debug(engine,text,ctx,raw,used,0.0,edits,extra)
+    return used,24000
 class Engine:
     def __init__(self,model,align):
         m=Path(model)
@@ -104,6 +125,8 @@ class Engine:
         # breaks are normalized for the framed persistent worker.
         text=text.replace("\n"," ").strip()
         cv.need(text and len(text.encode())<=2200,"paragraph outside bounded worker input")
+        cached=previous_raw(self,text,ctx)
+        if cached is not None:return cached
         start=time.monotonic();self.proc.stdin.write(text.encode()+b"\n");self.proc.stdin.flush()
         h=read_exact(self.proc.stdout,8);cv.need(h[:4]==b"QPCM","invalid worker PCM frame")
         n=struct.unpack("<I",h[4:])[0];cv.need(2400<=n<=2170000,"invalid bounded waveform size")
@@ -147,6 +170,8 @@ class MergedKokoro:
         return out
     def synth(self,text,ctx):
         actual=self.normalize(text);n=self.budget.count(actual);cv.need(n<=480,"fixed model token budget exceeded")
+        cached=previous_raw(self,actual,ctx)
+        if cached is not None:return cached
         g=self.sk.GenerationConfig();g.sid=14;g.speed=1.0;g.silence_scale=.65
         g.extra={"min_words_in_sentence":"200","max_words_in_sentence":"200","debug":"1"}
         started=time.monotonic();a=self.engine.generate(actual,g);elapsed=time.monotonic()-started
@@ -170,6 +195,7 @@ def narrate(lesson,engine,work):
     # actual WAV/timing digest. No fabricated listening or quality score.
     pros={"schema":"v2-continuous-narration-evidence/1","id":lid,"model":engine.model,
         "cue_count":report["all_cues"],"synthetic_calls":report["synthesis_calls"],"continuous_multicue_paragraphs":report["groups_with_multiple_cues"],
+        "new_actual_synthesis_calls":sum(not x.get("retained_exact_prior_pcm",False) for x in engine.stats),"reused_exact_actual_paragraphs":sum(x.get("retained_exact_prior_pcm",False) for x in engine.stats),
         "inserted_sentence_silence_samples":0,"per_cue_audio_trimming":False,"audio_sample_count":report["total_samples"],
         "pcm_sha256":base.digest(work/"speech.wav"),"wav_pcm16_sha256":report["wav_pcm16_sha256"],"timing_sha256":base.digest(p),
         "all_alignment_checks_passed":True,"human_listening_verified":False,"alignment_basis":report["alignment_basis"],"aligner_hashes":report["aligner_hashes"],
