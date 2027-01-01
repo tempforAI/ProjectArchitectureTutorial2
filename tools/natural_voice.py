@@ -79,7 +79,7 @@ def trim_abnormal_silence(raw):
     parts.append(raw[pos:]);return np.concatenate(parts),edits
 def save_debug(engine,text,ctx,raw,used,elapsed,edits,extra=None):
     q=quiet_profile(used);cv.need(q["rms_dbfs"]>-45,"silent synthesized paragraph")
-    profile={**ctx,"raw_samples":len(raw),"samples":len(used),"seconds":len(used)/24000,"compute_seconds":elapsed,"rtf":elapsed/(len(used)/24000),
+    profile={**ctx,"actual_synthesis_text":text,"raw_pcm_sha256":hashlib.sha256(raw.astype("<i2").tobytes()).hexdigest(),"used_pcm_sha256":hashlib.sha256(used.astype("<i2").tobytes()).hexdigest(),"raw_samples":len(raw),"samples":len(used),"seconds":len(used)/24000,"compute_seconds":elapsed,"rtf":elapsed/(len(used)/24000),
              "raw_acoustic_profile":quiet_profile(raw),"actual_acoustic_profile":q,"bounded_silence_edits":edits,**(extra or {})}
     engine.stats.append(profile)
     proof=engine.debug/("group-%03d.wav"%ctx["group"])
