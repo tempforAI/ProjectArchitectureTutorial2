@@ -115,6 +115,7 @@ def previous_raw(engine,text,ctx):
     if replace:
         cv.need(len(replace)==1 and replace[0]["reason"].strip() and replace[0]["old_raw_sha256"]==info["raw_wav_sha256"]==base.digest(target),"unverified explicit replacement of prior actual audio")
         print(json.dumps({"id":ctx["id"],"group":ctx["group"],"explicit_real_prior_replacement":replace[0]["reason"],"actual_prior_raw_sha256":info["raw_wav_sha256"]},ensure_ascii=False),flush=True)
+        if "saved_alternate" in replace[0]:return reuse_saved_alternate(engine,text,ctx,p,origin,target,meta,info,replace[0])
         return None
     cv.need(info["text"]==text and all(profile[k]==ctx[k] for k in ("id","group","cues","scene","capture_text_sha256")),"prior actual paragraph text or group changed; not reusing incorrect media")
     cv.need(base.digest(target)==info["raw_wav_sha256"],"prior actual raw WAV hash mismatch")
@@ -132,6 +133,38 @@ def previous_raw(engine,text,ctx):
     if "pause_reduction" in profile:extra.update(pause_reduction=profile["pause_reduction"],seed=profile["seed"],preferred_provenance=profile["preferred_provenance"],cadence_selection=profile.get("cadence_selection"))
     if "wrapped_phone_tokens" in profile:extra.update(wrapped_phone_tokens=profile["wrapped_phone_tokens"],frontend=profile["frontend"])
     save_debug(engine,text,ctx,raw,used,0.0,edits,extra)
+    return used,24000
+def reuse_saved_alternate(engine,text,ctx,p,origin,target,meta,info,plan):
+    """Select the real already recorded alternate of this exact failed group.
+    Its original candidate hash, recomputed pause processing and earlier failure
+    receipt are verified. A new synthesis call is never counted or made here.
+    """
+    from adaptive_cadence import POLICY,violation
+    prof=info["profile"];failed=target.parent/"alignment-failures.json";spec=plan["saved_alternate"];seed=spec["seed"]
+    cv.need(origin["engine"]=="qwen" and plan["cues"]==ctx["cues"] and info["text"]==text and all(prof[k]==ctx[k] for k in ("id","group","cues","scene","capture_text_sha256")) and base.digest(meta)==plan["old_meta_sha256"] and failed.is_file() and not failed.is_symlink() and base.digest(failed)==plan["failure_sha256"],"saved alternate source or exact failure receipt differs")
+    report=base.read_json(failed);hits=[a for a in report["failures"] if a["id"]==ctx["id"] and a["group"]==ctx["group"] and a["cues"]==ctx["cues"] and a["capture_text_sha256"]==ctx["capture_text_sha256"] and a["actual_samples"]==prof["samples"] and a["error"]==plan["original_failure"]]
+    cv.need(report["id"]==ctx["id"] and report["all_aligned"] is False and len(hits)==1 and plan["reason"].strip(),"saved alternate was not requested for this exact actual failure")
+    cad=prof["cadence_selection"];oldseed=cad["selected_seed"]
+    cv.need(oldseed!=seed and oldseed==prof["seed"] and cad["selected_raw_pcm16_sha256"]==prof["raw_pcm_sha256"],"saved alternate is not another actual prior take")
+    proven=[a for a in cad["candidates"] if a["seed"]==seed]
+    cv.need(len(proven)==1 and proven[0]["raw_pcm16_sha256"]==spec["raw_pcm16_sha256"] and proven[0]["candidate_pcm16_sha256"]==spec["used_pcm_sha256"],"alternate acoustic hashes not in prior actual cadence receipt")
+    alt=target.parent/("candidate-group-%03d-%d.wav"%(ctx["group"],seed))
+    cv.need(alt.is_file() and not alt.is_symlink() and base.digest(alt)==spec["wav_sha256"],"archived alternate real WAV differs")
+    with wave.open(str(alt),"rb") as w:
+        cv.need((w.getframerate(),w.getnchannels(),w.getsampwidth())==(24000,1,2),"saved alternate native format differs")
+        raw=np.frombuffer(w.readframes(w.getnframes()),dtype="<i2").copy()
+    cv.need(hashlib.sha256(raw.tobytes()).hexdigest()==spec["raw_pcm16_sha256"],"saved alternate actual PCM differs")
+    edited,receipt=preferred.reduce_excess_quiet(raw.astype(np.float32)/32768,24000);used=pcm16(edited);val=proven[0]
+    cv.need(hashlib.sha256(used.tobytes()).hexdigest()==spec["used_pcm_sha256"] and len(used)==round(val["edited_seconds"]*24000) and receipt["removed_samples"]==val["pause_samples_removed"],"saved alternate exact retained pause PCM differs")
+    decision={**cad,"selected_seed":seed,"selected_raw_pcm16_sha256":spec["raw_pcm16_sha256"],"outside_preferred_pace":violation(val["units_per_second"])>0,
+        "extreme_pace_review":val["source_units"]>=POLICY["minimum_units_for_retry"] and not POLICY["review_min_units_per_second"]<=val["units_per_second"]<=POLICY["review_max_units_per_second"],
+        "explicit_saved_alternate_repair":{"actual_prior_run":origin["origin_run"],"actual_prior_artifact":origin["diagnostic"]["id"],"prior_selected_seed":oldseed,"exact_request":plan,"new_actual_calls":0}}
+    # Keep the prior selected raw as separately identified authentic historical
+    # alternate in case this re-anchoring fails again; never silently relabel it.
+    archive=engine.debug/("candidate-group-%03d-%d.wav"%(ctx["group"],oldseed))
+    cv.need(not archive.exists(),"old actual counterpart would be overwritten");archive.write_bytes(target.read_bytes())
+    cv.need(base.digest(archive)==plan["old_raw_sha256"],"retained counterpart WAV corrupt")
+    save_debug(engine,text,ctx,raw,used,0.0,receipt["removed_quiet_runs"],{"pause_reduction":receipt,"seed":seed,"preferred_provenance":prof["preferred_provenance"],"cadence_selection":decision,"actual_prior_producer":origin,"retained_exact_prior_pcm":True,"reused_saved_actual_alternate":True,"original_compute_seconds":prof["compute_seconds"]})
     return used,24000
 def pcm16(a):return np.rint(np.clip(a,-1,32767/32768)*32768).astype("<i2")
 def recovery_hint(lid,x,rate,rows,error):
