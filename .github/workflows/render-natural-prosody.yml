@@ -6,7 +6,7 @@ name: Continuous Mandarin paragraph edition - actual lesson pilot or full course
 permissions:
   contents: read
 concurrency:
-  group: natural-prosody-v2
+  group: natural-prosody-v2-${{ github.sha }}
   cancel-in-progress: false
 jobs:
   plan:
@@ -17,6 +17,8 @@ jobs:
       matrix: ${{ steps.plan.outputs.matrix }}
       source: ${{ steps.plan.outputs.source }}
       mode: ${{ steps.plan.outputs.mode }}
+      scale: ${{ steps.plan.outputs.scale }}
+      term_repair: ${{ steps.plan.outputs.term_repair }}
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
@@ -77,6 +79,8 @@ jobs:
         env:
           BATCH: ${{ matrix.batch }}
           NATURAL_VOICE_BACKEND: ${{ matrix.engine }}
+          NATURAL_KOKORO_SCALE: ${{ needs.plan.outputs.scale }}
+          NATURAL_TERM_REPAIR: ${{ needs.plan.outputs.term_repair }}
         run: |
           "$RUNNER_TEMP/natural/bin/python" -B tools/natural_revision.py render --batch "$BATCH" --model "$NATURAL_MODEL_ROOT" --align "$RUNNER_TEMP/voice/sherpa-onnx-paraformer-zh-2023-09-14" --asr "$RUNNER_TEMP/asr/sherpa-onnx-paraformer-zh-small-2024-03-09" --work "$RUNNER_TEMP/rendered" --dist "$GITHUB_WORKSPACE/dist"
       - name: Preserve actual completed films even if another lesson failed
@@ -104,6 +108,9 @@ jobs:
     timeout-minutes: 45
     permissions:
       contents: write
+    env:
+      NATURAL_KOKORO_SCALE: ${{ needs.plan.outputs.scale }}
+      NATURAL_TERM_REPAIR: ${{ needs.plan.outputs.term_repair }}
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
