@@ -4,7 +4,8 @@
 set -euo pipefail
 : "${RUNNER_TEMP:?use runner scratch only}"
 OUT="${1:?pass fresh artifact output directory}"
-CASE="${2:-opening}"; export CASE
+CASE="${2:-opening}"; VOICE="${3:-serena}"; export CASE VOICE
+[[ "$VOICE" == serena || "$VOICE" == uncle_fu ]]
 mkdir "$OUT"; OUT="$(cd "$OUT"; pwd)"; cd "$(mktemp -d "$RUNNER_TEMP/qwen2.XXXXXX")"
 REV=f7e9ad57e01b2fb6a3f55785d683e09a19cc0153
 GGML=9b044a1dabb929ba14444fab3fdff5ddebe067ee
@@ -44,7 +45,7 @@ if [[ "$CASE" == opening ]]; then START=0; LENGTH=41.327; else START=41.817; LEN
 ffmpeg -hide_banner -loglevel error -nostdin -ss "$START" -i baseline.mp4 -t "$LENGTH" -vn -ar 24000 -ac 1 -c:a pcm_s16le "$OUT/A-published.wav"
 T0=$SECONDS
 export OMP_NUM_THREADS=4 OPENBLAS_NUM_THREADS=1
-b/qwen-tts --model "$M" --codec "$C" --device CPU --speaker serena --lang Chinese --seed 20270101 --max-new 1100 --instruct '用自然标准普通话。你在和坐在对面的同事解释一个真实业务例子，说得清楚、亲切。按意思连贯地讲，轻重有别，问句自然，不要朗诵或字字用力。' -o "$OUT/B-continuous.wav" < speech.txt 2> "$OUT/engine.log"
+b/qwen-tts --model "$M" --codec "$C" --device CPU --speaker "$VOICE" --lang Chinese --seed 20270101 --max-new 1100 --instruct '请用正常口语语速，像同事面对面清楚解释事情。语气平实，意思连着讲，不朗诵，不故意拉长，不频繁停顿，逗号轻停，句号自然结束。只读正文，不加语气词。' -o "$OUT/B-continuous.wav" < speech.txt 2> "$OUT/engine.log"
 END=$SECONDS
 printf '%s\n' "$((END - T0))" > "$OUT/compute_seconds.txt"
 ffmpeg -hide_banner -v error -i "$OUT/B-continuous.wav" -f null -
@@ -61,7 +62,7 @@ for flag,w in [('A','A-published.wav'),('B','B-continuous.wav')]:
  v=[float(x) for x in re.findall(r'silence_duration: ([\d.]+)',(p/(flag+'-silences.log')).read_text())]
  d[flag]=dict(filename=w,seconds=seconds,sha256=hashlib.sha256((p/w).read_bytes()).hexdigest(),silences_ge_160ms=v,speech_rate_han_per_second=sum('\u4e00'<=c<='\u9fff' for c in (p/'transcript.txt').read_text())/seconds)
 d['A']['old_stitched_units']=11 if os.environ['CASE']=='opening' else 10
-d['B'].update(synthesis_calls=1,synthetic_silence_insertions=0,elapsed_seconds=int((p/'compute_seconds.txt').read_text()),speaker='serena',seed=20270101,ref_voice=False)
+d['B'].update(synthesis_calls=1,synthetic_silence_insertions=0,elapsed_seconds=int((p/'compute_seconds.txt').read_text()),speaker=os.environ['VOICE'],seed=20270101,ref_voice=False)
 d['B']['rtf']=d['B']['elapsed_seconds']/d['B']['seconds']
 d['human_listener_verified']=False
 (p/'profile.json').write_text(json.dumps(d,ensure_ascii=False,indent=2)+'\n')

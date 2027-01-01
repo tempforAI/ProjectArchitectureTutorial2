@@ -1,4 +1,4 @@
-name: Mandarin paragraph voice comparison
+name: Mandarin paragraph voice comparison, conversational pace
 on:
   push:
     branches: ['work/qwen-prosody-v2-ab']
@@ -7,11 +7,11 @@ permissions:
   contents: read
 jobs:
   sample:
-    name: Compare real 2.5 audio (${{ matrix.part }})
+    name: Compare natural cadence (${{ matrix.speaker }})
     strategy:
       fail-fast: false
       matrix:
-        part: [opening, mixed]
+        speaker: [serena, uncle_fu]
     runs-on: ubuntu-24.04
     timeout-minutes: 70
     steps:
@@ -21,11 +21,11 @@ jobs:
       - name: Install media tools
         run: sudo apt-get update -qq && sudo apt-get install -y --no-install-recommends ffmpeg
       - name: Compare published audio with single-inference Mandarin paragraph
-        run: bash tools/qwen_ab.sh "$RUNNER_TEMP/voice-ab" "${{ matrix.part }}"
+        run: bash tools/qwen_ab.sh "$RUNNER_TEMP/voice-ab" "opening" "${{ matrix.speaker }}"
       - name: Upload listening samples and actual diagnostics
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
-          name: mandarin-paragraph-ab-${{ matrix.part }}
+          name: mandarin-compact-ab-${{ matrix.speaker }}
           path: ${{ runner.temp }}/voice-ab
           if-no-files-found: error
           retention-days: 14
