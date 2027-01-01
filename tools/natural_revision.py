@@ -31,9 +31,12 @@ def schema(root):
 def rec(path): return {"bytes":path.stat().st_size,"sha256":base.digest(path)}
 def plan(root,out):
     s=source(root); schema(root)
-    matrix={"include":[{"batch":f"{i:02}","ids":g} for i,g in enumerate(GROUPS)]}
-    with out.open("a",encoding="utf-8") as f:f.write("matrix="+json.dumps(matrix,separators=(",",":"))+"\nsource="+s+"\n")
-    print(json.dumps({"source":s,"batches":len(GROUPS),"lessons":42}))
+    req=jread(root/"course/natural-render-request.json");mode=req["mode"]
+    rq(mode in ("pilot","full") and req["previous_release"]==OLD,"incorrect run request")
+    selected=[i for i in range(len(GROUPS)) if mode=="full" or i in {2,9}]
+    matrix={"include":[{"batch":f"{i:02}","ids":GROUPS[i]} for i in selected]}
+    with out.open("a",encoding="utf-8") as f:f.write("matrix="+json.dumps(matrix,separators=(",",":"))+"\nsource="+s+"\nmode="+mode+"\n")
+    print(json.dumps({"source":s,"batches":len(selected),"lessons":sum(len(GROUPS[i]) for i in selected),"mode":mode}))
 def verified(folder,l,original,record=None):
     lid=l["id"];tm=jread(folder/(lid+".timing.json"));qa=base.checked_qa(folder/(lid+".qa.json"),lid,original)
     screen=jread(folder/(lid+".asr.json"));pros=jread(folder/(lid+".prosody.json"))
