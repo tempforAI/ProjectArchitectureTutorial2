@@ -100,6 +100,11 @@ def previous_raw(engine,text,ctx):
     if not target.exists() and not meta.exists():return None
     cv.need(target.is_file() and meta.is_file() and not target.is_symlink() and not meta.is_symlink(),"incomplete actual prior paragraph")
     info=base.read_json(meta);profile=info["profile"]
+    replace=[v for v in origin.get("replace_groups",[]) if v["id"]==ctx["id"] and v["group"]==ctx["group"]]
+    if replace:
+        cv.need(len(replace)==1 and replace[0]["reason"].strip() and replace[0]["old_raw_sha256"]==info["raw_wav_sha256"]==base.digest(target),"unverified explicit replacement of prior actual audio")
+        print(json.dumps({"id":ctx["id"],"group":ctx["group"],"explicit_real_prior_replacement":replace[0]["reason"],"actual_prior_raw_sha256":info["raw_wav_sha256"]},ensure_ascii=False),flush=True)
+        return None
     cv.need(info["text"]==text and all(profile[k]==ctx[k] for k in ("id","group","cues","scene","capture_text_sha256")),"prior actual paragraph text or group changed; not reusing incorrect media")
     cv.need(base.digest(target)==info["raw_wav_sha256"],"prior actual raw WAV hash mismatch")
     with wave.open(str(target),"rb") as w:
