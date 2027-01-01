@@ -70,7 +70,24 @@ def render(root,batch,model,align,asr,work,dist):
         lid=l["id"];f=work/lid;print(json.dumps({"id":lid,"phase":"continuous narration"}),flush=True)
         natural_voice.narrate(l,engine,f)
         tm=jread(f/"timing.json"); n=natural_voice.timing_check(l,tm)
+        before_digest=base.digest(f/"timing.json")
         route_draw.render(l,f,24,False);route_draw.render(l,f,24,True)
+        # Semantic rendering appends visual metadata only. Bind actual final
+        # timing bytes without letting it change audio/caption/paragraph boundaries.
+        final_tm=jread(f/"timing.json")
+        rq({k:v for k,v in tm.items() if k!="lines"}=={k:v for k,v in final_tm.items() if k!="lines"} and len(tm["lines"])==len(final_tm["lines"]),"visual renderer changed actual audio clock")
+        for previous,current in zip(tm["lines"],final_tm["lines"],strict=True):
+            sc=l["scenes"][current["scene"]]
+            if "route_map" not in sc:rq(previous==current,"non-route timing changed")
+            else:
+                allowed={"focus","transfer","diagram"}
+                rq({k:v for k,v in previous.items() if k not in allowed}=={k:v for k,v in current.items() if k not in allowed},"visual renderer changed actual spoken source or sample boundary")
+                focus,paths,_=route_draw.effective(sc,current["beat"],current["caption"])
+                rq(current["focus"]==focus and current["diagram"]["focus"]==focus and current["diagram"]["paths"]==paths and current["diagram"]["mode"]==sc["route_map"]["mode"],"visual semantic route metadata differs")
+        rq(natural_voice.timing_check(l,final_tm)==n,"final visual timing changed original captions")
+        pp=f/(lid+".prosody.json");pros=jread(pp)
+        rq(pros["timing_sha256"]==before_digest,"original narration timing binding differs")
+        pros["pre_visual_timing_sha256"]=before_digest;pros["timing_sha256"]=base.digest(f/"timing.json");pros["visual_only_timing_metadata_verified"]=True;jwrite(pp,pros)
         # Broad diagnostic duration bounds only: spoken content is immutable.
         # Any exceptional lesson must undergo actual editorial review rather than truncation.
         subprocess.run([sys.executable,str(root/"tools/check_render.py"),"--out",str(f),"--id",lid,"--source-seconds",str(seconds[lid]),"--min-ratio",".60","--max-ratio","1.35"],cwd=root,check=True)
