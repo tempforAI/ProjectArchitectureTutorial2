@@ -30,10 +30,15 @@ def pull(commit,rel,dest,expected=None):
 def verify_release(commit,work):
     rq(re.fullmatch("[0-9a-f]{40}",commit) and commit!=OLD,"need new immutable candidate")
     work.mkdir(parents=True,exist_ok=True)
+    marker=work/"immutable-release.json"
+    if marker.exists():rq(base.read_json(marker)=={"release":commit},"verification directory belongs to a different immutable release")
+    else:rq(not list(work.iterdir()),"verification directory must be empty for a new release");base.write_json(marker,{"release":commit})
     base_index=pull(commit,"videos/index.json",work)
     idx=base.read_json(base_index);rq(idx["edition"]=="natural-paragraph-v2" and idx["previous_release"]==OLD and idx["all_measured_checks_passed"] is True and idx["human_listening_verified"] is False,"wrong release identity")
     rq([r["id"] for r in idx["items"]]==base.IDS and len(idx["items"])==42,"incomplete 42-course index")
     source=pull(commit,"course/lessons.json",work);rq(base.digest(source)==SOURCE_SHA,"published approved transcript changed")
+    from full_revision import lines as caption_lines
+    lessons={l["id"]:l for l in base.read_json(source)};rq(list(lessons)==base.IDS,"actual source course differs")
     root_readme=pull(commit,"README.md",work).read_text(encoding="utf-8");old_notes=work/"old"
     def lesson(r):
         lid=r["id"];prefix="videos/"+lid+"/";expected={lid+x for x in SUFFIX}
@@ -46,6 +51,12 @@ def verify_release(commit,work):
         tm=base.read_json(folder/(lid+".timing.json"));qa=base.read_json(folder/(lid+".qa.json"));sc=base.read_json(folder/(lid+".asr.json"));pr=base.read_json(folder/(lid+".prosody.json"))
         rq(qa["passed"] is True and all(v is True for v in qa["checks"].values()) and pr["all_alignment_checks_passed"] is True,"invalid actual QA")
         rq(tm["sample_rate"]==24000 and len(tm["lines"])==r["subtitle_cues"]==pr["cue_count"]==len(sc["cues"]),"actual caption mismatch")
+        want=[(si,bi,c) for si,s in enumerate(lessons[lid]["scenes"]) for bi,b in enumerate(s["beats"]) for c in caption_lines(b["say"])]
+        rq(want==[(x["scene"],x["beat"],x["caption"]) for x in tm["lines"]],"actual public captions differ from frozen original full course")
+        def stamp(x):
+            n=round(x*1000/24000);return f"{n//3600000:02}:{n//60000%60:02}:{n//1000%60:02},{n%1000:03}"
+        expected_srt="\n\n".join(f'{i}\n{stamp(x["start_sample"])} --> {stamp(x["end_sample"])}\n{x["caption"]}' for i,x in enumerate(tm["lines"],1))+"\n"
+        rq((folder/(lid+".srt")).read_text(encoding="utf-8")==expected_srt,"actual public SRT differs from measured full clock or source")
         rq(pr["synthetic_calls"]==r["paragraph_syntheses"]<r["subtitle_cues"] and pr["inserted_sentence_silence_samples"]==0 and pr["human_listening_verified"] is False,"old per-sentence generation or inaccurate listening claim")
         rq(pr["timing_sha256"]==r["files"][lid+".timing.json"]["sha256"] and pr["pcm_sha256"]==qa["inputs"]["wav"]["sha256"],"new measured narration clock differs")
         rq(all(len(g["cues"])==len(g["boundary_evidence"]) and bool(g["token_timestamps"]) for g in pr["groups"]),"missing actual acoustic anchor evidence")
