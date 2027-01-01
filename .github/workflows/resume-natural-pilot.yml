@@ -1,4 +1,4 @@
-name: Recover only actual failed natural-voice pilot batches
+name: Recover only actual failed natural-voice batches
 'on':
   push:
     branches: [work/natural-prosody-v2]
@@ -7,7 +7,7 @@ permissions:
   contents: read
   actions: read
 concurrency:
-  group: natural-prosody-v2-pilot-recovery
+  group: natural-prosody-v2-recovery-${{ github.sha }}
   cancel-in-progress: false
 jobs:
   plan:
@@ -19,18 +19,19 @@ jobs:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
           ref: ${{ github.sha }}
-          fetch-depth: 48
+          fetch-depth: 256
           persist-credentials: false
       - id: plan
         name: Select only exact explicitly recorded failed pilot jobs
         run: |
           python3 - <<'PY'
-          import json,os
+          import json,os,re
           d=json.load(open('course/natural-resume-request.json'))
-          assert d['origin_run']==53202130463 and d['origin_source']=='c6f111b72feeaadd2dbbb27e27adeaa5e1bc7f85'
-          e=[{'engine':v['engine'],'batch':v['batch']} for v in d['entries']]
+          assert type(d['origin_run']) is int and d['origin_run']>0 and re.fullmatch('[0-9a-f]{40}',d['origin_source'])
+          kind=d.get('origin_kind','comparison');assert kind in ('comparison','d-pilot','full','recovery')
+          e=[{'engine':v['engine'],'batch':v['batch'],'repair':d.get('term_repair','preferred-erp-v3' if kind in ('full','recovery') else 'none'),'scale':str(d.get('native_pause_scale','1.0' if kind=='d-pilot' else '.65'))} for v in d['entries']]
           assert e and len(e)==len({(x['engine'],x['batch']) for x in e})
-          assert all(x['engine'] in {'qwen','kokoro'} and x['batch'] in {'02','09'} for x in e)
+          assert all(x['engine'] in {'qwen','kokoro'} and re.fullmatch('(?:0[0-9]|1[0-9]|20)',x['batch']) for x in e)
           with open(os.environ['GITHUB_OUTPUT'],'a') as f:f.write('matrix='+json.dumps({'include':e},separators=(',',':'))+'\n')
           PY
   recover:
@@ -49,12 +50,14 @@ jobs:
       MKL_NUM_THREADS: '1'
       NUMEXPR_NUM_THREADS: '1'
       NATURAL_VOICE_BACKEND: ${{ matrix.engine }}
+      NATURAL_TERM_REPAIR: ${{ matrix.repair }}
+      NATURAL_KOKORO_SCALE: ${{ matrix.scale }}
       BATCH: ${{ matrix.batch }}
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
           ref: ${{ github.sha }}
-          fetch-depth: 48
+          fetch-depth: 256
           persist-credentials: false
       - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
         with:
@@ -74,17 +77,21 @@ jobs:
       - name: Reuse same pinned candidate and timestamp models
         run: |
           if [ "$NATURAL_VOICE_BACKEND" = qwen ]; then
-            bash tools/setup_natural_tts.sh "$RUNNER_TEMP/voice"
+            "$RUNNER_TEMP/natural/bin/python" -B -c 'import sys;from pathlib import Path;sys.path.insert(0,"tools");from natural_voice_provider import prepare;from batch_render import read_json;prepare(Path.cwd(),read_json(Path("course/preferred-erp-voice.json")),Path(sys.argv[1]))' "$RUNNER_TEMP/voice"
             echo "NATURAL_MODEL_ROOT=$RUNNER_TEMP/voice" >> "$GITHUB_ENV"
+            echo "NATURAL_ALIGN_ROOT=$RUNNER_TEMP/voice/aligner" >> "$GITHUB_ENV"
+            echo "NATURAL_ASR_ROOT=$RUNNER_TEMP/voice/sherpa-onnx-paraformer-zh-small-2024-03-09" >> "$GITHUB_ENV"
           else
             bash tools/setup_natural_tts.sh "$RUNNER_TEMP/voice" align-only
             "$RUNNER_TEMP/natural/bin/python" -B tools/batch_render.py model --destination "$RUNNER_TEMP/kokoro"
+            "$RUNNER_TEMP/natural/bin/python" -B -c 'import sys;from pathlib import Path;sys.path.insert(0,"tools");from screen_spoken_v2 import download_model;download_model(Path(sys.argv[1]))' "$RUNNER_TEMP/asr"
             echo "NATURAL_MODEL_ROOT=$RUNNER_TEMP/kokoro/kokoro-int8-multi-lang-v1_1" >> "$GITHUB_ENV"
+            echo "NATURAL_ALIGN_ROOT=$RUNNER_TEMP/voice/sherpa-onnx-paraformer-zh-2023-09-14" >> "$GITHUB_ENV"
+            echo "NATURAL_ASR_ROOT=$RUNNER_TEMP/asr/sherpa-onnx-paraformer-zh-small-2024-03-09" >> "$GITHUB_ENV"
           fi
-          "$RUNNER_TEMP/natural/bin/python" -B -c 'import sys;from pathlib import Path;sys.path.insert(0,"tools");from screen_spoken_v2 import download_model;download_model(Path(sys.argv[1]))' "$RUNNER_TEMP/asr"
       - name: Keep original actual media; synthesize missing paragraphs only and verify timing
         run: |
-          "$RUNNER_TEMP/natural/bin/python" -B tools/natural_revision.py render --batch "$BATCH" --model "$NATURAL_MODEL_ROOT" --align "$RUNNER_TEMP/voice/sherpa-onnx-paraformer-zh-2023-09-14" --asr "$RUNNER_TEMP/asr/sherpa-onnx-paraformer-zh-small-2024-03-09" --work "$RUNNER_TEMP/rendered" --dist "$GITHUB_WORKSPACE/dist"
+          "$RUNNER_TEMP/natural/bin/python" -B tools/natural_revision.py render --batch "$BATCH" --model "$NATURAL_MODEL_ROOT" --align "$NATURAL_ALIGN_ROOT" --asr "$NATURAL_ASR_ROOT" --work "$RUNNER_TEMP/rendered" --dist "$GITHUB_WORKSPACE/dist"
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
         with:
