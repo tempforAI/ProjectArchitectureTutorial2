@@ -55,6 +55,25 @@ def term_audit(root,lid,tm,pros,screen):
                             "actual_independent_recognition":independent,"recognized_variant_evidence":detected,
                             "review_state":"both_have_variant" if all(detected) else "one_has_variant" if any(detected) else "needs_content_or_pronunciation_review"})
     return results
+def polyphone_audit(root,lid,pros):
+    inventory=root/"course/natural-polyphone-audit.json"
+    if not inventory.is_file():return None
+    expected={x["word"]:x["expected_phone_tokens"] for x in base.read_json(inventory)["items"] if any(p["id"]==lid for p in x["positions"])}
+    items=[]
+    for profile in pros["actual_acoustic_profiles"]:
+        front=profile.get("frontend")
+        if front is None:continue
+        text=profile.get("actual_synthesis_text","")
+        matches=front["lexicon_matches"]
+        for word,phones in expected.items():
+            n=text.count(word)
+            if not n:continue
+            exact=[p for w,p in matches if w==word];expanded=[{"word":w,"phones":p} for w,p in matches if w!=word and word in w]
+            items.append({"group":profile["group"],"word":word,"literal_context_positions":n,"expected_phones":phones,
+              "exact_frontend_matches":exact,"longer_context_matches":expanded,
+              "exact_expected_count":sum(x==phones for x in exact),
+              "review_state":"all_literal_positions_have_exact_expected_frontend_mapping" if len(exact)==n and all(x==phones for x in exact) else "review_overlapping_or_unmatched_context"})
+    return {"items":items,"method":"Pinned independently validated lexicon phone budget for actual model input; longer lexical tokens may intentionally supersede substrings. This is not evidence that human listeners heard the actual tone correctly."}
 def audit(root,lid,folder):
     folder=Path(folder);p=folder/(lid+".prosody.json");pros=base.read_json(p)
     tm=base.read_json(folder/"timing.json");screen=base.read_json(folder/(lid+".asr.json"))
@@ -67,7 +86,7 @@ def audit(root,lid,folder):
         extras={c:observed.count(c)-source.count(c) for c in "嗯呃哼啊诶唉" if observed.count(c)>source.count(c)}
         repeats=[m.group(0) for m in re.finditer(r"([\u3400-\u9fff])\1{2,}",observed) if m.group(0) not in source]
         if extras or repeats:suspicious.append({"group":g["group"],"cues":g["cues"],"possible_unwritten_fillers":extras,"possible_unwritten_repeats":repeats})
-    pros["whole_film_objective_screen"]={"possible_added_fillers_or_repeats":suspicious,"old_actual_mp4_sha256":base.digest(old),"new_actual_mp4_sha256":base.digest(new),"old":before,"new":after,
+    pros["whole_film_objective_screen"]={"contextual_polyphone_frontend_audit":polyphone_audit(root,lid,pros),"possible_added_fillers_or_repeats":suspicious,"old_actual_mp4_sha256":base.digest(old),"new_actual_mp4_sha256":base.digest(new),"old":before,"new":after,
         "actual_technical_term_recognition":terms,"limitations":"Acoustic measures compare actual decoded films, not naturalness or voice taste. Recognizer matches cannot verify tone, accent, or English pronunciation. A missing recognized variant is a review flag, not conclusive mispronunciation. No human listening asserted."}
     base.write_json(p,pros)
     print(json.dumps({"id":lid,"old_seconds":before["seconds"],"new_seconds":after["seconds"],"old_pitch_reset":before["pitch_reset_median_semitones"],"new_pitch_reset":after["pitch_reset_median_semitones"],"long_pauses":len(after["internal_pauses_ge1_2s"]),"term_review":sum(x["review_state"]=="needs_content_or_pronunciation_review" for x in terms)},ensure_ascii=False),flush=True)
