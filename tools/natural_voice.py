@@ -144,7 +144,25 @@ class PreferredAligner(cv.ParaformerAnchorAligner):
         tokens,times=self.observe(x,rate)
         # Explicitly recognized equivalents, with exact left/right context and
         # actual BPE token onset. This is alignment evidence, never pronunciation proof.
-        return align_with_term_anchors(cv.acoustic_boundaries,rows,tokens,times,len(x),rate,audio=x,term_occurrences=terms,variants=TERMS)
+        try:return align_with_term_anchors(cv.acoustic_boundaries,rows,tokens,times,len(x),rate,audio=x,term_occurrences=terms,variants=TERMS)
+        except ValueError as error:
+            # For a verified recovery only, attempt shared measured real-audio
+            # overlapping windows. No fixed/interpolated cue boundary.
+            if not os.environ.get("NATURAL_PRIOR"):raise
+            m=re.search(r"\\bcue ([0-9]+)$",str(error))
+            if not m:raise
+            target=int(m[1]);idx=next((i for i,r in enumerate(rows) if r["cue"]==target),None)
+            if idx is None:raise
+            from retry_window_alignment import repair_one
+            from resegment_alignment import resegment
+            local_error="not an internal cut"
+            if idx:
+                try:return repair_one(x,rate,rows,tokens,times,idx,self)
+                except ValueError as e:local_error=str(e)
+            cuts,receipt=resegment(x,rate,rows,target,self)
+            receipt["strict_overlap_redecode"]["failed_original_full_pass"]=str(error)
+            receipt["strict_overlap_redecode"]["failed_standard_local_retry"]=local_error
+            return cuts,receipt
 class Engine:
     def __init__(self,model,align):
         root=Path(__file__).resolve().parent.parent;cfg=base.read_json(root/"course/preferred-erp-voice.json");preferred.validate_lock(cfg)
