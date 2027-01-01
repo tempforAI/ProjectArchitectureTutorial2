@@ -233,7 +233,7 @@ def narrate(lesson,synthesizer,aligner,work,*,model,speaker,pair_fn=raw_pairs,ta
     work=Path(work);work.mkdir(exist_ok=True,parents=True)
     lid=lesson["id"];outputs=[work/"speech.wav",work/"timing.json",work/(lid+".srt"),work/(lid+".speech.json")]
     need(all(not p.exists() for p in outputs),"voice outputs already exist")
-    rows=cue_rows(lesson,pair_fn);grouped=group_fn(rows,target=target,cap=cap,max_cues=max_cues);records=[];lines=[];parts=[];pos=0;rate=None
+    rows=cue_rows(lesson,pair_fn);grouped=group_fn(rows,target=target,cap=cap,max_cues=max_cues);records=[];lines=[];parts=[];pos=0;rate=None;alignment_failures=[]
     for gi,group in enumerate(grouped):
         # Preserve original internal punctuation and let synthesizer decide its phrasing.
         parts_text=[r["speech"].strip() for r in group];text="".join((s if j==len(group)-1 or re.search(r'[，。！？；：,.!?;:…][”’」』]*$',s) else s+"。") for j,s in enumerate(parts_text))
@@ -244,12 +244,21 @@ def narrate(lesson,synthesizer,aligner,work,*,model,speaker,pair_fn=raw_pairs,ta
         else:
             need(np.isfinite(x).all() and np.max(abs(x))<=1.01,"nonfinite or clipped source waveform");pcm=np.rint(np.clip(x,-1,32767/32768)*32768).astype("<i2");y=pcm.astype(np.float32)/32768
         need(y.ndim==1 and 8000<=fs<=96000 and (rate is None or fs==rate) and len(y)>.3*fs and np.max(abs(y))>.025,"bad or silent paragraph")
-        rate=fs;cuts,receipt=aligner.align(y,fs,group)
+        rate=fs
+        try:cuts,receipt=aligner.align(y,fs,group)
+        except ValueError as error:
+            # Continue collecting authentic paragraph waveforms for this lesson, but
+            # do not export a video/clock at all if one boundary cannot be proved.
+            alignment_failures.append({**ctx,"actual_samples":len(pcm),"error":str(error)})
+            parts.append(pcm);pos+=len(pcm);continue
         need(len(cuts)==len(group) and len(receipt["boundary_evidence"])==len(group) and all(e["cue"]==r["cue"] for e,r in zip(receipt["boundary_evidence"],group)) and cuts[0]==0 and all(isinstance(c,int) for c in cuts) and all(b>a for a,b in zip(cuts,cuts[1:])) and cuts[-1]<len(pcm),"incomplete paragraph evidence")
         for row,a,b in zip(group,cuts,cuts[1:]+[len(pcm)]):
             lines.append({**row,"start_sample":pos+a,"end_sample":pos+b,"next_sample":pos+b,"paragraph":gi})
         records.append({**ctx,"text":text,"start_sample":pos,"end_sample":pos+len(pcm),"pcm16_sha256":sha(pcm.tobytes()),**receipt})
         parts.append(pcm);pos+=len(pcm)
+    if alignment_failures:
+        write_json(work/(lid+".alignment-failure.json"),{"id":lid,"actual_synthesis_groups":len(grouped),"actual_pcm_samples":pos,"failures":alignment_failures,"all_aligned":False})
+        raise ValueError("strict actual alignment failed at "+str(len(alignment_failures))+" paragraph(s); raw evidence retained")
     need(rate and len(lines)==len(rows) and [r["cue"] for r in lines]==list(range(1,len(rows)+1)),"incomplete assembled course")
     dtype=np.dtype("<i2");combined=np.concatenate(parts).astype(dtype,copy=False)
     with wave.open(str(outputs[0]),"wb") as f:f.setnchannels(1);f.setsampwidth(2);f.setframerate(rate);f.writeframes(combined.tobytes())
