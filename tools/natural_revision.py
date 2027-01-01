@@ -34,9 +34,11 @@ def plan(root,out):
     req=jread(root/"course/natural-render-request.json");mode=req["mode"]
     rq(mode in ("pilot","full") and req["previous_release"]==OLD,"incorrect run request")
     selected=[i for i in range(len(GROUPS)) if mode=="full" or i in {2,9}]
-    matrix={"include":[{"batch":f"{i:02}","ids":GROUPS[i]} for i in selected]}
+    engines=["qwen","kokoro"] if mode=="pilot" else [req["engine"]]
+    rq(all(v in {"qwen","kokoro"} for v in engines),"unclear voice engine")
+    matrix={"include":[{"batch":f"{i:02}","ids":GROUPS[i],"engine":e} for e in engines for i in selected]}
     with out.open("a",encoding="utf-8") as f:f.write("matrix="+json.dumps(matrix,separators=(",",":"))+"\nsource="+s+"\nmode="+mode+"\n")
-    print(json.dumps({"source":s,"batches":len(selected),"lessons":sum(len(GROUPS[i]) for i in selected),"mode":mode}))
+    print(json.dumps({"source":s,"batches":len(matrix["include"]),"lessons":sum(len(GROUPS[i]) for i in selected),"engines":engines,"mode":mode}))
 def verified(folder,l,original,record=None):
     lid=l["id"];tm=jread(folder/(lid+".timing.json"));qa=base.checked_qa(folder/(lid+".qa.json"),lid,original)
     screen=jread(folder/(lid+".asr.json"));pros=jread(folder/(lid+".prosody.json"))
