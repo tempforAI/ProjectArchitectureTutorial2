@@ -59,21 +59,31 @@ jobs:
           sudo apt-get update -qq
           sudo apt-get install -y --no-install-recommends ffmpeg fonts-noto-cjk fonts-dejavu-core
           python -m venv "$RUNNER_TEMP/natural"
-          "$RUNNER_TEMP/natural/bin/python" -m pip --disable-pip-version-check install --only-binary=:all: --no-cache-dir numpy==2.3.5 pillow==13.0.0 sherpa-onnx==2.0.4 sherpa-onnx-core==2.0.4 pypinyin==0.55.0
+          "$RUNNER_TEMP/natural/bin/python" -m pip --disable-pip-version-check install --only-binary=:all: --no-cache-dir numpy==2.3.5 pillow==13.0.0 sherpa-onnx==2.0.4 sherpa-onnx-core==2.0.4 pypinyin==0.55.0 praat-parselmouth==0.4.7
       - name: Build and verify pinned local voice and timestamp recognizer
+        env:
+          ENGINE: ${{ matrix.engine }}
         run: |
-          bash tools/setup_natural_tts.sh "$RUNNER_TEMP/voice"
+          if [ "$ENGINE" = qwen ]; then
+            bash tools/setup_natural_tts.sh "$RUNNER_TEMP/voice"
+            echo "NATURAL_MODEL_ROOT=$RUNNER_TEMP/voice" >> "$GITHUB_ENV"
+          else
+            bash tools/setup_natural_tts.sh "$RUNNER_TEMP/voice" align-only
+            "$RUNNER_TEMP/natural/bin/python" -B tools/batch_render.py model --destination "$RUNNER_TEMP/kokoro"
+            echo "NATURAL_MODEL_ROOT=$RUNNER_TEMP/kokoro/kokoro-int8-multi-lang-v1_1" >> "$GITHUB_ENV"
+          fi
           "$RUNNER_TEMP/natural/bin/python" -B -c 'import sys;from pathlib import Path;sys.path.insert(0,"tools");from screen_spoken_v2 import download_model;download_model(Path(sys.argv[1]))' "$RUNNER_TEMP/asr"
       - name: Fully synthesize paragraphs and reanimate actual selected lessons
         env:
           BATCH: ${{ matrix.batch }}
+          NATURAL_VOICE_BACKEND: ${{ matrix.engine }}
         run: |
-          "$RUNNER_TEMP/natural/bin/python" -B tools/natural_revision.py render --batch "$BATCH" --model "$RUNNER_TEMP/voice" --align "$RUNNER_TEMP/voice/sherpa-onnx-paraformer-zh-2023-09-14" --asr "$RUNNER_TEMP/asr/sherpa-onnx-paraformer-zh-small-2024-03-09" --work "$RUNNER_TEMP/rendered" --dist "$GITHUB_WORKSPACE/dist"
+          "$RUNNER_TEMP/natural/bin/python" -B tools/natural_revision.py render --batch "$BATCH" --model "$NATURAL_MODEL_ROOT" --align "$RUNNER_TEMP/voice/sherpa-onnx-paraformer-zh-2023-09-14" --asr "$RUNNER_TEMP/asr/sherpa-onnx-paraformer-zh-small-2024-03-09" --work "$RUNNER_TEMP/rendered" --dist "$GITHUB_WORKSPACE/dist"
       - name: Preserve actual completed films even if another lesson failed
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
-          name: natural-render-${{ matrix.batch }}
+          name: natural-render-${{ matrix.engine }}-${{ matrix.batch }}
           path: dist/
           if-no-files-found: warn
           retention-days: 14
@@ -82,7 +92,7 @@ jobs:
         if: failure()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
-          name: natural-diagnostic-${{ matrix.batch }}
+          name: natural-diagnostic-${{ matrix.engine }}-${{ matrix.batch }}
           path: ${{ runner.temp }}/rendered/paragraph-evidence/
           if-no-files-found: warn
           retention-days: 7
