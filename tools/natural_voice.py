@@ -40,6 +40,10 @@ def source_pairs(beat):
             # from official single actual trial 53215336137. Original caption,
             # source lesson JSON and normalized words remain unchanged.
             if t=="这种分工常写成 CQRS。":t="这种分工常写成 C Q R S。"
+            # Actual native independent review 53218512108 accepted all three
+            # tones of the token-bucket name; the two explanatory characters
+            # distinguish the word without changing the original caption.
+            if t=="需要平滑些，就改用滑动窗口或令牌桶。":t="需要平滑些，就改用滑动窗口或令牌桶算法。"
             t=t.translate(str.maketrans("","","“”‘’「」『』"))
             t=re.sub(r"(?<![A-Za-z])X\\s+M\\s+L(?![A-Za-z])","XML",t)
             t=re.sub(r"(?<![A-Za-z])SOAP(?![A-Za-z])","S O A P",t)
@@ -106,11 +110,77 @@ def save_debug(engine,text,ctx,raw,used,elapsed,edits,extra=None):
     with wave.open(str(proof),"wb") as w:w.setnchannels(1);w.setsampwidth(2);w.setframerate(24000);w.writeframes(raw.astype("<i2").tobytes())
     base.write_json(proof.with_suffix(".json"),{"text":text,"profile":profile,"raw_wav_sha256":base.digest(proof),"used_pcm_sha256":hashlib.sha256(used.astype("<i2").tobytes()).hexdigest()})
     print(json.dumps({"id":ctx["id"],"group":ctx["group"],"seconds":len(used)/24000,"rtf":round(profile["rtf"],3),"pause_edits":len(edits)}),flush=True)
+def use_approved_pilot(engine,text,ctx,p,origin,added):
+    """Use an already synthesized and independently approved single actual
+    paragraph. The new speech is precisely authorized by the actual trial;
+    no second generation, no decoded-AAC masquerading as native waveform.
+    """
+    from adaptive_cadence import POLICY,profile,violation
+    folder=p/"approved-candidates"/ctx["id"];prefix="group-%03d"%ctx["group"]
+    raw_file=folder/(prefix+".wav");used_file=folder/(prefix+".used.wav");report_file=folder/(prefix+".report.json")
+    cv.need(text==added["candidate_input"] and ctx["capture_text_sha256"]==added["candidate_capture_text_sha256"] and ctx["cues"]==added["cues"] and all(x.is_file() and not x.is_symlink() for x in (raw_file,used_file,report_file)) and base.digest(raw_file)==added["raw_wav_sha256"] and base.digest(used_file)==added["used_wav_sha256"] and base.digest(report_file)==added["report_sha256"],"approved native pilot does not match actual current paragraph")
+    report=base.read_json(report_file)
+    cv.need(report[added["success_field"]] is True and report["new_strict_cuts"]==added["strict_cuts"] and report["new_raw_pcm_sha256"]==added["raw_pcm16_sha256"] and report["new_used_pcm_sha256"]==added["used_pcm_sha256"] and report["candidate_capture_text_sha256"]==ctx["capture_text_sha256"],"approved actual candidate report differs")
+    def read_wave(path):
+        with wave.open(str(path),"rb") as w:
+            cv.need((w.getframerate(),w.getnchannels(),w.getsampwidth())==(24000,1,2),"wrong actual native candidate format")
+            return np.frombuffer(w.readframes(w.getnframes()),dtype="<i2").copy()
+    raw=read_wave(raw_file);old_used=read_wave(used_file);f=raw.astype(np.float32)/32768
+    edited,receipt=preferred.reduce_excess_quiet(f,24000);used=pcm16(edited)
+    cv.need(hashlib.sha256(raw.tobytes()).hexdigest()==added["raw_pcm16_sha256"] and hashlib.sha256(used.tobytes()).hexdigest()==added["used_pcm_sha256"] and np.array_equal(used,old_used) and receipt==report["new_pause_receipt"],"actual proven quiet-only candidate waveform changed on replay")
+    val={"seed":added["seed"],**profile(f,24000,text,engine.align,False),"kind":"actual independently accepted native pilot retained"}
+    cv.need(val["raw_pcm16_sha256"]==added["raw_pcm16_sha256"] and val["candidate_pcm16_sha256"]==added["used_pcm_sha256"],"exact actual retained candidate profile differs")
+    decision={"schema":"actual-cadence-selection/1","group":ctx["group"],"cue_ids":ctx["cues"],"text_sha256":ctx["capture_text_sha256"],"policy":POLICY,"selected_seed":added["seed"],"selected_raw_pcm16_sha256":added["raw_pcm16_sha256"],"candidates":[val],"outside_preferred_pace":violation(val["units_per_second"])>0,"extreme_pace_review":val["source_units"]>=POLICY["minimum_units_for_retry"] and not POLICY["review_min_units_per_second"]<=val["units_per_second"]<=POLICY["review_max_units_per_second"],"approved_exact_same_voice_native_candidate":{"actual_independent_pilot":added,"new_actual_calls":0},"human_listened":False}
+    save_debug(engine,text,ctx,raw,used,0.0,receipt["removed_quiet_runs"],{"pause_reduction":receipt,"seed":added["seed"],"preferred_provenance":engine.model["reference"],"cadence_selection":decision,"actual_prior_producer":added,"retained_exact_prior_pcm":True,"reused_independently_approved_actual_pilot":True})
+    return used,24000
+def exact_semantic_prefix(engine,text,ctx,p,origin,split):
+    """Use precisely the already-verified native first five cues. The exposed
+    raw for this subparagraph is an actual retained native excerpt, not a new
+    whole provider call or the original unedited full raw WAV.
+    """
+    from adaptive_cadence import POLICY,units,violation
+    spec=[q for q in origin["supplemental_paragraphs"] if q["id"]==ctx["id"] and q["group"]==split["original_group"]]
+    cv.need(len(spec)==1 and ctx["cues"]==split["prefix_cues"] and ctx["capture_text_sha256"]==split["prefix_capture_text_sha256"] and hashlib.sha256(text.encode()).hexdigest()==split["prefix_capture_text_sha256"],"exact original native prefix requested source differs")
+    added=spec[0];target=p/"supplemental"/ctx["id"]/("group-%03d.wav"%split["original_group"]);meta=target.with_suffix(".json");pr=base.read_json(meta)
+    cv.need(base.digest(meta)==added["meta_sha256"] and base.digest(target)==added["raw_wav_sha256"] and pr["used_pcm_sha256"]==split["original_full_used_pcm_sha256"] and pr["text"]==text+split["original_spoken_cue"],"original native prefix complete text or waveform evidence differs")
+    with wave.open(str(target),"rb") as w:
+        cv.need((w.getframerate(),w.getnchannels(),w.getsampwidth())==(24000,1,2),"wrong original native full paragraph format")
+        raw=np.frombuffer(w.readframes(w.getnframes()),dtype="<i2").copy()
+    cv.need(hashlib.sha256(raw.tobytes()).hexdigest()==added["raw_pcm16_sha256"],"original native full waveform hash differs")
+    y,q=preferred.reduce_excess_quiet(raw.astype(np.float32)/32768,24000);full=pcm16(y)
+    cv.need(q==pr["profile"]["pause_reduction"] and hashlib.sha256(full.tobytes()).hexdigest()==split["original_full_used_pcm_sha256"],"actual full prior quiet-only processed waveform differs")
+    used=full[:split["prefix_samples"]].copy();actual_sha=hashlib.sha256(used.tobytes()).hexdigest()
+    cv.need(len(used)==split["prefix_samples"] and actual_sha==split["prefix_used_pcm_sha256"],"exact retained first five actual cue bytes differ")
+    # Do not apply quiet removal a second time across a new semantic edge.
+    pace=units(text)/(len(used)/24000);seed=pr["profile"]["seed"]
+    val={"seed":seed,"source_units":units(text),"edited_seconds":len(used)/24000,"units_per_second":pace,"raw_pcm16_sha256":actual_sha,"candidate_pcm16_sha256":actual_sha,"pause_samples_removed":0,"kind":"actual exact prefix of already processed native waveform, no new synthesis"}
+    decision={"schema":"actual-cadence-selection/1","group":ctx["group"],"cue_ids":ctx["cues"],"text_sha256":ctx["capture_text_sha256"],"policy":POLICY,"selected_seed":seed,"selected_raw_pcm16_sha256":actual_sha,"candidates":[val],"outside_preferred_pace":violation(pace)>0,"extreme_pace_review":val["source_units"]>=POLICY["minimum_units_for_retry"] and not POLICY["review_min_units_per_second"]<=pace<=POLICY["review_max_units_per_second"],"human_listened":False,"actual_source_prefix_preserved":True,"no_further_quiet_removal":True}
+    receipt={"policy":preferred.PAUSE_POLICY,"input_samples":len(used),"output_samples":len(used),"removed_samples":0,"removed_quiet_runs":[],"retained_audio_sample_exact":True,"scope":"actual already processed native prefix, not a fresh original provider waveform"}
+    save_debug(engine,text,ctx,used,used,0.0,[],{"pause_reduction":receipt,"seed":seed,"preferred_provenance":engine.model["reference"],"cadence_selection":decision,"retained_exact_prior_pcm":True,"actual_prior_producer":added,"native_processed_excerpt_not_new_raw":True,"exact_semantic_split":split})
+    return used,24000
+def exact_prefix_alignment(lid,x,rate,rows):
+    if not os.environ.get("NATURAL_PRIOR"):return None
+    p=Path(os.environ["NATURAL_PRIOR"]);origin=base.read_json(p/"origin.json");split=origin.get("semantic_split")
+    if not split or lid!=split["id"] or [r["cue"] for r in rows]!=split["prefix_cues"]:return None
+    pcm=pcm16(x);proofpath=p/"semantic-prefix-proof.json";spec=split["prefix_alignment_proof"]
+    cv.need(rate==24000 and len(pcm)==split["prefix_samples"] and hashlib.sha256(pcm.tobytes()).hexdigest()==split["prefix_used_pcm_sha256"] and proofpath.is_file() and base.digest(proofpath)==spec["receipt_sha256"],"archived exact measured native prefix alignment does not correspond to current PCM")
+    source=base.read_json(proofpath)
+    cv.need(source["old_native_used_sha256"]==split["original_full_used_pcm_sha256"] and source["old_strict_cuts"]==split["actual_original_prefix_cuts"]+[split["prefix_samples"]],"original whole actual prefix clock differs")
+    words=[t for t in source["old_strict_alignment"]["token_timestamps"] if t["onset"]<len(x)/rate]
+    cuts,proof=cv.acoustic_boundaries(rows,[t["token"] for t in words],[t["onset"] for t in words],len(x),rate,audio=x)
+    cv.need(cuts==split["actual_original_prefix_cuts"] and all(e["lexical_or_homophone_matched_units"]==e["reference_units"] for e in proof["boundary_evidence"]),"previous real full-window token prefix no longer passes original strict acoustic gate")
+    proof["exact_native_prefix_clock_revalidated"]={"prior_actual_alignment_producer":spec,"original_full_native_used_pcm_sha256":split["original_full_used_pcm_sha256"],"exact_current_prefix_pcm_sha256":split["prefix_used_pcm_sha256"],"no_new_audio_samples":True,"original_full_actual_token_prefix":True,"human_listened":False}
+    return cuts,proof
 def previous_raw(engine,text,ctx):
     """Re-use only the exact official prior paragraph with the same spoken input and cue group."""
     prior=os.environ.get("NATURAL_PRIOR")
     if not prior:return None
     p=Path(prior);origin=base.read_json(p/"origin.json")
+    split=origin.get("semantic_split")
+    if split and ctx["id"]==split["id"] and ctx["group"]==split["prefix_group"]:return exact_semantic_prefix(engine,text,ctx,p,origin,split)
+    pilots=[a for a in origin.get("approved_candidate_paragraphs",[]) if a["id"]==ctx["id"] and a["group"]==ctx["group"]]
+    cv.need(len(pilots)<=1,"ambiguous previously approved exact candidate")
+    if pilots:return use_approved_pilot(engine,text,ctx,p,origin,pilots[0])
     additions=[a for a in origin.get("supplemental_paragraphs",[]) if a["id"]==ctx["id"] and a["group"]==ctx["group"]]
     cv.need(len(additions)<=1,"ambiguous supplemental actual paragraph")
     added=additions[0] if additions else None
@@ -200,6 +270,8 @@ class PreferredAligner(cv.ParaformerAnchorAligner):
     def __init__(self,align,root):
         super().__init__(align,threads=2);self.inventory=base.read_json(root/"course/natural-technical-audit.json")["items"];self.lesson_id=None
     def align(self,x,rate,rows):
+        retained=exact_prefix_alignment(self.lesson_id,x,rate,rows)
+        if retained is not None:return retained
         from term_prefix_anchor import align_with_term_anchors
         from natural_audit import TERMS
         terms={v["cue"]:v["terms"] for v in self.inventory if v["id"]==self.lesson_id}
@@ -321,6 +393,31 @@ class ReplayEngine(Engine):
         self.model={**cfg["provider"],"pause_policy":cfg["pause_policy"],"grouping":cfg["grouping"],"reference":cfg["reference"],"pronunciation_policy":cfg["pronunciation_policy"],"cadence_policy":cfg["cadence_policy"],"redis_reference":cfg["redis_reference"],"redis_group_seed":20270102}
         self.grouping=cfg["grouping"];self.stats=[]
     def close(self):pass
+    def groups(self,rows,**kwargs):
+        p=Path(os.environ["NATURAL_PRIOR"]);origin=base.read_json(p/"origin.json");split=origin.get("semantic_split")
+        if not split or self.align.lesson_id!=split["id"]:
+            candidates=[a for a in origin.get("approved_candidate_paragraphs",[]) if a["id"]==self.align.lesson_id and not a.get("split_final_cue")]
+            if not candidates:return cv.group_plan(rows,**kwargs)
+            changed={a["changed_cue"]:a for a in candidates}
+            cv.need(len(changed)==len(candidates),"ambiguous reviewed actual spoken override")
+            for r in rows:
+                if r["cue"] in changed:cv.need(r["speech"]==changed[r["cue"]]["new_spoken_cue"],"approved current spoken source not persisted")
+            baseline=[{**r,"speech":changed[r["cue"]]["original_spoken_cue"] if r["cue"] in changed else r["speech"]} for r in rows]
+            oldgroups=cv.group_plan(baseline,**kwargs);bycue={r["cue"]:r for r in rows}
+            cv.need(all(a["group"]<len(oldgroups) and [r["cue"] for r in oldgroups[a["group"]]]==a["cues"] for a in candidates),"reviewed native group does not match original grouping")
+            return [[bycue[r["cue"]] for r in g] for g in oldgroups]
+        baseline=[{**r,"speech":split["original_spoken_cue"] if r["cue"]==split["suffix_cues"][0] else r["speech"]} for r in rows]
+        planned=cv.group_plan(baseline,**kwargs);bycue={r["cue"]:r for r in rows}
+        cv.need(split["original_group"]<len(planned) and [r["cue"] for r in planned[split["original_group"]]]==split["original_cues"] and split["original_group"]==len(planned)-1 and bycue[split["suffix_cues"][0]]["speech"]==split["new_spoken_cue"],"exact original last native group did not match approved semantic split")
+        # The original complete source grouping is fixed; only its final
+        # already-measured semantic cue becomes a separate natural paragraph.
+        result=[]
+        for i,group in enumerate(planned):
+            if i==split["original_group"]:
+                result.append([bycue[c] for c in split["prefix_cues"]]);result.append([bycue[c] for c in split["suffix_cues"]])
+            else:result.append([bycue[r["cue"]] for r in group])
+        cv.need([r["cue"] for g in result for r in g]==[r["cue"] for r in rows],"semantic split changed original complete cue inventory")
+        return result
     def synth(self,text,ctx):
         text=text.strip();cached=previous_raw(self,text,ctx)
         cv.need(cached is not None,"replay-only exact archived paragraph missing; new synthesis forbidden")
