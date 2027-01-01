@@ -104,7 +104,7 @@ def measure_audio(signal: np.ndarray) -> dict:
     }
 
 
-def check_render(out: Path, lesson_id: str, source_seconds: float, report: dict) -> None:
+def check_render(out: Path, lesson_id: str, source_seconds: float, report: dict, min_ratio: float|None=None, max_ratio: float=1.05) -> None:
     checks = report["checks"]
     warnings = report["warnings"]
     def check(name: str, condition: object) -> None:
@@ -235,7 +235,8 @@ def check_render(out: Path, lesson_id: str, source_seconds: float, report: dict)
     check("container_and_stream_durations_match_source",
           all(abs(value - expected_seconds) <= tolerance for value in durations.values()))
     ratio = durations["format"] / source_seconds
-    check("not_longer_than_105_percent_of_original", ratio <= 1.05)
+    check("not_longer_than_105_percent_of_original" if max_ratio==1.05 else "within_reviewed_maximum_duration_ratio", ratio <= max_ratio)
+    if min_ratio is not None: check("within_reviewed_minimum_duration_ratio",ratio>=min_ratio)
     if ratio < .55:
         warnings.append({
             "kind": "substantially_shorter_requires_content_review",
@@ -341,7 +342,10 @@ def main() -> int:
     parser.add_argument("--out", type=Path, required=True)
     parser.add_argument("--id", required=True)
     parser.add_argument("--source-seconds", type=float, required=True)
+    parser.add_argument("--min-ratio",type=float)
+    parser.add_argument("--max-ratio",type=float,default=1.05)
     args = parser.parse_args()
+    if not 0<(args.min_ratio or .001)<=args.max_ratio<=1.2:parser.error("invalid duration range")
     if not re.fullmatch(r"[a-z0-9][a-z0-9-]*", args.id):
         parser.error("--id must be a simple lowercase lesson id")
     out = args.out.resolve(strict=True)
@@ -357,7 +361,7 @@ def main() -> int:
         ],
     }
     try:
-        check_render(out, args.id, args.source_seconds, report)
+        check_render(out, args.id, args.source_seconds, report,args.min_ratio,args.max_ratio)
     except Exception as error:
         report["error"] = {"type": type(error).__name__, "message": str(error)}
         report["checks"]["completed_all_measurements"] = False

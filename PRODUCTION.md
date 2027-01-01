@@ -15,3 +15,9 @@
 - 课号、案例和详细参考来自[原教程固定版](https://github.com/tempforAI/ProjectArchitectureTutorial/tree/1f9e492ddf603499b701d7b5c8834b1b366a485a)。二版脚本、分镜、原生矢量图形和普通话合成音轨在本仓制作。
 - 主声线用 [Kokoro v1.1-zh 模型卡](https://huggingface.co/hexgrad/Kokoro-82M-v1.1-zh) 标明的 Apache-2.0 模型，使用 [sherpa-onnx 的公开推理配置](https://k2-fsa.github.io/sherpa/onnx/tts/all/Chinese-English/kokoro-multi-lang-v1_1.html)。不使用参考人声、不克隆个人声音；模型权重不提交到仓库。
 - 字体为 Noto Sans CJK，英文字段为 DejaVu；配色和图示不引用第三方插画或录音。
+
+## 完整讲解复订
+
+这次纠正上一轮过度压缩，按原版每课内容密度恢复背景、例子和架构取舍，不用慢速、重复句或者长静音来填时长。实际内容由 course/full-coverage.json 对照固定源中的知识点；课号、原始时长、原仓代码及旧发行保全。每条动画锚点与真正叙述的动作绑定，添加讲解句不会无意提前或重复传播。
+
+固定模型前端按扩写后的实际逐句词组进行查询；真实成片逐句由独立 Paraformer 自动听写筛查并核原文字、采样时序、静音、响度和抽样画面。ASR 与词典前端不等于真人试听。所有42课实际成片、七类文件和公开下载的完整解码全部验收后才更新入口。以前目录中的精简版生产记录不冒充本轮结果。

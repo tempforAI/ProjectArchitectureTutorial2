@@ -21,7 +21,24 @@ OVERRIDES={
     '应付金额':'应 1 ㄈ ㄨ 4 ㄐ 阴 1 ㄜ 2','应付五百':'应 1 ㄈ ㄨ 4 ㄨ 2 ㄅ ㄞ 3',
     '调高':'ㄊ 要 2 ㄍ ㄠ 1','长起来':'ㄓ ㄤ 2 ㄑ ㄧ 3 ㄌ ㄞ 2','幂等':'ㄇ ㄧ 4 ㄉ ㄥ 3',
 }
+ENGLISH_OVERRIDES={}
 _KEEP=[]
+def lecture_english_lexicon(p):
+    if not ENGLISH_OVERRIDES:return p/'lexicon-us-en.txt'
+    window=tempfile.TemporaryDirectory(prefix='arch-en-lex-');_KEEP.append(window)
+    out=Path(window.name)/'lecture-en.lex'
+    tokens={line.rsplit(maxsplit=1)[0] for line in (p/'tokens.txt').read_text().splitlines() if line.strip()}
+    needed=set(' '.join(ENGLISH_OVERRIDES.values()).split())
+    if needed-tokens:raise ValueError(f'English phones not in pinned model: {sorted(needed-tokens)}')
+    with out.open('w',encoding='utf-8') as dst:
+        for line in (p/'lexicon-us-en.txt').read_text().splitlines():
+            w,_,_=line.partition(' ')
+            if w.lower() not in ENGLISH_OVERRIDES:dst.write(line+'\n')
+        for word,phones in sorted(ENGLISH_OVERRIDES.items()):
+            if not re.fullmatch(r'[a-z][a-z0-9-]*',word):raise ValueError('invalid contextual English lexeme')
+            dst.write(f'{word} {phones}\n')
+    return out
+
 def lecture_lexicon(p):
     window=tempfile.TemporaryDirectory(prefix='arch-zh-lex-');_KEEP.append(window)
     output=Path(window.name)/'lecture-zh.lex'
@@ -36,9 +53,9 @@ def lecture_lexicon(p):
     return output
 def terms(s):
     # Pronunciation normalisation only, never substitute a different explanation.
-    for a,b in [('XML','X M L'),('ERP','E R P'),('SOAP','Soap'),('SOA','S O A'),('ESB','E S B'),('API','A P I'),('JSON','Jason'),('CPU','C P U'),('SQL','S Q L'),('HTTP','H T T P')]:
+    for a,b in [('XML','X M L'),('ERP','E R P'),('SOAP','Soap'),('SOA','S O A'),('ESB','E S B'),('API','A P I'),('JSON','Jason'),('CPU','C P U'),('SQL','S Q L'),('HTTP','H T T P'),('HTTPS','H T T P S'),('RPC','R P C'),('CQRS','C Q R S'),('DDD','D D D'),('CAP','C A P'),('BASE','Base'),('ID','I D'),('UUID','U U I D'),('URL','U R L'),('JWT','J W T'),('TLS','T L S'),('SLA','S L A'),('SLO','S L O'),('SLI','S L I'),('TTL','T T L'),('ACID','Acid'),('L1','L 1'),('L2','L 2'),('P99','P 九十九'),('P95','P 九十五'),('QPS','Q P S'),('ADR','A D R'),('SOLID','Solid'),('CI/CD','C I C D'),('Nginx','Engine X'),('NGINX','Engine X'),('K8s','K 八 S'),('ES','E S'),('MySQL','My S Q L'),('PostgreSQL','Postgres'),('RabbitMQ','Rabbit M Q'),('RocketMQ','Rocket M Q'),('MongoDB','Mongo D B'),('Elasticsearch','Elastic Search'),('OpenTelemetry','Open Telemetry'),('TCC','T C C'),('gRPC','G R P C'),('Serverless','Server less'),('ZooKeeper','Zoo Keeper')]:
         s=re.sub(r'(?<![A-Za-z])'+a+r'(?![A-Za-z])',b,s)
-    return s.translate(str.maketrans('', '', '“”‘’「」『』'))
+    return s.replace('〇','零').translate(str.maketrans('', '', '“”‘’「」『』'))
 def sentences(s):
     return re.findall(r'[^。！？；!?;\n]+[。！？；!?;]*',s.strip())
 def paired(beat):
@@ -47,7 +64,7 @@ def paired(beat):
     return [(a,terms(b)) for a,b in zip(cs,vs)]
 def make_tts(model,threads):
     p=Path(model)
-    k=sk.OfflineTtsKokoroModelConfig(model=str(p/'model.int8.onnx'),voices=str(p/'voices.bin'),tokens=str(p/'tokens.txt'),lexicon=str(p/'lexicon-us-en.txt')+','+str(lecture_lexicon(p)))
+    k=sk.OfflineTtsKokoroModelConfig(model=str(p/'model.int8.onnx'),voices=str(p/'voices.bin'),tokens=str(p/'tokens.txt'),lexicon=str(lecture_english_lexicon(p))+','+str(lecture_lexicon(p)))
     c=sk.OfflineTtsConfig(model=sk.OfflineTtsModelConfig(kokoro=k,num_threads=threads))
     if not c.validate(): raise ValueError('invalid Kokoro Mandarin model config')
     return sk.OfflineTts(c)
@@ -79,7 +96,8 @@ def narrate(lesson,tts,work,sid,cache):
             for ci,(caption,speech) in enumerate(pairs):
                 speed=1.0 if not speech.endswith(('？','?')) else .98
                 lex_sig=';'.join(f'{word}:{phones}' for word,phones in sorted(OVERRIDES.items()) if word in speech)
-                tag='v2:3'+(('|lex:'+lex_sig) if lex_sig else '')
+                en_sig=';'.join(f'{word}:{phones}' for word,phones in sorted(ENGLISH_OVERRIDES.items()) if re.search(r'(?<![a-z])'+re.escape(word)+r'(?![a-z])',speech.lower()))
+                tag='v2:3'+(('|lex:'+lex_sig) if lex_sig else '')+(('|en:'+en_sig) if en_sig else '')
                 key=hashlib.sha256(f'{tag}|{MODEL_SHA}|{sid}|{speed}|{speech}'.encode()).hexdigest()
                 wav=cache/(key+'.wav')
                 if wav.exists(): x=read_wav(wav)
@@ -90,7 +108,7 @@ def narrate(lesson,tts,work,sid,cache):
                     tmp=wav.with_suffix('.tmp.wav');write_wav(tmp,x);os.replace(tmp,wav)
                 start=pos;parts.append(x);pos+=len(x);end=pos
                 last=bi==len(scene['beats'])-1 and ci==len(pairs)-1
-                gap=.39 if last else (.21 if caption.endswith(('？','?')) else (.16 if ci==len(pairs)-1 else .105))
+                gap=.49 if last else (.30 if caption.endswith(('？','?')) else (.25 if ci==len(pairs)-1 else .18))
                 silence=np.zeros(round(RATE*gap),np.float32); parts.append(silence);pos+=len(silence)
                 lines.append(dict(scene=si,beat=bi,caption=caption,speech=speech,start_sample=start,end_sample=end,next_sample=pos,focus=beat['focus'],transfer=[beat['from'],beat['to']] if 'from' in beat and 'to' in beat else None))
     signal=np.concatenate(parts)

@@ -70,6 +70,15 @@ def effective(scene,beat,caption):
     matches=[a for a in m.get('cue_actions',[]) if a['beat']==beat and a['expect']==caption]
     if len(matches)>1:raise ValueError('ambiguous cue action')
     if matches:return matches[0]['focus'],matches[0]['paths'],True
+    # Expanded narration contains setup and rationale around the original motion.
+    # A subtitle without a visual anchor keeps the last reached focus (if any),
+    # but must not imply another transfer or replay the earlier movement.
+    actions=[a for a in m.get('cue_actions',[]) if a['beat']==beat]
+    if actions:
+        text=scene['beats'][beat]['say'];pos=text.find(caption)
+        if pos<0:raise ValueError('caption not present in expanded illustrated beat')
+        prior=[(text.index(a['expect']),a) for a in actions if a['expect'] in text and text.index(a['expect'])<pos]
+        return (max(prior,key=lambda v:v[0])[1]['focus'] if prior else scene['beats'][beat]['focus']),[],False
     return scene['beats'][beat]['focus'],m['paths'][beat],False
 
 def plaque(scene,beat,lesson,paths):
@@ -176,10 +185,10 @@ def render(lesson,out,fps,poster=False):
             if m is None:continue
             focus,paths,action=effective(sc,c['beat'],c['caption']);c['focus']=focus
             first=idx==0 or (ls[idx-1]['scene'],ls[idx-1]['beat'])!=(c['scene'],c['beat'])
-            c['diagram']={'mode':m['mode'],'paths':paths,'timing':m['timing'],'focus':focus,'animate_this_cue':bool((first or action) and (paths or (m['mode']=='shared_source' and c['beat']==0)))}
+            c['diagram']={'mode':m['mode'],'paths':paths,'timing':m['timing'],'focus':focus,'animate_this_cue':bool(((first and not any(a['beat']==c['beat'] for a in m.get('cue_actions',[]))) or action) and (paths or (m['mode']=='shared_source' and c['beat']==0)))}
             if m.get('origin'):c['diagram']['origin']=m['origin'];c['diagram']['destinations']=list(range(len(sc['items'])))
             # A many-hop or many-copy action cannot be represented by this legacy single edge.
-            c['transfer']=paths[0] if (first or action) and len(paths)==1 and len(paths[0])==2 else None
+            c['transfer']=paths[0] if ((first and not any(a['beat']==c['beat'] for a in m.get('cue_actions',[]))) or action) and len(paths)==1 and len(paths[0])==2 else None
         (out/'timing.json').write_text(json.dumps(tm,ensure_ascii=False,indent=2)+'\n')
     if poster:
         c=next((v for v in ls if v['scene']==1),ls[0]);plate(lesson,c['scene'],c['beat'],c['caption'])[0].save(out/(lesson['id']+'-poster.png'));return
@@ -201,7 +210,7 @@ def render(lesson,out,fps,poster=False):
                 p=(dt-.20)/max(.58,min(2.7,span-.59))
                 if custom is not None:
                     sizes,paths,action=custom
-                    if (first or action) and (paths or (sc['route_map']['mode']=='shared_source' and bi==0)):animate(d,sc,bi,cent,sizes,paths,p,ac)
+                    if (((first and not any(a['beat']==bi for a in sc['route_map'].get('cue_actions',[]))) or action)) and (paths or (sc['route_map']['mode']=='shared_source' and bi==0)):animate(d,sc,bi,cent,sizes,paths,p,ac)
                 elif c['transfer'] and first:
                     i,j=c['transfer'];b.dot_at(d,cent[i],cent[j],(dt-.21)/max(.6,min(2.4,span-.62)),ac,sc['beats'][bi].get('payload',''),sc['kind'],(i,j))
                 elif .18<dt<1.4:
