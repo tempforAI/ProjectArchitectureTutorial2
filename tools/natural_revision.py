@@ -38,7 +38,7 @@ def plan(root,out):
     rq(all(v in {"qwen","kokoro"} for v in engines),"unclear voice engine")
     scale=".65" if mode=="pilot" else str(req["native_pause_scale"])
     repair="none" if mode=="pilot" else req["term_repair"]
-    if mode=="full":rq(engines==["kokoro"] and scale=="1.0" and repair=="d-cn-demonstrated","full production must use the explicitly selected verified D candidate")
+    if mode=="full":rq(engines==["qwen"] and repair=="preferred-erp-v3" and req["voice_reference_sha256"]=="4adb084d02f0e317984048ad7620104fb215ae3bf91323a32de8f732e39530da","full production must use the user explicitly preferred real ERP voice")
     matrix={"include":[{"batch":f"{i:02}","ids":GROUPS[i],"engine":e} for e in engines for i in selected]}
     with out.open("a",encoding="utf-8") as f:f.write("matrix="+json.dumps(matrix,separators=(",",":"))+"\nsource="+s+"\nmode="+mode+"\nscale="+scale+"\nterm_repair="+repair+"\n")
     print(json.dumps({"source":s,"batches":len(matrix["include"]),"lessons":sum(len(GROUPS[i]) for i in selected),"engines":engines,"mode":mode}))
@@ -137,6 +137,7 @@ def render(root,batch,model,align,asr,work,dist):
             failed.append({"id":l["id"],"error":type(error).__name__+": "+str(error),"actual_producer_source":s,"actual_producer_run":run})
             jwrite(dist/("failed-batch-"+batch+".json"),{"source":s,"run":run,"failed":failed,"completed_ids":[v["id"] for v in records]})
             print(json.dumps({"id":l["id"],"actual_render_failed":True,"error":str(error),"independent_other_lessons_continue":True},ensure_ascii=False),flush=True)
+    if hasattr(engine,"close"):engine.close()
     rq(not failed and len(records)==len(GROUPS[k]),"at least one actual lesson failed; retained independent completed media and raw evidence")
 def assemble(root,artifacts,bundle):
     s=source(root);ls,seconds=schema(root);run=int(os.environ["GITHUB_RUN_ID"])
