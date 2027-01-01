@@ -1,0 +1,124 @@
+name: Continuous Mandarin paragraph edition - actual lesson pilot or full course
+'on':
+  push:
+    branches: [work/natural-prosody-v2]
+    paths: [course/natural-render-request.json]
+permissions:
+  contents: read
+concurrency:
+  group: natural-prosody-v2
+  cancel-in-progress: false
+jobs:
+  plan:
+    if: github.repository == 'tempforAI/ProjectArchitectureTutorial2' && github.event.repository.private == false
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    outputs:
+      matrix: ${{ steps.plan.outputs.matrix }}
+      source: ${{ steps.plan.outputs.source }}
+      mode: ${{ steps.plan.outputs.mode }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.12'
+      - name: Verify approved course and mode before any render
+        id: plan
+        run: python -B tools/natural_revision.py plan --github-output "$GITHUB_OUTPUT"
+  render:
+    needs: plan
+    runs-on: ubuntu-24.04
+    timeout-minutes: 180
+    strategy:
+      fail-fast: false
+      max-parallel: 12
+      matrix: ${{ fromJSON(needs.plan.outputs.matrix) }}
+    env:
+      PYTHONUNBUFFERED: '1'
+      PYTHONDONTWRITEBYTECODE: '1'
+      PYTHONNOUSERSITE: '1'
+      OMP_NUM_THREADS: '4'
+      OPENBLAS_NUM_THREADS: '1'
+      MKL_NUM_THREADS: '1'
+      NUMEXPR_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ needs.plan.outputs.source }}
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.12'
+      - name: Fixed media and actual alignment requirements
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends ffmpeg fonts-noto-cjk fonts-dejavu-core
+          python -m venv "$RUNNER_TEMP/natural"
+          "$RUNNER_TEMP/natural/bin/python" -m pip --disable-pip-version-check install --only-binary=:all: --no-cache-dir numpy==2.3.5 pillow==13.0.0 sherpa-onnx==2.0.4 sherpa-onnx-core==2.0.4 pypinyin==0.55.0
+      - name: Build and verify pinned local voice and timestamp recognizer
+        run: |
+          bash tools/setup_natural_tts.sh "$RUNNER_TEMP/voice"
+          "$RUNNER_TEMP/natural/bin/python" -B -c 'import sys;from pathlib import Path;sys.path.insert(0,"tools");from screen_spoken_v2 import download_model;download_model(Path(sys.argv[1]))' "$RUNNER_TEMP/asr"
+      - name: Fully synthesize paragraphs and reanimate actual selected lessons
+        env:
+          BATCH: ${{ matrix.batch }}
+        run: |
+          "$RUNNER_TEMP/natural/bin/python" -B tools/natural_revision.py render --batch "$BATCH" --model "$RUNNER_TEMP/voice" --align "$RUNNER_TEMP/voice/sherpa-onnx-paraformer-zh-2023-09-14" --asr "$RUNNER_TEMP/asr/sherpa-onnx-paraformer-zh-small-2024-03-09" --work "$RUNNER_TEMP/rendered" --dist "$GITHUB_WORKSPACE/dist"
+      - name: Preserve actual completed films even if another lesson failed
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: natural-render-${{ matrix.batch }}
+          path: dist/
+          if-no-files-found: warn
+          retention-days: 14
+          compression-level: 0
+  assemble:
+    needs: [plan, render]
+    if: needs.plan.outputs.mode == 'full' && needs.render.result == 'success'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ needs.plan.outputs.source }}
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.12'
+      - name: Fixed assembly verifier
+        run: python -m pip --disable-pip-version-check install --only-binary=:all: --no-cache-dir numpy==2.3.5
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          pattern: natural-render-*
+          path: _rendered
+          merge-multiple: true
+      - name: Verify complete unchanged course and actual new narration media
+        run: python -B tools/natural_revision.py assemble --artifacts _rendered --bundle _release-tree
+      - name: Preserve checked complete revision
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: complete-natural-revision
+          path: _release-tree/
+          if-no-files-found: error
+          retention-days: 14
+          compression-level: 0
+      - name: Stage only verified immutable Git objects, no publication ref write
+        env:
+          OBJECT_TOKEN: ${{ github.token }}
+        run: python -B tools/natural_revision.py stage --bundle _release-tree --out _object_receipt
+      - name: Preserve immutable commit/tree receipt
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: natural-object-receipt
+          path: _object_receipt/
+          if-no-files-found: error
+          retention-days: 14
