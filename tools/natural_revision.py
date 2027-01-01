@@ -78,54 +78,61 @@ def render(root,batch,model,align,asr,work,dist):
     import natural_voice,route_draw
     from asr import run as recognize
     work.mkdir();dist.mkdir();engine=natural_voice.make_engine(model,align)
-    records=[]
+    records=[];failed=[]
     for l in [v for v in ls if v["id"] in GROUPS[k]]:
-        lid=l["id"];f=work/lid;print(json.dumps({"id":lid,"phase":"continuous narration"}),flush=True)
-        prior=os.environ.get("NATURAL_PRIOR")
-        if prior and (Path(prior)/"complete"/lid).is_dir():
-            from natural_repair import repair_complete
-            origin=jread(Path(prior)/"origin.json")
-            origin["raw_root"]=str(Path(prior)/"raw")
-            target=dist/lid
-            repair_complete(Path(prior)/"complete"/lid,target,l,seconds[lid],origin)
+        try:
+            lid=l["id"];f=work/lid;print(json.dumps({"id":lid,"phase":"continuous narration"}),flush=True)
+            prior=os.environ.get("NATURAL_PRIOR")
+            if prior and (Path(prior)/"complete"/lid).is_dir():
+                from natural_repair import repair_complete
+                origin=jread(Path(prior)/"origin.json")
+                origin["raw_root"]=str(Path(prior)/"raw")
+                target=dist/lid
+                repair_complete(Path(prior)/"complete"/lid,target,l,seconds[lid],origin)
+                qa,pros,screen,files=verified(target,l,seconds[lid])
+                records.append({"id":lid,"source":origin["origin_source"],"run":origin["origin_run"],"rebound_only":True,"verification_source":s,"verification_run":run,"seconds":qa["media"]["durations_seconds"]["format"],"cues":pros["cue_count"],"calls":pros["synthetic_calls"],"high_review_count":screen["high_review_count"],"files":files})
+                jwrite(dist/("batch-"+batch+".json"),{"schema":1,"source":s,"run":run,"complete":len(records)==len(GROUPS[k]),"records":records})
+                print(json.dumps({"id":lid,"actual_prior_complete_media_retained":True,"original_producer_run":origin["origin_run"]}),flush=True)
+                continue
+            natural_voice.narrate(l,engine,f)
+            tm=jread(f/"timing.json"); n=natural_voice.timing_check(l,tm)
+            before_digest=base.digest(f/"timing.json")
+            route_draw.render(l,f,24,False);route_draw.render(l,f,24,True)
+            # Semantic rendering appends visual metadata only. Bind actual final
+            # timing bytes without letting it change audio/caption/paragraph boundaries.
+            final_tm=jread(f/"timing.json")
+            rq({k:v for k,v in tm.items() if k!="lines"}=={k:v for k,v in final_tm.items() if k!="lines"} and len(tm["lines"])==len(final_tm["lines"]),"visual renderer changed actual audio clock")
+            for previous,current in zip(tm["lines"],final_tm["lines"],strict=True):
+                sc=l["scenes"][current["scene"]]
+                if "route_map" not in sc:rq(previous==current,"non-route timing changed")
+                else:
+                    allowed={"focus","transfer","diagram"}
+                    rq({k:v for k,v in previous.items() if k not in allowed}=={k:v for k,v in current.items() if k not in allowed},"visual renderer changed actual spoken source or sample boundary")
+                    focus,paths,_=route_draw.effective(sc,current["beat"],current["caption"])
+                    rq(current["focus"]==focus and current["diagram"]["focus"]==focus and current["diagram"]["paths"]==paths and current["diagram"]["mode"]==sc["route_map"]["mode"],"visual semantic route metadata differs")
+            rq(natural_voice.timing_check(l,final_tm)==n,"final visual timing changed original captions")
+            pp=f/(lid+".prosody.json");pros=jread(pp)
+            rq(pros["timing_sha256"]==before_digest,"original narration timing binding differs")
+            pros["pre_visual_timing_sha256"]=before_digest;pros["timing_sha256"]=base.digest(f/"timing.json");pros["visual_only_timing_metadata_verified"]=True;jwrite(pp,pros)
+            # Broad diagnostic duration bounds only: spoken content is immutable.
+            # Any exceptional lesson must undergo actual editorial review rather than truncation.
+            subprocess.run([sys.executable,str(root/"tools/check_render.py"),"--out",str(f),"--id",lid,"--source-seconds",str(seconds[lid]),"--min-ratio",".60","--max-ratio","1.35"],cwd=root,check=True)
+            recognize(f,lid,asr)
+            from natural_audit import audit
+            audit(root,lid,f)
+            target=dist/lid;target.mkdir()
+            for ext in SUFFIX:shutil.copyfile(f/("timing.json" if ext==".timing.json" else lid+ext),target/(lid+ext))
             qa,pros,screen,files=verified(target,l,seconds[lid])
-            records.append({"id":lid,"source":origin["origin_source"],"run":origin["origin_run"],"rebound_only":True,"verification_source":s,"verification_run":run,"seconds":qa["media"]["durations_seconds"]["format"],"cues":pros["cue_count"],"calls":pros["synthetic_calls"],"high_review_count":screen["high_review_count"],"files":files})
+            records.append({"id":lid,"source":s,"run":run,"seconds":qa["media"]["durations_seconds"]["format"],"cues":n,"calls":pros["synthetic_calls"],"high_review_count":screen["high_review_count"],"files":files})
             jwrite(dist/("batch-"+batch+".json"),{"schema":1,"source":s,"run":run,"complete":len(records)==len(GROUPS[k]),"records":records})
-            print(json.dumps({"id":lid,"actual_prior_complete_media_retained":True,"original_producer_run":origin["origin_run"]}),flush=True)
-            continue
-        natural_voice.narrate(l,engine,f)
-        tm=jread(f/"timing.json"); n=natural_voice.timing_check(l,tm)
-        before_digest=base.digest(f/"timing.json")
-        route_draw.render(l,f,24,False);route_draw.render(l,f,24,True)
-        # Semantic rendering appends visual metadata only. Bind actual final
-        # timing bytes without letting it change audio/caption/paragraph boundaries.
-        final_tm=jread(f/"timing.json")
-        rq({k:v for k,v in tm.items() if k!="lines"}=={k:v for k,v in final_tm.items() if k!="lines"} and len(tm["lines"])==len(final_tm["lines"]),"visual renderer changed actual audio clock")
-        for previous,current in zip(tm["lines"],final_tm["lines"],strict=True):
-            sc=l["scenes"][current["scene"]]
-            if "route_map" not in sc:rq(previous==current,"non-route timing changed")
-            else:
-                allowed={"focus","transfer","diagram"}
-                rq({k:v for k,v in previous.items() if k not in allowed}=={k:v for k,v in current.items() if k not in allowed},"visual renderer changed actual spoken source or sample boundary")
-                focus,paths,_=route_draw.effective(sc,current["beat"],current["caption"])
-                rq(current["focus"]==focus and current["diagram"]["focus"]==focus and current["diagram"]["paths"]==paths and current["diagram"]["mode"]==sc["route_map"]["mode"],"visual semantic route metadata differs")
-        rq(natural_voice.timing_check(l,final_tm)==n,"final visual timing changed original captions")
-        pp=f/(lid+".prosody.json");pros=jread(pp)
-        rq(pros["timing_sha256"]==before_digest,"original narration timing binding differs")
-        pros["pre_visual_timing_sha256"]=before_digest;pros["timing_sha256"]=base.digest(f/"timing.json");pros["visual_only_timing_metadata_verified"]=True;jwrite(pp,pros)
-        # Broad diagnostic duration bounds only: spoken content is immutable.
-        # Any exceptional lesson must undergo actual editorial review rather than truncation.
-        subprocess.run([sys.executable,str(root/"tools/check_render.py"),"--out",str(f),"--id",lid,"--source-seconds",str(seconds[lid]),"--min-ratio",".60","--max-ratio","1.35"],cwd=root,check=True)
-        recognize(f,lid,asr)
-        from natural_audit import audit
-        audit(root,lid,f)
-        target=dist/lid;target.mkdir()
-        for ext in SUFFIX:shutil.copyfile(f/("timing.json" if ext==".timing.json" else lid+ext),target/(lid+ext))
-        qa,pros,screen,files=verified(target,l,seconds[lid])
-        records.append({"id":lid,"source":s,"run":run,"seconds":qa["media"]["durations_seconds"]["format"],"cues":n,"calls":pros["synthetic_calls"],"high_review_count":screen["high_review_count"],"files":files})
-        jwrite(dist/("batch-"+batch+".json"),{"schema":1,"source":s,"run":run,"complete":len(records)==len(GROUPS[k]),"records":records})
-        print(json.dumps({"id":lid,"cues":n,"seconds":records[-1]["seconds"],"calls":pros["synthetic_calls"],"complete":True},ensure_ascii=False),flush=True)
-    rq(len(records)==len(GROUPS[k]),"missing actual render")
+            print(json.dumps({"id":lid,"cues":n,"seconds":records[-1]["seconds"],"calls":pros["synthetic_calls"],"complete":True},ensure_ascii=False),flush=True)
+        except Exception as error:
+            import traceback
+            traceback.print_exc()
+            failed.append({"id":l["id"],"error":type(error).__name__+": "+str(error),"actual_producer_source":s,"actual_producer_run":run})
+            jwrite(dist/("failed-batch-"+batch+".json"),{"source":s,"run":run,"failed":failed,"completed_ids":[v["id"] for v in records]})
+            print(json.dumps({"id":l["id"],"actual_render_failed":True,"error":str(error),"independent_other_lessons_continue":True},ensure_ascii=False),flush=True)
+    rq(not failed and len(records)==len(GROUPS[k]),"at least one actual lesson failed; retained independent completed media and raw evidence")
 def assemble(root,artifacts,bundle):
     s=source(root);ls,seconds=schema(root);run=int(os.environ["GITHUB_RUN_ID"])
     expected=set(IDS)|{f"batch-{i:02}.json" for i in range(len(GROUPS))}
