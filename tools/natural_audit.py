@@ -48,11 +48,14 @@ def term_audit(root,lid,tm,pros,screen):
         tokens=[x["token"] for x in g["token_timestamps"] if a-.040<=x["onset"]<=b+.040]
         primary="".join(tokens).replace("@@","")
         independent=screen["cues"][item["cue"]-1]["recognized"]
+        from term_span_audit import audit_term_span
+        rows=[r for r in tm["lines"] if r["paragraph"]==line["paragraph"]]
         for term in item["terms"]:
+            span=audit_term_span(rows,g,item["cue"],term,TERMS)
             variants=tuple(norm(x) for x in TERMS.get(term,(term,)))
             detected=[any(v in norm(value) for v in variants) for value in (primary,independent)]
             results.append({"cue":item["cue"],"term":term,"caption":item["caption"],"actual_timestamp_recognition":primary,
-                            "actual_independent_recognition":independent,"recognized_variant_evidence":detected,
+                            "actual_independent_recognition":independent,"recognized_variant_evidence":detected,"actual_term_span":span,
                             "review_state":"both_have_variant" if all(detected) else "one_has_variant" if any(detected) else "needs_content_or_pronunciation_review"})
     return results
 def polyphone_audit(root,lid,pros):
