@@ -68,6 +68,18 @@ def render(root,batch,model,align,asr,work,dist):
     records=[]
     for l in [v for v in ls if v["id"] in GROUPS[k]]:
         lid=l["id"];f=work/lid;print(json.dumps({"id":lid,"phase":"continuous narration"}),flush=True)
+        prior=os.environ.get("NATURAL_PRIOR")
+        if prior and (Path(prior)/"complete"/lid).is_dir():
+            from natural_repair import repair_complete
+            origin=jread(Path(prior)/"origin.json")
+            origin["raw_root"]=str(Path(prior)/"raw")
+            target=dist/lid
+            repair_complete(Path(prior)/"complete"/lid,target,l,seconds[lid],origin)
+            qa,pros,screen,files=verified(target,l,seconds[lid])
+            records.append({"id":lid,"source":origin["origin_source"],"run":origin["origin_run"],"rebound_only":True,"verification_source":s,"verification_run":run,"seconds":qa["media"]["durations_seconds"]["format"],"cues":pros["cue_count"],"calls":pros["synthetic_calls"],"high_review_count":screen["high_review_count"],"files":files})
+            jwrite(dist/("batch-"+batch+".json"),{"schema":1,"source":s,"run":run,"complete":len(records)==len(GROUPS[k]),"records":records})
+            print(json.dumps({"id":lid,"actual_prior_complete_media_retained":True,"original_producer_run":origin["origin_run"]}),flush=True)
+            continue
         natural_voice.narrate(l,engine,f)
         tm=jread(f/"timing.json"); n=natural_voice.timing_check(l,tm)
         before_digest=base.digest(f/"timing.json")
