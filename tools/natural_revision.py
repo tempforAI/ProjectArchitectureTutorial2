@@ -36,8 +36,11 @@ def plan(root,out):
     selected=[i for i in range(len(GROUPS)) if mode=="full" or i in {2,9}]
     engines=["qwen","kokoro"] if mode=="pilot" else [req["engine"]]
     rq(all(v in {"qwen","kokoro"} for v in engines),"unclear voice engine")
+    scale=".65" if mode=="pilot" else str(req["native_pause_scale"])
+    repair="none" if mode=="pilot" else req["term_repair"]
+    if mode=="full":rq(engines==["kokoro"] and scale=="1.0" and repair=="d-cn-demonstrated","full production must use the explicitly selected verified D candidate")
     matrix={"include":[{"batch":f"{i:02}","ids":GROUPS[i],"engine":e} for e in engines for i in selected]}
-    with out.open("a",encoding="utf-8") as f:f.write("matrix="+json.dumps(matrix,separators=(",",":"))+"\nsource="+s+"\nmode="+mode+"\n")
+    with out.open("a",encoding="utf-8") as f:f.write("matrix="+json.dumps(matrix,separators=(",",":"))+"\nsource="+s+"\nmode="+mode+"\nscale="+scale+"\nterm_repair="+repair+"\n")
     print(json.dumps({"source":s,"batches":len(matrix["include"]),"lessons":sum(len(GROUPS[i]) for i in selected),"engines":engines,"mode":mode}))
 def verified(folder,l,original,record=None):
     lid=l["id"];tm=jread(folder/(lid+".timing.json"));qa=base.checked_qa(folder/(lid+".qa.json"),lid,original)
