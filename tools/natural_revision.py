@@ -26,7 +26,6 @@ def source(root):
     return sha
 def schema(root):
     lessons,seconds=base.load_course(root)
-    fr.configure_voice(root)
     rq(len(lessons)==42 and len(seconds)==42,"incomplete course")
     return lessons,seconds
 def rec(path): return {"bytes":path.stat().st_size,"sha256":base.digest(path)}
@@ -38,7 +37,8 @@ def plan(root,out):
 def verified(folder,l,original,record=None):
     lid=l["id"];tm=jread(folder/(lid+".timing.json"));qa=base.checked_qa(folder/(lid+".qa.json"),lid,original)
     screen=jread(folder/(lid+".asr.json"));pros=jread(folder/(lid+".prosody.json"))
-    n=fr.timing_check(l,tm)
+    import natural_voice
+    n=natural_voice.timing_check(l,tm)
     rq(n==len(tm["lines"])==len(screen["cues"]) and all(x["recognized"].strip() for x in screen["cues"]),"caption or independent speech recognition incomplete")
     rq(tm["sample_rate"]==24000 and tm["total_samples"]>0,"invalid audio clock")
     rq(pros["cue_count"]==n and pros["human_listening_verified"] is False and pros["all_alignment_checks_passed"] is True,"incomplete actual paragraph-alignment evidence")
@@ -64,7 +64,7 @@ def render(root,batch,model,align,asr,work,dist):
     for l in [v for v in ls if v["id"] in GROUPS[k]]:
         lid=l["id"];f=work/lid;print(json.dumps({"id":lid,"phase":"continuous narration"}),flush=True)
         natural_voice.narrate(l,engine,f)
-        tm=jread(f/"timing.json"); n=fr.timing_check(l,tm)
+        tm=jread(f/"timing.json"); n=natural_voice.timing_check(l,tm)
         route_draw.render(l,f,24,False);route_draw.render(l,f,24,True)
         # Broad diagnostic duration bounds only: spoken content is immutable.
         # Any exceptional lesson must undergo actual editorial review rather than truncation.
