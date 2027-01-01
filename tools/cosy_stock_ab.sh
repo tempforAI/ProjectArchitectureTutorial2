@@ -57,22 +57,33 @@ for mod,fn in [(vc.llm,'llm.pt'),(vc.flow,'flow.pt'),(vc.hift,'hift.pt')]:
  if fn=='hift.pt':state={k.replace('generator.',''):v for k,v in state.items()}
  mod.load_state_dict(state,strict=True);mod.eval();del state
 tok=get_tokenizer(multilingual=True,num_languages=100,language='en',task='transcribe')
-vec=torch.tensor([tok.encode(t,allowed_special='all')],dtype=torch.int32)
+from cosyvoice.utils.frontend_utils import split_paragraph
+groups=split_paragraph(t,lambda x:tok.encode(x,allowed_special='all'),'zh',token_max_n=80,token_min_n=60,merge_len=20,comma_split=False)
+assert ''.join(groups)==t and 2<=len(groups)<=4
 voices=torch.load(m/'spk2info.pt',weights_only=True,map_location='cpu');assert '中文女' in voices
 emb=voices['中文女']['embedding']
 assert emb.shape==(1,192) and torch.isfinite(emb).all()
 random.seed(20270101);np.random.seed(20270101);torch.manual_seed(20270101)
 start=time.monotonic()
+pieces=[];group_rows=[]
 with torch.inference_mode():
- res=list(vc.tts(text=vec,text_len=torch.tensor([vec.shape[1]],dtype=torch.int32),llm_embedding=emb,flow_embedding=emb,stream=False,speed=1.0))
-elapsed=time.monotonic()-start;assert len(res)==1
-arr=res[0]['tts_speech'].detach().cpu().numpy().reshape(-1)
+ for i,g in enumerate(groups):
+  vec=torch.tensor([tok.encode(g,allowed_special='all')],dtype=torch.int32); tick=time.monotonic()
+  res=list(vc.tts(text=vec,text_len=torch.tensor([vec.shape[1]],dtype=torch.int32),llm_embedding=emb,flow_embedding=emb,stream=False,speed=1.0))
+  assert len(res)==1
+  piece=res[0]['tts_speech'].detach().cpu().numpy().reshape(-1)
+  assert np.all(np.isfinite(piece)) and np.sqrt(np.mean(piece**2))>.005 and 2<len(piece)/22050<75
+  f=out/('group-%02d.wav'%i);sf.write(f,piece,22050,subtype='PCM_16')
+  group_rows.append({'i':i,'text':g,'n_samples':len(piece),'actual_seconds':len(piece)/22050,'elapsed_seconds':time.monotonic()-tick,'begin_native_sample':sum(len(q) for q in pieces),'end_native_sample':sum(len(q) for q in pieces)+len(piece),'sha256':hashlib.sha256(f.read_bytes()).hexdigest()});pieces.append(piece)
+elapsed=time.monotonic()-start
+arr=np.concatenate(pieces)
+(out/'groups.json').write_text(json.dumps(group_rows,ensure_ascii=False,indent=2));print(group_rows,flush=True)
 assert np.all(np.isfinite(arr)) and np.sqrt(np.mean(arr**2))>.005
 seconds=len(arr)/22050
 assert 12<seconds<120
 sf.write(out/'C-cosy-stock.wav',arr,22050,subtype='PCM_16')
 p=out/'C-cosy-stock.wav'
-d={'sha256':hashlib.sha256(p.read_bytes()).hexdigest(),'size':p.stat().st_size,'seconds':seconds,'elapsed_seconds':elapsed,'rtf':elapsed/seconds,'speaker':'中文女','model':'FunAudioLLM/CosyVoice-300M-SFT','model_revision':'fbb71de2afe387ed854eebd80b9f3d078c6b9869','synthesis_calls':1,'human_listened':False,'ref_audio_used':False,'artificial_gaps':0,'speed':1.0}
+d={'sha256':hashlib.sha256(p.read_bytes()).hexdigest(),'size':p.stat().st_size,'seconds':seconds,'elapsed_seconds':elapsed,'rtf':elapsed/seconds,'speaker':'中文女','model':'FunAudioLLM/CosyVoice-300M-SFT','model_revision':'fbb71de2afe387ed854eebd80b9f3d078c6b9869','synthesis_calls':len(groups),'human_listened':False,'ref_audio_used':False,'artificial_gaps':0,'speed':1.0}
 print(json.dumps(d,ensure_ascii=False));(out/'profile.json').write_text(json.dumps(d,ensure_ascii=False,indent=2))
 PY
 ffmpeg -hide_banner -nostats -i "$OUT/C-cosy-stock.wav" -af silencedetect=noise=-38dB:d=0.16 -f null - 2> "$OUT/C-silences.log"
