@@ -68,6 +68,8 @@ def prepare(root,engine,batch,out):
         rq(h.get("method","strict-overlap") in ("strict-overlap","reviewed-term-resample-16k"),"unknown actual acoustic locator method")
         if h.get("method")=="reviewed-term-resample-16k":rq(isinstance(h["term"],str) and h["term"].strip() and isinstance(h["spoken_variant"],str) and h["spoken_variant"].strip() and len(h["crop_starts"])==2 and all(type(x) is int and x>0 for x in h["crop_starts"]) and type(h["expected_early_sample"]) is int and h["expected_early_sample"]>0,"invalid exact reviewed term/crop request")
     rq(len({(h["id"],h["group"]) for h in hints})==len(hints),"duplicate acoustic locator")
-    base.write_json(out/"origin.json",{"origin_run":run_id,"origin_source":origin_source,"origin_kind":origin_kind,"actual_job":entry["origin_job"],"engine":engine,"batch":batch,"diagnostic":entry["diagnostic"],"completed":entry.get("completed"),"replace_groups":entry.get("replace_groups",[]),"resegment_hints":hints})
+    replay_only=entry.get("replay_only",False)
+    rq(type(replay_only) is bool and (not replay_only or engine=="qwen" and entry.get("diagnostic") is not None and all("saved_alternate" in a for a in entry.get("replace_groups",[]))),"invalid zero-synthesis recovery boundary")
+    base.write_json(out/"origin.json",{"origin_run":run_id,"origin_source":origin_source,"origin_kind":origin_kind,"actual_job":entry["origin_job"],"engine":engine,"batch":batch,"diagnostic":entry["diagnostic"],"completed":entry.get("completed"),"replace_groups":entry.get("replace_groups",[]),"resegment_hints":hints,"replay_only":replay_only})
 if __name__=="__main__":
     p=argparse.ArgumentParser();p.add_argument("--engine",required=True);p.add_argument("--batch",required=True);p.add_argument("--out",type=Path,required=True);a=p.parse_args();prepare(Path(".").resolve(),a.engine,a.batch,a.out)
