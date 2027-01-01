@@ -206,7 +206,7 @@ def assemble(root,old,prior,new,bundle,token):
     lines+=["","[原版图文与代码](https://github.com/tempforAI/ProjectArchitectureTutorial/tree/"+SOURCE+") · [前一精简发行](https://github.com/tempforAI/ProjectArchitectureTutorial2/tree/"+BASE_RELEASE+")","","[原知识点覆盖清单](course/full-coverage.json) · [固定模型读音复验摘要](course/full-frontend-summary.json) · [成片实测清单与文件摘要](videos/index.json)","","旁白为普通话合成声，未加入音乐。字幕以真实音轨采样时间为准。每集通过完整音画与字幕检查、独立识别及词法漏读检查；自动化检查并不代替真人逐句试听。","","保留 "+str(len(reuse))+" 集首次实际合格成片的原七件文件，仅补渲 "+str(len(r["render_ids"]))+" 集未完成/实需修订的成片；各课实际生产提交和运行号见清单，不把旧实测冒作新源实跑。",""]
     (bundle/"README.md").write_text("\n".join(lines),encoding="utf-8")
     rq({p.relative_to(bundle).as_posix() for p in bundle.rglob("*") if p.is_file()}==FILES,"wrong final assembly paths")
-    print(json.dumps({"complete":len(rows),"retained":len(reuse),"new":len(r["render_ids"]),"actual_seconds":total,"original_seconds":oldtotal,"reference_ratio":total/oldtotal,"cues":index["subtitle_cues"],"actual_paths":len(FILES)},ensure_ascii=False,flush=True))
+    print(json.dumps({"complete":len(rows),"retained":len(reuse),"new":len(r["render_ids"]),"actual_seconds":total,"original_seconds":oldtotal,"reference_ratio":total/oldtotal,"cues":index["subtitle_cues"],"actual_paths":len(FILES)},ensure_ascii=False),flush=True)
 def stage(root,bundle,out):
     # Source and artifact parent are independently verified, then exactly the
     # same reviewed object-only Git staging algorithm is used. No refs API.
