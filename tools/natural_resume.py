@@ -47,6 +47,78 @@ def supplemental(root,out,entry,token,origin_run,origin_source,engine,batch):
                 rq(meta["raw_wav_sha256"]==spec["raw_wav_sha256"] and meta["used_pcm_sha256"]==spec["used_pcm_sha256"] and pr["raw_pcm_sha256"]==spec["raw_pcm16_sha256"] and pr["id"]==lid and pr["group"]==group and pr["cues"]==spec["cues"] and cad["selected_seed"]==spec["seed"]==pr["seed"] and cad["selected_raw_pcm16_sha256"]==pr["raw_pcm_sha256"] and repair["actual_prior_run"]==origin_run and repair["actual_prior_artifact"]==entry["diagnostic"]["id"] and repair["new_actual_calls"]==1,"supplemental original-to-new exact take provenance differs")
         print(json.dumps({"actual_supplemental_waveform_precisely_preserved":True,"id":lid,"group":group,"run":rid,"artifact":aid,"raw_wav_sha256":spec["raw_wav_sha256"],"used_pcm_sha256":spec["used_pcm_sha256"]}),flush=True)
     return requested
+def approved_candidates(root,out,entry,token,origin_run,engine,batch):
+    """Read only actually accepted official native single-paragraph pilot media.
+    The precise new spoken input, original source group and actual chosen wave
+    are all bound, with no additional generation or reinterpretation of red output.
+    """
+    requested=entry.get("approved_candidate_paragraphs",[])
+    rq(type(requested) is list and len({(r["id"],r["group"]) for r in requested})==len(requested),"duplicate actual pilot candidate")
+    if not requested:return []
+    dest=out/"approved-candidates";dest.mkdir()
+    for spec in requested:
+        rid=spec["run"];src=spec["source"];a=spec["artifact"];aid=a["id"];lid=spec["id"];group=spec["group"]
+        rq(engine=="qwen" and lid in GROUPS[batch] and type(group) is int and 0<=group<100 and type(rid) is int and rid>0 and rid!=origin_run and re.fullmatch("[0-9a-f]{40}",src) and spec["branch"] in {"work/mysql-final-cue54","work/redis-token-bucket-homophone-review"},"invalid approved native pilot scope")
+        rq(subprocess.run(["git","merge-base","--is-ancestor",spec["pinned_source"],base.source_identity()]).returncode==0,"approved pilot provider source is not on complete course lineage")
+        run=objects.api_request(token,"GET","/actions/runs/"+str(rid))
+        rq(run["status"]=="completed" and run["conclusion"]=="success" and run["head_sha"]==src and run["head_branch"]==spec["branch"] and run["repository"]["id"]==objects.REPO_ID and run["head_repository"]["id"]==objects.REPO_ID,"wrong or non-green actual single native pilot")
+        jobs=objects.api_request(token,"GET","/actions/runs/"+str(rid)+"/jobs?per_page=100")["jobs"]
+        rq(len([v for v in jobs if v["id"]==spec["job"] and v["name"]=={"work/mysql-final-cue54":"actual-final-one-cue","work/redis-token-bucket-homophone-review":"independent-native-review"}[spec["branch"]] and v["status"]=="completed" and v["conclusion"]=="success"])==1,"actual approved pilot job not independently green")
+        official=objects.api_request(token,"GET","/actions/artifacts/"+str(aid));w=official["workflow_run"]
+        rq(official["name"]==a["name"] and not official["expired"] and official["id"]==aid and official["size_in_bytes"]==a["bytes"] and official["digest"]==a["digest"] and w["id"]==rid and w["head_sha"]==src and w["head_branch"]==spec["branch"] and w["repository_id"]==objects.REPO_ID and w["head_repository_id"]==objects.REPO_ID,"approved exact pilot artifact identity differs")
+        folder=dest/lid;folder.mkdir(exist_ok=True)
+        prefix="group-%03d"%group
+        source_group=spec.get("source_group",group)
+        raw=out/"raw"/lid/("group-%03d.wav"%source_group);meta=raw.with_suffix(".json")
+        rq(raw.is_file() and meta.is_file() and base.digest(raw)==spec["original_raw_wav_sha256"] and base.digest(meta)==spec["original_meta_sha256"],"candidate original native paragraph does not match exact official prior")
+        original=base.read_json(meta);p=original["profile"]
+        rq(p["id"]==lid and p["group"]==source_group and p["capture_text_sha256"]==spec["original_capture_text_sha256"] and original["text"].count(spec["original_spoken_cue"])==1 and base.digest(meta)==spec["original_meta_sha256"],"candidate approved original spoken source differs")
+        if spec.get("split_final_cue"):
+            rq(lid=="ch04-04-mysql-postgresql" and source_group==12 and group==13 and p["cues"]==[49,50,51,52,53,54] and spec["cues"]==[54] and original["text"].endswith(spec["original_spoken_cue"]) and spec["new_spoken_cue"]==spec["candidate_input"],"approved final cue-only source split differs")
+        else:
+            rq(source_group==group and p["cues"]==spec["cues"] and original["text"].replace(spec["original_spoken_cue"],spec["new_spoken_cue"])==spec["candidate_input"],"candidate exact original single spoken cue replacement differs")
+        with tempfile.TemporaryDirectory(prefix="natural-approved-pilot-") as td:
+            archive=Path(td)/"actual.zip";objects.download_archive(token,aid,archive,a["bytes"],a["digest"])
+            rq(archive.stat().st_size==a["bytes"] and "sha256:"+base.digest(archive)==a["digest"],"actual approved native pilot ZIP bytes differ")
+            with zipfile.ZipFile(archive) as z:
+                infos=z.infolist();rq(len(infos)<100 and len(set(z.namelist()))==len(infos) and sum(i.file_size for i in infos)<120000000,"invalid native pilot archive inventory")
+                for i in infos:
+                    q=PurePosixPath(i.filename);rq(q.parts and not q.is_absolute() and ".." not in q.parts and chr(92) not in i.filename,"unsafe pilot ZIP")
+                for srcfield,dstname,hashfield in (("raw_file",prefix+".wav","raw_wav_sha256"),("used_file",prefix+".used.wav","used_wav_sha256"),("report_file",prefix+".report.json","report_sha256")):
+                    member=z.getinfo(spec[srcfield]);rq((member.external_attr>>16)&0o170000 in (0,stat.S_IFREG) and 0<member.file_size<95000000,"unsafe actual candidate member")
+                    target=folder/dstname
+                    with z.open(member) as f,target.open("xb") as out_file:shutil.copyfileobj(f,out_file)
+                    rq(base.digest(target)==spec[hashfield],"actual accepted candidate member bytes differ")
+        report=base.read_json(folder/(prefix+".report.json"))
+        rq(report["source"]==spec["pinned_source"] and report[spec["success_field"]] is True and report[spec["new_call_field"]]==1 and report["candidate_capture_text_sha256"]==spec["candidate_capture_text_sha256"] and report["candidate_speech_inventory_sha256"]==spec["candidate_speech_inventory_sha256"] and report["new_raw_pcm_sha256"]==spec["raw_pcm16_sha256"] and report["new_used_pcm_sha256"]==spec["used_pcm_sha256"] and report["new_strict_cuts"]==spec["strict_cuts"] and report["human_listened"] is False,"approved one actual pilot report does not bind exact green cue content and sound")
+        print(json.dumps({"prior_actual_accepted_candidate_retained":True,"id":lid,"group":group,"run":rid,"artifact":aid,"raw_wav_sha256":spec["raw_wav_sha256"],"used_pcm_sha256":spec["used_pcm_sha256"]}),flush=True)
+    return requested
+def semantic_split_proof(root,out,entry,token,batch,supplements):
+    spec=entry.get("semantic_split")
+    if spec is None:return None
+    rq(batch=="11" and spec["id"]=="ch04-04-mysql-postgresql" and spec["original_group"]==12 and spec["prefix_group"]==12 and spec["suffix_group"]==13 and spec["original_cues"]==[49,50,51,52,53,54] and spec["prefix_cues"]==[49,50,51,52,53] and spec["suffix_cues"]==[54],"unsupported native semantic split scope")
+    rq(spec["prefix_samples"]>0 and len(spec["actual_original_prefix_cuts"])==5 and spec["actual_original_prefix_cuts"][0]==0 and all(a<b for a,b in zip(spec["actual_original_prefix_cuts"],spec["actual_original_prefix_cuts"][1:])) and spec["actual_original_prefix_cuts"][-1]<spec["prefix_samples"] and spec["prefix_used_pcm_sha256"] and spec["prefix_capture_text_sha256"],"invalid actual complete prefix clock scope")
+    match=[s for s in supplements if s["id"]==spec["id"] and s["group"]==12 and s["used_pcm_sha256"]==spec["original_full_used_pcm_sha256"]]
+    rq(len(match)==1,"original whole-group native precursor not exactly preserved")
+    prov=spec["prefix_alignment_proof"];rid=prov["run"];src=prov["source"];aid=prov["artifact"]["id"];a=prov["artifact"]
+    # This earlier actual A/B trial is still red for B, and we do not use B.
+    # Its A-only unchanged full-native alignment was independently successful.
+    run=objects.api_request(token,"GET","/actions/runs/"+str(rid));rq(run["status"]=="completed" and run["conclusion"]=="failure" and run["head_sha"]==src and run["head_branch"]=="work/mysql-group12-pronunciation" and run["repository"]["id"]==objects.REPO_ID and run["head_repository"]["id"]==objects.REPO_ID,"wrong archived actual A-only prefix proof producer")
+    jobs=objects.api_request(token,"GET","/actions/runs/"+str(rid)+"/jobs?per_page=100")["jobs"]
+    rq(len([j for j in jobs if j["id"]==prov["job"] and j["name"]=="actual-one-group" and j["status"]=="completed" and j["conclusion"]=="failure"])==1,"archived A-only proof job identity differs")
+    official=objects.api_request(token,"GET","/actions/artifacts/"+str(aid));w=official["workflow_run"]
+    rq(official["name"]=="actual-mysql-group12-pronunciation" and official["id"]==aid and not official["expired"] and official["size_in_bytes"]==a["bytes"] and official["digest"]==a["digest"] and w["id"]==rid and w["head_sha"]==src and w["head_branch"]=="work/mysql-group12-pronunciation" and w["repository_id"]==objects.REPO_ID and w["head_repository_id"]==objects.REPO_ID,"wrong exact actual A-only artifact identity")
+    with tempfile.TemporaryDirectory(prefix="actual-prefix-proof-") as td:
+        archive=Path(td)/"actual.zip";objects.download_archive(token,aid,archive,a["bytes"],a["digest"])
+        rq(archive.stat().st_size==a["bytes"] and "sha256:"+base.digest(archive)==a["digest"],"actual A-only proof ZIP bytes differ")
+        with zipfile.ZipFile(archive) as z:
+            member=z.getinfo("native-and-alignment.json");rq((member.external_attr>>16)&0o170000 in (0,stat.S_IFREG) and 0<member.file_size<1000000,"invalid actual A-only prefix receipt member")
+            result=out/"semantic-prefix-proof.json"
+            with z.open(member) as f,result.open("xb") as fout:shutil.copyfileobj(f,fout)
+    rq(base.digest(result)==prov["receipt_sha256"],"actual immutable A-only prefix receipt differs")
+    proof=base.read_json(result)
+    rq(proof["source"]==match[0]["source"] and proof["old_native_raw_sha256"]==match[0]["raw_pcm16_sha256"] and proof["old_native_used_sha256"]==spec["original_full_used_pcm_sha256"] and proof["old_strict_cuts"]==spec["actual_original_prefix_cuts"]+[spec["prefix_samples"]] and len(proof["old_strict_alignment"]["boundary_evidence"])==6 and proof["human_listened"] is False,"wrong actual full original A reference/clock")
+    return spec
 def prepare(root,engine,batch,out):
     rq(os.environ.get("GITHUB_REPOSITORY")=="tempforAI/ProjectArchitectureTutorial2" and os.environ.get("GITHUB_REF")=="refs/heads/"+BRANCH,"wrong exact repository or work branch")
     base.source_identity();req=base.read_json(root/"course/natural-resume-request.json")
@@ -106,10 +178,12 @@ def prepare(root,engine,batch,out):
         if h.get("method")=="reviewed-term-resample-16k":rq(isinstance(h["term"],str) and h["term"].strip() and isinstance(h["spoken_variant"],str) and h["spoken_variant"].strip() and len(h["crop_starts"])==2 and all(type(x) is int and x>0 for x in h["crop_starts"]) and type(h["expected_early_sample"]) is int and h["expected_early_sample"]>0,"invalid exact reviewed term/crop request")
     rq(len({(h["id"],h["group"]) for h in hints})==len(hints),"duplicate acoustic locator")
     supplemental_paragraphs=supplemental(root,out,entry,token,run_id,origin_source,engine,batch)
+    approved_candidate_paragraphs=approved_candidates(root,out,entry,token,run_id,engine,batch)
+    semantic_split=semantic_split_proof(root,out,entry,token,batch,supplemental_paragraphs)
     duration_reviews=entry.get("duration_reviews",[])
     rq(type(duration_reviews) is list and len({q["id"] for q in duration_reviews})==len(duration_reviews) and all(q["id"] in GROUPS[batch] and q["previous_release"]=="d1c9c67d1fea17729c4fd6e0143929a6aa4e228a" and 1.0<=q["max_previous_full_ratio"]<=1.25 and q["reason"].strip() for q in duration_reviews),"invalid exact duration review scope")
     replay_only=entry.get("replay_only",False)
     rq(type(replay_only) is bool and (not replay_only or engine=="qwen" and entry.get("diagnostic") is not None and all("saved_alternate" in a for a in entry.get("replace_groups",[]))),"invalid zero-synthesis recovery boundary")
-    base.write_json(out/"origin.json",{"origin_run":run_id,"origin_source":origin_source,"origin_kind":origin_kind,"actual_job":entry["origin_job"],"engine":engine,"batch":batch,"diagnostic":entry["diagnostic"],"completed":entry.get("completed"),"replace_groups":entry.get("replace_groups",[]),"resegment_hints":hints,"replay_only":replay_only,"supplemental_paragraphs":supplemental_paragraphs,"duration_reviews":duration_reviews})
+    base.write_json(out/"origin.json",{"origin_run":run_id,"origin_source":origin_source,"origin_kind":origin_kind,"actual_job":entry["origin_job"],"engine":engine,"batch":batch,"diagnostic":entry["diagnostic"],"completed":entry.get("completed"),"replace_groups":entry.get("replace_groups",[]),"resegment_hints":hints,"replay_only":replay_only,"supplemental_paragraphs":supplemental_paragraphs,"duration_reviews":duration_reviews,"approved_candidate_paragraphs":approved_candidate_paragraphs,"semantic_split":semantic_split})
 if __name__=="__main__":
     p=argparse.ArgumentParser();p.add_argument("--engine",required=True);p.add_argument("--batch",required=True);p.add_argument("--out",type=Path,required=True);a=p.parse_args();prepare(Path(".").resolve(),a.engine,a.batch,a.out)
