@@ -78,6 +78,15 @@ jobs:
           if-no-files-found: warn
           retention-days: 14
           compression-level: 0
+      - name: Preserve uncut actual paragraphs after an alignment failure
+        if: failure()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: natural-diagnostic-${{ matrix.batch }}
+          path: ${{ runner.temp }}/rendered/paragraph-evidence/
+          if-no-files-found: warn
+          retention-days: 7
+          compression-level: 0
   assemble:
     needs: [plan, render]
     if: needs.plan.outputs.mode == 'full' && needs.render.result == 'success'
