@@ -87,8 +87,11 @@ def render(root,batch,model,align,asr,work,dist):
                 from natural_repair import repair_complete
                 origin=jread(Path(prior)/"origin.json")
                 origin["raw_root"]=str(Path(prior)/"raw")
-                target=dist/lid
-                repair_complete(Path(prior)/"complete"/lid,target,l,seconds[lid],origin)
+                target=dist/lid;original_folder=Path(prior)/"complete"/lid
+                if jread(original_folder/(lid+".prosody.json"))["timing_sha256"]!=base.digest(original_folder/(lid+".timing.json")):
+                    repair_complete(original_folder,target,l,seconds[lid],origin)
+                else:
+                    verified(original_folder,l,seconds[lid]);shutil.copytree(original_folder,target)
                 qa,pros,screen,files=verified(target,l,seconds[lid])
                 records.append({"id":lid,"source":origin["origin_source"],"run":origin["origin_run"],"rebound_only":True,"verification_source":s,"verification_run":run,"seconds":qa["media"]["durations_seconds"]["format"],"cues":pros["cue_count"],"calls":pros["synthetic_calls"],"high_review_count":screen["high_review_count"],"files":files})
                 jwrite(dist/("batch-"+batch+".json"),{"schema":1,"source":s,"run":run,"complete":len(records)==len(GROUPS[k]),"records":records})
