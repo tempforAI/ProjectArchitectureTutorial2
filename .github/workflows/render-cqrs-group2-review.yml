@@ -1,0 +1,63 @@
+name: Verify one real CQRS acronym using the preferred stock voice
+on:
+  push:
+    branches: ['work/cqrs-group2-review']
+    paths:
+      - 'course/cqrs-group2-one-candidate-request.json'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: v2-single-cqrs-group2-review
+  cancel-in-progress: false
+jobs:
+  actual-one-group:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    env:
+      PYTHONUNBUFFERED: '1'
+      PYTHONDONTWRITEBYTECODE: '1'
+      PYTHONNOUSERSITE: '1'
+      OMP_NUM_THREADS: '4'
+      OPENBLAS_NUM_THREADS: '1'
+      MKL_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: tempforAI/ProjectArchitectureTutorial2
+          ref: 883bf9118264eef778dcd18ea8037901f261b315
+          path: pinned-source
+          persist-credentials: false
+          fetch-depth: 1
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.12'
+      - name: Fixed original provider and independent ASR input dependencies
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends ffmpeg
+          python -m venv "$RUNNER_TEMP/voice-test"
+          "$RUNNER_TEMP/voice-test/bin/python" -m pip --disable-pip-version-check install --only-binary=:all: --no-cache-dir numpy==2.3.5 pillow==13.0.0 sherpa-onnx==2.0.4 sherpa-onnx-core==2.0.4 pypinyin==0.55.0 praat-parselmouth==0.4.7 scipy==1.17.0
+      - name: Obtain exactly the original public producer artifact with official scoped token
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh api /repos/tempforAI/ProjectArchitectureTutorial2/actions/artifacts/18430358252/zip > "$RUNNER_TEMP/original-04.zip"
+          echo '802971ac7735da7c918fe67accdaec489679477306643b71da15811026750565  '"$RUNNER_TEMP/original-04.zip" | sha256sum -c -
+      - name: One actual same-seed four-cue whitespace-only acronym candidate
+        run: |
+          "$RUNNER_TEMP/voice-test/bin/python" -B tools/cqrs_group2_review.py --request course/cqrs-group2-one-candidate-request.json --source pinned-source --archive "$RUNNER_TEMP/original-04.zip" --models "$RUNNER_TEMP/cqrs-provider" --out "$RUNNER_TEMP/cqrs-group2-comparison"
+      - name: Preserve actual A/B WAVs and exact independent receipt regardless of verdict
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: actual-cqrs-group2-review
+          path: ${{ runner.temp }}/cqrs-group2-comparison/
+          if-no-files-found: warn
+          retention-days: 7
+          compression-level: 0
