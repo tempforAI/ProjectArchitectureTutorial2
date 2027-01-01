@@ -1,0 +1,63 @@
+name: Final one-cue native MySQL PostgreSQL pronunciation replacement candidate
+on:
+  push:
+    branches: ['work/mysql-final-cue54']
+    paths:
+      - 'course/mysql-final-cue54-request.json'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: v2-mysql-final-cue54
+  cancel-in-progress: false
+jobs:
+  actual-final-one-cue:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    env:
+      PYTHONUNBUFFERED: '1'
+      PYTHONDONTWRITEBYTECODE: '1'
+      PYTHONNOUSERSITE: '1'
+      OMP_NUM_THREADS: '4'
+      OPENBLAS_NUM_THREADS: '1'
+      MKL_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: tempforAI/ProjectArchitectureTutorial2
+          ref: 8923960abefc8764d79b79293323ee4e1e0cfb2d
+          path: pinned-source
+          persist-credentials: false
+          fetch-depth: 1
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.12'
+      - name: Exact original preferred provider and independent ASR dependencies
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends ffmpeg
+          python -m venv "$RUNNER_TEMP/voice-test"
+          "$RUNNER_TEMP/voice-test/bin/python" -m pip --disable-pip-version-check install --only-binary=:all: --no-cache-dir numpy==2.3.5 pillow==13.0.0 sherpa-onnx==2.0.4 sherpa-onnx-core==2.0.4 pypinyin==0.55.0 praat-parselmouth==0.4.7 scipy==1.17.0
+      - name: Fetch exact original native group with preserved first five actual cues
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh api /repos/tempforAI/ProjectArchitectureTutorial2/actions/artifacts/18431033628/zip > "$RUNNER_TEMP/actual-native-11.zip"
+          echo '19e3570e3688e43a57ebd8a45077820d93e1e708fc1fd4f34fc12453f8796862  '"$RUNNER_TEMP/actual-native-11.zip" | sha256sum -c -
+      - name: One final same seed03 natural equivalent cue54, preserve previous actual PCM
+        run: |
+          "$RUNNER_TEMP/voice-test/bin/python" -B tools/mysql_final_cue54.py --request course/mysql-final-cue54-request.json --archive "$RUNNER_TEMP/actual-native-11.zip" --source pinned-source --models "$RUNNER_TEMP/cue54-provider" --out "$RUNNER_TEMP/mysql-final-cue54"
+      - name: Preserve real A, B, original five native cues and exact real receipt even on failure
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: actual-mysql-final-cue54
+          path: ${{ runner.temp }}/mysql-final-cue54/
+          if-no-files-found: warn
+          retention-days: 7
+          compression-level: 0
