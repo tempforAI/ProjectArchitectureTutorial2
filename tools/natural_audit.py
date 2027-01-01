@@ -60,6 +60,17 @@ def polyphone_audit(root,lid,pros):
     if not inventory.is_file():return None
     expected={x["word"]:x["expected_phone_tokens"] for x in base.read_json(inventory)["items"] if any(p["id"]==lid for p in x["positions"])}
     items=[]
+    if not any(p.get("frontend") is not None for p in pros["actual_acoustic_profiles"]):
+        # The selected Qwen voice has no exposed fixed contextual phoneme trace.
+        # Flag actual lexical matches from its real speech instead of importing
+        # old Kokoro dictionary decisions and pretending to verify tone.
+        for profile,g in zip(pros["actual_acoustic_profiles"],pros["groups"],strict=True):
+            text=profile.get("actual_synthesis_text","")
+            recognized=norm("".join(t["token"].replace("@@","") for t in g["token_timestamps"]))
+            for word in expected:
+                n=text.count(word)
+                if n:items.append({"group":profile["group"],"word":word,"literal_context_positions":n,"actual_timestamp_recognized_count":recognized.count(word),"review_state":"lexical_context_detected" if recognized.count(word)>=n else "review_context_not_exactly_recognized"})
+        return {"frontend_phoneme_trace_available":False,"items":items,"method":"Actual contextual Mandarin recognition only; selected stock Qwen voice has no fixed lexicon trace. Does not verify tones or subjective listening."}
     for profile in pros["actual_acoustic_profiles"]:
         front=profile.get("frontend")
         if front is None:continue
