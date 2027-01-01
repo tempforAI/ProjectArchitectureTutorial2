@@ -73,7 +73,7 @@ jobs:
           sudo apt-get update -qq
           sudo apt-get install -y --no-install-recommends ffmpeg fonts-noto-cjk fonts-dejavu-core
           python -m venv "$RUNNER_TEMP/natural"
-          "$RUNNER_TEMP/natural/bin/python" -m pip --disable-pip-version-check install --only-binary=:all: --no-cache-dir numpy==2.3.5 pillow==13.0.0 sherpa-onnx==2.0.4 sherpa-onnx-core==2.0.4 pypinyin==0.55.0 praat-parselmouth==0.4.7
+          "$RUNNER_TEMP/natural/bin/python" -m pip --disable-pip-version-check install --only-binary=:all: --no-cache-dir numpy==2.3.5 pillow==13.0.0 sherpa-onnx==2.0.4 sherpa-onnx-core==2.0.4 pypinyin==0.55.0 praat-parselmouth==0.4.7 scipy==1.17.0
       - name: Reuse same pinned candidate and timestamp models
         run: |
           if [ "$NATURAL_VOICE_BACKEND" = qwen ]; then
