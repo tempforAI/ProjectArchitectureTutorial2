@@ -134,6 +134,24 @@ def previous_raw(engine,text,ctx):
     save_debug(engine,text,ctx,raw,used,0.0,edits,extra)
     return used,24000
 def pcm16(a):return np.rint(np.clip(a,-1,32767/32768)*32768).astype("<i2")
+def recovery_hint(lid,x,rate,rows,error):
+    from resegment_alignment import archived_hint
+    p=Path(os.environ["NATURAL_PRIOR"]);origin=base.read_json(p/"origin.json")
+    candidates=[v for v in origin.get("resegment_hints",[]) if v["id"]==lid and v["cues"]==[r["cue"] for r in rows] and v["original_error"]==error]
+    if not candidates:return None
+    cv.need(len(candidates)==1,"ambiguous request-bound actual failure locator")
+    v=candidates[0];d=p/"raw"/lid
+    wav=d/("group-%03d.wav"%v["group"]);meta=wav.with_suffix(".json");failed=d/"alignment-failures.json"
+    cv.need(all(f.is_file() and not f.is_symlink() for f in (wav,meta,failed)) and base.digest(wav)==v["old_raw_sha256"] and base.digest(meta)==v["old_meta_sha256"] and base.digest(failed)==v["failure_sha256"],"actual prior failure locator bytes differ")
+    j=base.read_json(meta);report=base.read_json(failed)
+    cv.need(j["raw_wav_sha256"]==v["old_raw_sha256"] and j["used_pcm_sha256"]==v["used_pcm_sha256"] and j["profile"]["cues"]==v["cues"] and report["id"]==lid and report["all_aligned"] is False,"actual prior waveform/failed cue inventory differs")
+    fs=[f for f in report["failures"] if f["id"]==lid and f["group"]==v["group"] and f["cues"]==v["cues"] and f["error"]==error and f["capture_text_sha256"]==j["profile"]["capture_text_sha256"]]
+    cv.need(len(fs)==1 and fs[0]["actual_samples"]==j["profile"]["samples"] and v["target_cue"] in v["cues"],"actual prior exact failure differs")
+    hint=archived_hint(x,rate,rows,{v["used_pcm_sha256"]:(v["cues"],v["speech_inventory_sha256"],v["target_cue"],origin["diagnostic"]["id"],origin["origin_run"])})
+    if hint is not None:
+        hint.update(old_raw_sha256=v["old_raw_sha256"],old_meta_sha256=v["old_meta_sha256"],failure_sha256=v["failure_sha256"],observed_original_error=error,method=v.get("method","strict-overlap"))
+        if hint["method"]=="reviewed-term-resample-16k":hint.update(term=v["term"],spoken_variant=v["spoken_variant"],crop_starts=v["crop_starts"],expected_early_sample=v["expected_early_sample"])
+    return hint
 class PreferredAligner(cv.ParaformerAnchorAligner):
     def __init__(self,align,root):
         super().__init__(align,threads=2);self.inventory=base.read_json(root/"course/natural-technical-audit.json")["items"];self.lesson_id=None
@@ -149,20 +167,59 @@ class PreferredAligner(cv.ParaformerAnchorAligner):
             # For a verified recovery only, attempt shared measured real-audio
             # overlapping windows. No fixed/interpolated cue boundary.
             if not os.environ.get("NATURAL_PRIOR"):raise
-            m=re.search(r"\bcue ([0-9]+)$",str(error))
-            if not m:raise
-            target=int(m[1]);idx=next((i for i,r in enumerate(rows) if r["cue"]==target),None)
+            m=re.search(r"\bcue ([0-9]+)$",str(error));hint=None
+            if m:target=int(m[1])
+            else:
+                # A known original unnamed error is not authority to choose a
+                # convenient cut. Only a request-bound actual prior WAV, original
+                # error, exact cues/text and PCM can nominate a disputed cue.
+                # The whole original gates still have to pass on two real decodes.
+                hint=recovery_hint(self.lesson_id,x,rate,rows,str(error))
+                if hint is None:raise
+                target=hint["cue"]
+            idx=next((i for i,r in enumerate(rows) if r["cue"]==target),None)
             if idx is None:raise
+            if hint and hint["method"]=="reviewed-term-resample-16k":
+                from verified_term_recovery import recover
+                return recover(x,rate,rows,self,terms,TERMS,hint)
             from retry_window_alignment import repair_one
             from resegment_alignment import resegment
             local_error="not an internal cut"
-            if idx:
+            if idx and hint is None:
                 try:return repair_one(x,rate,rows,tokens,times,idx,self)
                 except ValueError as e:local_error=str(e)
             cuts,receipt=resegment(x,rate,rows,target,self)
             receipt["strict_overlap_redecode"]["failed_original_full_pass"]=str(error)
             receipt["strict_overlap_redecode"]["failed_standard_local_retry"]=local_error
+            if hint is not None:receipt["strict_overlap_redecode"]["archived_failed_cue_locator"]=hint
             return cuts,receipt
+def explicit_replacement(text,ctx):
+    prior=os.environ.get("NATURAL_PRIOR")
+    if not prior:return None
+    p=Path(prior);origin=base.read_json(p/"origin.json")
+    candidates=[r for r in origin.get("replace_groups",[]) if r["id"]==ctx["id"] and r["group"]==ctx["group"] and "explicit_unused_seed" in r]
+    if not candidates:return None
+    cv.need(len(candidates)==1,"ambiguous explicitly requested real group")
+    r=candidates[0];d=p/"raw"/ctx["id"];wav=d/("group-%03d.wav"%ctx["group"]);meta=wav.with_suffix(".json");failed=d/"alignment-failures.json"
+    cv.need(all(f.is_file() and not f.is_symlink() for f in (wav,meta,failed)) and base.digest(wav)==r["old_raw_sha256"] and base.digest(meta)==r["old_meta_sha256"] and base.digest(failed)==r["failure_sha256"],"explicit replacement not bound to actual prior raw and failure bytes")
+    j=base.read_json(meta);prof=j["profile"];err=base.read_json(failed)
+    cv.need(j["text"]==text and r["cues"]==ctx["cues"] and all(prof[k]==ctx[k] for k in ("id","group","cues","scene","capture_text_sha256")) and j["raw_wav_sha256"]==r["old_raw_sha256"] and err["id"]==ctx["id"] and err["all_aligned"] is False,"explicit replacement original group differs")
+    report=[a for a in err["failures"] if a["id"]==ctx["id"] and a["group"]==ctx["group"] and a["cues"]==ctx["cues"] and a["capture_text_sha256"]==ctx["capture_text_sha256"] and a["actual_samples"]==prof["samples"] and a["error"]==r["original_failure"]]
+    cv.need(len(report)==1 and r["reason"].strip(),"explicit replacement does not identify the recorded actual failure")
+    cad=prof["cadence_selection"];history=cad.get("prior_attempts",[])+cad["candidates"];seeds={a["seed"] for a in history}
+    cv.need(cad["selected_seed"]==prof["seed"] and cad["selected_raw_pcm16_sha256"]==prof["raw_pcm_sha256"] and seeds<={20270101,20270102,20270103} and r["explicit_unused_seed"] in {20270101,20270102,20270103}-seeds,"must use a genuinely unused fixed stock-voice seed, not blindly regenerate")
+    return r,history,origin
+def explicit_take(raw_take,aligner,text,ctx,path,plan):
+    from adaptive_cadence import POLICY,profile,violation
+    r,history,origin=plan;seed=r["explicit_unused_seed"]
+    raw,rate=raw_take(text,{**ctx,"seed":seed});candidate={"seed":seed,**profile(raw,rate,text,aligner,False),"kind":"explicit one new same-stock-voice take"}
+    cv.need(candidate["raw_pcm16_sha256"] not in {h["raw_pcm16_sha256"] for h in history},"new explicit waveform identical to disqualified prior take")
+    report={"schema":"actual-cadence-selection/1","group":ctx["group"],"cue_ids":ctx["cues"],"text_sha256":ctx["capture_text_sha256"],"policy":POLICY,"selected_seed":seed,"selected_raw_pcm16_sha256":candidate["raw_pcm16_sha256"],"candidates":[candidate],"prior_attempts":history,
+        "explicit_same_voice_repair":{"actual_prior_run":origin["origin_run"],"actual_prior_artifact":origin["diagnostic"]["id"],"exact_failure_request":r,"new_actual_calls":1,"no_other_groups_regenerated":True},
+        "outside_preferred_pace":violation(candidate["units_per_second"])>0,"extreme_pace_review":candidate["source_units"]>=POLICY["minimum_units_for_retry"] and not POLICY["review_min_units_per_second"]<=candidate["units_per_second"]<=POLICY["review_max_units_per_second"],
+        "human_listened":False,"limitations":"A genuinely new same-voice whole paragraph, not a verified delivery until stringent actual alignment and independent cue recognition pass; no subjective hearing claim."}
+    cv.need(not path.exists(),"refusing to overwrite explicit actual replacement evidence")
+    base.write_json(path,report);return raw,rate
 class Engine:
     def __init__(self,model,align):
         root=Path(__file__).resolve().parent.parent;cfg=base.read_json(root/"course/preferred-erp-voice.json");preferred.validate_lock(cfg)
@@ -177,6 +234,7 @@ class Engine:
     def close(self):self.worker.close()
     def synth(self,text,ctx):
         text=text.strip();cv.need(text and len(text.encode())<=2200,"paragraph outside bounded worker input")
+        replacement=explicit_replacement(text,ctx)
         cached=previous_raw(self,text,ctx)
         if cached is not None:return cached
         # User-preferred ERP default seed remains identical. The shared
@@ -187,7 +245,9 @@ class Engine:
         def raw_take(t,c):
             x,r=self.worker(t,c);actual_takes[c["seed"]]=(pcm16(x),r);return x,r
         cadence_path=self.debug/("group-%03d.cadence.json"%ctx["group"])
-        started=time.monotonic();rawf,rate=choose(raw_take,self.align,text,ctx,cadence_path);elapsed=time.monotonic()-started
+        started=time.monotonic()
+        rawf,rate=explicit_take(raw_take,self.align,text,ctx,cadence_path,replacement) if replacement else choose(raw_take,self.align,text,ctx,cadence_path)
+        elapsed=time.monotonic()-started
         decision=base.read_json(cadence_path);seed=decision["selected_seed"]
         cv.need(rate==24000 and len(actual_takes)==len(decision["candidates"]),"incorrect stock voice rate or candidate count")
         edited,receipt=preferred.reduce_excess_quiet(rawf,rate)
