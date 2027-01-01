@@ -114,6 +114,8 @@ def render(root,batch,model,align,asr,work,dist):
         # Any exceptional lesson must undergo actual editorial review rather than truncation.
         subprocess.run([sys.executable,str(root/"tools/check_render.py"),"--out",str(f),"--id",lid,"--source-seconds",str(seconds[lid]),"--min-ratio",".60","--max-ratio","1.35"],cwd=root,check=True)
         recognize(f,lid,asr)
+        from natural_audit import audit
+        audit(root,lid,f)
         target=dist/lid;target.mkdir()
         for ext in SUFFIX:shutil.copyfile(f/("timing.json" if ext==".timing.json" else lid+ext),target/(lid+ext))
         qa,pros,screen,files=verified(target,l,seconds[lid])
