@@ -36,6 +36,7 @@ def verify_release(commit,work):
     base_index=pull(commit,"videos/index.json",work)
     idx=base.read_json(base_index);rq(idx["edition"]=="natural-paragraph-v2" and idx["previous_release"]==OLD and idx["all_measured_checks_passed"] is True and idx["human_listening_verified"] is False,"wrong release identity")
     rq([r["id"] for r in idx["items"]]==base.IDS and len(idx["items"])==42,"incomplete 42-course index")
+    rq(idx["model"]["speaker"]=="serena" and idx["model"]["reference"]["user_preferred_edited_wav_sha256"]=="4adb084d02f0e317984048ad7620104fb215ae3bf91323a32de8f732e39530da" and idx["model"]["engine_revision"]=="f7e9ad57e01b2fb6a3f55785d683e09a19cc0153","wrong personally selected voice or approved engine")
     source=pull(commit,"course/lessons.json",work);rq(base.digest(source)==SOURCE_SHA,"published approved transcript changed")
     from full_revision import lines as caption_lines
     lessons={l["id"]:l for l in base.read_json(source)};rq(list(lessons)==base.IDS,"actual source course differs")
