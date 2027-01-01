@@ -18,6 +18,10 @@ MODEL={
     "style":"用自然标准普通话。你在和坐在对面的同事解释一个真实业务例子，说得清楚、亲切。按意思连贯地讲，轻重有别，问句自然，不要朗诵或字字用力。只读所给文字，不添加稿中没有的语气词。",
     "long_pause_policy":"Only internal near-silence >0.90s, no voiced F0, retaining native edges and >0.60s of pause; no added silence or respeed.",
 }
+TERM_REPAIRS={
+    "Java 的测试禁止核心引用数据库和框架。":"加瓦 语言的测试规则，可以禁止核心引用数据库和框架。",
+    "Python 的导入规则还能禁止两个适配器互相牵连。":"派森 语言的导入规则，还能禁止两个适配器互相牵连。",
+}
 def source_pairs(beat):
     # Keep punctuation and English names in raw reviewed text; old Kokoro's
     # engineering-specific phonetic substitutions are not automatically valid here.
@@ -25,6 +29,7 @@ def source_pairs(beat):
     cv.need(len(a)==len(b)>0,"caption and approved spoken source diverge")
     # A narrow, actual dual-ASR-disputed transition from this very course.
     b=["外面两层标签，是 SOAP 的信封和正文，里面是办业务要填的字段。" if t=="外面两层标签示意 SOAP 信封和正文，里面是办业务要填的字段。" else t for t in b]
+    if os.environ.get("NATURAL_TERM_REPAIR")=="d-cn-demonstrated":b=[TERM_REPAIRS.get(t,t) for t in b]
     return list(zip(a,b))
 def timing_check(lesson,tm):
     wanted=[(r["scene"],r["beat"],r["caption"],r["speech"]) for r in cv.cue_rows(lesson,source_pairs)]
@@ -145,9 +150,10 @@ class MergedKokoro:
         p=Path(model);zh=voice.lecture_lexicon(p);en=voice.lecture_english_lexicon(p)
         self.budget=PinnedLexiconBudget(p,zh,en)
         k=sk.OfflineTtsKokoroModelConfig(model=str(p/"model.int8.onnx"),voices=str(p/"voices.bin"),tokens=str(p/"tokens.txt"),lexicon=str(en)+","+str(zh))
-        c=sk.OfflineTtsConfig(model=sk.OfflineTtsModelConfig(kokoro=k,num_threads=2),max_num_sentences=1,silence_scale=.65)
+        self.scale=float(os.environ.get("NATURAL_KOKORO_SCALE",".65"));cv.need(self.scale in {.65,1.0},"unverified native pause setting")
+        c=sk.OfflineTtsConfig(model=sk.OfflineTtsModelConfig(kokoro=k,num_threads=2),max_num_sentences=1,silence_scale=self.scale)
         cv.need(c.validate(),"invalid fixed merged Kokoro engine");self.engine=sk.OfflineTts(c);self.stats=[];self.speaker=14
-        self.model={"name":base.MODEL,"archive_sha256":base.MODEL_SHA256,"stock_speaker":14,"rate":24000,"voice_cloning":False,"silence_scale":.65,"speed":1.0,"merge_min_words":200,"merge_max_words":200,"max_wrapped_phones":480}
+        self.model={"name":base.MODEL,"archive_sha256":base.MODEL_SHA256,"stock_speaker":14,"rate":24000,"voice_cloning":False,"silence_scale":self.scale,"speed":1.0,"merge_min_words":200,"merge_max_words":200,"max_wrapped_phones":480}
     def normalize(self,text):
         # Quote boundary retained as a lexical space instead of turning said
         # "tomorrow" into the unrelated verb "说明".
@@ -156,7 +162,13 @@ class MergedKokoro:
         # Balance semantic groups first, then conservatively split only at
         # intact original cues using the fixed model's phone count.
         out=[]
-        for group in cv.group_plan(rows,**kwargs):
+        # Preserve the same tested semantic grouping when a narrow spoken
+        # name is clarified; captions and grouping boundaries stay fixed.
+        inv={v:k for k,v in TERM_REPAIRS.items()}
+        baseline=[{**r,"speech":inv.get(r["speech"],r["speech"])} for r in rows]
+        bycue={r["cue"]:r for r in rows}
+        for old_group in cv.group_plan(baseline,**kwargs):
+            group=[bycue[r["cue"]] for r in old_group]
             cur=[]
             for row in group:
                 trial=cur+[row];text=self.normalize("".join(r["speech"] for r in trial))
@@ -172,7 +184,7 @@ class MergedKokoro:
         actual=self.normalize(text);n=self.budget.count(actual);cv.need(n<=480,"fixed model token budget exceeded")
         cached=previous_raw(self,actual,ctx)
         if cached is not None:return cached
-        g=self.sk.GenerationConfig();g.sid=14;g.speed=1.0;g.silence_scale=.65
+        g=self.sk.GenerationConfig();g.sid=14;g.speed=1.0;g.silence_scale=self.scale
         g.extra={"min_words_in_sentence":"200","max_words_in_sentence":"200","debug":"1"}
         started=time.monotonic();a=self.engine.generate(actual,g);elapsed=time.monotonic()-started
         x=np.asarray(a.samples,dtype=np.float32)
