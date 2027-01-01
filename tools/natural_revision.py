@@ -83,7 +83,9 @@ def render(root,batch,model,align,asr,work,dist):
         try:
             lid=l["id"];f=work/lid;print(json.dumps({"id":lid,"phase":"continuous narration"}),flush=True)
             prior=os.environ.get("NATURAL_PRIOR")
-            if prior and (Path(prior)/"complete"/lid).is_dir():
+            candidate=Path(prior)/"complete"/lid if prior else None
+            complete_candidate=(candidate is not None and candidate.is_dir() and {p.name for p in candidate.iterdir()}=={lid+x for x in SUFFIX} and jread(candidate/(lid+".qa.json")).get("passed") is True)
+            if complete_candidate:
                 from natural_repair import repair_complete
                 origin=jread(Path(prior)/"origin.json")
                 origin["raw_root"]=str(Path(prior)/"raw")
