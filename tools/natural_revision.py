@@ -173,7 +173,7 @@ def assemble(root,artifacts,bundle):
     print(json.dumps({"lessons":42,"media":42*len(SUFFIX),"seconds":total,"cues":cues,"paragraph_calls":calls}),flush=True)
 def stage(root,bundle,out):
     s=source(root);ls,seconds=schema(root)
-    index=jread(bundle/"videos/index.json");rq(index["render_source"]==s and index["actual_producer_run"]==int(os.environ["GITHUB_RUN_ID"]) and index["all_measured_checks_passed"] is True,"wrong actual publication source")
+    index=jread(bundle/"videos/index.json");rq(index["render_source"]==s and index.get("assembly_run",index["actual_producer_run"])==int(os.environ["GITHUB_RUN_ID"]) and index["all_measured_checks_passed"] is True,"wrong actual publication source")
     rq({p.relative_to(bundle).as_posix() for p in bundle.rglob("*") if p.is_file()}==PATHS and all(not p.is_symlink() for p in bundle.rglob("*")),"wrong bundle inventory")
     for l,r in zip(ls,index["items"],strict=True):
         rq(l["id"]==r["id"],"incorrect actual lesson identity")
@@ -199,7 +199,7 @@ def stage(root,bundle,out):
     result=objects.api_request(token,"POST","/git/trees",{"base_tree":root_tree,"tree":entries});rq(result["sha"]==tree,"remote tree mismatch")
     sha=objects.api_request(token,"POST","/git/commits",{"message":"Publish 42 complete architecture lessons with continuous natural Mandarin narration","tree":tree,"parents":[s]})["sha"]
     got=objects.api_request(token,"GET","/git/commits/"+sha);rq(got["tree"]["sha"]==tree and [p["sha"] for p in got["parents"]]==[s],"remote commit mismatch")
-    out.mkdir();receipt={"source":s,"run":index["actual_producer_run"],"publication":sha,"tree":tree,"paths":len(PATHS),"inventory":inventory,"total_seconds":index["total_seconds"],"paragraph_syntheses":index["paragraph_syntheses"],"subtitle_cues":index["subtitle_cues"],"refs_written":False}
+    out.mkdir();receipt={"source":s,"run":index.get("assembly_run",index["actual_producer_run"]),"publication":sha,"tree":tree,"paths":len(PATHS),"inventory":inventory,"total_seconds":index["total_seconds"],"paragraph_syntheses":index["paragraph_syntheses"],"subtitle_cues":index["subtitle_cues"],"refs_written":False}
     jwrite(out/"object-receipt.json",receipt);print(json.dumps({k:v for k,v in receipt.items() if k!="inventory"}),flush=True)
 def main():
     p=argparse.ArgumentParser();p.add_argument("--root",type=Path,default=Path("."))
