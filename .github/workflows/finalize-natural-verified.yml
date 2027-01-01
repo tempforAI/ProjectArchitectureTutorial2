@@ -1,0 +1,53 @@
+name: Assemble only authenticated complete natural-Qwen course media
+'on':
+  push:
+    branches: [work/natural-prosody-v2]
+    paths: [course/natural-finalize-request.json]
+permissions:
+  contents: write
+  actions: read
+concurrency:
+  group: natural-prosody-v2-finalization
+  cancel-in-progress: false
+jobs:
+  verified-assembly:
+    if: github.repository == 'tempforAI/ProjectArchitectureTutorial2' && github.event.repository.private == false
+    runs-on: ubuntu-24.04
+    timeout-minutes: 70
+    env:
+      NATURAL_TERM_REPAIR: preferred-erp-v3
+      PYTHONDONTWRITEBYTECODE: '1'
+      PYTHONUNBUFFERED: '1'
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 256
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.12'
+      - name: Fixed verifier only (no voice or video rendering)
+        run: |
+          python -m pip --disable-pip-version-check install --only-binary=:all: --no-cache-dir numpy==2.3.5
+      - name: Retrieve exact official artifacts and verify 42 distinct actual lessons
+        env:
+          READ_TOKEN: ${{ github.token }}
+        run: python -B tools/natural_finalize.py --bundle _release-tree --work "$RUNNER_TEMP/actual"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: complete-natural-revision
+          path: _release-tree/
+          if-no-files-found: error
+          retention-days: 14
+          compression-level: 0
+      - name: Stage exact verified Git content objects only
+        env:
+          OBJECT_TOKEN: ${{ github.token }}
+        run: python -B tools/natural_revision.py stage --bundle _release-tree --out _object_receipt
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: natural-object-receipt
+          path: _object_receipt/
+          if-no-files-found: error
+          retention-days: 14
