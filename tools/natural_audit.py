@@ -61,7 +61,13 @@ def audit(root,lid,folder):
     old=root/"videos"/lid/(lid+".mp4");new=folder/(lid+".mp4")
     base.require(old.is_file() and new.is_file(),"missing baseline or actual final audio")
     before=stats(decode(old));after=stats(decode(new));terms=term_audit(root,lid,tm,pros,screen)
-    pros["whole_film_objective_screen"]={"old_actual_mp4_sha256":base.digest(old),"new_actual_mp4_sha256":base.digest(new),"old":before,"new":after,
+    suspicious=[]
+    for g in pros["groups"]:
+        source=norm(g["text"]);observed=norm("".join(t["token"].replace("@@","") for t in g["token_timestamps"]))
+        extras={c:observed.count(c)-source.count(c) for c in "嗯呃哼啊诶唉" if observed.count(c)>source.count(c)}
+        repeats=[m.group(0) for m in re.finditer(r"([\u3400-\u9fff])\1{2,}",observed) if m.group(0) not in source]
+        if extras or repeats:suspicious.append({"group":g["group"],"cues":g["cues"],"possible_unwritten_fillers":extras,"possible_unwritten_repeats":repeats})
+    pros["whole_film_objective_screen"]={"possible_added_fillers_or_repeats":suspicious,"old_actual_mp4_sha256":base.digest(old),"new_actual_mp4_sha256":base.digest(new),"old":before,"new":after,
         "actual_technical_term_recognition":terms,"limitations":"Acoustic measures compare actual decoded films, not naturalness or voice taste. Recognizer matches cannot verify tone, accent, or English pronunciation. A missing recognized variant is a review flag, not conclusive mispronunciation. No human listening asserted."}
     base.write_json(p,pros)
     print(json.dumps({"id":lid,"old_seconds":before["seconds"],"new_seconds":after["seconds"],"old_pitch_reset":before["pitch_reset_median_semitones"],"new_pitch_reset":after["pitch_reset_median_semitones"],"long_pauses":len(after["internal_pauses_ge1_2s"]),"term_review":sum(x["review_state"]=="needs_content_or_pronunciation_review" for x in terms)},ensure_ascii=False),flush=True)
