@@ -149,7 +149,7 @@ class PreferredAligner(cv.ParaformerAnchorAligner):
             # For a verified recovery only, attempt shared measured real-audio
             # overlapping windows. No fixed/interpolated cue boundary.
             if not os.environ.get("NATURAL_PRIOR"):raise
-            m=re.search(r"\\bcue ([0-9]+)$",str(error))
+            m=re.search(r"\bcue ([0-9]+)$",str(error))
             if not m:raise
             target=int(m[1]);idx=next((i for i,r in enumerate(rows) if r["cue"]==target),None)
             if idx is None:raise
