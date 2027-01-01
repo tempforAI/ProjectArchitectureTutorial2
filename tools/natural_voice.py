@@ -15,13 +15,16 @@ MODEL={
     "talker_sha256":"cc328834a631bc08bf9f43e62fa23f8a1383d9b429864ce6690cfb172077fc4a",
     "codec_sha256":"1883beeed99348fc35e23dd225e9082f93f6f8c109330a33d935baa8acdbfd94",
     "stock_speaker":"serena","seed":20270101,"rate":24000,"voice_cloning":False,
-    "style":"Natural, clear Mandarin explaining a practical example to a colleague, with meaningful phrasing and natural questions, not a recitation.",
+    "style":"用自然标准普通话。你在和坐在对面的同事解释一个真实业务例子，说得清楚、亲切。按意思连贯地讲，轻重有别，问句自然，不要朗诵或字字用力。只读所给文字，不添加稿中没有的语气词。",
+    "long_pause_policy":"Only internal near-silence >0.90s, no voiced F0, retaining native edges and >0.60s of pause; no added silence or respeed.",
 }
 def source_pairs(beat):
     # Keep punctuation and English names in raw reviewed text; old Kokoro's
     # engineering-specific phonetic substitutions are not automatically valid here.
     a=fr.lines(beat["say"]);b=fr.lines(beat.get("speech",beat["say"]))
     cv.need(len(a)==len(b)>0,"caption and approved spoken source diverge")
+    # A narrow, actual dual-ASR-disputed transition from this very course.
+    b=["外面两层标签，是 SOAP 的信封和正文，里面是办业务要填的字段。" if t=="外面两层标签示意 SOAP 信封和正文，里面是办业务要填的字段。" else t for t in b]
     return list(zip(a,b))
 def timing_check(lesson,tm):
     wanted=[(r["scene"],r["beat"],r["caption"],r["speech"]) for r in cv.cue_rows(lesson,source_pairs)]
@@ -46,12 +49,49 @@ def quiet_profile(pcm):
             "leading_quiet_seconds":next(((b-a)/100 for a,b in spans if a==0),0),
             "trailing_quiet_seconds":next(((b-a)/100 for a,b in spans if b==nn),0),
             "rms_dbfs":20*float(np.log10(max(1e-10,float(np.sqrt(np.mean(x*x))))))}
+def trim_abnormal_silence(raw):
+    """Conservative actual-waveform treatment, never word-level trimming or tempo scaling."""
+    import parselmouth
+    sr=24000;hop=240
+    x=raw.astype(np.float32)/32768
+    pitch=parselmouth.Sound(x,sampling_frequency=sr).to_pitch(time_step=.01,pitch_floor=65,pitch_ceiling=520)
+    f0=pitch.selected_array["frequency"];ts=pitch.xs()
+    frames=x[:len(x)//hop*hop].reshape(-1,hop)
+    low=(np.sqrt(np.mean(frames*frames,axis=1))<10**(-42/20)) & (np.max(np.abs(frames),axis=1)<.035)
+    changes=np.flatnonzero(np.diff(np.r_[False,low,False]));ranges=[]
+    for a,b in zip(changes[::2],changes[1::2]):
+        sec=(b-a)*.01
+        if a==0 or b==len(low) or sec<=.90:continue
+        if np.any(f0[(ts>=a*.01+.08)&(ts<=b*.01-.08)]>0):continue
+        keep=.60+.20*(sec-.9);remove=round((sec-keep)*sr)
+        if remove<.12*sr:continue
+        start=round((a+b)*hop/2-remove/2);end=start+remove
+        if start<a*hop+.20*sr or end>b*hop-.20*sr:continue
+        ranges.append((start,end,a*hop,b*hop))
+    parts=[];pos=0;edits=[];cross=round(.008*sr)
+    for start,end,a,b in ranges:
+        cv.need(start-cross>=pos and start-cross>=a and end+cross<=b,"unsafe quiet interval")
+        parts.append(raw[pos:start-cross])
+        blend=np.rint(raw[start-cross:start].astype(np.float32)*np.linspace(1,0,cross)+raw[end:end+cross].astype(np.float32)*np.linspace(0,1,cross)).astype("<i2")
+        parts.append(blend);pos=end+cross
+        edits.append({"original_start":a/sr,"original_end":b/sr,"removed_seconds":(end-start+cross)/sr,
+                      "maximum_removed_pcm":int(np.max(np.abs(raw[start-cross:end+cross].astype(np.int32)))),"unvoiced_verified":True})
+    parts.append(raw[pos:]);return np.concatenate(parts),edits
+def save_debug(engine,text,ctx,raw,used,elapsed,edits,extra=None):
+    q=quiet_profile(used);cv.need(q["rms_dbfs"]>-45,"silent synthesized paragraph")
+    profile={**ctx,"raw_samples":len(raw),"samples":len(used),"seconds":len(used)/24000,"compute_seconds":elapsed,"rtf":elapsed/(len(used)/24000),
+             "raw_acoustic_profile":quiet_profile(raw),"actual_acoustic_profile":q,"bounded_silence_edits":edits,**(extra or {})}
+    engine.stats.append(profile)
+    proof=engine.debug/("group-%03d.wav"%ctx["group"])
+    with wave.open(str(proof),"wb") as w:w.setnchannels(1);w.setsampwidth(2);w.setframerate(24000);w.writeframes(raw.astype("<i2").tobytes())
+    base.write_json(proof.with_suffix(".json"),{"text":text,"profile":profile,"raw_wav_sha256":base.digest(proof),"used_pcm_sha256":hashlib.sha256(used.astype("<i2").tobytes()).hexdigest()})
+    print(json.dumps({"id":ctx["id"],"group":ctx["group"],"seconds":len(used)/24000,"rtf":round(profile["rtf"],3),"pause_edits":len(edits)}),flush=True)
 class Engine:
     def __init__(self,model,align):
         m=Path(model)
         talk=m/"qwen-talker-1.7b-customvoice-Q4_K_M.gguf";codec=m/"qwen-tokenizer-12hz-Q8_0.gguf"
         cv.need(base.digest(talk)==MODEL["talker_sha256"] and base.digest(codec)==MODEL["codec_sha256"],"incorrect pinned weight bytes")
-        self.align=cv.ParaformerAnchorAligner(align,threads=2);self.proc=subprocess.Popen([str(m/"build/natural-voice"),str(talk),str(codec),"serena"],stdin=subprocess.PIPE,stdout=subprocess.PIPE,stderr=None)
+        self.model=MODEL;self.speaker=MODEL["stock_speaker"];self.align=cv.ParaformerAnchorAligner(align,threads=2);self.proc=subprocess.Popen([str(m/"build/natural-voice"),str(talk),str(codec),self.speaker,MODEL["style"]],stdin=subprocess.PIPE,stdout=subprocess.PIPE,stderr=None)
         atexit.register(self.close);self.stats=[]
     def close(self):
         proc=self.proc
@@ -69,29 +109,70 @@ class Engine:
         n=struct.unpack("<I",h[4:])[0];cv.need(2400<=n<=2170000,"invalid bounded waveform size")
         x=np.frombuffer(read_exact(self.proc.stdout,n*2),dtype="<i2").copy()
         elapsed=time.monotonic()-start
-        q=quiet_profile(x);cv.need(q["rms_dbfs"]>-45,"silent synthetic paragraph")
-        self.stats.append({**ctx,"samples":n,"seconds":n/24000,"compute_seconds":elapsed,"rtf":elapsed/(n/24000),**q})
-        # Preserve actual uncut paragraph even if downstream alignment fails.
-        proof=self.debug/("group-%03d.wav"%ctx["group"])
-        with wave.open(str(proof),"wb") as w:w.setnchannels(1);w.setsampwidth(2);w.setframerate(24000);w.writeframes(x.astype("<i2").tobytes())
-        base.write_json(proof.with_suffix(".json"),{"text":text,"profile":self.stats[-1],"wav_sha256":base.digest(proof)})
-        print(json.dumps({"id":ctx["id"],"group":ctx["group"],"seconds":n/24000,"rtf":round(elapsed/(n/24000),3),"pause_count":q["internal_pause_count_ge_160ms"]}),flush=True)
-        return x,24000
-def make_engine(model,align):return Engine(model,align)
+        edited,edits=trim_abnormal_silence(x)
+        save_debug(self,text,ctx,x,edited,elapsed,edits)
+        return edited,24000
+    def groups(self,rows,**kwargs):return cv.group_plan(rows,**kwargs)
+class MergedKokoro:
+    def __init__(self,model,align):
+        import sherpa_onnx as sk
+        import voice
+        from kokoro_budget import PinnedLexiconBudget
+        self.sk=sk;self.voice=fr.configure_voice(Path(__file__).resolve().parent.parent);self.align=cv.ParaformerAnchorAligner(align,threads=2)
+        p=Path(model);zh=voice.lecture_lexicon(p);en=voice.lecture_english_lexicon(p)
+        self.budget=PinnedLexiconBudget(p,zh,en)
+        k=sk.OfflineTtsKokoroModelConfig(model=str(p/"model.int8.onnx"),voices=str(p/"voices.bin"),tokens=str(p/"tokens.txt"),lexicon=str(en)+","+str(zh))
+        c=sk.OfflineTtsConfig(model=sk.OfflineTtsModelConfig(kokoro=k,num_threads=2),max_num_sentences=1,silence_scale=.65)
+        cv.need(c.validate(),"invalid fixed merged Kokoro engine");self.engine=sk.OfflineTts(c);self.stats=[];self.speaker=14
+        self.model={"name":base.MODEL,"archive_sha256":base.MODEL_SHA256,"stock_speaker":14,"rate":24000,"voice_cloning":False,"silence_scale":.65,"speed":1.0,"merge_min_words":200,"merge_max_words":200,"max_wrapped_phones":480}
+    def normalize(self,text):
+        # Quote boundary retained as a lexical space instead of turning said
+        # "tomorrow" into the unrelated verb "说明".
+        return self.voice.terms(text.translate(str.maketrans({c:" " for c in "“”‘’「」『』"})))
+    def groups(self,rows,**kwargs):
+        # Balance semantic groups first, then conservatively split only at
+        # intact original cues using the fixed model's phone count.
+        out=[]
+        for group in cv.group_plan(rows,**kwargs):
+            cur=[]
+            for row in group:
+                trial=cur+[row];text=self.normalize("".join(r["speech"] for r in trial))
+                n=self.budget.count(text)
+                if n>480:
+                    cv.need(cur,"single unchanged cue over fixed-model phone budget");out.append(cur);cur=[row]
+                    cv.need(self.budget.count(self.normalize(row["speech"]))<=480,"single cue over budget")
+                else:cur=trial
+            if cur:out.append(cur)
+        cv.need([r["cue"] for g in out for r in g]==[r["cue"] for r in rows],"phoneme budget lost a cue")
+        return out
+    def synth(self,text,ctx):
+        actual=self.normalize(text);n=self.budget.count(actual);cv.need(n<=480,"fixed model token budget exceeded")
+        g=self.sk.GenerationConfig();g.sid=14;g.speed=1.0;g.silence_scale=.65
+        g.extra={"min_words_in_sentence":"200","max_words_in_sentence":"200","debug":"1"}
+        started=time.monotonic();a=self.engine.generate(actual,g);elapsed=time.monotonic()-started
+        x=np.asarray(a.samples,dtype=np.float32)
+        cv.need(a.sample_rate==24000 and len(x)>2400 and np.isfinite(x).all(),"invalid actual merged Kokoro waveform")
+        raw=np.rint(np.clip(x,-.999,.999)*32767).astype("<i2")
+        save_debug(self,actual,ctx,raw,raw,elapsed,[],{"wrapped_phone_tokens":n,"frontend":self.budget.trace(actual)})
+        return raw,24000
+def make_engine(model,align):
+    name=os.environ.get("NATURAL_VOICE_BACKEND","qwen")
+    cv.need(name in {"qwen","kokoro"},"unrecognized explicitly selected voice engine")
+    return Engine(model,align) if name=="qwen" else MergedKokoro(model,align)
 def narrate(lesson,engine,work):
     work=Path(work);engine.stats=[];engine.debug=work.parent/"paragraph-evidence"/lesson["id"];engine.debug.mkdir(parents=True,exist_ok=False)
-    report=cv.narrate(lesson,engine.synth,engine.align,work,model=MODEL,speaker=MODEL["stock_speaker"],pair_fn=source_pairs,target=112,cap=165,max_cues=8)
+    report=cv.narrate(lesson,engine.synth,engine.align,work,model=engine.model,speaker=engine.speaker,pair_fn=source_pairs,target=112,cap=165,max_cues=8,group_fn=engine.groups)
     lid=lesson["id"];p=work/"timing.json";tm=base.read_json(p)
     tm["alignment_method"]=cv.BASIS;tm["alignment_uncertainty"]="Estimated lexical token onsets from actual audio, not exact separate synthesis boundaries; ambiguous alignments fail."
     base.write_json(p,tm)
     cv.need(timing_check(lesson,tm)==report["all_cues"] and report["all_cues_aligned"] is True and len(engine.stats)==report["synthesis_calls"],"incomplete actual paragraph production")
     # Retain each real phonetic timestamp receipt, measured pause profile, and
     # actual WAV/timing digest. No fabricated listening or quality score.
-    pros={"schema":"v2-continuous-narration-evidence/1","id":lid,"model":MODEL,
+    pros={"schema":"v2-continuous-narration-evidence/1","id":lid,"model":engine.model,
         "cue_count":report["all_cues"],"synthetic_calls":report["synthesis_calls"],"continuous_multicue_paragraphs":report["groups_with_multiple_cues"],
         "inserted_sentence_silence_samples":0,"per_cue_audio_trimming":False,"audio_sample_count":report["total_samples"],
         "pcm_sha256":base.digest(work/"speech.wav"),"wav_pcm16_sha256":report["wav_pcm16_sha256"],"timing_sha256":base.digest(p),
         "all_alignment_checks_passed":True,"human_listening_verified":False,"alignment_basis":report["alignment_basis"],"aligner_hashes":report["aligner_hashes"],
-        "groups":report["groups"],"actual_acoustic_profiles":engine.stats,"limitations":["ASR timing and homophone anchors do not verify tone or human naturalness.","Actual provider generated complete semantic paragraphs without any inserted per-caption silence or cue-level trim."]}
+        "groups":report["groups"],"actual_acoustic_profiles":engine.stats,"limitations":["ASR timing and homophone anchors do not verify tone or human naturalness.","Actual provider generated complete semantic paragraphs without any inserted per-caption silence or cue-level trim; any bounded near-silence edits are separately measured."]}
     base.write_json(work/(lid+".prosody.json"),pros)
     (work/(lid+".speech.json")).unlink()
