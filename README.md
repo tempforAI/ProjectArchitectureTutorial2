@@ -1,8 +1,8 @@
-# 架构怎么选 · 讲给人听的修订版
+# 架构怎么选 · 第二版完整讲解
 
-**[完整成片目录：42 集，共 71 分 47 秒](https://github.com/tempforAI/ProjectArchitectureTutorial2/tree/bbb24f6b5c096088831f3a0d3e84534f01f266b9)** · [先看 2.5：老 ERP 为什么不能直接读 JSON？](https://raw.githubusercontent.com/tempforAI/ProjectArchitectureTutorial2/bbb24f6b5c096088831f3a0d3e84534f01f266b9/videos/ch02-05-soa-esb/ch02-05-soa-esb.mp4) · [试看 6.1：两单争最后一副耳机](https://raw.githubusercontent.com/tempforAI/ProjectArchitectureTutorial2/bbb24f6b5c096088831f3a0d3e84534f01f266b9/videos/ch06-01-day-one-monolith/ch06-01-day-one-monolith.mp4)
+**[完整成片目录：42 集，共 3 小时 5 分 13 秒](https://github.com/tempforAI/ProjectArchitectureTutorial2/tree/d1c9c67d1fea17729c4fd6e0143929a6aa4e228a)** · [先看 2.5：老 ERP 为什么不能直接读 JSON？](https://raw.githubusercontent.com/tempforAI/ProjectArchitectureTutorial2/d1c9c67d1fea17729c4fd6e0143929a6aa4e228a/videos/ch02-05-soa-esb/ch02-05-soa-esb.mp4) · [试看 6.1：两单争最后一副耳机](https://raw.githubusercontent.com/tempforAI/ProjectArchitectureTutorial2/d1c9c67d1fea17729c4fd6e0143929a6aa4e228a/videos/ch06-01-day-one-monolith/ch06-01-day-one-monolith.mp4)
 
-这套课留着[原版](https://github.com/tempforAI/ProjectArchitectureTutorial/tree/1f9e492ddf603499b701d7b5c8834b1b366a485a)的 42 个主题，把镜头、旁白和字幕重新做一遍。目标不是教你背更多名字，而是下次有人说“这里得上微服务”时，你知道该先问什么。
+这套课留着[原版](https://github.com/tempforAI/ProjectArchitectureTutorial/tree/1f9e492ddf603499b701d7b5c8834b1b366a485a)的 42 个主题，把镜头、旁白和字幕重新做一遍。这次把前一版压掉的背景、因果、例子和取舍讲足；原课总时长为 3 小时 1 分 44 秒，新版实际多约 1.9%。目标不是教你背更多名字，而是下次有人说“这里得上微服务”时，你知道该先问什么。
 
 ## 举个例子：订单怎么和老库存系统说上话？
 
@@ -17,5 +17,6 @@
 ## 版本与材料
 
 - [原版目录、图文和可运行例子](https://github.com/tempforAI/ProjectArchitectureTutorial/tree/1f9e492ddf603499b701d7b5c8834b1b366a485a)按固定版本保留；本仓库不修改原仓。
+- [前一精简版（存档，42 集 71 分 47 秒）](https://github.com/tempforAI/ProjectArchitectureTutorial2/tree/bbb24f6b5c096088831f3a0d3e84534f01f266b9)仍保留，不覆盖。
 - 逐集交付配音视频、字幕和配套图解。旁白是合成声音，不冒充真人录音。成片、时长和验收以实际发布记录为准。
-- 42 集成片和 973 条同步字幕均已发布。视频和声音已经解码核验，也检查过词音和关键画面；这些机器与画面检查不等于真人逐句试听。手机横屏更容易看清图里的小字。
+- 42 集完整成片、2,225 条同步字幕和 42 篇讲解均已发布。已从公开版重新逐件下载核对 294 个媒体及检查文件、42 篇图文和 126 个课内链接，并完整解码 42 集音画；固定模型词音及独立机器识别仍不等于真人逐句试听。手机横屏更容易看清图里的小字。
