@@ -76,7 +76,7 @@ def polyphone_audit(root,lid,pros):
     return {"items":items,"method":"Pinned independently validated lexicon phone budget for actual model input; longer lexical tokens may intentionally supersede substrings. This is not evidence that human listeners heard the actual tone correctly."}
 def audit(root,lid,folder):
     folder=Path(folder);p=folder/(lid+".prosody.json");pros=base.read_json(p)
-    tm=base.read_json(folder/"timing.json");screen=base.read_json(folder/(lid+".asr.json"))
+    tm=base.read_json(folder/("timing.json" if (folder/"timing.json").is_file() else lid+".timing.json"));screen=base.read_json(folder/(lid+".asr.json"))
     old=root/"videos"/lid/(lid+".mp4");new=folder/(lid+".mp4")
     base.require(old.is_file() and new.is_file(),"missing baseline or actual final audio")
     before=stats(decode(old));after=stats(decode(new));terms=term_audit(root,lid,tm,pros,screen)
