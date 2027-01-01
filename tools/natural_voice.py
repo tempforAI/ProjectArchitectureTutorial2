@@ -107,7 +107,11 @@ def previous_raw(engine,text,ctx):
     prior=os.environ.get("NATURAL_PRIOR")
     if not prior:return None
     p=Path(prior);origin=base.read_json(p/"origin.json")
-    target=p/"raw"/ctx["id"]/("group-%03d.wav"%ctx["group"]);meta=target.with_suffix(".json")
+    additions=[a for a in origin.get("supplemental_paragraphs",[]) if a["id"]==ctx["id"] and a["group"]==ctx["group"]]
+    cv.need(len(additions)<=1,"ambiguous supplemental actual paragraph")
+    added=additions[0] if additions else None
+    target=p/("supplemental" if added else "raw")/ctx["id"]/("group-%03d.wav"%ctx["group"]);meta=target.with_suffix(".json")
+    if added:cv.need(target.is_file() and meta.is_file() and base.digest(target)==added["raw_wav_sha256"] and base.digest(meta)==added["meta_sha256"] and added["cues"]==ctx["cues"],"missing or changed explicitly supplemented native PCM")
     if not target.exists() and not meta.exists():return None
     cv.need(target.is_file() and meta.is_file() and not target.is_symlink() and not meta.is_symlink(),"incomplete actual prior paragraph")
     info=base.read_json(meta);profile=info["profile"]
@@ -131,6 +135,9 @@ def previous_raw(engine,text,ctx):
     cv.need(len(used)==profile["samples"] and hashlib.sha256(used.astype("<i2").tobytes()).hexdigest()==info["used_pcm_sha256"],"prior actual delivered PCM changed")
     extra={"actual_prior_producer":origin,"retained_exact_prior_pcm":True,"original_compute_seconds":profile["compute_seconds"]}
     if "pause_reduction" in profile:extra.update(pause_reduction=profile["pause_reduction"],seed=profile["seed"],preferred_provenance=profile["preferred_provenance"],cadence_selection=profile.get("cadence_selection"))
+    if added:
+        cv.need(info["used_pcm_sha256"]==added["used_pcm_sha256"] and profile["raw_pcm_sha256"]==added["raw_pcm16_sha256"],"supplemental exact delivered PCM receipt changed")
+        extra["actual_supplemental_paragraph_producer"]=added
     if "wrapped_phone_tokens" in profile:extra.update(wrapped_phone_tokens=profile["wrapped_phone_tokens"],frontend=profile["frontend"])
     save_debug(engine,text,ctx,raw,used,0.0,edits,extra)
     return used,24000
