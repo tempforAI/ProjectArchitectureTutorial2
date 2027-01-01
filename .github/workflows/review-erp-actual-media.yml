@@ -1,0 +1,69 @@
+name: Independently review the existing ERP actual media without synthesizing
+on:
+  push:
+    branches: ['work/erp-final-actual-review']
+    paths:
+      - 'course/erp-final-review-request.json'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: v2-erp-zero-synthesis-final-actual-review
+  cancel-in-progress: false
+jobs:
+  actual-review:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    env:
+      PYTHONUNBUFFERED: '1'
+      PYTHONDONTWRITEBYTECODE: '1'
+      PYTHONNOUSERSITE: '1'
+      OMP_NUM_THREADS: '2'
+      OPENBLAS_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: tempforAI/ProjectArchitectureTutorial2
+          ref: 883bf9118264eef778dcd18ea8037901f261b315
+          path: pinned-source
+          persist-credentials: false
+          fetch-depth: 1
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.12'
+      - name: Fixed speech recognition and media decode dependencies only
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends ffmpeg
+          python -m venv "$RUNNER_TEMP/review-voice"
+          "$RUNNER_TEMP/review-voice/bin/python" -m pip --disable-pip-version-check install --only-binary=:all: --no-cache-dir numpy==2.3.5 sherpa-onnx==2.0.4 sherpa-onnx-core==2.0.4 pypinyin==0.55.0 scipy==1.17.0
+      - name: Official exact original and red actual target artifact downloads only
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh api /repos/tempforAI/ProjectArchitectureTutorial2/actions/artifacts/18430083076/zip > "$RUNNER_TEMP/original.zip"
+          gh api /repos/tempforAI/ProjectArchitectureTutorial2/actions/artifacts/18432668245/zip > "$RUNNER_TEMP/actual-target-media.zip"
+          gh api /repos/tempforAI/ProjectArchitectureTutorial2/actions/artifacts/18432692286/zip > "$RUNNER_TEMP/actual-target-evidence.zip"
+          echo '964644c7f6523fbea7e6bfb2b35ac3ecded7a0f72bccd32468dcf2739c310746  '"$RUNNER_TEMP/original.zip" | sha256sum -c -
+          echo 'a4d05910e71646226c3b86491a74d19cf07d10e12f89c999637571df825fdf12  '"$RUNNER_TEMP/actual-target-media.zip" | sha256sum -c -
+          echo 'a4937f98c43d13771c0ac8cdcc23ecc915e8dd8047db32fa0b5c0188e110118d  '"$RUNNER_TEMP/actual-target-evidence.zip" | sha256sum -c -
+      - name: Independently validate exact actual PCM and full existing film, four real target contexts and every new group
+        run: |
+          "$RUNNER_TEMP/review-voice/bin/python" -B tools/review_erp_actual_media.py --request course/erp-final-review-request.json --source pinned-source --proof course/erp-group2-actual-independent-proof.json --models "$RUNNER_TEMP/only-recognizers" --origin-zip "$RUNNER_TEMP/original.zip" --media-zip "$RUNNER_TEMP/actual-target-media.zip" --evidence-zip "$RUNNER_TEMP/actual-target-evidence.zip" --out "$RUNNER_TEMP/actual-review" --prepare-recognizers
+      - name: Preserve the independent actual receipt and exact decoded test excerpts; never publish or re-render the original
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: erp-zero-synthesis-actual-review-evidence
+          path: |
+            ${{ runner.temp }}/actual-review/actual-zero-synthesis-review.json
+            ${{ runner.temp }}/actual-review/review-progress.json
+            ${{ runner.temp }}/actual-review/actual-AAC-cues-*.wav
+          if-no-files-found: warn
+          retention-days: 14
+          compression-level: 0
