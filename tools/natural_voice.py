@@ -198,7 +198,11 @@ def make_engine(model,align):
     return Engine(model,align) if name=="qwen" else MergedKokoro(model,align)
 def narrate(lesson,engine,work):
     work=Path(work);engine.stats=[];engine.debug=work.parent/"paragraph-evidence"/lesson["id"];engine.debug.mkdir(parents=True,exist_ok=False)
-    report=cv.narrate(lesson,engine.synth,engine.align,work,model=engine.model,speaker=engine.speaker,pair_fn=source_pairs,target=112,cap=165,max_cues=8,group_fn=engine.groups)
+    try:report=cv.narrate(lesson,engine.synth,engine.align,work,model=engine.model,speaker=engine.speaker,pair_fn=source_pairs,target=112,cap=165,max_cues=8,group_fn=engine.groups)
+    except ValueError:
+        failure=work/(lesson["id"]+".alignment-failure.json")
+        if failure.is_file():base.write_json(engine.debug/"alignment-failures.json",base.read_json(failure))
+        raise
     lid=lesson["id"];p=work/"timing.json";tm=base.read_json(p)
     tm["alignment_method"]=cv.BASIS;tm["alignment_uncertainty"]="Estimated lexical token onsets from actual audio, not exact separate synthesis boundaries; ambiguous alignments fail."
     base.write_json(p,tm)
