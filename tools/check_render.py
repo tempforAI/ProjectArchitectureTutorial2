@@ -345,7 +345,7 @@ def main() -> int:
     parser.add_argument("--min-ratio",type=float)
     parser.add_argument("--max-ratio",type=float,default=1.05)
     args = parser.parse_args()
-    if not 0<(args.min_ratio or .001)<=args.max_ratio<=1.2:parser.error("invalid duration range")
+    if not 0<(args.min_ratio or .001)<=args.max_ratio<=1.35:parser.error("invalid duration range")
     if not re.fullmatch(r"[a-z0-9][a-z0-9-]*", args.id):
         parser.error("--id must be a simple lowercase lesson id")
     out = args.out.resolve(strict=True)

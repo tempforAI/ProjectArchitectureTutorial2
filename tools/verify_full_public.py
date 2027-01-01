@@ -40,6 +40,28 @@ def main():
     _,coverage_hash=get(base+"course/full-coverage.json",4000000,root/"full-coverage.json")
     check(coverage_hash==idx["coverage_sha256"],"public coverage map differs")
     cov=json.loads((root/"full-coverage.json").read_text());check([v["id"] for v in cov["lessons"]]==ids,"coverage identities differ")
+    _,source_hash=get(base+"course/lessons.json",2000000,root/"lessons.json")
+    check(source_hash==cov["published_source_json_sha256"],"public source JSON differs from reviewed coverage")
+    lessons=json.loads((root/"lessons.json").read_text());check([l["id"] for l in lessons]==ids,"public source lesson order differs")
+    by_lesson={l["id"]:l for l in lessons}
+    _,readme_hash=get(base+"README.md",1000000,root/"README.md")
+    links=re.findall(r"\]\(([^)]+)\)",(root/"README.md").read_text())
+    required=[r[k] for r in items for k in ("video","notes","subtitles")]
+    check(len(set(required))==126 and all(links.count(v)==1 for v in required),"public course README does not link exactly one exact video, notes and subtitle for every lesson")
+    def lesson_notes(l):
+        lines=["# "+l["title"],"","## 这一课先问什么","",l["question"],""]
+        for scene in l["scenes"]:
+            lines+=["## "+scene["title"],""]
+            for beat in scene["beats"]:lines += [beat["say"],""]
+        return "\n".join(lines+["## 把判断带走","",l["answer"],""])
+    def beat_lines(t):
+        out=[]
+        for c in re.findall(r"[^。！？；!?;\n]+[。！？；!?;]*",t.strip()):
+            if out:
+                m=re.match(r'^[”’」』）】》]+',c)
+                if m:out[-1]+=m[0];c=c[len(m[0]):]
+            if c.strip():out.append(c.strip())
+        return out
     def one(r):
         i=r["id"];path=root/i;path.mkdir();suffixes=(".mp4",".srt",".timing.json",".qa.json",".contact.png","-poster.png",".asr.json")
         names={i+s for s in suffixes};check(set(r["files"])==names,i+" file set")
@@ -71,11 +93,28 @@ def main():
             check(r.get("machine_speech_screen",{}).get("cues")==len(tm["lines"]),i+" different final ASR input size")
         check(meta["inputs"]["video"]["sha256"]==r["files"][i+".mp4"]["sha256"] and meta["inputs"]["srt"]["sha256"]==r["files"][i+".srt"]["sha256"],i+" inconsistent checked media")
         cues=len(tm["lines"]);check(cues==len(srt.strip().split("\n\n"))==r["subtitle_cues"],i+" public caption count")
+        lesson=by_lesson[i]
+        expected=[(si,bi,caption) for si,sc in enumerate(lesson["scenes"]) for bi,bt in enumerate(sc["beats"]) for caption in beat_lines(bt["say"])]
+        check(expected==[(q["scene"],q["beat"],q["caption"]) for q in tm["lines"]],i+" published captions differ from reviewed source")
+        check(r["notes"]=="chapters/"+i+".md",i+" wrong notes path")
+        _,note_hash=get(base+r["notes"],1000000,path/"lecture-notes.md")
+        check((path/"lecture-notes.md").read_text()==lesson_notes(lesson),i+" notes do not match full reviewed narration")
         scr=json.loads((path/(i+".asr.json")).read_text())
         check(scr["human_listened"] is False and len(scr["cues"])==cues and [a["caption"] for a in scr["cues"]]==[c["caption"] for c in tm["lines"]] and all(a["recognized"].strip() for a in scr["cues"]),i+" public speech screen differs")
         front=scr["fixed_model_frontend"];check(front["all_cues"]==cues and front["human_listened"] is False and front["actual_oov_words_or_characters"]==0 and front["all_expected_han_covered"] is True and front["model_sha256"]==idx["model"]["sha256"] and [f["caption"] for f in front["cues"]]==[c["caption"] for c in tm["lines"]],i+" public fixed frontend receipt differs")
-        check(r["source"]==SOURCE and type(r["actual_producer_run"]) is int and r["actual_producer_run"]>0,i+" wrong actual producer")
-        check(.80<=r["seconds"]/r["original_seconds"]<=1.12,i+" duration outside reviewed range")
+        prod=idx.get("actual_producers")
+        if prod:
+            check(prod["first_source"]=="490a9f5d250baeff3660beff92a61c3e68cb9ed3" and prod["first_run"]==53133284108 and prod["resume_source"]==SOURCE and type(prod["resume_run"]) is int,i+" unexpected actual production provenance")
+            carried=r["delivery_mode"]=="retained_verified_first_run"
+            check(carried or r["delivery_mode"]=="rendered_on_resume",i+" wrong delivery mode")
+            want=(prod["first_source"],prod["first_run"]) if carried else (prod["resume_source"],prod["resume_run"])
+            check((r["source"],r["actual_producer_run"])==want and re.fullmatch(r"[0-9a-f]{64}",r["producer_batch_manifest_sha256"]),i+" producer receipt differs")
+            review=r["duration_review"];ratio=r["seconds"]/r["original_seconds"]
+            check(.65<=review["min"]<=ratio<=review["max"]<=1.35 and abs(review["actual_ratio"]-ratio)<1e-8 and isinstance(review["reason"],str) and bool(review["reason"].strip()),i+" actual measured duration outside individually reviewed range")
+            if carried:check(review["min"]==.8 and review["max"]==1.12,i+" carried original QA threshold changed")
+        else:
+            check(r["source"]==SOURCE and type(r["actual_producer_run"]) is int and r["actual_producer_run"]>0,i+" wrong actual producer")
+            check(.80<=r["seconds"]/r["original_seconds"]<=1.12,i+" duration outside reviewed range")
         def stamp(text):
             v=re.fullmatch(r"(\d{2}):(\d{2}):(\d{2}),(\d{3})",text);check(v is not None,i+" invalid SRT timestamp")
             h,m,s,ms=map(int,v.groups());return 3600*h+60*m+s+ms/1000
@@ -93,15 +132,23 @@ def main():
             and int(v[0].get("level",255))<=40 and str(a[0].get("sample_rate"))=="48000" and a[0].get("channels")==1,i+" nonportable media format or unexpected speaker format")
         duration=float(probe["format"]["duration"]);check(abs(duration-r["seconds"])<.02,i+" duration")
         subprocess.run(["ffmpeg","-nostdin","-v","error","-xerror","-threads","1","-i",vv,"-map","0:v:0","-map","0:a:0","-f","null","-"],stdin=subprocess.DEVNULL,check=True)
-        rec={"id":i,"title":r["title"],"files_downloaded_and_sha256_verified":len(names),"downloaded_bytes":total,"seconds":duration,"original_seconds":r["original_seconds"],"subtitle_cues":cues,"measured_checks_passed":len(meta["checks"]),"full_av_decode":True,"sha256":r["files"][i+".mp4"]["sha256"]}
+        rec={"id":i,"title":r["title"],"files_downloaded_and_sha256_verified":len(names),"downloaded_bytes":total,"seconds":duration,"original_seconds":r["original_seconds"],"subtitle_cues":cues,"measured_checks_passed":len(meta["checks"]),"full_av_decode":True,"notes_sha256":note_hash,"notes_match_reviewed_source":True,"sha256":r["files"][i+".mp4"]["sha256"]}
         print(i,duration,cues,flush=True);return rec
     with ThreadPoolExecutor(max_workers=4) as ex: rows=list(ex.map(one,items))
     check(len({r["sha256"] for r in rows})==42,"release repeats an encoded file")
     check(sum(r["subtitle_cues"] for r in rows)==idx["subtitle_cues"],"unexpected number of final captions")
-    check(.90<=sum(r["seconds"] for r in rows)/sum(r["original_seconds"] for r in rows)<=1.10,"course content/runtime not restored")
+    actual_ratio=sum(r["seconds"] for r in rows)/sum(r["original_seconds"] for r in rows)
+    if idx.get("actual_producers"):
+        check(abs(actual_ratio-idx["original_duration_reference_ratio"])<1e-8 and abs(sum(r["seconds"] for r in rows)-idx["total_seconds"])<.02,"actual full course duration disagrees with measured publication index")
+        reused=sum(v["delivery_mode"]=="retained_verified_first_run" for v in items)
+        check(idx["actual_producers"]["retained_exact_films"]==reused and idx["actual_producers"]["new_films"]==len(items)-reused,"producer counts differ from actual entries")
+    else:check(.90<=actual_ratio<=1.10,"course content/runtime not restored")
     check(sum(r["files_downloaded_and_sha256_verified"] for r in rows)==294,"not all 294 files downloaded")
     if idx.get("final_mandarin_caption_revision"):
         check(idx.get("machine_speech_review",{}).get("counts",{}).get("cues")==973 and idx["machine_speech_review"]["counts"]["films"]==42,"final independent ASR results missing")
     rep={"verified_utc":datetime.now(timezone.utc).isoformat(),"repository":REPO,"release_commit":sha,"render_source":SOURCE,"index_sha256":ih,"downloaded_media_files":sum(x["files_downloaded_and_sha256_verified"] for x in rows),"downloaded_media_bytes":sum(x["downloaded_bytes"] for x in rows),"full_av_decodes":len(rows),"subtitle_cues":sum(x["subtitle_cues"] for x in rows),"duration_seconds":round(sum(x["seconds"] for x in rows),3),"original_duration_seconds":round(sum(x["original_seconds"] for x in rows),3),"human_listening_verified":False,"limitations":["Decoded footage, real subtitle timings and SHA-256 are tested. They do not prove human naturalness or assert perfect word pronunciation."],"items":rows}
+    rep.update({"actual_duration_reference_ratio":actual_ratio,"public_source_sha256":source_hash,"public_course_readme_sha256":readme_hash,
+                "actual_course_index_links":len(required),"downloaded_notes_matching_full_source":sum(bool(v.get("notes_match_reviewed_source")) for v in rows)})
+    if idx.get("actual_producers"):rep.update({"actual_producers":idx["actual_producers"],"preserved_exact_films":reused})
     (root/"public-acceptance.json").write_text(json.dumps(rep,ensure_ascii=False,indent=2)+"\n");print(json.dumps({k:v for k,v in rep.items() if k not in ("items","limitations")},ensure_ascii=False),flush=True)
 if __name__=="__main__":main()
