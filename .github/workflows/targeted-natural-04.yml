@@ -1,0 +1,85 @@
+name: Render only a verified targeted lesson with actual stock voice candidate
+'on':
+  push:
+    branches: [work/natural-prosody-v2]
+    paths: [course/targeted-successful-04-request.json]
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: targeted-successful-04-${{ github.sha }}
+  cancel-in-progress: false
+jobs:
+  targeted:
+    if: github.repository == 'tempforAI/ProjectArchitectureTutorial2' && github.event.repository.private == false
+    runs-on: ubuntu-24.04
+    timeout-minutes: 150
+    env:
+      PYTHONUNBUFFERED: '1'
+      PYTHONDONTWRITEBYTECODE: '1'
+      PYTHONNOUSERSITE: '1'
+      OMP_NUM_THREADS: '4'
+      OPENBLAS_NUM_THREADS: '1'
+      MKL_NUM_THREADS: '1'
+      NATURAL_VOICE_BACKEND: qwen
+      NATURAL_TERM_REPAIR: preferred-erp-v3
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 256
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.12'
+      - name: Fixed actual media and timestamp recognition dependencies
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends ffmpeg fonts-noto-cjk fonts-dejavu-core
+          python -m venv "$RUNNER_TEMP/natural"
+          "$RUNNER_TEMP/natural/bin/python" -m pip --disable-pip-version-check install --only-binary=:all: --no-cache-dir numpy==2.3.5 pillow==13.0.0 sherpa-onnx==2.0.4 sherpa-onnx-core==2.0.4 pypinyin==0.55.0 praat-parselmouth==0.4.7 scipy==1.17.0
+      - name: Read exactly both approved official artifact objects and their actual immutable bytes
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python - <<'PY'
+          import json,subprocess,os,pathlib
+          r=json.load(open('course/targeted-successful-04-request.json'))
+          for key,label,name in [('old','original','natural-render-qwen-04'),('candidate','candidate','actual-cqrs-group2-review')]:
+              d=r[key];aid=d['artifact'];base='/repos/tempforAI/ProjectArchitectureTutorial2/actions/artifacts/'+str(aid)
+              a=json.loads(subprocess.check_output(['gh','api',base]))
+              assert a['id']==aid and a['name']==name and not a['expired'] and a['size_in_bytes']==d['zip_bytes'] and a['digest']=='sha256:'+d['zip_sha256'] and a['workflow_run']['id']==d['run'] and a['workflow_run']['head_sha']==d['source']
+              with open(pathlib.Path(os.environ['RUNNER_TEMP'])/(label+'.zip'),'wb') as f:subprocess.run(['gh','api',base+'/zip'],stdout=f,check=True)
+          PY
+          "$RUNNER_TEMP/natural/bin/python" -B tools/targeted_successful.py prepare --request course/targeted-successful-04-request.json --prior "$RUNNER_TEMP/prior" --origin-zip "$RUNNER_TEMP/original.zip" --candidate-zip "$RUNNER_TEMP/candidate.zip" --candidate-proof course/cqrs-group2-actual-independent-proof.json
+      - name: Prepare exact preferred stock voice models for the twelve unavailable original native paragraphs
+        run: |
+          "$RUNNER_TEMP/natural/bin/python" -B -c 'import sys;from pathlib import Path;sys.path.insert(0,"tools");from natural_voice_provider import prepare;from batch_render import read_json;prepare(Path.cwd(),read_json(Path("course/preferred-erp-voice.json")),Path(sys.argv[1]))' "$RUNNER_TEMP/voice"
+      - name: Render the one target lesson, retain verified candidate and companion, measure actual selected seed replay
+        run: |
+          "$RUNNER_TEMP/natural/bin/python" -B tools/targeted_successful.py render --request course/targeted-successful-04-request.json --prior "$RUNNER_TEMP/prior" --root . --models "$RUNNER_TEMP/voice" --align "$RUNNER_TEMP/voice/aligner" --asr "$RUNNER_TEMP/voice/sherpa-onnx-paraformer-zh-small-2024-03-09" --work "$RUNNER_TEMP/rendered" --dist "$GITHUB_WORKSPACE/dist"
+      - name: Independently verify the actual final AAC target cue on three real recognizers
+        run: |
+          "$RUNNER_TEMP/natural/bin/python" -B tools/targeted_successful.py final-word --request course/targeted-successful-04-request.json --prior "$RUNNER_TEMP/prior" --models "$RUNNER_TEMP/voice" --asr "$RUNNER_TEMP/voice/sherpa-onnx-paraformer-zh-small-2024-03-09" --dist "$GITHUB_WORKSPACE/dist"
+      - name: Preserve exact actual films with real verification status
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: targeted-natural-render-qwen-04
+          path: dist/
+          if-no-files-found: warn
+          retention-days: 14
+          compression-level: 0
+      - name: Retain actual native waveforms and independent replay evidence for precise reuse
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: targeted-natural-evidence-qwen-04
+          path: |
+            ${{ runner.temp }}/prior/targeted/replay-progress.json
+            ${{ runner.temp }}/prior/targeted/targeted-final-report.json
+            ${{ runner.temp }}/prior/targeted/targeted-final-word-actual-AAC.json
+            ${{ runner.temp }}/rendered/paragraph-evidence/
+          if-no-files-found: warn
+          retention-days: 14
+          compression-level: 0
