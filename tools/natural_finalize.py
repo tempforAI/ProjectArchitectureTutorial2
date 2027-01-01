@@ -14,9 +14,16 @@ def actual_origin(root,entry,token):
     rq(subprocess.run(["git","merge-base","--is-ancestor",sha,base.source_identity()]).returncode==0,"actual producer not on authorized previous-release chain")
     run=objects.api_request(token,"GET","/actions/runs/"+str(rid));rq(run["status"]=="completed" and run["head_sha"]==sha and run["head_branch"]==nr.BRANCH and run["repository"]["id"]==objects.REPO_ID and run["head_repository"]["id"]==objects.REPO_ID,"actual producer run ownership/state differs")
     jobs=objects.api_request(token,"GET","/actions/runs/"+str(rid)+"/jobs?per_page=100")["jobs"]
-    named=[v for v in jobs if v["id"]==entry["job"] and v["status"]=="completed" and v["conclusion"] in ("success","failure") and (v["name"].startswith("render ("+batch+",") and v["name"].endswith(", qwen)") or v["name"] in {"recover (qwen, "+batch+")","recover (qwen, "+batch+", preferred-erp-v3, .65)"})]
+    targeted=entry["name"]=="targeted-natural-render-qwen-"+batch
+    if targeted:
+        # True word-level independent final-AAC check is part of this actual job.
+        # A red targeted job may contain engineering media, but must not be selected.
+        rq(batch in {"02","04"},"unexpected successful-lesson targeted scope")
+        named=[v for v in jobs if v["id"]==entry["job"] and v["status"]=="completed" and v["conclusion"]=="success" and v["name"]=="targeted"]
+    else:
+        named=[v for v in jobs if v["id"]==entry["job"] and v["status"]=="completed" and v["conclusion"] in ("success","failure") and (v["name"].startswith("render ("+batch+",") and v["name"].endswith(", qwen)") or v["name"] in {"recover (qwen, "+batch+")","recover (qwen, "+batch+", preferred-erp-v3, .65)"})]
     rq(len(named)==1,"actual producing terminal job not found")
-    allowed={"natural-render-qwen-"+batch,"recovered-natural-render-qwen-"+batch}
+    allowed={"natural-render-qwen-"+batch,"recovered-natural-render-qwen-"+batch,"targeted-natural-render-qwen-"+batch}
     rq(entry["name"] in allowed,"unexpected actual artifact role")
     items=objects.api_request(token,"GET","/actions/runs/"+str(rid)+"/artifacts?per_page=100")["artifacts"]
     matches=[a for a in items if a["id"]==entry["artifact"] and a["name"]==entry["name"]]
