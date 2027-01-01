@@ -1,0 +1,98 @@
+{
+  "schema": "targeted-successful-lesson/1",
+  "old": {
+    "source": "883bf9118264eef778dcd18ea8037901f261b315",
+    "run": 53206603424,
+    "artifact": 18430358252,
+    "zip_bytes": 13135691,
+    "zip_sha256": "802971ac7735da7c918fe67accdaec489679477306643b71da15811026750565",
+    "batch_manifest_sha256": "f8063812963cce75d4745c9be3c22ff8c87cbeb71c5f28ee09bdb4082f3f3cb6",
+    "batch": "04",
+    "lesson": "ch02-08-cqrs-event-sourcing",
+    "companion": "ch02-09-serverless",
+    "target_group": 2,
+    "target_cues": [
+      8,
+      9,
+      10,
+      11
+    ],
+    "old_target_seed": 20270101,
+    "old_target_raw_pcm_sha256": "d0a4f87ae7a17ca90f5be2f0fc3ec3f134baacdd51eb7e0d9949a456b5c9ae3a",
+    "old_target_used_pcm_sha256": "1c9a54a160a5a5a75595db603fcf136cec238b22d0737ddc99bff11d985d1757",
+    "old_target_capture_text_sha256": "1161d67fc30df556429ad1525898e303afbb2e67da2a52c052ea112c086b8540",
+    "old_target_speech_inventory_sha256": "604597b03e7600b2daeeb2bf12838a699ca794ab1ce27616dfe830e4445a4b88",
+    "group_count": 13
+  },
+  "candidate": {
+    "source": "66443dcdd8ff2ee83025f1a78716743eaf990303",
+    "run": 53215336137,
+    "artifact": 18431679188,
+    "zip_bytes": 6832766,
+    "zip_sha256": "a45dc20e4365600662457dc9ec647ab78c456f56bc0f9be6256cbf515cc0102f",
+    "seed": 20270101,
+    "raw_file": "B-same-seed-candidate-raw.wav",
+    "used_file": "B-same-seed-candidate-used.wav",
+    "raw_file_sha256": "7359e041a3624824fb5b14dd3b547e0a5af7215e01746a37ff59877077ac0cee",
+    "used_file_sha256": "4a9072c5258a46236fe54ec2f1cf0595397f813d0c5358f2ef34628d9a85efb3",
+    "raw_pcm_sha256": "4f55ef42dd1863f6906e2517e506a730bffe3dd371ec0e5511ee0cd4d83af615",
+    "used_pcm_sha256": "e45a0ead3eb7b5d98c06b50d5cf7d619d17395774a54751f8fbc8e1c9049e867",
+    "independent_proof_sha256": "c5db29d782a6b5a7e73dab7471e6a87f88e8d8ebacd2e3b116770c5ee57d2ca3",
+    "strict_cuts": [
+      0,
+      189120,
+      283680,
+      469920
+    ],
+    "expect_new_provider_calls": 0,
+    "source_group_text_unchanged": false
+  },
+  "other_groups": {
+    "replay_exact_previously_selected_seed": true,
+    "one_actual_generation_per_other_group": true,
+    "no_claim_of_original_native_pcm_unless_sha_equal": true,
+    "expected_new_actual_calls": 12
+  },
+  "spoken_spacing_change": {
+    "cue": 9,
+    "old": "这种分工常写成 CQRS。",
+    "new": "这种分工常写成 C Q R S。",
+    "caption": "这种分工常写成 CQRS。",
+    "candidate_input": "让写入和查询各有一套模型，这叫命令与查询职责分离，不是多加一台读库。这种分工常写成 C Q R S。查询模型可以把订单号、状态和顾客名事先整理好，查询时直接取。主库写、从库读却仍用同一套表，只是分担流量，不等于换了模型。",
+    "candidate_capture_text_sha256": "536d1442d5a9d305df53a145d41617c829a0c9738a5a403ab178f79ddc868404",
+    "candidate_speech_inventory_sha256": "1b35404f8987ef0d33fd688e27ec7abe25db177954bb1ba02d5bf70a5a5feca7"
+  },
+  "scope": "Only one user-approved existing spoken acronym spaced within original target cue; final caption text invariant; retain actual pilot raw; replay other groups with original selected seeds/compare each digest; keep serverless companion all eight files unchanged.",
+  "verification": {
+    "target_cue": 9,
+    "expected_spoken_forms": [
+      "CQRS",
+      "C Q R S"
+    ],
+    "disputed_forms": [
+      "CQQS",
+      "C Q Q S"
+    ],
+    "whisper": {
+      "repo": "csukuangfj/sherpa-onnx-whisper-base",
+      "revision": "bb53ee204431c90d314c1cc08d28d23e5b7927cc",
+      "files": [
+        {
+          "name": "base-encoder.int8.onnx",
+          "bytes": 29120534,
+          "sha256": "0b8fb1304b6109976038efff5ace81720e00386f3ff6b54ee8c75291ca0a1e11"
+        },
+        {
+          "name": "base-decoder.int8.onnx",
+          "bytes": 130672026,
+          "sha256": "9759d217388a01b3a4c7c15533201067b48ae819c4daafc8624e64b9409dc02d"
+        },
+        {
+          "name": "base-tokens.txt",
+          "bytes": 816730,
+          "sha256": "b34b360dbb493e781e479794586d661700670d65564001f23024971d1f2fa126"
+        }
+      ]
+    }
+  }
+}
