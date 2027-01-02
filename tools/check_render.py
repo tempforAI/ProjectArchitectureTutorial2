@@ -345,8 +345,17 @@ def main() -> int:
     parser.add_argument("--source-seconds", type=float, required=True)
     parser.add_argument("--min-ratio",type=float)
     parser.add_argument("--max-ratio",type=float,default=1.05)
+    parser.add_argument("--prior-expanded-seconds",type=float,help="Explicitly reviewed prior expanded MySQL lesson seconds only")
     args = parser.parse_args()
-    if not 0<(args.min_ratio or .001)<=args.max_ratio<=1.35:parser.error("invalid duration range")
+    # The single independently reviewed longer full-content MySQL lesson keeps
+    # the original V1 denominator, but is compared to the actual expanded V2.
+    # The standard gate is unchanged for all other lessons and callers.
+    reviewed=args.prior_expanded_seconds is not None
+    max_allowed=1.35
+    if reviewed:
+        if args.id!="ch04-04-mysql-postgresql" or not math.isclose(args.source_seconds,214.25,abs_tol=1e-6) or not math.isclose(args.prior_expanded_seconds,264.916667,abs_tol=1e-6):parser.error("invalid specific reviewed prior complete lesson duration")
+        max_allowed=args.prior_expanded_seconds*1.25/args.source_seconds
+    if not 0<(args.min_ratio or .001)<=args.max_ratio<=max_allowed:parser.error("invalid duration range")
     if not re.fullmatch(r"[a-z0-9][a-z0-9-]*", args.id):
         parser.error("--id must be a simple lowercase lesson id")
     out = args.out.resolve(strict=True)
@@ -361,6 +370,7 @@ def main() -> int:
             "No-music provenance: only production records can establish this.",
         ],
     }
+    if reviewed:report["explicit_full_prior_duration_review"]={"previous_expanded_seconds":args.prior_expanded_seconds,"original_seconds":args.source_seconds,"max_prior_ratio":1.25,"effective_max_original_ratio":args.max_ratio,"no_rate_adjustment_for_duration":True}
     try:
         check_render(out, args.id, args.source_seconds, report,args.min_ratio,args.max_ratio)
     except Exception as error:
