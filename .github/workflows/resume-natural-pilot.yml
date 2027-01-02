@@ -28,8 +28,8 @@ jobs:
           import json,os,re
           d=json.load(open('course/natural-resume-request.json'))
           assert type(d['origin_run']) is int and d['origin_run']>0 and re.fullmatch('[0-9a-f]{40}',d['origin_source'])
-          kind=d.get('origin_kind','comparison');assert kind in ('comparison','d-pilot','full','recovery')
-          e=[{'engine':v['engine'],'batch':v['batch'],'repair':d.get('term_repair','preferred-erp-v3' if kind in ('full','recovery') else 'none'),'scale':str(d.get('native_pause_scale','1.0' if kind=='d-pilot' else '.65'))} for v in d['entries']]
+          kind=d.get('origin_kind','comparison');assert kind in ('comparison','d-pilot','full','recovery','targeted')
+          e=[{'engine':v['engine'],'batch':v['batch'],'repair':d.get('term_repair','preferred-erp-v3' if kind in ('full','recovery','targeted') else 'none'),'scale':str(d.get('native_pause_scale','1.0' if kind=='d-pilot' else '.65'))} for v in d['entries']]
           assert e and len(e)==len({(x['engine'],x['batch']) for x in e})
           assert all(x['engine'] in {'qwen','kokoro'} and re.fullmatch('(?:0[0-9]|1[0-9]|20)',x['batch']) for x in e)
           with open(os.environ['GITHUB_OUTPUT'],'a') as f:f.write('matrix='+json.dumps({'include':e},separators=(',',':'))+'\n')
