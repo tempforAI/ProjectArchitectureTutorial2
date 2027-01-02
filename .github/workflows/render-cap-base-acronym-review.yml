@@ -1,0 +1,72 @@
+name: Verify CAP and BASE one actual spoken acronym group each
+on:
+  push:
+    branches: ['work/cap-base-acronym-review']
+    paths:
+      - 'course/cap-base-acronym-request.json'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: v2-cap-base-exact-two-independent-pilots
+  cancel-in-progress: false
+jobs:
+  one-group:
+    name: actual-cap-base-${{ matrix.term }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        term: [CAP, BASE]
+    env:
+      PYTHONUNBUFFERED: '1'
+      PYTHONDONTWRITEBYTECODE: '1'
+      PYTHONNOUSERSITE: '1'
+      OMP_NUM_THREADS: '4'
+      OPENBLAS_NUM_THREADS: '1'
+      MKL_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: tempforAI/ProjectArchitectureTutorial2
+          ref: 883bf9118264eef778dcd18ea8037901f261b315
+          path: pinned-source
+          persist-credentials: false
+          fetch-depth: 1
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.12'
+      - name: Fixed original provider and independent ASR input dependencies
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends ffmpeg
+          python -m venv "$RUNNER_TEMP/voice-test"
+          "$RUNNER_TEMP/voice-test/bin/python" -m pip --disable-pip-version-check install --only-binary=:all: --no-cache-dir numpy==2.3.5 pillow==13.0.0 sherpa-onnx==2.0.4 sherpa-onnx-core==2.0.4 pypinyin==0.55.0 praat-parselmouth==0.4.7 scipy==1.17.0
+      - name: Obtain exact original full media and original native diagnostic artifacts
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh api /repos/tempforAI/ProjectArchitectureTutorial2/actions/artifacts/18433172307/zip > "$RUNNER_TEMP/original-15.zip"
+          gh api /repos/tempforAI/ProjectArchitectureTutorial2/actions/artifacts/18433256146/zip > "$RUNNER_TEMP/original-native-15.zip"
+          echo 'e2d1c039d8f257ce66fdc2ff8b01dec4dbbe7f1b1f7f8b2713536f9c63cfb7f9  '"$RUNNER_TEMP/original-15.zip" | sha256sum -c -
+          echo '41ae536d5fbbd6282f48df6c21af5093a0961df902a58824eb9e31a8efe9f09b  '"$RUNNER_TEMP/original-native-15.zip" | sha256sum -c -
+      - name: One actual original-seed acronym group, with no retry
+        env:
+          TERM: ${{ matrix.term }}
+        run: |
+          "$RUNNER_TEMP/voice-test/bin/python" -B tools/cap_base_acronym_review.py --term "$TERM" --request course/cap-base-acronym-request.json --source pinned-source --archive "$RUNNER_TEMP/original-15.zip" --native-evidence-zip "$RUNNER_TEMP/original-native-15.zip" --models "$RUNNER_TEMP/cap-base-provider" --out "$RUNNER_TEMP/cap-base-comparison"
+      - name: Preserve actual A and B WAVs and independent receipt, never publish candidate
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: actual-cap-base-${{ matrix.term }}
+          path: ${{ runner.temp }}/cap-base-comparison/
+          if-no-files-found: warn
+          retention-days: 14
+          compression-level: 0
