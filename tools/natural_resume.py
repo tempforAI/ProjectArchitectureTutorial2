@@ -58,12 +58,12 @@ def approved_candidates(root,out,entry,token,origin_run,engine,batch):
     dest=out/"approved-candidates";dest.mkdir()
     for spec in requested:
         rid=spec["run"];src=spec["source"];a=spec["artifact"];aid=a["id"];lid=spec["id"];group=spec["group"]
-        rq(engine=="qwen" and lid in GROUPS[batch] and type(group) is int and 0<=group<100 and type(rid) is int and rid>0 and rid!=origin_run and re.fullmatch("[0-9a-f]{40}",src) and spec["branch"] in {"work/mysql-final-cue54","work/redis-token-bucket-homophone-review"},"invalid approved native pilot scope")
+        rq(engine=="qwen" and lid in GROUPS[batch] and type(group) is int and 0<=group<100 and type(rid) is int and rid>0 and rid!=origin_run and re.fullmatch("[0-9a-f]{40}",src) and spec["branch"] in {"work/mysql-final-cue54","work/mysql-final-cue54-review","work/redis-token-bucket-homophone-review","work/soa-group10-review","work/soa-lexeme-edit-review"},"invalid approved native pilot scope")
         rq(subprocess.run(["git","merge-base","--is-ancestor",spec["pinned_source"],base.source_identity()]).returncode==0,"approved pilot provider source is not on complete course lineage")
         run=objects.api_request(token,"GET","/actions/runs/"+str(rid))
         rq(run["status"]=="completed" and run["conclusion"]=="success" and run["head_sha"]==src and run["head_branch"]==spec["branch"] and run["repository"]["id"]==objects.REPO_ID and run["head_repository"]["id"]==objects.REPO_ID,"wrong or non-green actual single native pilot")
         jobs=objects.api_request(token,"GET","/actions/runs/"+str(rid)+"/jobs?per_page=100")["jobs"]
-        rq(len([v for v in jobs if v["id"]==spec["job"] and v["name"]=={"work/mysql-final-cue54":"actual-final-one-cue","work/redis-token-bucket-homophone-review":"independent-native-review"}[spec["branch"]] and v["status"]=="completed" and v["conclusion"]=="success"])==1,"actual approved pilot job not independently green")
+        rq(len([v for v in jobs if v["id"]==spec["job"] and v["name"]=={"work/mysql-final-cue54":"actual-final-one-cue","work/mysql-final-cue54-review":"independent-native-review","work/redis-token-bucket-homophone-review":"independent-native-review","work/soa-group10-review":"actual-one-group","work/soa-lexeme-edit-review":"independent-native-review"}[spec["branch"]] and v["status"]=="completed" and v["conclusion"]=="success"])==1,"actual approved pilot job not independently green")
         official=objects.api_request(token,"GET","/actions/artifacts/"+str(aid));w=official["workflow_run"]
         rq(official["name"]==a["name"] and not official["expired"] and official["id"]==aid and official["size_in_bytes"]==a["bytes"] and official["digest"]==a["digest"] and w["id"]==rid and w["head_sha"]==src and w["head_branch"]==spec["branch"] and w["repository_id"]==objects.REPO_ID and w["head_repository_id"]==objects.REPO_ID,"approved exact pilot artifact identity differs")
         folder=dest/lid;folder.mkdir(exist_ok=True)
@@ -123,10 +123,11 @@ def prepare(root,engine,batch,out):
     rq(os.environ.get("GITHUB_REPOSITORY")=="tempforAI/ProjectArchitectureTutorial2" and os.environ.get("GITHUB_REF")=="refs/heads/"+BRANCH,"wrong exact repository or work branch")
     base.source_identity();req=base.read_json(root/"course/natural-resume-request.json")
     run_id=req["origin_run"];origin_source=req["origin_source"];origin_kind=req.get("origin_kind","comparison")
-    rq(type(run_id) is int and run_id>0 and re.fullmatch("[0-9a-f]{40}",origin_source) and engine in ("qwen","kokoro") and batch in GROUPS and origin_kind in ("comparison","d-pilot","full","recovery"),"invalid explicit recovery identity")
+    rq(type(run_id) is int and run_id>0 and re.fullmatch("[0-9a-f]{40}",origin_source) and engine in ("qwen","kokoro") and batch in GROUPS and origin_kind in ("comparison","d-pilot","full","recovery","targeted"),"invalid explicit recovery identity")
     rq(subprocess.run(["git","merge-base","--is-ancestor",origin_source,base.source_identity()]).returncode==0,"prior producer is not a verified ancestor of current authorized source")
     if origin_kind=="comparison":rq(run_id==RUN and origin_source==ORIGIN,"comparison pilot origin differs")
     if origin_kind=="d-pilot":rq(batch=="02" and engine=="kokoro","invalid selected D pilot scope")
+    if origin_kind=="targeted":rq(batch=="02" and engine=="qwen","only actual ERP targeted recovery scope")
     entry=next(x for x in req["entries"] if x["engine"]==engine and x["batch"]==batch)
     token=os.environ["READ_TOKEN"]
     run=objects.api_request(token,"GET","/actions/runs/"+str(run_id))
@@ -134,17 +135,21 @@ def prepare(root,engine,batch,out):
     jobs=objects.api_request(token,"GET","/actions/runs/"+str(run_id)+"/jobs?per_page=100")["jobs"]
     def valid_name(name):
         if origin_kind=="d-pilot":return name=="render"
+        if origin_kind=="targeted":return name=="targeted"
         if origin_kind=="recovery":return name in {"recover ("+engine+", "+batch+")","recover ("+engine+", "+batch+", preferred-erp-v3, .65)"}
         return name.startswith("render ("+batch+",") and name.endswith(", "+engine+")")
     valid=[x for x in jobs if x["id"]==entry["origin_job"] and valid_name(x["name"]) and x["status"]=="completed" and x["conclusion"]=="failure"]
     rq(len(valid)==1,"origin exact job is not actual terminal failure")
     actual={x["name"]:x for x in objects.api_request(token,"GET","/actions/runs/"+str(run_id)+"/artifacts?per_page=100")["artifacts"]}
     out.mkdir()
+    rerender=entry.get("rerender_complete_lesson")
+    rq(rerender is None or origin_kind=="targeted" and rerender=="ch02-05-soa-esb" and any(q["id"]==rerender for q in entry.get("approved_candidate_paragraphs",[])),"only the actual independently approved target lesson may replace previous complete candidate")
     for kind in ("diagnostic","completed"):
         target=out/("raw" if kind=="diagnostic" else "complete");target.mkdir()
         expected=entry.get(kind)
         if expected is None:continue
         if origin_kind=="d-pilot":name="natural-d-pilot-"+("diagnostic" if kind=="diagnostic" else "media")
+        elif origin_kind=="targeted":name="targeted-natural-"+("evidence" if kind=="diagnostic" else "render")+"-"+engine+"-"+batch
         else:name=("recovered-" if origin_kind=="recovery" else "")+"natural-"+("diagnostic" if kind=="diagnostic" else "render")+"-"+engine+"-"+batch
         v=actual[name];w=v["workflow_run"]
         rq(not v["expired"] and v["id"]==expected["id"] and v["size_in_bytes"]==expected["bytes"] and v["digest"]==expected["digest"] and w["id"]==run_id and w["head_sha"]==origin_source and w["head_branch"]==BRANCH and w["repository_id"]==objects.REPO_ID and w["head_repository_id"]==objects.REPO_ID,"actual immutable artifact metadata differ")
@@ -159,12 +164,20 @@ def prepare(root,engine,batch,out):
                 for m in members:
                     p=PurePosixPath(m.filename);mode=(m.external_attr>>16)&0o170000
                     rq(p.parts and not p.is_absolute() and ".." not in p.parts and "\\" not in m.filename,"unsafe prior artifact path")
+                    if origin_kind=="targeted" and kind=="diagnostic":
+                        if p.parts in (("prior",),("prior","targeted"),("rendered",),("rendered","paragraph-evidence")):
+                            rq(m.is_dir(),"unexpected actual targeted archive prefix file");continue
+                        if p.parts[:2]==("prior","targeted"):
+                            rq(len(p.parts)==3 and p.name in {"replay-progress.json","targeted-final-report.json","targeted-final-word-actual-AAC.json"} and not m.is_dir() and mode in (0,stat.S_IFREG),"unexpected prior actual target receipt");continue
+                        rq(p.parts[:2]==("rendered","paragraph-evidence") and len(p.parts)>=3,"unexpected actual target-native path")
+                        p=PurePosixPath(*p.parts[2:])
                     if m.is_dir():rq(len(p.parts)==1 and p.parts[0] in GROUPS[batch] and mode in (0,stat.S_IFDIR),"unexpected prior folder");continue
                     rq(mode in (0,stat.S_IFREG) and 0<m.file_size<95000000 and str(p) not in seen,"unexpected actual prior file")
                     if kind=="diagnostic":
                         rq(len(p.parts)==2 and p.parts[0] in GROUPS[batch] and (re.fullmatch(r"group-[0-9]{3}\.(?:wav|json|cadence\.json)",p.name) or re.fullmatch(r"candidate-group-[0-9]{3}-2027010[123]\.wav",p.name) or p.name=="alignment-failures.json"),"unexpected raw actual paragraph path")
                     else:
                         rq((len(p.parts)==2 and p.parts[0] in GROUPS[batch] and p.name in {p.parts[0]+x for x in SUFFIX}) or (len(p.parts)==1 and p.name in {"batch-"+batch+".json","failed-batch-"+batch+".json"}),"unexpected actual completed media path")
+                    if kind=="completed" and len(p.parts)==2 and p.parts[0]==rerender:continue # preserve original artifact, but do not reuse its superseded known-risk media
                     dest=target.joinpath(*p.parts);dest.parent.mkdir(exist_ok=True,parents=True)
                     with z.open(m) as src,dest.open("xb") as dst:shutil.copyfileobj(src,dst)
                     rq(dest.stat().st_size==m.file_size,"previous actual file bytes differ");seen.add(str(p))
@@ -177,6 +190,13 @@ def prepare(root,engine,batch,out):
         rq(h.get("method","strict-overlap") in ("strict-overlap","reviewed-term-resample-16k"),"unknown actual acoustic locator method")
         if h.get("method")=="reviewed-term-resample-16k":rq(isinstance(h["term"],str) and h["term"].strip() and isinstance(h["spoken_variant"],str) and h["spoken_variant"].strip() and len(h["crop_starts"])==2 and all(type(x) is int and x>0 for x in h["crop_starts"]) and type(h["expected_early_sample"]) is int and h["expected_early_sample"]>0,"invalid exact reviewed term/crop request")
     rq(len({(h["id"],h["group"]) for h in hints})==len(hints),"duplicate acoustic locator")
+    companion_producer=None
+    if origin_kind=="targeted":
+        manifest=base.read_json(out/"complete"/("batch-"+batch+".json"))
+        rq(manifest["source"]==origin_source and manifest["run"]==run_id and manifest["complete"] is True and len(manifest["records"])==2,"actual targeted complete provenance manifest differs")
+        companion=[r for r in manifest["records"] if r["id"]!=rerender]
+        rq(len(companion)==1 and companion[0]["id"]=="ch02-04-hexagonal-clean" and companion[0]["source"]==entry["original_companion_source"] and companion[0]["run"]==entry["original_companion_run"] and companion[0]["rebound_only"] is True and companion[0]["verification_source"]==origin_source and companion[0]["verification_run"]==run_id,"actual original companion lineage differs")
+        companion_producer=companion[0]
     supplemental_paragraphs=supplemental(root,out,entry,token,run_id,origin_source,engine,batch)
     approved_candidate_paragraphs=approved_candidates(root,out,entry,token,run_id,engine,batch)
     semantic_split=semantic_split_proof(root,out,entry,token,batch,supplemental_paragraphs)
@@ -184,6 +204,6 @@ def prepare(root,engine,batch,out):
     rq(type(duration_reviews) is list and len({q["id"] for q in duration_reviews})==len(duration_reviews) and all(q["id"] in GROUPS[batch] and q["previous_release"]=="d1c9c67d1fea17729c4fd6e0143929a6aa4e228a" and 1.0<=q["max_previous_full_ratio"]<=1.25 and q["reason"].strip() for q in duration_reviews),"invalid exact duration review scope")
     replay_only=entry.get("replay_only",False)
     rq(type(replay_only) is bool and (not replay_only or engine=="qwen" and entry.get("diagnostic") is not None and all("saved_alternate" in a for a in entry.get("replace_groups",[]))),"invalid zero-synthesis recovery boundary")
-    base.write_json(out/"origin.json",{"origin_run":run_id,"origin_source":origin_source,"origin_kind":origin_kind,"actual_job":entry["origin_job"],"engine":engine,"batch":batch,"diagnostic":entry["diagnostic"],"completed":entry.get("completed"),"replace_groups":entry.get("replace_groups",[]),"resegment_hints":hints,"replay_only":replay_only,"supplemental_paragraphs":supplemental_paragraphs,"duration_reviews":duration_reviews,"approved_candidate_paragraphs":approved_candidate_paragraphs,"semantic_split":semantic_split})
+    base.write_json(out/"origin.json",{"origin_run":run_id,"origin_source":origin_source,"origin_kind":origin_kind,"actual_job":entry["origin_job"],"engine":engine,"batch":batch,"diagnostic":entry["diagnostic"],"completed":entry.get("completed"),"replace_groups":entry.get("replace_groups",[]),"resegment_hints":hints,"replay_only":replay_only,"supplemental_paragraphs":supplemental_paragraphs,"duration_reviews":duration_reviews,"approved_candidate_paragraphs":approved_candidate_paragraphs,"semantic_split":semantic_split,"companion_producer":companion_producer})
 if __name__=="__main__":
     p=argparse.ArgumentParser();p.add_argument("--engine",required=True);p.add_argument("--batch",required=True);p.add_argument("--out",type=Path,required=True);a=p.parse_args();prepare(Path(".").resolve(),a.engine,a.batch,a.out)
