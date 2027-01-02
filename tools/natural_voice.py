@@ -44,6 +44,8 @@ def source_pairs(beat):
             # tones of the token-bucket name; the two explanatory characters
             # distinguish the word without changing the original caption.
             if t=="需要平滑些，就改用滑动窗口或令牌桶。":t="需要平滑些，就改用滑动窗口或令牌桶算法。"
+            # The independently reviewed 53220569366 actual retained cue makes the name and both extensions clear; preserve the original caption.
+            if t=="PostgreSQL 的地理扩展 Post G I S 能查附近门店和配送范围，向量扩展 P G Vector 能找相似商品。":t="Postgres 的地理扩展叫 Post G I S，可以查附近门店和配送范围；向量扩展，P G Vector，可以找相似商品。"
             t=t.translate(str.maketrans("","","“”‘’「」『』"))
             t=re.sub(r"(?<![A-Za-z])X\\s+M\\s+L(?![A-Za-z])","XML",t)
             t=re.sub(r"(?<![A-Za-z])SOAP(?![A-Za-z])","S O A P",t)
@@ -131,7 +133,7 @@ def use_approved_pilot(engine,text,ctx,p,origin,added):
     val={"seed":added["seed"],**profile(f,24000,text,engine.align,False),"kind":"actual independently accepted native pilot retained"}
     cv.need(val["raw_pcm16_sha256"]==added["raw_pcm16_sha256"] and val["candidate_pcm16_sha256"]==added["used_pcm_sha256"],"exact actual retained candidate profile differs")
     decision={"schema":"actual-cadence-selection/1","group":ctx["group"],"cue_ids":ctx["cues"],"text_sha256":ctx["capture_text_sha256"],"policy":POLICY,"selected_seed":added["seed"],"selected_raw_pcm16_sha256":added["raw_pcm16_sha256"],"candidates":[val],"outside_preferred_pace":violation(val["units_per_second"])>0,"extreme_pace_review":val["source_units"]>=POLICY["minimum_units_for_retry"] and not POLICY["review_min_units_per_second"]<=val["units_per_second"]<=POLICY["review_max_units_per_second"],"approved_exact_same_voice_native_candidate":{"actual_independent_pilot":added,"new_actual_calls":0},"human_listened":False}
-    save_debug(engine,text,ctx,raw,used,0.0,receipt["removed_quiet_runs"],{"pause_reduction":receipt,"seed":added["seed"],"preferred_provenance":engine.model["reference"],"cadence_selection":decision,"actual_prior_producer":added,"retained_exact_prior_pcm":True,"reused_independently_approved_actual_pilot":True})
+    save_debug(engine,text,ctx,raw,used,0.0,receipt["removed_quiet_runs"],{"pause_reduction":receipt,"seed":added["seed"],"preferred_provenance":engine.model["reference"],"cadence_selection":decision,"actual_prior_producer":added,"retained_exact_prior_pcm":True,"reused_independently_approved_actual_pilot":True,**({"native_processed_excerpt_not_new_raw":True,"native_composite_is_not_single_provider_take":True,"native_composite_exact_review":added["native_composite"]} if added.get("native_composite") else {})})
     return used,24000
 def exact_semantic_prefix(engine,text,ctx,p,origin,split):
     """Use precisely the already-verified native first five cues. The exposed
@@ -209,6 +211,7 @@ def previous_raw(engine,text,ctx):
     cv.need(len(used)==profile["samples"] and hashlib.sha256(used.astype("<i2").tobytes()).hexdigest()==info["used_pcm_sha256"],"prior actual delivered PCM changed")
     extra={"actual_prior_producer":origin,"retained_exact_prior_pcm":True,"original_compute_seconds":profile["compute_seconds"]}
     if "pause_reduction" in profile:extra.update(pause_reduction=profile["pause_reduction"],seed=profile["seed"],preferred_provenance=profile["preferred_provenance"],cadence_selection=profile.get("cadence_selection"))
+    if origin.get("origin_kind")=="targeted":extra["carried_actual_group_provenance"]={"immediate_previous_actual_producer":profile.get("actual_prior_producer"),"previous_targeted_actual_native_replay":profile.get("targeted_successful_replay"),"previous_actual_selected_seed":profile.get("seed")}
     if added:
         cv.need(info["used_pcm_sha256"]==added["used_pcm_sha256"] and profile["raw_pcm_sha256"]==added["raw_pcm16_sha256"],"supplemental exact delivered PCM receipt changed")
         extra["actual_supplemental_paragraph_producer"]=added
