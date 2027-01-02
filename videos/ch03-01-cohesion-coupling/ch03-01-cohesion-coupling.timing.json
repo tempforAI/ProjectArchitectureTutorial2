@@ -1,282 +1,406 @@
 {
   "id": "ch03-01-cohesion-coupling",
-  "model": "kokoro-int8-multi-lang-v1_1",
-  "speaker": 14,
+  "model": {
+    "id": "Qwen/Qwen3-TTS-12Hz-1.7B-CustomVoice",
+    "speaker": "serena",
+    "license": "Apache-2.0 (original model); MIT (inference code)",
+    "engine_repository": "ServeurpersoCom/qwentts.cpp",
+    "engine_revision": "f7e9ad57e01b2fb6a3f55785d683e09a19cc0153",
+    "ggml_revision": "9b044a1dabb929ba14444fab3fdff5ddebe067ee",
+    "conversion_repository": "Serveurperso/Qwen3-TTS-GGUF",
+    "conversion_revision": "b7ee2e8c7459c3bea99da23e3d178125a7d1713c",
+    "talker": {
+      "file": "qwen-talker-1.7b-customvoice-Q4_K_M.gguf",
+      "bytes": 1182631296,
+      "sha256": "cc328834a631bc08bf9f43e62fa23f8a1383d9b429864ce6690cfb172077fc4a"
+    },
+    "codec": {
+      "file": "qwen-tokenizer-12hz-Q8_0.gguf",
+      "bytes": 291150624,
+      "sha256": "1883beeed99348fc35e23dd225e9082f93f6f8c109330a33d935baa8acdbfd94"
+    },
+    "seed": 20270101,
+    "max_new_tokens": 1100,
+    "sample_rate": 24000,
+    "reference_audio": false,
+    "style": "用自然标准普通话。你在和坐在对面的同事解释一个真实业务例子，说得清楚、亲切。按意思连贯地讲，轻重有别，问句自然，不要朗诵或字字用力。",
+    "pause_policy": {
+      "id": "excess-near-silence-only-v1",
+      "frame_ms": 10,
+      "rms_dbfs_max": -48,
+      "peak_dbfs_max": -38,
+      "internal_trigger_ms": 850,
+      "edge_trigger_ms": 550,
+      "internal_keep_floor_ms": 550,
+      "internal_keep_ceiling_ms": 800,
+      "edge_keep_floor_ms": 180,
+      "edge_keep_ceiling_ms": 450
+    },
+    "grouping": {
+      "target": 95,
+      "cap": 152,
+      "max_cues": 7
+    },
+    "reference": {
+      "repository": "tempforAI/ProjectArchitectureTutorial3",
+      "source": "3cf5a1666b69183b34a09468f85d904d706213ad",
+      "actual_run": 53203091941,
+      "artifact_id": 18427716021,
+      "artifact_sha256": "82b3e3113f81d0fd3310380f6172b2034ef406c7a1d587cd150d674c52f24b90",
+      "user_preferred_edited_wav_sha256": "4adb084d02f0e317984048ad7620104fb215ae3bf91323a32de8f732e39530da",
+      "seconds": 45.111,
+      "original_raw_pcm_sha256": "57169cc91ab68ebc09e292bb1e284d3de442afd6f046fc24b524fa026efacbd0",
+      "human_sample_preference_confirmed": true,
+      "scope": "Voice and cadence only; V2 retains its own complete approved 42-lesson content."
+    },
+    "pronunciation_policy": {
+      "id": "verified-v3-spoken-name-v1",
+      "remove_typographic_quotes": true,
+      "SOAP": "S O A P",
+      "Redis": "R E D I S",
+      "redis_primary_seed": 20270102,
+      "caption_text_unchanged": true
+    },
+    "cadence_policy": {
+      "id": "actual-cadence-select-v1",
+      "primary_seed": 20270101,
+      "alternate_seed": 20270102,
+      "redis_primary_seed": 20270102,
+      "preferred_min_units_per_second": 3.1,
+      "preferred_max_units_per_second": 5.5,
+      "review_min_units_per_second": 2.65,
+      "review_max_units_per_second": 6.5,
+      "minimum_units_for_retry": 35,
+      "lexical_coverage_floor": 0.78,
+      "max_coverage_loss": 0.035,
+      "retry_min_units_per_second": 2.8,
+      "retry_max_units_per_second": 6.1
+    },
+    "redis_reference": {
+      "repository": "tempforAI/ProjectArchitectureTutorial3",
+      "source": "67534563c23f4e7142399e5d2ef668470c29f0ce",
+      "run": 53204353981,
+      "artifact_id": 18427951402,
+      "verified_spelling": "R E D I S",
+      "primary_seed": 20270102
+    },
+    "redis_group_seed": 20270102
+  },
+  "speaker": "serena",
+  "alignment_basis": "continuous paragraph audio > Paraformer lexical token onsets > monotone text alignment; zero estimated-duration cuts",
   "sample_rate": 24000,
-  "total_samples": 5822904,
+  "total_samples": 6557816,
   "lines": [
     {
+      "cue": 1,
       "scene": 0,
       "beat": 0,
       "caption": "同事只想试一下，金卡客户到底是不是九折。",
       "speech": "同事只想试一下，金卡客户到底是不是九折。",
-      "start_sample": 0,
-      "end_sample": 110150,
-      "next_sample": 114470,
       "focus": 0,
-      "transfer": null
+      "transfer": null,
+      "start_sample": 0,
+      "end_sample": 123240,
+      "next_sample": 123240,
+      "paragraph": 0
     },
     {
+      "cue": 2,
       "scene": 0,
       "beat": 0,
       "caption": "偏偏算价藏在下单流程中间。",
       "speech": "偏偏算价藏在下单流程中间。",
-      "start_sample": 114470,
-      "end_sample": 184382,
-      "next_sample": 188702,
       "focus": 0,
-      "transfer": null
+      "transfer": null,
+      "start_sample": 123240,
+      "end_sample": 215040,
+      "next_sample": 215040,
+      "paragraph": 0
     },
     {
+      "cue": 3,
       "scene": 0,
       "beat": 0,
       "caption": "表面上是一个下单方法，实际却同时负责价格、存储、短信和用户资料。",
       "speech": "表面上是一个下单方法，实际却同时负责价格、存储、短信和用户资料。",
-      "start_sample": 188702,
-      "end_sample": 354930,
-      "next_sample": 359250,
       "focus": 0,
-      "transfer": null
+      "transfer": null,
+      "start_sample": 215040,
+      "end_sample": 420480,
+      "next_sample": 420480,
+      "paragraph": 0
     },
     {
+      "cue": 4,
       "scene": 0,
       "beat": 0,
       "caption": "你以为只碰了一个入口，结果一改会员规则，连通知也要重新测。",
       "speech": "你以为只碰了一个入口，结果一改会员规则，连通知也要重新测。",
-      "start_sample": 359250,
-      "end_sample": 508233,
-      "next_sample": 514233,
       "focus": 0,
-      "transfer": null
+      "transfer": null,
+      "start_sample": 420480,
+      "end_sample": 600720,
+      "next_sample": 600720,
+      "paragraph": 0
     },
     {
+      "cue": 5,
       "scene": 0,
       "beat": 1,
       "caption": "他一跑测试，库存被扣了，顾客还真收到短信。",
       "speech": "他一跑测试，库存被扣了，顾客还真收到短信。",
-      "start_sample": 514233,
-      "end_sample": 631908,
-      "next_sample": 636228,
-      "focus": 2,
-      "transfer": [
-        1,
-        2
-      ]
-    },
-    {
-      "scene": 0,
-      "beat": 1,
-      "caption": "想验证算术，竟得先做成生意。",
-      "speech": "想验证算术，竟得先做成生意。",
-      "start_sample": 636228,
-      "end_sample": 715410,
-      "next_sample": 719730,
-      "focus": 2,
-      "transfer": [
-        1,
-        2
-      ]
-    },
-    {
-      "scene": 0,
-      "beat": 1,
-      "caption": "这跟面点师直接伸手去隔壁汤锅舀高汤一样。",
-      "speech": "这跟面点师直接伸手去隔壁汤锅舀高汤一样。",
-      "start_sample": 719730,
-      "end_sample": 809168,
-      "next_sample": 813488,
-      "focus": 2,
-      "transfer": [
-        1,
-        2
-      ]
-    },
-    {
-      "scene": 0,
-      "beat": 1,
-      "caption": "对方今天换汤底，你的面也悄悄换了味道，事先甚至没人知道该通知你。",
-      "speech": "对方今天换汤底，你的面也悄悄换了味道，事先甚至没人知道该通知你。",
-      "start_sample": 813488,
-      "end_sample": 977319,
-      "next_sample": 983319,
-      "focus": 2,
-      "transfer": [
-        1,
-        2
-      ]
-    },
-    {
-      "scene": 0,
-      "beat": 2,
-      "caption": "问题不只是代码长，是改折扣、换短信、修存储，全都得挤进同一个地方。",
-      "speech": "问题不只是代码长，是改折扣、换短信、修存储，全都得挤进同一个地方。",
-      "start_sample": 983319,
-      "end_sample": 1152087,
-      "next_sample": 1156407,
-      "focus": 1,
-      "transfer": null
-    },
-    {
-      "scene": 0,
-      "beat": 2,
-      "caption": "看职责可以问：它最近因为什么被修改？",
-      "speech": "看职责可以问：它最近因为什么被修改？",
-      "start_sample": 1156407,
-      "end_sample": 1252281,
-      "next_sample": 1259481,
-      "focus": 1,
-      "transfer": null
-    },
-    {
-      "scene": 0,
-      "beat": 2,
-      "caption": "如果答案要同时讲财务定价、短信供应商和密码重置，很可能只是因为都叫服务才被塞在一起。",
-      "speech": "如果答案要同时讲财务定价、短信供应商和密码重置，很可能只是因为都叫服务才被塞在一起。",
-      "start_sample": 1259481,
-      "end_sample": 1469402,
-      "next_sample": 1481162,
-      "focus": 1,
-      "transfer": null
-    },
-    {
-      "scene": 1,
-      "beat": 0,
-      "caption": "先把只靠金额和等级就能算出的价格拿出来，给两个数就能测，不碰库存。",
-      "speech": "先把只靠金额和等级就能算出的价格拿出来，给两个数就能测，不碰库存。",
-      "start_sample": 1481162,
-      "end_sample": 1648244,
-      "next_sample": 1652564,
-      "focus": 0,
-      "transfer": null,
-      "diagram": {
-        "mode": "directed",
-        "paths": [],
-        "timing": "simultaneous",
-        "focus": 0,
-        "animate_this_cue": false
-      }
-    },
-    {
-      "scene": 1,
-      "beat": 0,
-      "caption": "纯计算的意思是给同样的输入就得到同样的结果，不去外头找数据，也不悄悄改变别的状态。",
-      "speech": "纯计算的意思是给同样的输入就得到同样的结果，不去外头找数据，也不悄悄改变别的状态。",
-      "start_sample": 1652564,
-      "end_sample": 1855030,
-      "next_sample": 1859350,
-      "focus": 0,
-      "transfer": null,
-      "diagram": {
-        "mode": "directed",
-        "paths": [],
-        "timing": "simultaneous",
-        "focus": 0,
-        "animate_this_cue": false
-      }
-    },
-    {
-      "scene": 1,
-      "beat": 0,
-      "caption": "这里算折扣，不该附送一条真实短信。",
-      "speech": "这里算折扣，不该附送一条真实短信。",
-      "start_sample": 1859350,
-      "end_sample": 1948673,
-      "next_sample": 1954673,
-      "focus": 0,
-      "transfer": null,
-      "diagram": {
-        "mode": "directed",
-        "paths": [],
-        "timing": "simultaneous",
-        "focus": 0,
-        "animate_this_cue": false
-      }
-    },
-    {
-      "scene": 1,
-      "beat": 1,
-      "caption": "下单方法留下先后顺序。",
-      "speech": "下单方法留下先后顺序。",
-      "start_sample": 1954673,
-      "end_sample": 2015927,
-      "next_sample": 2020247,
-      "focus": 1,
-      "transfer": null,
-      "diagram": {
-        "mode": "directed",
-        "paths": [],
-        "timing": "simultaneous",
-        "focus": 1,
-        "animate_this_cue": false
-      }
-    },
-    {
-      "scene": 1,
-      "beat": 1,
-      "caption": "要通知时只说“这笔单已创建”，不自己去挑短信商。",
-      "speech": "要通知时只说这笔单已创建，不自己去挑短信商。",
-      "start_sample": 2020247,
-      "end_sample": 2136731,
-      "next_sample": 2141051,
-      "focus": 1,
-      "transfer": null,
-      "diagram": {
-        "mode": "directed",
-        "paths": [],
-        "timing": "simultaneous",
-        "focus": 1,
-        "animate_this_cue": false
-      }
-    },
-    {
-      "scene": 1,
-      "beat": 1,
-      "caption": "顺着业务动作看，下单需要查库存、算钱、扣库存，然后保存、通知。",
-      "speech": "顺着业务动作看，下单需要查库存、算钱、扣库存，然后保存、通知。",
-      "start_sample": 2141051,
-      "end_sample": 2310448,
-      "next_sample": 2314768,
-      "focus": 1,
-      "transfer": null,
-      "diagram": {
-        "mode": "directed",
-        "paths": [],
-        "timing": "simultaneous",
-        "focus": 1,
-        "animate_this_cue": false
-      }
-    },
-    {
-      "scene": 1,
-      "beat": 1,
-      "caption": "保留这些先后关系，不代表干每件活儿的代码也必须挤在这个方法里。",
-      "speech": "保留这些先后关系，不代表干每件活儿的代码也必须挤在这个方法里。",
-      "start_sample": 2314768,
-      "end_sample": 2463170,
-      "next_sample": 2469170,
-      "focus": 1,
-      "transfer": null,
-      "diagram": {
-        "mode": "directed",
-        "paths": [],
-        "timing": "simultaneous",
-        "focus": 1,
-        "animate_this_cue": false
-      }
-    },
-    {
-      "scene": 1,
-      "beat": 2,
-      "caption": "短信改微信，换外面接上的通知器；",
-      "speech": "短信改微信，换外面接上的通知器；",
-      "start_sample": 2469170,
-      "end_sample": 2555604,
-      "next_sample": 2559924,
       "focus": 2,
       "transfer": [
         1,
         2
       ],
+      "start_sample": 600720,
+      "end_sample": 712320,
+      "next_sample": 712320,
+      "paragraph": 1
+    },
+    {
+      "cue": 6,
+      "scene": 0,
+      "beat": 1,
+      "caption": "想验证算术，竟得先做成生意。",
+      "speech": "想验证算术，竟得先做成生意。",
+      "focus": 2,
+      "transfer": [
+        1,
+        2
+      ],
+      "start_sample": 712320,
+      "end_sample": 790320,
+      "next_sample": 790320,
+      "paragraph": 1
+    },
+    {
+      "cue": 7,
+      "scene": 0,
+      "beat": 1,
+      "caption": "这跟面点师直接伸手去隔壁汤锅舀高汤一样。",
+      "speech": "这跟面点师直接伸手去隔壁汤锅舀高汤一样。",
+      "focus": 2,
+      "transfer": [
+        1,
+        2
+      ],
+      "start_sample": 790320,
+      "end_sample": 905040,
+      "next_sample": 905040,
+      "paragraph": 1
+    },
+    {
+      "cue": 8,
+      "scene": 0,
+      "beat": 1,
+      "caption": "对方今天换汤底，你的面也悄悄换了味道，事先甚至没人知道该通知你。",
+      "speech": "对方今天换汤底，你的面也悄悄换了味道，事先甚至没人知道该通知你。",
+      "focus": 2,
+      "transfer": [
+        1,
+        2
+      ],
+      "start_sample": 905040,
+      "end_sample": 1077000,
+      "next_sample": 1077000,
+      "paragraph": 1
+    },
+    {
+      "cue": 9,
+      "scene": 0,
+      "beat": 2,
+      "caption": "问题不只是代码长，是改折扣、换短信、修存储，全都得挤进同一个地方。",
+      "speech": "问题不只是代码长，是改折扣、换短信、修存储，全都得挤进同一个地方。",
+      "focus": 1,
+      "transfer": null,
+      "start_sample": 1077000,
+      "end_sample": 1314120,
+      "next_sample": 1314120,
+      "paragraph": 2
+    },
+    {
+      "cue": 10,
+      "scene": 0,
+      "beat": 2,
+      "caption": "看职责可以问：它最近因为什么被修改？",
+      "speech": "看职责可以问：它最近因为什么被修改？",
+      "focus": 1,
+      "transfer": null,
+      "start_sample": 1314120,
+      "end_sample": 1425480,
+      "next_sample": 1425480,
+      "paragraph": 2
+    },
+    {
+      "cue": 11,
+      "scene": 0,
+      "beat": 2,
+      "caption": "如果答案要同时讲财务定价、短信供应商和密码重置，很可能只是因为都叫服务才被塞在一起。",
+      "speech": "如果答案要同时讲财务定价、短信供应商和密码重置，很可能只是因为都叫服务才被塞在一起。",
+      "focus": 1,
+      "transfer": null,
+      "start_sample": 1425480,
+      "end_sample": 1681800,
+      "next_sample": 1681800,
+      "paragraph": 2
+    },
+    {
+      "cue": 12,
+      "scene": 1,
+      "beat": 0,
+      "caption": "先把只靠金额和等级就能算出的价格拿出来，给两个数就能测，不碰库存。",
+      "speech": "先把只靠金额和等级就能算出的价格拿出来，给两个数就能测，不碰库存。",
+      "focus": 0,
+      "transfer": null,
+      "start_sample": 1681800,
+      "end_sample": 1874160,
+      "next_sample": 1874160,
+      "paragraph": 3,
+      "diagram": {
+        "mode": "directed",
+        "paths": [],
+        "timing": "simultaneous",
+        "focus": 0,
+        "animate_this_cue": false
+      }
+    },
+    {
+      "cue": 13,
+      "scene": 1,
+      "beat": 0,
+      "caption": "纯计算的意思是给同样的输入就得到同样的结果，不去外头找数据，也不悄悄改变别的状态。",
+      "speech": "纯计算的意思是给同样的输入就得到同样的结果，不去外头找数据，也不悄悄改变别的状态。",
+      "focus": 0,
+      "transfer": null,
+      "start_sample": 1874160,
+      "end_sample": 2112840,
+      "next_sample": 2112840,
+      "paragraph": 3,
+      "diagram": {
+        "mode": "directed",
+        "paths": [],
+        "timing": "simultaneous",
+        "focus": 0,
+        "animate_this_cue": false
+      }
+    },
+    {
+      "cue": 14,
+      "scene": 1,
+      "beat": 0,
+      "caption": "这里算折扣，不该附送一条真实短信。",
+      "speech": "这里算折扣，不该附送一条真实短信。",
+      "focus": 0,
+      "transfer": null,
+      "start_sample": 2112840,
+      "end_sample": 2206348,
+      "next_sample": 2206348,
+      "paragraph": 3,
+      "diagram": {
+        "mode": "directed",
+        "paths": [],
+        "timing": "simultaneous",
+        "focus": 0,
+        "animate_this_cue": false
+      }
+    },
+    {
+      "cue": 15,
+      "scene": 1,
+      "beat": 1,
+      "caption": "下单方法留下先后顺序。",
+      "speech": "下单方法留下先后顺序。",
+      "focus": 1,
+      "transfer": null,
+      "start_sample": 2206348,
+      "end_sample": 2281588,
+      "next_sample": 2281588,
+      "paragraph": 4,
+      "diagram": {
+        "mode": "directed",
+        "paths": [],
+        "timing": "simultaneous",
+        "focus": 1,
+        "animate_this_cue": false
+      }
+    },
+    {
+      "cue": 16,
+      "scene": 1,
+      "beat": 1,
+      "caption": "要通知时只说“这笔单已创建”，不自己去挑短信商。",
+      "speech": "要通知时只说这笔单已创建，不自己去挑短信商。",
+      "focus": 1,
+      "transfer": null,
+      "start_sample": 2281588,
+      "end_sample": 2427028,
+      "next_sample": 2427028,
+      "paragraph": 4,
+      "diagram": {
+        "mode": "directed",
+        "paths": [],
+        "timing": "simultaneous",
+        "focus": 1,
+        "animate_this_cue": false
+      }
+    },
+    {
+      "cue": 17,
+      "scene": 1,
+      "beat": 1,
+      "caption": "顺着业务动作看，下单需要查库存、算钱、扣库存，然后保存、通知。",
+      "speech": "顺着业务动作看，下单需要查库存、算钱、扣库存，然后保存、通知。",
+      "focus": 1,
+      "transfer": null,
+      "start_sample": 2427028,
+      "end_sample": 2640748,
+      "next_sample": 2640748,
+      "paragraph": 4,
+      "diagram": {
+        "mode": "directed",
+        "paths": [],
+        "timing": "simultaneous",
+        "focus": 1,
+        "animate_this_cue": false
+      }
+    },
+    {
+      "cue": 18,
+      "scene": 1,
+      "beat": 1,
+      "caption": "保留这些先后关系，不代表干每件活儿的代码也必须挤在这个方法里。",
+      "speech": "保留这些先后关系，不代表干每件活儿的代码也必须挤在这个方法里。",
+      "focus": 1,
+      "transfer": null,
+      "start_sample": 2640748,
+      "end_sample": 2816908,
+      "next_sample": 2816908,
+      "paragraph": 4,
+      "diagram": {
+        "mode": "directed",
+        "paths": [],
+        "timing": "simultaneous",
+        "focus": 1,
+        "animate_this_cue": false
+      }
+    },
+    {
+      "cue": 19,
+      "scene": 1,
+      "beat": 2,
+      "caption": "短信改微信，换外面接上的通知器；",
+      "speech": "短信改微信，换外面接上的通知器；",
+      "focus": 2,
+      "transfer": [
+        1,
+        2
+      ],
+      "start_sample": 2816908,
+      "end_sample": 2918068,
+      "next_sample": 2918068,
+      "paragraph": 5,
       "diagram": {
         "mode": "directed",
         "paths": [
@@ -291,15 +415,17 @@
       }
     },
     {
+      "cue": 20,
       "scene": 1,
       "beat": 2,
       "caption": "算价规则和扣库存的代码都不用跟着改。",
       "speech": "算价规则和扣库存的代码都不用跟着改。",
-      "start_sample": 2559924,
-      "end_sample": 2647062,
-      "next_sample": 2651382,
       "focus": 2,
       "transfer": null,
+      "start_sample": 2918068,
+      "end_sample": 3021388,
+      "next_sample": 3021388,
+      "paragraph": 5,
       "diagram": {
         "mode": "directed",
         "paths": [
@@ -314,15 +440,17 @@
       }
     },
     {
+      "cue": 21,
       "scene": 1,
       "beat": 2,
       "caption": "把通知器从外面传进来。",
       "speech": "把通知器从外面传进来。",
-      "start_sample": 2651382,
-      "end_sample": 2707065,
-      "next_sample": 2711385,
       "focus": 2,
       "transfer": null,
+      "start_sample": 3021388,
+      "end_sample": 3088108,
+      "next_sample": 3088108,
+      "paragraph": 5,
       "diagram": {
         "mode": "directed",
         "paths": [
@@ -337,15 +465,17 @@
       }
     },
     {
+      "cue": 22,
       "scene": 1,
       "beat": 2,
       "caption": "正式运行时接上短信，测试时接一个只记下消息的替身。",
       "speech": "正式运行时接上短信，测试时接一个只记下消息的替身。",
-      "start_sample": 2711385,
-      "end_sample": 2838713,
-      "next_sample": 2843033,
       "focus": 2,
       "transfer": null,
+      "start_sample": 3088108,
+      "end_sample": 3267748,
+      "next_sample": 3267748,
+      "paragraph": 5,
       "diagram": {
         "mode": "directed",
         "paths": [
@@ -360,15 +490,17 @@
       }
     },
     {
+      "cue": 23,
       "scene": 1,
       "beat": 2,
       "caption": "下单仍然能说清什么时候通知，却不再绑定某个厂商。",
       "speech": "下单仍然能说清什么时候通知，却不再绑定某个厂商。",
-      "start_sample": 2843033,
-      "end_sample": 2968242,
-      "next_sample": 2980002,
       "focus": 2,
       "transfer": null,
+      "start_sample": 3267748,
+      "end_sample": 3412108,
+      "next_sample": 3412108,
+      "paragraph": 5,
       "diagram": {
         "mode": "directed",
         "paths": [
@@ -383,257 +515,305 @@
       }
     },
     {
+      "cue": 24,
       "scene": 2,
       "beat": 0,
       "caption": "改会员折扣，只需去算价这一个地方，说明相关的事被收在了一起。",
       "speech": "改会员折扣，只需去算价这一个地方，说明相关的事被收在了一起。",
-      "start_sample": 2980002,
-      "end_sample": 3136532,
-      "next_sample": 3140852,
       "focus": 0,
-      "transfer": null
+      "transfer": null,
+      "start_sample": 3412108,
+      "end_sample": 3582988,
+      "next_sample": 3582988,
+      "paragraph": 6
     },
     {
+      "cue": 25,
       "scene": 2,
       "beat": 0,
       "caption": "这叫高内聚。",
       "speech": "这叫高内聚。",
-      "start_sample": 3140852,
-      "end_sample": 3172383,
-      "next_sample": 3176703,
       "focus": 0,
-      "transfer": null
+      "transfer": null,
+      "start_sample": 3582988,
+      "end_sample": 3652108,
+      "next_sample": 3652108,
+      "paragraph": 6
     },
     {
+      "cue": 26,
       "scene": 2,
       "beat": 0,
       "caption": "不是一个类的行数必须小，而是为同一件事存在的规则在一起。",
       "speech": "不是一个类的行数必须小，而是为同一件事存在的规则在一起。",
-      "start_sample": 3176703,
-      "end_sample": 3314965,
-      "next_sample": 3319285,
       "focus": 0,
-      "transfer": null
+      "transfer": null,
+      "start_sample": 3652108,
+      "end_sample": 3823468,
+      "next_sample": 3823468,
+      "paragraph": 6
     },
     {
+      "cue": 27,
       "scene": 2,
       "beat": 0,
       "caption": "改折扣门槛要查账，不该先翻密码重置。",
       "speech": "改折扣门槛要查账，不该先翻密码重置。",
-      "start_sample": 3319285,
-      "end_sample": 3416333,
-      "next_sample": 3422333,
       "focus": 0,
-      "transfer": null
+      "transfer": null,
+      "start_sample": 3823468,
+      "end_sample": 3926668,
+      "next_sample": 3926668,
+      "paragraph": 6
     },
     {
+      "cue": 28,
       "scene": 2,
       "beat": 1,
       "caption": "换通知方式，订单不必知道对方内部怎么发，说明两边没有绑得太死。",
       "speech": "换通知方式，订单不必知道对方内部怎么发，说明两边没有绑得太死。",
-      "start_sample": 3422333,
-      "end_sample": 3574800,
-      "next_sample": 3579120,
       "focus": 1,
-      "transfer": null
+      "transfer": null,
+      "start_sample": 3926668,
+      "end_sample": 4097548,
+      "next_sample": 4097548,
+      "paragraph": 7
     },
     {
+      "cue": 29,
       "scene": 2,
       "beat": 1,
       "caption": "这叫低耦合。",
       "speech": "这叫低耦合。",
-      "start_sample": 3579120,
-      "end_sample": 3612016,
-      "next_sample": 3616336,
       "focus": 1,
-      "transfer": null
+      "transfer": null,
+      "start_sample": 4097548,
+      "end_sample": 4147948,
+      "next_sample": 4147948,
+      "paragraph": 7
     },
     {
+      "cue": 30,
       "scene": 2,
       "beat": 1,
       "caption": "偷偷改别人的字段、一起写一个表，都比通过公开接口交接更容易把内部变化传给别人。",
       "speech": "偷偷改别人的字段、一起写一个表，都比通过公开接口交接更容易把内部变化传给别人。",
-      "start_sample": 3616336,
-      "end_sample": 3811166,
-      "next_sample": 3817166,
       "focus": 1,
-      "transfer": null
+      "transfer": null,
+      "start_sample": 4147948,
+      "end_sample": 4318348,
+      "next_sample": 4318348,
+      "paragraph": 7
     },
     {
+      "cue": 31,
       "scene": 2,
       "beat": 2,
       "caption": "它们仍然有关联。",
       "speech": "它们仍然有关联。",
-      "start_sample": 3817166,
-      "end_sample": 3858443,
-      "next_sample": 3862763,
       "focus": 1,
-      "transfer": null
+      "transfer": null,
+      "start_sample": 4318348,
+      "end_sample": 4368268,
+      "next_sample": 4368268,
+      "paragraph": 8
     },
     {
+      "cue": 32,
       "scene": 2,
       "beat": 2,
       "caption": "低耦合不是谁都不说话，而是只通过说好的那扇窗口。",
       "speech": "低耦合不是谁都不说话，而是只通过说好的那扇窗口。",
-      "start_sample": 3862763,
-      "end_sample": 3988034,
-      "next_sample": 3992354,
       "focus": 1,
-      "transfer": null
+      "transfer": null,
+      "start_sample": 4368268,
+      "end_sample": 4516468,
+      "next_sample": 4516468,
+      "paragraph": 8
     },
     {
+      "cue": 33,
       "scene": 2,
       "beat": 2,
       "caption": "窗口的约定如果变了，双方当然还需要商量。",
       "speech": "窗口的约定如果变了，双方当然还需要商量。",
-      "start_sample": 3992354,
-      "end_sample": 4095820,
-      "next_sample": 4100140,
       "focus": 1,
-      "transfer": null
+      "transfer": null,
+      "start_sample": 4516468,
+      "end_sample": 4636708,
+      "next_sample": 4636708,
+      "paragraph": 8
     },
     {
+      "cue": 34,
       "scene": 2,
       "beat": 2,
       "caption": "省下的是通知器内部换了一套发送办法时，所有用它的地方都要跟着施工。",
       "speech": "省下的是通知器内部换了一套发送办法时，所有用它的地方都要跟着施工。",
-      "start_sample": 4100140,
-      "end_sample": 4256403,
-      "next_sample": 4268163,
       "focus": 1,
-      "transfer": null
+      "transfer": null,
+      "start_sample": 4636708,
+      "end_sample": 4859687,
+      "next_sample": 4859687,
+      "paragraph": 8
     },
     {
+      "cue": 35,
       "scene": 3,
       "beat": 0,
       "caption": "配套工具发现，重置密码和下单几乎不共用数据。",
       "speech": "配套工具发现，重置密码和下单几乎不共用数据。",
-      "start_sample": 4268163,
-      "end_sample": 4382620,
-      "next_sample": 4386940,
       "focus": 0,
-      "transfer": null
+      "transfer": null,
+      "start_sample": 4859687,
+      "end_sample": 4974887,
+      "next_sample": 4974887,
+      "paragraph": 9
     },
     {
+      "cue": 36,
       "scene": 3,
       "beat": 0,
       "caption": "这是线索，却不是判决。",
       "speech": "这是线索，却不是判决。",
-      "start_sample": 4386940,
-      "end_sample": 4437885,
-      "next_sample": 4442205,
       "focus": 0,
-      "transfer": null
+      "transfer": null,
+      "start_sample": 4974887,
+      "end_sample": 5049407,
+      "next_sample": 5049407,
+      "paragraph": 9
     },
     {
+      "cue": 37,
       "scene": 3,
       "beat": 0,
       "caption": "这个小工具把共用数据的方法连起来，数一数有几个不相连的团。",
       "speech": "这个小工具把共用数据的方法连起来，数一数有几个不相连的团。",
-      "start_sample": 4442205,
-      "end_sample": 4586277,
-      "next_sample": 4590597,
       "focus": 0,
-      "transfer": null
+      "transfer": null,
+      "start_sample": 5049407,
+      "end_sample": 5223167,
+      "next_sample": 5223167,
+      "paragraph": 9
     },
     {
+      "cue": 38,
       "scene": 3,
       "beat": 0,
       "caption": "示例原来有两团，拆开后各自只剩一团。",
       "speech": "示例原来有两团，拆开后各自只剩一团。",
-      "start_sample": 4590597,
-      "end_sample": 4691031,
-      "next_sample": 4695351,
       "focus": 0,
-      "transfer": null
+      "transfer": null,
+      "start_sample": 5223167,
+      "end_sample": 5366567,
+      "next_sample": 5366567,
+      "paragraph": 9
     },
     {
+      "cue": 39,
       "scene": 3,
       "beat": 0,
       "caption": "这不能证明拆得完美，只会告诉你哪里值得打开看。",
       "speech": "这不能证明拆得完美，只会告诉你哪里值得打开看。",
-      "start_sample": 4695351,
-      "end_sample": 4811530,
-      "next_sample": 4817530,
       "focus": 0,
-      "transfer": null
+      "transfer": null,
+      "start_sample": 5366567,
+      "end_sample": 5512583,
+      "next_sample": 5512583,
+      "paragraph": 9
     },
     {
+      "cue": 40,
       "scene": 3,
       "beat": 1,
       "caption": "要是拆完每次改价还得横跨五个文件，可能拆反了。",
       "speech": "要是拆完每次改价还得横跨五个文件，可能拆反了。",
-      "start_sample": 4817530,
-      "end_sample": 4930671,
-      "next_sample": 4934991,
       "focus": 0,
-      "transfer": null
+      "transfer": null,
+      "start_sample": 5512583,
+      "end_sample": 5626343,
+      "next_sample": 5626343,
+      "paragraph": 10
     },
     {
+      "cue": 41,
       "scene": 3,
       "beat": 1,
       "caption": "能一起讲清的事就放一起。",
       "speech": "能一起讲清的事就放一起。",
-      "start_sample": 4934991,
-      "end_sample": 4999283,
-      "next_sample": 5003603,
       "focus": 0,
-      "transfer": null
+      "transfer": null,
+      "start_sample": 5626343,
+      "end_sample": 5686343,
+      "next_sample": 5686343,
+      "paragraph": 10
     },
     {
+      "cue": 42,
       "scene": 3,
       "beat": 1,
       "caption": "可以再看最近的提交：定价组和通知组是不是一直在碰同一个文件？",
       "speech": "可以再看最近的提交：定价组和通知组是不是一直在碰同一个文件？",
-      "start_sample": 5003603,
-      "end_sample": 5151632,
-      "next_sample": 5158832,
       "focus": 0,
-      "transfer": null
+      "transfer": null,
+      "start_sample": 5686343,
+      "end_sample": 5831303,
+      "next_sample": 5831303,
+      "paragraph": 10
     },
     {
+      "cue": 43,
       "scene": 3,
       "beat": 1,
       "caption": "要是这段代码几年没人动，就算不漂亮，也不一定值得先花时间。",
       "speech": "要是这段代码几年没人动，就算不漂亮，也不一定值得先花时间。",
-      "start_sample": 5158832,
-      "end_sample": 5308418,
-      "next_sample": 5314418,
       "focus": 0,
-      "transfer": null
+      "transfer": null,
+      "start_sample": 5831303,
+      "end_sample": 5954183,
+      "next_sample": 5954183,
+      "paragraph": 10
     },
     {
+      "cue": 44,
       "scene": 3,
       "beat": 2,
       "caption": "下次先做个小试验：不连数据库、不发短信，能不能算对一个会员价？",
       "speech": "下次先做个小试验：不连数据库、不发短信，能不能算对一个会员价？",
-      "start_sample": 5314418,
-      "end_sample": 5465359,
-      "next_sample": 5472559,
       "focus": 1,
-      "transfer": null
+      "transfer": null,
+      "start_sample": 5954183,
+      "end_sample": 6138383,
+      "next_sample": 6138383,
+      "paragraph": 11
     },
     {
+      "cue": 45,
       "scene": 3,
       "beat": 2,
       "caption": "先拿上述小测试保护行为，再改一个实际有痛点的边界。",
       "speech": "先拿上述小测试保护行为，再改一个实际有痛点的边界。",
-      "start_sample": 5472559,
-      "end_sample": 5603015,
-      "next_sample": 5607335,
       "focus": 1,
-      "transfer": null
+      "transfer": null,
+      "start_sample": 6138383,
+      "end_sample": 6292103,
+      "next_sample": 6292103,
+      "paragraph": 11
     },
     {
+      "cue": 46,
       "scene": 3,
       "beat": 2,
       "caption": "有需要时用依赖检查守住它，但不用为追求一个好看的指标，把一个完整算式拆成五个名字。",
       "speech": "有需要时用依赖检查守住它，但不用为追求一个好看的指标，把一个完整算式拆成五个名字。",
-      "start_sample": 5607335,
-      "end_sample": 5811144,
-      "next_sample": 5822904,
       "focus": 1,
-      "transfer": null
+      "transfer": null,
+      "start_sample": 6292103,
+      "end_sample": 6557816,
+      "next_sample": 6557816,
+      "paragraph": 11
     }
-  ]
+  ],
+  "alignment_method": "continuous paragraph audio > Paraformer lexical token onsets > monotone text alignment; zero estimated-duration cuts",
+  "alignment_uncertainty": "Estimated lexical token onsets from actual audio, not exact separate synthesis boundaries; ambiguous alignments fail."
 }

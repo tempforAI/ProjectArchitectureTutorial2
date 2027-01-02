@@ -1,0 +1,7389 @@
+{
+  "schema": "v2-continuous-narration-evidence/1",
+  "id": "ch06-03-add-kafka",
+  "model": {
+    "id": "Qwen/Qwen3-TTS-12Hz-1.7B-CustomVoice",
+    "speaker": "serena",
+    "license": "Apache-2.0 (original model); MIT (inference code)",
+    "engine_repository": "ServeurpersoCom/qwentts.cpp",
+    "engine_revision": "f7e9ad57e01b2fb6a3f55785d683e09a19cc0153",
+    "ggml_revision": "9b044a1dabb929ba14444fab3fdff5ddebe067ee",
+    "conversion_repository": "Serveurperso/Qwen3-TTS-GGUF",
+    "conversion_revision": "b7ee2e8c7459c3bea99da23e3d178125a7d1713c",
+    "talker": {
+      "file": "qwen-talker-1.7b-customvoice-Q4_K_M.gguf",
+      "bytes": 1182631296,
+      "sha256": "cc328834a631bc08bf9f43e62fa23f8a1383d9b429864ce6690cfb172077fc4a"
+    },
+    "codec": {
+      "file": "qwen-tokenizer-12hz-Q8_0.gguf",
+      "bytes": 291150624,
+      "sha256": "1883beeed99348fc35e23dd225e9082f93f6f8c109330a33d935baa8acdbfd94"
+    },
+    "seed": 20270101,
+    "max_new_tokens": 1100,
+    "sample_rate": 24000,
+    "reference_audio": false,
+    "style": "用自然标准普通话。你在和坐在对面的同事解释一个真实业务例子，说得清楚、亲切。按意思连贯地讲，轻重有别，问句自然，不要朗诵或字字用力。",
+    "pause_policy": {
+      "id": "excess-near-silence-only-v1",
+      "frame_ms": 10,
+      "rms_dbfs_max": -48,
+      "peak_dbfs_max": -38,
+      "internal_trigger_ms": 850,
+      "edge_trigger_ms": 550,
+      "internal_keep_floor_ms": 550,
+      "internal_keep_ceiling_ms": 800,
+      "edge_keep_floor_ms": 180,
+      "edge_keep_ceiling_ms": 450
+    },
+    "grouping": {
+      "target": 95,
+      "cap": 152,
+      "max_cues": 7
+    },
+    "reference": {
+      "repository": "tempforAI/ProjectArchitectureTutorial3",
+      "source": "3cf5a1666b69183b34a09468f85d904d706213ad",
+      "actual_run": 53203091941,
+      "artifact_id": 18427716021,
+      "artifact_sha256": "82b3e3113f81d0fd3310380f6172b2034ef406c7a1d587cd150d674c52f24b90",
+      "user_preferred_edited_wav_sha256": "4adb084d02f0e317984048ad7620104fb215ae3bf91323a32de8f732e39530da",
+      "seconds": 45.111,
+      "original_raw_pcm_sha256": "57169cc91ab68ebc09e292bb1e284d3de442afd6f046fc24b524fa026efacbd0",
+      "human_sample_preference_confirmed": true,
+      "scope": "Voice and cadence only; V2 retains its own complete approved 42-lesson content."
+    },
+    "pronunciation_policy": {
+      "id": "verified-v3-spoken-name-v1",
+      "remove_typographic_quotes": true,
+      "SOAP": "S O A P",
+      "Redis": "R E D I S",
+      "redis_primary_seed": 20270102,
+      "caption_text_unchanged": true
+    },
+    "cadence_policy": {
+      "id": "actual-cadence-select-v1",
+      "primary_seed": 20270101,
+      "alternate_seed": 20270102,
+      "redis_primary_seed": 20270102,
+      "preferred_min_units_per_second": 3.1,
+      "preferred_max_units_per_second": 5.5,
+      "review_min_units_per_second": 2.65,
+      "review_max_units_per_second": 6.5,
+      "minimum_units_for_retry": 35,
+      "lexical_coverage_floor": 0.78,
+      "max_coverage_loss": 0.035,
+      "retry_min_units_per_second": 2.8,
+      "retry_max_units_per_second": 6.1
+    },
+    "redis_reference": {
+      "repository": "tempforAI/ProjectArchitectureTutorial3",
+      "source": "67534563c23f4e7142399e5d2ef668470c29f0ce",
+      "run": 53204353981,
+      "artifact_id": 18427951402,
+      "verified_spelling": "R E D I S",
+      "primary_seed": 20270102
+    },
+    "redis_group_seed": 20270102
+  },
+  "cue_count": 51,
+  "synthetic_calls": 11,
+  "continuous_multicue_paragraphs": 11,
+  "new_actual_synthesis_calls": 12,
+  "reused_exact_actual_paragraphs": 0,
+  "inserted_sentence_silence_samples": 0,
+  "per_cue_audio_trimming": false,
+  "audio_sample_count": 7056284,
+  "pcm_sha256": "89f5e586bbedeffab34e8a0d29eb8b6d0934af62650eda5ddb32ee10a230c078",
+  "wav_pcm16_sha256": "a4e187e96aed3874269439ef173f49602528d8e5ef60bd4151bee8297f62b2a3",
+  "timing_sha256": "294d7722a1a071954e551d8bd447f7742d82b50c7ae4149737ebb6a791a034e4",
+  "all_alignment_checks_passed": true,
+  "human_listening_verified": false,
+  "alignment_basis": "continuous paragraph audio > Paraformer lexical token onsets > monotone text alignment; zero estimated-duration cuts",
+  "aligner_hashes": {
+    "model.int8.onnx": "f36a0433bcf096bd6d6f11b80a3ac8bed110bdca632fe0d731df8d1a84475945",
+    "tokens.txt": "59aba8873a2ed1e122c25fee421e25f283b63290efbde85c1f01a853d83cb6e6"
+  },
+  "groups": [
+    {
+      "id": "ch06-03-add-kafka",
+      "group": 0,
+      "cues": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "scene": 0,
+      "capture_text_sha256": "59af06218b600a79ff805faeb2b6896113bc464fd44346596db80a4f55205edc",
+      "text": "商品页不卡了，收银台却出了怪事：钱已经付了，平台还一遍遍来问，店铺收到没有？打开一笔耳机订单的时间线。改付款状态很快，慢的是接下来叫快递。店铺等它回话，平台又在等店铺。快递晚几秒拿单，顾客能接受。付没付成功也让人等，这两件事就放错了队伍。",
+      "start_sample": 0,
+      "end_sample": 794318,
+      "pcm16_sha256": "e7dee67f04c5ed8931fd9d0c0b5f86c381ee31a6bc8b12aca45c45e7192dd0d5",
+      "token_timestamps": [
+        {
+          "token": "商",
+          "onset": 0.16
+        },
+        {
+          "token": "品",
+          "onset": 0.38
+        },
+        {
+          "token": "页",
+          "onset": 0.62
+        },
+        {
+          "token": "不",
+          "onset": 0.86
+        },
+        {
+          "token": "卡",
+          "onset": 0.96
+        },
+        {
+          "token": "了",
+          "onset": 1.2
+        },
+        {
+          "token": "收",
+          "onset": 2.0
+        },
+        {
+          "token": "银",
+          "onset": 2.28
+        },
+        {
+          "token": "台",
+          "onset": 2.46
+        },
+        {
+          "token": "却",
+          "onset": 2.72
+        },
+        {
+          "token": "出",
+          "onset": 2.92
+        },
+        {
+          "token": "了",
+          "onset": 3.12
+        },
+        {
+          "token": "怪",
+          "onset": 3.24
+        },
+        {
+          "token": "事",
+          "onset": 3.48
+        },
+        {
+          "token": "钱",
+          "onset": 4.5
+        },
+        {
+          "token": "已",
+          "onset": 4.82
+        },
+        {
+          "token": "经",
+          "onset": 4.98
+        },
+        {
+          "token": "付",
+          "onset": 5.18
+        },
+        {
+          "token": "了",
+          "onset": 5.46
+        },
+        {
+          "token": "平",
+          "onset": 6.08
+        },
+        {
+          "token": "台",
+          "onset": 6.36
+        },
+        {
+          "token": "还",
+          "onset": 6.54
+        },
+        {
+          "token": "一",
+          "onset": 6.82
+        },
+        {
+          "token": "遍",
+          "onset": 7.02
+        },
+        {
+          "token": "遍",
+          "onset": 7.26
+        },
+        {
+          "token": "来",
+          "onset": 7.46
+        },
+        {
+          "token": "问",
+          "onset": 7.68
+        },
+        {
+          "token": "店",
+          "onset": 8.74
+        },
+        {
+          "token": "铺",
+          "onset": 9.0
+        },
+        {
+          "token": "收",
+          "onset": 9.2
+        },
+        {
+          "token": "到",
+          "onset": 9.4
+        },
+        {
+          "token": "没",
+          "onset": 9.6
+        },
+        {
+          "token": "有",
+          "onset": 9.76
+        },
+        {
+          "token": "打",
+          "onset": 10.72
+        },
+        {
+          "token": "开",
+          "onset": 10.9
+        },
+        {
+          "token": "一",
+          "onset": 11.1
+        },
+        {
+          "token": "笔",
+          "onset": 11.26
+        },
+        {
+          "token": "耳",
+          "onset": 11.4
+        },
+        {
+          "token": "机",
+          "onset": 11.56
+        },
+        {
+          "token": "订",
+          "onset": 11.76
+        },
+        {
+          "token": "单",
+          "onset": 11.92
+        },
+        {
+          "token": "的",
+          "onset": 12.04
+        },
+        {
+          "token": "时",
+          "onset": 12.2
+        },
+        {
+          "token": "间",
+          "onset": 12.4
+        },
+        {
+          "token": "线",
+          "onset": 12.58
+        },
+        {
+          "token": "改",
+          "onset": 13.98
+        },
+        {
+          "token": "付",
+          "onset": 14.2
+        },
+        {
+          "token": "款",
+          "onset": 14.44
+        },
+        {
+          "token": "状",
+          "onset": 14.72
+        },
+        {
+          "token": "态",
+          "onset": 14.92
+        },
+        {
+          "token": "很",
+          "onset": 15.16
+        },
+        {
+          "token": "快",
+          "onset": 15.4
+        },
+        {
+          "token": "慢",
+          "onset": 16.42
+        },
+        {
+          "token": "的",
+          "onset": 16.72
+        },
+        {
+          "token": "是",
+          "onset": 16.96
+        },
+        {
+          "token": "接",
+          "onset": 18.08
+        },
+        {
+          "token": "下",
+          "onset": 18.26
+        },
+        {
+          "token": "来",
+          "onset": 18.44
+        },
+        {
+          "token": "叫",
+          "onset": 18.62
+        },
+        {
+          "token": "快",
+          "onset": 18.86
+        },
+        {
+          "token": "递",
+          "onset": 19.1
+        },
+        {
+          "token": "店",
+          "onset": 20.0
+        },
+        {
+          "token": "铺",
+          "onset": 20.18
+        },
+        {
+          "token": "等",
+          "onset": 20.44
+        },
+        {
+          "token": "他",
+          "onset": 20.54
+        },
+        {
+          "token": "回",
+          "onset": 20.74
+        },
+        {
+          "token": "话",
+          "onset": 20.96
+        },
+        {
+          "token": "平",
+          "onset": 21.6
+        },
+        {
+          "token": "台",
+          "onset": 21.86
+        },
+        {
+          "token": "又",
+          "onset": 22.1
+        },
+        {
+          "token": "几",
+          "onset": 22.22
+        },
+        {
+          "token": "秒",
+          "onset": 22.34
+        },
+        {
+          "token": "拿",
+          "onset": 22.56
+        },
+        {
+          "token": "铺",
+          "onset": 22.76
+        },
+        {
+          "token": "快",
+          "onset": 23.8
+        },
+        {
+          "token": "递",
+          "onset": 24.02
+        },
+        {
+          "token": "晚",
+          "onset": 24.2
+        },
+        {
+          "token": "几",
+          "onset": 24.4
+        },
+        {
+          "token": "秒",
+          "onset": 24.62
+        },
+        {
+          "token": "拿",
+          "onset": 24.82
+        },
+        {
+          "token": "单",
+          "onset": 24.96
+        },
+        {
+          "token": "顾",
+          "onset": 25.7
+        },
+        {
+          "token": "客",
+          "onset": 25.86
+        },
+        {
+          "token": "能",
+          "onset": 26.1
+        },
+        {
+          "token": "接",
+          "onset": 26.3
+        },
+        {
+          "token": "受",
+          "onset": 26.46
+        },
+        {
+          "token": "付",
+          "onset": 27.42
+        },
+        {
+          "token": "没",
+          "onset": 27.66
+        },
+        {
+          "token": "付",
+          "onset": 27.78
+        },
+        {
+          "token": "成",
+          "onset": 27.98
+        },
+        {
+          "token": "功",
+          "onset": 28.2
+        },
+        {
+          "token": "也",
+          "onset": 28.34
+        },
+        {
+          "token": "让",
+          "onset": 28.52
+        },
+        {
+          "token": "人",
+          "onset": 28.62
+        },
+        {
+          "token": "等",
+          "onset": 28.86
+        },
+        {
+          "token": "这",
+          "onset": 29.78
+        },
+        {
+          "token": "两",
+          "onset": 30.06
+        },
+        {
+          "token": "件",
+          "onset": 30.36
+        },
+        {
+          "token": "事",
+          "onset": 30.66
+        },
+        {
+          "token": "就",
+          "onset": 31.5
+        },
+        {
+          "token": "放",
+          "onset": 31.78
+        },
+        {
+          "token": "错",
+          "onset": 32.04
+        },
+        {
+          "token": "了",
+          "onset": 32.28
+        },
+        {
+          "token": "队",
+          "onset": 32.48
+        },
+        {
+          "token": "伍",
+          "onset": 32.56
+        }
+      ],
+      "recognized_units": "商品页不卡了收银台却出了怪事钱已经付了平台还一遍遍来问店铺收到没有打开一笔耳机订单的时间线改付款状态很快慢的是接下来叫快递店铺等他回话平台又几秒拿铺快递晚几秒拿单顾客能接受付没付成功也让人等这两件事就放错了队伍",
+      "edit_distance": 4,
+      "reference_units": 105,
+      "boundary_evidence": [
+        {
+          "cue": 1,
+          "exact_matched_units": 33,
+          "lexical_or_homophone_matched_units": 33,
+          "reference_units": 33,
+          "reference_text": "商品页不卡了收银台却出了怪事钱已经付了平台还一遍遍来问店铺收到没有",
+          "first_match": 0,
+          "last_match": 32,
+          "spoken_start_index": 0,
+          "source": "paragraph edge",
+          "first_matched_token": "商",
+          "first_matched_onset": 0.16
+        },
+        {
+          "cue": 2,
+          "exact_matched_units": 12,
+          "lexical_or_homophone_matched_units": 12,
+          "reference_units": 12,
+          "reference_text": "打开一笔耳机订单的时间线",
+          "first_match": 0,
+          "last_match": 11,
+          "spoken_start_index": 33,
+          "source": "real matched token onset",
+          "first_matched_token": "打",
+          "first_matched_onset": 10.72,
+          "chosen_actual_token": "打",
+          "chosen_token_onset": 10.72,
+          "boundary_sample": 257280
+        },
+        {
+          "cue": 3,
+          "exact_matched_units": 16,
+          "lexical_or_homophone_matched_units": 16,
+          "reference_units": 16,
+          "reference_text": "改付款状态很快慢的是接下来叫快递",
+          "first_match": 0,
+          "last_match": 15,
+          "spoken_start_index": 45,
+          "source": "real matched token onset",
+          "first_matched_token": "改",
+          "first_matched_onset": 13.98,
+          "chosen_actual_token": "改",
+          "chosen_token_onset": 13.98,
+          "boundary_sample": 335520
+        },
+        {
+          "cue": 4,
+          "exact_matched_units": 9,
+          "lexical_or_homophone_matched_units": 10,
+          "reference_units": 13,
+          "reference_text": "店铺等它回话平台又在等店铺",
+          "first_match": 0,
+          "last_match": 12,
+          "spoken_start_index": 61,
+          "source": "real matched token onset",
+          "first_matched_token": "店",
+          "first_matched_onset": 20.0,
+          "chosen_actual_token": "店",
+          "chosen_token_onset": 20.0,
+          "boundary_sample": 480000
+        },
+        {
+          "cue": 5,
+          "exact_matched_units": 12,
+          "lexical_or_homophone_matched_units": 12,
+          "reference_units": 12,
+          "reference_text": "快递晚几秒拿单顾客能接受",
+          "first_match": 0,
+          "last_match": 11,
+          "spoken_start_index": 74,
+          "source": "real matched token onset",
+          "first_matched_token": "快",
+          "first_matched_onset": 23.8,
+          "original_lexical_anchor_sample": 571200,
+          "voicing_onset_sample": 571200,
+          "measured_preceding_quiet_ms": 430.0,
+          "onset_refinement": "observed 5ms frame RMS transition",
+          "chosen_actual_token": "快",
+          "chosen_token_onset": 23.8,
+          "boundary_sample": 571200
+        },
+        {
+          "cue": 6,
+          "exact_matched_units": 19,
+          "lexical_or_homophone_matched_units": 19,
+          "reference_units": 19,
+          "reference_text": "付没付成功也让人等这两件事就放错了队伍",
+          "first_match": 0,
+          "last_match": 18,
+          "spoken_start_index": 86,
+          "source": "real matched token onset",
+          "first_matched_token": "付",
+          "first_matched_onset": 27.42,
+          "original_lexical_anchor_sample": 658080,
+          "voicing_onset_sample": 658440,
+          "measured_preceding_quiet_ms": 445.0,
+          "onset_refinement": "observed 5ms frame RMS transition",
+          "chosen_actual_token": "付",
+          "chosen_token_onset": 27.42,
+          "boundary_sample": 658440
+        }
+      ],
+      "reviewed_term_prefix_anchors": [],
+      "term_anchor_limitations": "Only explicitly inventoried equivalent spellings, not a pronunciation verdict. Actual ASR token onsets are estimates; no source or waveform changes."
+    },
+    {
+      "id": "ch06-03-add-kafka",
+      "group": 1,
+      "cues": [
+        7,
+        8,
+        9,
+        10
+      ],
+      "scene": 1,
+      "capture_text_sha256": "07528304f183ac2b122117e2081d110cf62c0ce3243692d3f5418738a4eb9fbc",
+      "text": "故事里的店日活到了百万。付款回调的尾部耗时涨到两秒半，支付平台每天重发三千多次。一次物流接口停了半小时，回调也跟着失败。钱已经付了却仍显示待支付，比短信晚几秒严重得多。",
+      "start_sample": 794318,
+      "end_sample": 1322318,
+      "pcm16_sha256": "278d9f655a1e9620fa843563453fe9113f266aed845b695f39ba906bbad29298",
+      "token_timestamps": [
+        {
+          "token": "故",
+          "onset": 0.16
+        },
+        {
+          "token": "事",
+          "onset": 0.32
+        },
+        {
+          "token": "里",
+          "onset": 0.5
+        },
+        {
+          "token": "的",
+          "onset": 0.6
+        },
+        {
+          "token": "电",
+          "onset": 0.76
+        },
+        {
+          "token": "日",
+          "onset": 0.96
+        },
+        {
+          "token": "活",
+          "onset": 1.5
+        },
+        {
+          "token": "到",
+          "onset": 1.74
+        },
+        {
+          "token": "了",
+          "onset": 1.92
+        },
+        {
+          "token": "百",
+          "onset": 2.06
+        },
+        {
+          "token": "万",
+          "onset": 2.22
+        },
+        {
+          "token": "付",
+          "onset": 3.04
+        },
+        {
+          "token": "款",
+          "onset": 3.24
+        },
+        {
+          "token": "回",
+          "onset": 3.5
+        },
+        {
+          "token": "调",
+          "onset": 3.66
+        },
+        {
+          "token": "的",
+          "onset": 3.84
+        },
+        {
+          "token": "尾",
+          "onset": 3.98
+        },
+        {
+          "token": "部",
+          "onset": 4.14
+        },
+        {
+          "token": "耗",
+          "onset": 4.68
+        },
+        {
+          "token": "时",
+          "onset": 4.92
+        },
+        {
+          "token": "涨",
+          "onset": 5.1
+        },
+        {
+          "token": "到",
+          "onset": 5.2
+        },
+        {
+          "token": "两",
+          "onset": 5.36
+        },
+        {
+          "token": "秒",
+          "onset": 5.5
+        },
+        {
+          "token": "半",
+          "onset": 5.68
+        },
+        {
+          "token": "支",
+          "onset": 6.62
+        },
+        {
+          "token": "付",
+          "onset": 6.82
+        },
+        {
+          "token": "平",
+          "onset": 7.02
+        },
+        {
+          "token": "台",
+          "onset": 7.24
+        },
+        {
+          "token": "每",
+          "onset": 7.44
+        },
+        {
+          "token": "天",
+          "onset": 7.6
+        },
+        {
+          "token": "中",
+          "onset": 7.8
+        },
+        {
+          "token": "发",
+          "onset": 7.96
+        },
+        {
+          "token": "三",
+          "onset": 8.18
+        },
+        {
+          "token": "千",
+          "onset": 8.32
+        },
+        {
+          "token": "多",
+          "onset": 8.58
+        },
+        {
+          "token": "次",
+          "onset": 8.74
+        },
+        {
+          "token": "一",
+          "onset": 10.72
+        },
+        {
+          "token": "次",
+          "onset": 10.9
+        },
+        {
+          "token": "物",
+          "onset": 11.1
+        },
+        {
+          "token": "流",
+          "onset": 11.18
+        },
+        {
+          "token": "接",
+          "onset": 11.38
+        },
+        {
+          "token": "口",
+          "onset": 11.54
+        },
+        {
+          "token": "停",
+          "onset": 11.74
+        },
+        {
+          "token": "了",
+          "onset": 11.84
+        },
+        {
+          "token": "半",
+          "onset": 11.96
+        },
+        {
+          "token": "小",
+          "onset": 12.14
+        },
+        {
+          "token": "时",
+          "onset": 12.32
+        },
+        {
+          "token": "回",
+          "onset": 13.36
+        },
+        {
+          "token": "调",
+          "onset": 13.58
+        },
+        {
+          "token": "也",
+          "onset": 13.82
+        },
+        {
+          "token": "跟",
+          "onset": 13.94
+        },
+        {
+          "token": "着",
+          "onset": 14.06
+        },
+        {
+          "token": "失",
+          "onset": 14.2
+        },
+        {
+          "token": "败",
+          "onset": 14.36
+        },
+        {
+          "token": "钱",
+          "onset": 15.62
+        },
+        {
+          "token": "已",
+          "onset": 15.9
+        },
+        {
+          "token": "经",
+          "onset": 16.04
+        },
+        {
+          "token": "付",
+          "onset": 16.24
+        },
+        {
+          "token": "了",
+          "onset": 16.44
+        },
+        {
+          "token": "却",
+          "onset": 17.1
+        },
+        {
+          "token": "仍",
+          "onset": 17.36
+        },
+        {
+          "token": "显",
+          "onset": 17.56
+        },
+        {
+          "token": "示",
+          "onset": 17.76
+        },
+        {
+          "token": "待",
+          "onset": 18.0
+        },
+        {
+          "token": "支",
+          "onset": 18.22
+        },
+        {
+          "token": "付",
+          "onset": 18.48
+        },
+        {
+          "token": "比",
+          "onset": 19.38
+        },
+        {
+          "token": "短",
+          "onset": 19.6
+        },
+        {
+          "token": "信",
+          "onset": 19.8
+        },
+        {
+          "token": "晚",
+          "onset": 20.06
+        },
+        {
+          "token": "几",
+          "onset": 20.36
+        },
+        {
+          "token": "秒",
+          "onset": 20.52
+        },
+        {
+          "token": "严",
+          "onset": 21.18
+        },
+        {
+          "token": "重",
+          "onset": 21.42
+        },
+        {
+          "token": "的",
+          "onset": 21.6
+        },
+        {
+          "token": "多",
+          "onset": 21.72
+        }
+      ],
+      "recognized_units": "故事里的电日活到了百万付款回调的尾部耗时涨到两秒半支付平台每天中发三千多次一次物流接口停了半小时回调也跟着失败钱已经付了却仍显示待支付比短信晚几秒严重的多",
+      "edit_distance": 3,
+      "reference_units": 77,
+      "boundary_evidence": [
+        {
+          "cue": 7,
+          "exact_matched_units": 10,
+          "lexical_or_homophone_matched_units": 11,
+          "reference_units": 11,
+          "reference_text": "故事里的店日活到了百万",
+          "first_match": 0,
+          "last_match": 10,
+          "spoken_start_index": 0,
+          "source": "paragraph edge",
+          "first_matched_token": "故",
+          "first_matched_onset": 0.16
+        },
+        {
+          "cue": 8,
+          "exact_matched_units": 25,
+          "lexical_or_homophone_matched_units": 26,
+          "reference_units": 26,
+          "reference_text": "付款回调的尾部耗时涨到两秒半支付平台每天重发三千多次",
+          "first_match": 0,
+          "last_match": 25,
+          "spoken_start_index": 11,
+          "source": "real matched token onset",
+          "first_matched_token": "付",
+          "first_matched_onset": 3.04,
+          "original_lexical_anchor_sample": 72960,
+          "voicing_onset_sample": 72720,
+          "measured_preceding_quiet_ms": 420.0,
+          "onset_refinement": "observed 5ms frame RMS transition",
+          "chosen_actual_token": "付",
+          "chosen_token_onset": 3.04,
+          "boundary_sample": 72720
+        },
+        {
+          "cue": 9,
+          "exact_matched_units": 18,
+          "lexical_or_homophone_matched_units": 18,
+          "reference_units": 18,
+          "reference_text": "一次物流接口停了半小时回调也跟着失败",
+          "first_match": 0,
+          "last_match": 17,
+          "spoken_start_index": 37,
+          "source": "real matched token onset",
+          "first_matched_token": "一",
+          "first_matched_onset": 10.72,
+          "chosen_actual_token": "一",
+          "chosen_token_onset": 10.72,
+          "boundary_sample": 257280
+        },
+        {
+          "cue": 10,
+          "exact_matched_units": 21,
+          "lexical_or_homophone_matched_units": 22,
+          "reference_units": 22,
+          "reference_text": "钱已经付了却仍显示待支付比短信晚几秒严重得多",
+          "first_match": 0,
+          "last_match": 21,
+          "spoken_start_index": 55,
+          "source": "real matched token onset",
+          "first_matched_token": "钱",
+          "first_matched_onset": 15.62,
+          "chosen_actual_token": "钱",
+          "chosen_token_onset": 15.62,
+          "boundary_sample": 374880
+        }
+      ],
+      "reviewed_term_prefix_anchors": [],
+      "term_anchor_limitations": "Only explicitly inventoried equivalent spellings, not a pronunciation verdict. Actual ASR token onsets are estimates; no source or waveform changes."
+    },
+    {
+      "id": "ch06-03-add-kafka",
+      "group": 2,
+      "cues": [
+        11,
+        12,
+        13
+      ],
+      "scene": 1,
+      "capture_text_sha256": "15c55082fd3de0d33be6e7c780770b99348c87634c3dd71fbb8651e00403e4c2",
+      "text": "当场要说准的是哪笔支付已经生效，状态不能多改一次，后续工作也不能被忘记。通知短信、加积分和建运单可以晚点完成。哪些事情能等，不是按代码在哪一层分，而是按顾客收到这句答复后，你究竟答应了什么。",
+      "start_sample": 1322318,
+      "end_sample": 1947253,
+      "pcm16_sha256": "4111418d78adde982f4fe0974accf24ba86128a97ee5dece0fc1ab3a18d55bb5",
+      "token_timestamps": [
+        {
+          "token": "当",
+          "onset": 0.16
+        },
+        {
+          "token": "场",
+          "onset": 0.32
+        },
+        {
+          "token": "要",
+          "onset": 0.56
+        },
+        {
+          "token": "说",
+          "onset": 0.76
+        },
+        {
+          "token": "准",
+          "onset": 0.96
+        },
+        {
+          "token": "的",
+          "onset": 1.2
+        },
+        {
+          "token": "是",
+          "onset": 1.64
+        },
+        {
+          "token": "哪",
+          "onset": 1.96
+        },
+        {
+          "token": "笔",
+          "onset": 2.16
+        },
+        {
+          "token": "支",
+          "onset": 2.44
+        },
+        {
+          "token": "付",
+          "onset": 2.64
+        },
+        {
+          "token": "已",
+          "onset": 2.84
+        },
+        {
+          "token": "经",
+          "onset": 2.94
+        },
+        {
+          "token": "生",
+          "onset": 3.14
+        },
+        {
+          "token": "效",
+          "onset": 3.36
+        },
+        {
+          "token": "状",
+          "onset": 4.2
+        },
+        {
+          "token": "态",
+          "onset": 4.44
+        },
+        {
+          "token": "不",
+          "onset": 4.82
+        },
+        {
+          "token": "能",
+          "onset": 4.98
+        },
+        {
+          "token": "多",
+          "onset": 5.14
+        },
+        {
+          "token": "改",
+          "onset": 5.28
+        },
+        {
+          "token": "一",
+          "onset": 5.54
+        },
+        {
+          "token": "次",
+          "onset": 5.7
+        },
+        {
+          "token": "后",
+          "onset": 6.44
+        },
+        {
+          "token": "续",
+          "onset": 6.7
+        },
+        {
+          "token": "工",
+          "onset": 6.9
+        },
+        {
+          "token": "作",
+          "onset": 7.06
+        },
+        {
+          "token": "也",
+          "onset": 7.66
+        },
+        {
+          "token": "不",
+          "onset": 7.88
+        },
+        {
+          "token": "能",
+          "onset": 8.02
+        },
+        {
+          "token": "被",
+          "onset": 8.14
+        },
+        {
+          "token": "忘",
+          "onset": 8.36
+        },
+        {
+          "token": "记",
+          "onset": 8.56
+        },
+        {
+          "token": "通",
+          "onset": 9.78
+        },
+        {
+          "token": "知",
+          "onset": 10.0
+        },
+        {
+          "token": "短",
+          "onset": 10.26
+        },
+        {
+          "token": "信",
+          "onset": 10.48
+        },
+        {
+          "token": "加",
+          "onset": 11.12
+        },
+        {
+          "token": "积",
+          "onset": 11.4
+        },
+        {
+          "token": "分",
+          "onset": 11.56
+        },
+        {
+          "token": "和",
+          "onset": 12.34
+        },
+        {
+          "token": "建",
+          "onset": 13.36
+        },
+        {
+          "token": "运",
+          "onset": 13.66
+        },
+        {
+          "token": "单",
+          "onset": 13.84
+        },
+        {
+          "token": "可",
+          "onset": 14.38
+        },
+        {
+          "token": "以",
+          "onset": 14.54
+        },
+        {
+          "token": "晚",
+          "onset": 14.68
+        },
+        {
+          "token": "点",
+          "onset": 14.84
+        },
+        {
+          "token": "完",
+          "onset": 15.06
+        },
+        {
+          "token": "成",
+          "onset": 15.26
+        },
+        {
+          "token": "哪",
+          "onset": 16.16
+        },
+        {
+          "token": "些",
+          "onset": 16.52
+        },
+        {
+          "token": "事",
+          "onset": 16.72
+        },
+        {
+          "token": "情",
+          "onset": 16.94
+        },
+        {
+          "token": "能",
+          "onset": 17.12
+        },
+        {
+          "token": "等",
+          "onset": 17.36
+        },
+        {
+          "token": "不",
+          "onset": 18.26
+        },
+        {
+          "token": "是",
+          "onset": 18.5
+        },
+        {
+          "token": "按",
+          "onset": 18.68
+        },
+        {
+          "token": "代",
+          "onset": 18.88
+        },
+        {
+          "token": "码",
+          "onset": 19.1
+        },
+        {
+          "token": "在",
+          "onset": 19.28
+        },
+        {
+          "token": "哪",
+          "onset": 19.46
+        },
+        {
+          "token": "一",
+          "onset": 19.64
+        },
+        {
+          "token": "层",
+          "onset": 19.76
+        },
+        {
+          "token": "分",
+          "onset": 19.98
+        },
+        {
+          "token": "而",
+          "onset": 20.94
+        },
+        {
+          "token": "是",
+          "onset": 21.12
+        },
+        {
+          "token": "按",
+          "onset": 21.3
+        },
+        {
+          "token": "顾",
+          "onset": 21.5
+        },
+        {
+          "token": "客",
+          "onset": 21.66
+        },
+        {
+          "token": "收",
+          "onset": 21.88
+        },
+        {
+          "token": "到",
+          "onset": 22.08
+        },
+        {
+          "token": "这",
+          "onset": 22.28
+        },
+        {
+          "token": "句",
+          "onset": 22.44
+        },
+        {
+          "token": "答",
+          "onset": 22.64
+        },
+        {
+          "token": "复",
+          "onset": 22.8
+        },
+        {
+          "token": "后",
+          "onset": 22.98
+        },
+        {
+          "token": "你",
+          "onset": 24.38
+        },
+        {
+          "token": "究",
+          "onset": 24.7
+        },
+        {
+          "token": "竟",
+          "onset": 24.9
+        },
+        {
+          "token": "答",
+          "onset": 25.2
+        },
+        {
+          "token": "应",
+          "onset": 25.38
+        },
+        {
+          "token": "了",
+          "onset": 25.62
+        },
+        {
+          "token": "什",
+          "onset": 25.8
+        }
+      ],
+      "recognized_units": "当场要说准的是哪笔支付已经生效状态不能多改一次后续工作也不能被忘记通知短信加积分和建运单可以晚点完成哪些事情能等不是按代码在哪一层分而是按顾客收到这句答复后你究竟答应了什",
+      "edit_distance": 1,
+      "reference_units": 86,
+      "boundary_evidence": [
+        {
+          "cue": 11,
+          "exact_matched_units": 33,
+          "lexical_or_homophone_matched_units": 33,
+          "reference_units": 33,
+          "reference_text": "当场要说准的是哪笔支付已经生效状态不能多改一次后续工作也不能被忘记",
+          "first_match": 0,
+          "last_match": 32,
+          "spoken_start_index": 0,
+          "source": "paragraph edge",
+          "first_matched_token": "当",
+          "first_matched_onset": 0.16
+        },
+        {
+          "cue": 12,
+          "exact_matched_units": 17,
+          "lexical_or_homophone_matched_units": 17,
+          "reference_units": 17,
+          "reference_text": "通知短信加积分和建运单可以晚点完成",
+          "first_match": 0,
+          "last_match": 16,
+          "spoken_start_index": 33,
+          "source": "real matched token onset",
+          "first_matched_token": "通",
+          "first_matched_onset": 9.78,
+          "chosen_actual_token": "通",
+          "chosen_token_onset": 9.78,
+          "boundary_sample": 234720
+        },
+        {
+          "cue": 13,
+          "exact_matched_units": 35,
+          "lexical_or_homophone_matched_units": 35,
+          "reference_units": 36,
+          "reference_text": "哪些事情能等不是按代码在哪一层分而是按顾客收到这句答复后你究竟答应了什么",
+          "first_match": 0,
+          "last_match": 34,
+          "spoken_start_index": 50,
+          "source": "real matched token onset",
+          "first_matched_token": "哪",
+          "first_matched_onset": 16.16,
+          "chosen_actual_token": "哪",
+          "chosen_token_onset": 16.16,
+          "boundary_sample": 387840
+        }
+      ],
+      "reviewed_term_prefix_anchors": [],
+      "term_anchor_limitations": "Only explicitly inventoried equivalent spellings, not a pronunciation verdict. Actual ASR token onsets are estimates; no source or waveform changes."
+    },
+    {
+      "id": "ch06-03-add-kafka",
+      "group": 3,
+      "cues": [
+        14,
+        15,
+        16,
+        17,
+        18
+      ],
+      "scene": 1,
+      "capture_text_sha256": "9d548b07376a57075769913980c696e62ab9dada00f09b96053f2d5358e8300e",
+      "text": "把几个外部服务并行调用，可以少等一些，却还是依赖它们都能回话。把任务扔进进程内的线程池，重启就可能忘记。数据库任务表也是选择；这里还要让分析、推荐等不同团队独立订阅和回放，才选可保留记录的事件日志。这里用 Kafka 做这本流水账。",
+      "start_sample": 1947253,
+      "end_sample": 2571253,
+      "pcm16_sha256": "6c17405b1faf457689dde96f6e34ee4f5075e15aef1e7f6d617034c89528c3e1",
+      "token_timestamps": [
+        {
+          "token": "把",
+          "onset": 0.14
+        },
+        {
+          "token": "几",
+          "onset": 0.28
+        },
+        {
+          "token": "个",
+          "onset": 0.42
+        },
+        {
+          "token": "外",
+          "onset": 0.56
+        },
+        {
+          "token": "部",
+          "onset": 0.66
+        },
+        {
+          "token": "服",
+          "onset": 0.86
+        },
+        {
+          "token": "务",
+          "onset": 1.02
+        },
+        {
+          "token": "并",
+          "onset": 1.16
+        },
+        {
+          "token": "行",
+          "onset": 1.38
+        },
+        {
+          "token": "调",
+          "onset": 1.6
+        },
+        {
+          "token": "用",
+          "onset": 1.8
+        },
+        {
+          "token": "可",
+          "onset": 2.28
+        },
+        {
+          "token": "以",
+          "onset": 2.46
+        },
+        {
+          "token": "少",
+          "onset": 2.56
+        },
+        {
+          "token": "等",
+          "onset": 2.76
+        },
+        {
+          "token": "一",
+          "onset": 2.94
+        },
+        {
+          "token": "些",
+          "onset": 3.04
+        },
+        {
+          "token": "却",
+          "onset": 3.86
+        },
+        {
+          "token": "还",
+          "onset": 4.1
+        },
+        {
+          "token": "是",
+          "onset": 4.3
+        },
+        {
+          "token": "依",
+          "onset": 4.44
+        },
+        {
+          "token": "赖",
+          "onset": 4.54
+        },
+        {
+          "token": "他",
+          "onset": 4.74
+        },
+        {
+          "token": "们",
+          "onset": 4.9
+        },
+        {
+          "token": "都",
+          "onset": 5.04
+        },
+        {
+          "token": "能",
+          "onset": 5.2
+        },
+        {
+          "token": "回",
+          "onset": 5.34
+        },
+        {
+          "token": "话",
+          "onset": 5.5
+        },
+        {
+          "token": "把",
+          "onset": 6.28
+        },
+        {
+          "token": "任",
+          "onset": 6.46
+        },
+        {
+          "token": "务",
+          "onset": 6.62
+        },
+        {
+          "token": "扔",
+          "onset": 6.82
+        },
+        {
+          "token": "进",
+          "onset": 6.98
+        },
+        {
+          "token": "进",
+          "onset": 7.2
+        },
+        {
+          "token": "程",
+          "onset": 7.34
+        },
+        {
+          "token": "内",
+          "onset": 7.52
+        },
+        {
+          "token": "的",
+          "onset": 7.7
+        },
+        {
+          "token": "线",
+          "onset": 7.82
+        },
+        {
+          "token": "程",
+          "onset": 7.94
+        },
+        {
+          "token": "池",
+          "onset": 8.18
+        },
+        {
+          "token": "重",
+          "onset": 9.06
+        },
+        {
+          "token": "启",
+          "onset": 9.32
+        },
+        {
+          "token": "就",
+          "onset": 9.62
+        },
+        {
+          "token": "可",
+          "onset": 9.76
+        },
+        {
+          "token": "能",
+          "onset": 9.84
+        },
+        {
+          "token": "忘",
+          "onset": 10.0
+        },
+        {
+          "token": "记",
+          "onset": 10.26
+        },
+        {
+          "token": "数",
+          "onset": 11.24
+        },
+        {
+          "token": "据",
+          "onset": 11.46
+        },
+        {
+          "token": "库",
+          "onset": 11.64
+        },
+        {
+          "token": "任",
+          "onset": 11.78
+        },
+        {
+          "token": "务",
+          "onset": 11.94
+        },
+        {
+          "token": "表",
+          "onset": 12.06
+        },
+        {
+          "token": "也",
+          "onset": 12.66
+        },
+        {
+          "token": "是",
+          "onset": 12.9
+        },
+        {
+          "token": "选",
+          "onset": 13.12
+        },
+        {
+          "token": "择",
+          "onset": 13.32
+        },
+        {
+          "token": "这",
+          "onset": 14.28
+        },
+        {
+          "token": "里",
+          "onset": 14.46
+        },
+        {
+          "token": "还",
+          "onset": 14.54
+        },
+        {
+          "token": "要",
+          "onset": 14.72
+        },
+        {
+          "token": "让",
+          "onset": 14.82
+        },
+        {
+          "token": "分",
+          "onset": 14.94
+        },
+        {
+          "token": "析",
+          "onset": 15.16
+        },
+        {
+          "token": "推",
+          "onset": 15.36
+        },
+        {
+          "token": "荐",
+          "onset": 16.22
+        },
+        {
+          "token": "等",
+          "onset": 16.5
+        },
+        {
+          "token": "不",
+          "onset": 17.1
+        },
+        {
+          "token": "同",
+          "onset": 17.36
+        },
+        {
+          "token": "团",
+          "onset": 17.52
+        },
+        {
+          "token": "队",
+          "onset": 17.72
+        },
+        {
+          "token": "独",
+          "onset": 17.88
+        },
+        {
+          "token": "立",
+          "onset": 18.54
+        },
+        {
+          "token": "订",
+          "onset": 18.72
+        },
+        {
+          "token": "阅",
+          "onset": 18.92
+        },
+        {
+          "token": "和",
+          "onset": 19.06
+        },
+        {
+          "token": "回",
+          "onset": 19.24
+        },
+        {
+          "token": "放",
+          "onset": 19.38
+        },
+        {
+          "token": "采",
+          "onset": 19.6
+        },
+        {
+          "token": "选",
+          "onset": 20.64
+        },
+        {
+          "token": "可",
+          "onset": 20.8
+        },
+        {
+          "token": "保",
+          "onset": 21.06
+        },
+        {
+          "token": "留",
+          "onset": 21.26
+        },
+        {
+          "token": "记",
+          "onset": 21.4
+        },
+        {
+          "token": "录",
+          "onset": 21.68
+        },
+        {
+          "token": "的",
+          "onset": 21.82
+        },
+        {
+          "token": "时",
+          "onset": 21.94
+        },
+        {
+          "token": "间",
+          "onset": 22.08
+        },
+        {
+          "token": "日",
+          "onset": 22.24
+        },
+        {
+          "token": "志",
+          "onset": 22.38
+        },
+        {
+          "token": "这",
+          "onset": 22.52
+        },
+        {
+          "token": "里",
+          "onset": 23.42
+        },
+        {
+          "token": "用",
+          "onset": 23.6
+        },
+        {
+          "token": "k@@",
+          "onset": 23.72
+        },
+        {
+          "token": "af@@",
+          "onset": 24.0
+        },
+        {
+          "token": "k",
+          "onset": 24.16
+        },
+        {
+          "token": "做",
+          "onset": 24.72
+        },
+        {
+          "token": "这",
+          "onset": 25.04
+        },
+        {
+          "token": "本",
+          "onset": 25.14
+        },
+        {
+          "token": "流",
+          "onset": 25.3
+        },
+        {
+          "token": "水",
+          "onset": 25.44
+        },
+        {
+          "token": "账",
+          "onset": 25.68
+        }
+      ],
+      "recognized_units": "把几个外部服务并行调用可以少等一些却还是依赖他们都能回话把任务扔进进程内的线程池重启就可能忘记数据库任务表也是选择这里还要让分析推荐等不同团队独立订阅和回放采选可保留记录的时间日志这里用kafk做这本流水账",
+      "edit_distance": 5,
+      "reference_units": 104,
+      "boundary_evidence": [
+        {
+          "cue": 14,
+          "exact_matched_units": 27,
+          "lexical_or_homophone_matched_units": 28,
+          "reference_units": 28,
+          "reference_text": "把几个外部服务并行调用可以少等一些却还是依赖它们都能回话",
+          "first_match": 0,
+          "last_match": 27,
+          "spoken_start_index": 0,
+          "source": "paragraph edge",
+          "first_matched_token": "把",
+          "first_matched_onset": 0.14
+        },
+        {
+          "cue": 15,
+          "exact_matched_units": 19,
+          "lexical_or_homophone_matched_units": 19,
+          "reference_units": 19,
+          "reference_text": "把任务扔进进程内的线程池重启就可能忘记",
+          "first_match": 0,
+          "last_match": 18,
+          "spoken_start_index": 28,
+          "source": "real matched token onset",
+          "first_matched_token": "把",
+          "first_matched_onset": 6.28,
+          "chosen_actual_token": "把",
+          "chosen_token_onset": 6.28,
+          "boundary_sample": 150720
+        },
+        {
+          "cue": 16,
+          "exact_matched_units": 10,
+          "lexical_or_homophone_matched_units": 10,
+          "reference_units": 10,
+          "reference_text": "数据库任务表也是选择",
+          "first_match": 0,
+          "last_match": 9,
+          "spoken_start_index": 47,
+          "source": "real matched token onset",
+          "first_matched_token": "数",
+          "first_matched_onset": 11.24,
+          "chosen_actual_token": "数",
+          "chosen_token_onset": 11.24,
+          "boundary_sample": 269760
+        },
+        {
+          "cue": 17,
+          "exact_matched_units": 30,
+          "lexical_or_homophone_matched_units": 33,
+          "reference_units": 33,
+          "reference_text": "这里还要让分析推荐等不同团队独立订阅和回放才选可保留记录的事件日志",
+          "first_match": 0,
+          "last_match": 32,
+          "spoken_start_index": 57,
+          "source": "real matched token onset",
+          "first_matched_token": "这",
+          "first_matched_onset": 14.28,
+          "chosen_actual_token": "这",
+          "chosen_token_onset": 14.28,
+          "boundary_sample": 342720
+        },
+        {
+          "cue": 18,
+          "exact_matched_units": 13,
+          "lexical_or_homophone_matched_units": 13,
+          "reference_units": 14,
+          "reference_text": "这里用kafka做这本流水账",
+          "first_match": 0,
+          "last_match": 13,
+          "spoken_start_index": 90,
+          "source": "real matched token onset",
+          "first_matched_token": "这",
+          "first_matched_onset": 22.52,
+          "chosen_actual_token": "这",
+          "chosen_token_onset": 22.52,
+          "boundary_sample": 540480
+        }
+      ],
+      "reviewed_term_prefix_anchors": [],
+      "term_anchor_limitations": "Only explicitly inventoried equivalent spellings, not a pronunciation verdict. Actual ASR token onsets are estimates; no source or waveform changes."
+    },
+    {
+      "id": "ch06-03-add-kafka",
+      "group": 4,
+      "cues": [
+        19,
+        20,
+        21,
+        22,
+        23,
+        24
+      ],
+      "scene": 2,
+      "capture_text_sha256": "e7d50bc7901d533cd59ab3faf4e44fd6c09eab43ab0b7c769da66eecfe7c2ff5",
+      "text": "新的回调先核对金额，记下这张订单已经付款。它不必等积分到账，也不必在这里生成物流单。但不能改完状态就撒手。示例把已支付事件发给消息系统，等系统确认收到了，才回平台。要留意这两步之间的缝：写账成功，消息也可能没发成。示例遇到重复通知会再发一次。",
+      "start_sample": 2571253,
+      "end_sample": 3279733,
+      "pcm16_sha256": "9fa459e0bae6251b8b0d10950199cea78013285917d8642a53b57795b222eb24",
+      "token_timestamps": [
+        {
+          "token": "新",
+          "onset": 0.2
+        },
+        {
+          "token": "的",
+          "onset": 0.32
+        },
+        {
+          "token": "回",
+          "onset": 0.5
+        },
+        {
+          "token": "调",
+          "onset": 0.62
+        },
+        {
+          "token": "先",
+          "onset": 1.02
+        },
+        {
+          "token": "核",
+          "onset": 1.24
+        },
+        {
+          "token": "对",
+          "onset": 1.38
+        },
+        {
+          "token": "金",
+          "onset": 1.6
+        },
+        {
+          "token": "额",
+          "onset": 1.8
+        },
+        {
+          "token": "记",
+          "onset": 2.62
+        },
+        {
+          "token": "下",
+          "onset": 2.82
+        },
+        {
+          "token": "这",
+          "onset": 3.02
+        },
+        {
+          "token": "一",
+          "onset": 3.14
+        },
+        {
+          "token": "张",
+          "onset": 3.26
+        },
+        {
+          "token": "订",
+          "onset": 3.74
+        },
+        {
+          "token": "单",
+          "onset": 3.96
+        },
+        {
+          "token": "已",
+          "onset": 4.1
+        },
+        {
+          "token": "经",
+          "onset": 4.26
+        },
+        {
+          "token": "付",
+          "onset": 4.46
+        },
+        {
+          "token": "款",
+          "onset": 4.62
+        },
+        {
+          "token": "他",
+          "onset": 5.86
+        },
+        {
+          "token": "不",
+          "onset": 6.08
+        },
+        {
+          "token": "必",
+          "onset": 6.24
+        },
+        {
+          "token": "等",
+          "onset": 6.36
+        },
+        {
+          "token": "积",
+          "onset": 6.56
+        },
+        {
+          "token": "分",
+          "onset": 6.66
+        },
+        {
+          "token": "到",
+          "onset": 6.86
+        },
+        {
+          "token": "账",
+          "onset": 7.08
+        },
+        {
+          "token": "也",
+          "onset": 7.72
+        },
+        {
+          "token": "不",
+          "onset": 7.94
+        },
+        {
+          "token": "必",
+          "onset": 8.1
+        },
+        {
+          "token": "在",
+          "onset": 8.22
+        },
+        {
+          "token": "这",
+          "onset": 8.34
+        },
+        {
+          "token": "里",
+          "onset": 8.5
+        },
+        {
+          "token": "生",
+          "onset": 8.64
+        },
+        {
+          "token": "成",
+          "onset": 8.8
+        },
+        {
+          "token": "物",
+          "onset": 9.0
+        },
+        {
+          "token": "流",
+          "onset": 9.1
+        },
+        {
+          "token": "单",
+          "onset": 9.28
+        },
+        {
+          "token": "但",
+          "onset": 9.98
+        },
+        {
+          "token": "不",
+          "onset": 10.2
+        },
+        {
+          "token": "能",
+          "onset": 10.3
+        },
+        {
+          "token": "改",
+          "onset": 10.44
+        },
+        {
+          "token": "完",
+          "onset": 10.6
+        },
+        {
+          "token": "状",
+          "onset": 10.76
+        },
+        {
+          "token": "态",
+          "onset": 11.02
+        },
+        {
+          "token": "就",
+          "onset": 11.2
+        },
+        {
+          "token": "撒",
+          "onset": 11.34
+        },
+        {
+          "token": "手",
+          "onset": 11.56
+        },
+        {
+          "token": "师",
+          "onset": 12.9
+        },
+        {
+          "token": "利",
+          "onset": 13.12
+        },
+        {
+          "token": "把",
+          "onset": 13.3
+        },
+        {
+          "token": "已",
+          "onset": 13.48
+        },
+        {
+          "token": "支",
+          "onset": 13.68
+        },
+        {
+          "token": "付",
+          "onset": 13.78
+        },
+        {
+          "token": "事",
+          "onset": 13.98
+        },
+        {
+          "token": "件",
+          "onset": 14.14
+        },
+        {
+          "token": "发",
+          "onset": 14.38
+        },
+        {
+          "token": "给",
+          "onset": 14.48
+        },
+        {
+          "token": "消",
+          "onset": 14.68
+        },
+        {
+          "token": "息",
+          "onset": 14.84
+        },
+        {
+          "token": "系",
+          "onset": 15.04
+        },
+        {
+          "token": "统",
+          "onset": 15.2
+        },
+        {
+          "token": "等",
+          "onset": 15.92
+        },
+        {
+          "token": "系",
+          "onset": 16.2
+        },
+        {
+          "token": "统",
+          "onset": 16.34
+        },
+        {
+          "token": "确",
+          "onset": 16.56
+        },
+        {
+          "token": "认",
+          "onset": 16.7
+        },
+        {
+          "token": "收",
+          "onset": 16.98
+        },
+        {
+          "token": "到",
+          "onset": 17.18
+        },
+        {
+          "token": "了",
+          "onset": 17.42
+        },
+        {
+          "token": "才",
+          "onset": 17.84
+        },
+        {
+          "token": "回",
+          "onset": 18.02
+        },
+        {
+          "token": "平",
+          "onset": 18.22
+        },
+        {
+          "token": "台",
+          "onset": 18.44
+        },
+        {
+          "token": "要",
+          "onset": 19.92
+        },
+        {
+          "token": "留",
+          "onset": 20.16
+        },
+        {
+          "token": "意",
+          "onset": 20.36
+        },
+        {
+          "token": "这",
+          "onset": 20.54
+        },
+        {
+          "token": "两",
+          "onset": 20.68
+        },
+        {
+          "token": "步",
+          "onset": 20.9
+        },
+        {
+          "token": "之",
+          "onset": 21.04
+        },
+        {
+          "token": "间",
+          "onset": 21.2
+        },
+        {
+          "token": "的",
+          "onset": 21.32
+        },
+        {
+          "token": "缝",
+          "onset": 21.42
+        },
+        {
+          "token": "写",
+          "onset": 22.12
+        },
+        {
+          "token": "账",
+          "onset": 22.32
+        },
+        {
+          "token": "成",
+          "onset": 22.52
+        },
+        {
+          "token": "功",
+          "onset": 22.68
+        },
+        {
+          "token": "消",
+          "onset": 23.46
+        },
+        {
+          "token": "息",
+          "onset": 23.76
+        },
+        {
+          "token": "也",
+          "onset": 24.0
+        },
+        {
+          "token": "可",
+          "onset": 24.2
+        },
+        {
+          "token": "能",
+          "onset": 24.36
+        },
+        {
+          "token": "没",
+          "onset": 24.46
+        },
+        {
+          "token": "发",
+          "onset": 24.62
+        },
+        {
+          "token": "成",
+          "onset": 24.78
+        },
+        {
+          "token": "师",
+          "onset": 26.14
+        },
+        {
+          "token": "利",
+          "onset": 26.4
+        },
+        {
+          "token": "遇",
+          "onset": 26.58
+        },
+        {
+          "token": "到",
+          "onset": 26.7
+        },
+        {
+          "token": "重",
+          "onset": 26.9
+        },
+        {
+          "token": "复",
+          "onset": 27.06
+        },
+        {
+          "token": "通",
+          "onset": 27.32
+        },
+        {
+          "token": "知",
+          "onset": 27.48
+        },
+        {
+          "token": "会",
+          "onset": 28.24
+        },
+        {
+          "token": "再",
+          "onset": 28.48
+        },
+        {
+          "token": "发",
+          "onset": 28.68
+        },
+        {
+          "token": "一",
+          "onset": 29.0
+        },
+        {
+          "token": "次",
+          "onset": 29.08
+        }
+      ],
+      "recognized_units": "新的回调先核对金额记下这一张订单已经付款他不必等积分到账也不必在这里生成物流单但不能改完状态就撒手师利把已支付事件发给消息系统等系统确认收到了才回平台要留意这两步之间的缝写账成功消息也可能没发成师利遇到重复通知会再发一次",
+      "edit_distance": 6,
+      "reference_units": 109,
+      "boundary_evidence": [
+        {
+          "cue": 19,
+          "exact_matched_units": 19,
+          "lexical_or_homophone_matched_units": 19,
+          "reference_units": 19,
+          "reference_text": "新的回调先核对金额记下这张订单已经付款",
+          "first_match": 0,
+          "last_match": 18,
+          "spoken_start_index": 0,
+          "source": "paragraph edge",
+          "first_matched_token": "新",
+          "first_matched_onset": 0.2
+        },
+        {
+          "cue": 20,
+          "exact_matched_units": 18,
+          "lexical_or_homophone_matched_units": 19,
+          "reference_units": 19,
+          "reference_text": "它不必等积分到账也不必在这里生成物流单",
+          "first_match": 0,
+          "last_match": 18,
+          "spoken_start_index": 19,
+          "source": "homophone token onset with matched right context",
+          "first_matched_token": "他",
+          "first_matched_onset": 5.86,
+          "chosen_actual_token": "他",
+          "chosen_token_onset": 5.86,
+          "boundary_sample": 140640
+        },
+        {
+          "cue": 21,
+          "exact_matched_units": 10,
+          "lexical_or_homophone_matched_units": 10,
+          "reference_units": 10,
+          "reference_text": "但不能改完状态就撒手",
+          "first_match": 0,
+          "last_match": 9,
+          "spoken_start_index": 38,
+          "source": "real matched token onset",
+          "first_matched_token": "但",
+          "first_matched_onset": 9.98,
+          "chosen_actual_token": "但",
+          "chosen_token_onset": 9.98,
+          "boundary_sample": 239520
+        },
+        {
+          "cue": 22,
+          "exact_matched_units": 24,
+          "lexical_or_homophone_matched_units": 26,
+          "reference_units": 26,
+          "reference_text": "示例把已支付事件发给消息系统等系统确认收到了才回平台",
+          "first_match": 0,
+          "last_match": 25,
+          "spoken_start_index": 48,
+          "source": "homophone token onset with matched right context",
+          "first_matched_token": "师",
+          "first_matched_onset": 12.9,
+          "chosen_actual_token": "师",
+          "chosen_token_onset": 12.9,
+          "boundary_sample": 309600
+        },
+        {
+          "cue": 23,
+          "exact_matched_units": 22,
+          "lexical_or_homophone_matched_units": 22,
+          "reference_units": 22,
+          "reference_text": "要留意这两步之间的缝写账成功消息也可能没发成",
+          "first_match": 0,
+          "last_match": 21,
+          "spoken_start_index": 74,
+          "source": "real matched token onset",
+          "first_matched_token": "要",
+          "first_matched_onset": 19.92,
+          "chosen_actual_token": "要",
+          "chosen_token_onset": 19.92,
+          "boundary_sample": 478080
+        },
+        {
+          "cue": 24,
+          "exact_matched_units": 11,
+          "lexical_or_homophone_matched_units": 13,
+          "reference_units": 13,
+          "reference_text": "示例遇到重复通知会再发一次",
+          "first_match": 0,
+          "last_match": 12,
+          "spoken_start_index": 96,
+          "source": "homophone token onset with matched right context",
+          "first_matched_token": "师",
+          "first_matched_onset": 26.14,
+          "chosen_actual_token": "师",
+          "chosen_token_onset": 26.14,
+          "boundary_sample": 627360
+        }
+      ],
+      "reviewed_term_prefix_anchors": [],
+      "term_anchor_limitations": "Only explicitly inventoried equivalent spellings, not a pronunciation verdict. Actual ASR token onsets are estimates; no source or waveform changes."
+    },
+    {
+      "id": "ch06-03-add-kafka",
+      "group": 5,
+      "cues": [
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31
+      ],
+      "scene": 3,
+      "capture_text_sha256": "8bb775d374f00ab53682128fb58423f7632931ab644d26a2f36e30b06ff99b1d",
+      "text": "同一张已支付通知，积分、短信、物流各拿一份。不是三个小组争一张工单，谁手快谁拿走。快递接口今天慢，物流组可以晚点再做。积分组不用排在它后面。消息可能送两遍。每组记住这件事的编号；外部物流若支持同号去重，再来一次也别多开一张运单。",
+      "start_sample": 3279733,
+      "end_sample": 3887503,
+      "pcm16_sha256": "f51c8d44692894598977577ef00087d0e02d52fdbcac8b9e756f1c0acbf7e821",
+      "token_timestamps": [
+        {
+          "token": "同",
+          "onset": 0.16
+        },
+        {
+          "token": "一",
+          "onset": 0.32
+        },
+        {
+          "token": "张",
+          "onset": 0.5
+        },
+        {
+          "token": "已",
+          "onset": 0.8
+        },
+        {
+          "token": "支",
+          "onset": 1.06
+        },
+        {
+          "token": "付",
+          "onset": 1.2
+        },
+        {
+          "token": "通",
+          "onset": 1.36
+        },
+        {
+          "token": "知",
+          "onset": 1.56
+        },
+        {
+          "token": "积",
+          "onset": 2.06
+        },
+        {
+          "token": "分",
+          "onset": 2.34
+        },
+        {
+          "token": "短",
+          "onset": 2.64
+        },
+        {
+          "token": "信",
+          "onset": 2.88
+        },
+        {
+          "token": "物",
+          "onset": 3.2
+        },
+        {
+          "token": "流",
+          "onset": 3.3
+        },
+        {
+          "token": "各",
+          "onset": 3.56
+        },
+        {
+          "token": "拿",
+          "onset": 3.72
+        },
+        {
+          "token": "一",
+          "onset": 3.9
+        },
+        {
+          "token": "份",
+          "onset": 3.98
+        },
+        {
+          "token": "不",
+          "onset": 4.72
+        },
+        {
+          "token": "是",
+          "onset": 4.98
+        },
+        {
+          "token": "三",
+          "onset": 5.12
+        },
+        {
+          "token": "个",
+          "onset": 5.28
+        },
+        {
+          "token": "小",
+          "onset": 5.4
+        },
+        {
+          "token": "组",
+          "onset": 5.58
+        },
+        {
+          "token": "争",
+          "onset": 5.78
+        },
+        {
+          "token": "一",
+          "onset": 5.94
+        },
+        {
+          "token": "张",
+          "onset": 6.06
+        },
+        {
+          "token": "工",
+          "onset": 6.26
+        },
+        {
+          "token": "单",
+          "onset": 6.4
+        },
+        {
+          "token": "谁",
+          "onset": 6.92
+        },
+        {
+          "token": "手",
+          "onset": 7.2
+        },
+        {
+          "token": "快",
+          "onset": 7.42
+        },
+        {
+          "token": "谁",
+          "onset": 7.6
+        },
+        {
+          "token": "拿",
+          "onset": 7.8
+        },
+        {
+          "token": "走",
+          "onset": 7.96
+        },
+        {
+          "token": "快",
+          "onset": 8.78
+        },
+        {
+          "token": "递",
+          "onset": 8.98
+        },
+        {
+          "token": "接",
+          "onset": 9.18
+        },
+        {
+          "token": "口",
+          "onset": 9.34
+        },
+        {
+          "token": "今",
+          "onset": 9.54
+        },
+        {
+          "token": "天",
+          "onset": 9.7
+        },
+        {
+          "token": "慢",
+          "onset": 9.94
+        },
+        {
+          "token": "物",
+          "onset": 10.42
+        },
+        {
+          "token": "流",
+          "onset": 10.6
+        },
+        {
+          "token": "组",
+          "onset": 10.78
+        },
+        {
+          "token": "可",
+          "onset": 11.04
+        },
+        {
+          "token": "以",
+          "onset": 11.14
+        },
+        {
+          "token": "晚",
+          "onset": 11.28
+        },
+        {
+          "token": "点",
+          "onset": 11.38
+        },
+        {
+          "token": "再",
+          "onset": 11.64
+        },
+        {
+          "token": "做",
+          "onset": 11.8
+        },
+        {
+          "token": "积",
+          "onset": 12.56
+        },
+        {
+          "token": "分",
+          "onset": 12.74
+        },
+        {
+          "token": "组",
+          "onset": 12.98
+        },
+        {
+          "token": "不",
+          "onset": 13.18
+        },
+        {
+          "token": "用",
+          "onset": 13.28
+        },
+        {
+          "token": "排",
+          "onset": 13.48
+        },
+        {
+          "token": "在",
+          "onset": 13.64
+        },
+        {
+          "token": "他",
+          "onset": 13.76
+        },
+        {
+          "token": "后",
+          "onset": 13.9
+        },
+        {
+          "token": "面",
+          "onset": 14.12
+        },
+        {
+          "token": "消",
+          "onset": 14.76
+        },
+        {
+          "token": "息",
+          "onset": 15.08
+        },
+        {
+          "token": "可",
+          "onset": 15.36
+        },
+        {
+          "token": "能",
+          "onset": 15.5
+        },
+        {
+          "token": "送",
+          "onset": 15.68
+        },
+        {
+          "token": "两",
+          "onset": 15.88
+        },
+        {
+          "token": "遍",
+          "onset": 16.1
+        },
+        {
+          "token": "每",
+          "onset": 16.98
+        },
+        {
+          "token": "组",
+          "onset": 17.3
+        },
+        {
+          "token": "记",
+          "onset": 17.78
+        },
+        {
+          "token": "住",
+          "onset": 18.02
+        },
+        {
+          "token": "这",
+          "onset": 18.22
+        },
+        {
+          "token": "件",
+          "onset": 18.38
+        },
+        {
+          "token": "事",
+          "onset": 18.5
+        },
+        {
+          "token": "的",
+          "onset": 18.74
+        },
+        {
+          "token": "编",
+          "onset": 18.82
+        },
+        {
+          "token": "号",
+          "onset": 19.02
+        },
+        {
+          "token": "外",
+          "onset": 19.9
+        },
+        {
+          "token": "部",
+          "onset": 20.16
+        },
+        {
+          "token": "物",
+          "onset": 20.3
+        },
+        {
+          "token": "流",
+          "onset": 20.46
+        },
+        {
+          "token": "若",
+          "onset": 20.82
+        },
+        {
+          "token": "支",
+          "onset": 21.02
+        },
+        {
+          "token": "持",
+          "onset": 21.18
+        },
+        {
+          "token": "同",
+          "onset": 21.38
+        },
+        {
+          "token": "号",
+          "onset": 21.54
+        },
+        {
+          "token": "去",
+          "onset": 21.72
+        },
+        {
+          "token": "中",
+          "onset": 21.9
+        },
+        {
+          "token": "再",
+          "onset": 22.62
+        },
+        {
+          "token": "来",
+          "onset": 22.8
+        },
+        {
+          "token": "一",
+          "onset": 23.0
+        },
+        {
+          "token": "次",
+          "onset": 23.16
+        },
+        {
+          "token": "也",
+          "onset": 23.82
+        },
+        {
+          "token": "别",
+          "onset": 24.0
+        },
+        {
+          "token": "多",
+          "onset": 24.2
+        },
+        {
+          "token": "开",
+          "onset": 24.36
+        },
+        {
+          "token": "一",
+          "onset": 24.54
+        },
+        {
+          "token": "张",
+          "onset": 24.66
+        },
+        {
+          "token": "运",
+          "onset": 24.86
+        },
+        {
+          "token": "单",
+          "onset": 24.94
+        }
+      ],
+      "recognized_units": "同一张已支付通知积分短信物流各拿一份不是三个小组争一张工单谁手快谁拿走快递接口今天慢物流组可以晚点再做积分组不用排在他后面消息可能送两遍每组记住这件事的编号外部物流若支持同号去中再来一次也别多开一张运单",
+      "edit_distance": 2,
+      "reference_units": 101,
+      "boundary_evidence": [
+        {
+          "cue": 25,
+          "exact_matched_units": 18,
+          "lexical_or_homophone_matched_units": 18,
+          "reference_units": 18,
+          "reference_text": "同一张已支付通知积分短信物流各拿一份",
+          "first_match": 0,
+          "last_match": 17,
+          "spoken_start_index": 0,
+          "source": "paragraph edge",
+          "first_matched_token": "同",
+          "first_matched_onset": 0.16
+        },
+        {
+          "cue": 26,
+          "exact_matched_units": 17,
+          "lexical_or_homophone_matched_units": 17,
+          "reference_units": 17,
+          "reference_text": "不是三个小组争一张工单谁手快谁拿走",
+          "first_match": 0,
+          "last_match": 16,
+          "spoken_start_index": 18,
+          "source": "real matched token onset",
+          "first_matched_token": "不",
+          "first_matched_onset": 4.72,
+          "chosen_actual_token": "不",
+          "chosen_token_onset": 4.72,
+          "boundary_sample": 113280
+        },
+        {
+          "cue": 27,
+          "exact_matched_units": 16,
+          "lexical_or_homophone_matched_units": 16,
+          "reference_units": 16,
+          "reference_text": "快递接口今天慢物流组可以晚点再做",
+          "first_match": 0,
+          "last_match": 15,
+          "spoken_start_index": 35,
+          "source": "real matched token onset",
+          "first_matched_token": "快",
+          "first_matched_onset": 8.78,
+          "original_lexical_anchor_sample": 210720,
+          "voicing_onset_sample": 210720,
+          "measured_preceding_quiet_ms": 430.0,
+          "onset_refinement": "observed 5ms frame RMS transition",
+          "chosen_actual_token": "快",
+          "chosen_token_onset": 8.78,
+          "boundary_sample": 210720
+        },
+        {
+          "cue": 28,
+          "exact_matched_units": 9,
+          "lexical_or_homophone_matched_units": 10,
+          "reference_units": 10,
+          "reference_text": "积分组不用排在它后面",
+          "first_match": 0,
+          "last_match": 9,
+          "spoken_start_index": 51,
+          "source": "real matched token onset",
+          "first_matched_token": "积",
+          "first_matched_onset": 12.56,
+          "chosen_actual_token": "积",
+          "chosen_token_onset": 12.56,
+          "boundary_sample": 301440
+        },
+        {
+          "cue": 29,
+          "exact_matched_units": 7,
+          "lexical_or_homophone_matched_units": 7,
+          "reference_units": 7,
+          "reference_text": "消息可能送两遍",
+          "first_match": 0,
+          "last_match": 6,
+          "spoken_start_index": 61,
+          "source": "real matched token onset",
+          "first_matched_token": "消",
+          "first_matched_onset": 14.76,
+          "chosen_actual_token": "消",
+          "chosen_token_onset": 14.76,
+          "boundary_sample": 354240
+        },
+        {
+          "cue": 30,
+          "exact_matched_units": 10,
+          "lexical_or_homophone_matched_units": 10,
+          "reference_units": 10,
+          "reference_text": "每组记住这件事的编号",
+          "first_match": 0,
+          "last_match": 9,
+          "spoken_start_index": 68,
+          "source": "real matched token onset",
+          "first_matched_token": "每",
+          "first_matched_onset": 16.98,
+          "chosen_actual_token": "每",
+          "chosen_token_onset": 16.98,
+          "boundary_sample": 407520
+        },
+        {
+          "cue": 31,
+          "exact_matched_units": 22,
+          "lexical_or_homophone_matched_units": 23,
+          "reference_units": 23,
+          "reference_text": "外部物流若支持同号去重再来一次也别多开一张运单",
+          "first_match": 0,
+          "last_match": 22,
+          "spoken_start_index": 78,
+          "source": "real matched token onset",
+          "first_matched_token": "外",
+          "first_matched_onset": 19.9,
+          "chosen_actual_token": "外",
+          "chosen_token_onset": 19.9,
+          "boundary_sample": 477600
+        }
+      ],
+      "reviewed_term_prefix_anchors": [],
+      "term_anchor_limitations": "Only explicitly inventoried equivalent spellings, not a pronunciation verdict. Actual ASR token onsets are estimates; no source or waveform changes."
+    },
+    {
+      "id": "ch06-03-add-kafka",
+      "group": 6,
+      "cues": [
+        32,
+        33,
+        34
+      ],
+      "scene": 4,
+      "capture_text_sha256": "de6acb0824f9ba02f00883591c20e2ae0c473957d30cf573b3f54d05f1ce3aa9",
+      "text": "每次重新发送都换一个编号，收件人就永远认不出它做过。用稳定的支付事件标识，积分和运单按自己的规则防重复。若要叫外部物流建单，也要把同一个业务编号递过去或能查询原结果，不能仅靠本地写了一行已处理。",
+      "start_sample": 3887503,
+      "end_sample": 4627964,
+      "pcm16_sha256": "1bc581c7de8316473ec4acbfdabc96cf7e78023d0a36fd0f97374fec9c6c5226",
+      "token_timestamps": [
+        {
+          "token": "每",
+          "onset": 0.18
+        },
+        {
+          "token": "次",
+          "onset": 0.38
+        },
+        {
+          "token": "重",
+          "onset": 0.84
+        },
+        {
+          "token": "新",
+          "onset": 1.08
+        },
+        {
+          "token": "发",
+          "onset": 1.42
+        },
+        {
+          "token": "送",
+          "onset": 1.62
+        },
+        {
+          "token": "都",
+          "onset": 2.24
+        },
+        {
+          "token": "换",
+          "onset": 2.48
+        },
+        {
+          "token": "一",
+          "onset": 2.72
+        },
+        {
+          "token": "个",
+          "onset": 2.82
+        },
+        {
+          "token": "编",
+          "onset": 2.96
+        },
+        {
+          "token": "号",
+          "onset": 3.18
+        },
+        {
+          "token": "收",
+          "onset": 4.44
+        },
+        {
+          "token": "件",
+          "onset": 4.74
+        },
+        {
+          "token": "人",
+          "onset": 4.98
+        },
+        {
+          "token": "就",
+          "onset": 5.46
+        },
+        {
+          "token": "永",
+          "onset": 5.74
+        },
+        {
+          "token": "远",
+          "onset": 5.94
+        },
+        {
+          "token": "认",
+          "onset": 6.2
+        },
+        {
+          "token": "不",
+          "onset": 6.36
+        },
+        {
+          "token": "出",
+          "onset": 6.54
+        },
+        {
+          "token": "他",
+          "onset": 6.72
+        },
+        {
+          "token": "做",
+          "onset": 6.92
+        },
+        {
+          "token": "过",
+          "onset": 7.2
+        },
+        {
+          "token": "用",
+          "onset": 8.54
+        },
+        {
+          "token": "稳",
+          "onset": 8.84
+        },
+        {
+          "token": "定",
+          "onset": 9.04
+        },
+        {
+          "token": "的",
+          "onset": 9.28
+        },
+        {
+          "token": "支",
+          "onset": 9.42
+        },
+        {
+          "token": "付",
+          "onset": 9.58
+        },
+        {
+          "token": "事",
+          "onset": 9.88
+        },
+        {
+          "token": "件",
+          "onset": 10.06
+        },
+        {
+          "token": "标",
+          "onset": 10.28
+        },
+        {
+          "token": "识",
+          "onset": 10.54
+        },
+        {
+          "token": "积",
+          "onset": 11.84
+        },
+        {
+          "token": "分",
+          "onset": 12.1
+        },
+        {
+          "token": "和",
+          "onset": 12.34
+        },
+        {
+          "token": "运",
+          "onset": 12.54
+        },
+        {
+          "token": "单",
+          "onset": 12.76
+        },
+        {
+          "token": "按",
+          "onset": 13.34
+        },
+        {
+          "token": "自",
+          "onset": 13.62
+        },
+        {
+          "token": "己",
+          "onset": 13.84
+        },
+        {
+          "token": "的",
+          "onset": 14.02
+        },
+        {
+          "token": "规",
+          "onset": 14.16
+        },
+        {
+          "token": "则",
+          "onset": 14.38
+        },
+        {
+          "token": "房",
+          "onset": 14.56
+        },
+        {
+          "token": "重",
+          "onset": 14.92
+        },
+        {
+          "token": "复",
+          "onset": 15.2
+        },
+        {
+          "token": "若",
+          "onset": 16.64
+        },
+        {
+          "token": "要",
+          "onset": 16.88
+        },
+        {
+          "token": "叫",
+          "onset": 17.06
+        },
+        {
+          "token": "外",
+          "onset": 17.34
+        },
+        {
+          "token": "部",
+          "onset": 17.6
+        },
+        {
+          "token": "物",
+          "onset": 17.76
+        },
+        {
+          "token": "流",
+          "onset": 17.96
+        },
+        {
+          "token": "件",
+          "onset": 18.22
+        },
+        {
+          "token": "单",
+          "onset": 18.5
+        },
+        {
+          "token": "也",
+          "onset": 19.66
+        },
+        {
+          "token": "要",
+          "onset": 19.94
+        },
+        {
+          "token": "把",
+          "onset": 21.08
+        },
+        {
+          "token": "同",
+          "onset": 21.4
+        },
+        {
+          "token": "一",
+          "onset": 21.64
+        },
+        {
+          "token": "个",
+          "onset": 21.8
+        },
+        {
+          "token": "业",
+          "onset": 21.94
+        },
+        {
+          "token": "务",
+          "onset": 22.1
+        },
+        {
+          "token": "编",
+          "onset": 22.3
+        },
+        {
+          "token": "号",
+          "onset": 22.52
+        },
+        {
+          "token": "递",
+          "onset": 22.82
+        },
+        {
+          "token": "过",
+          "onset": 23.0
+        },
+        {
+          "token": "去",
+          "onset": 23.22
+        },
+        {
+          "token": "或",
+          "onset": 24.06
+        },
+        {
+          "token": "能",
+          "onset": 24.3
+        },
+        {
+          "token": "查",
+          "onset": 24.54
+        },
+        {
+          "token": "询",
+          "onset": 24.78
+        },
+        {
+          "token": "原",
+          "onset": 25.04
+        },
+        {
+          "token": "结",
+          "onset": 25.36
+        },
+        {
+          "token": "果",
+          "onset": 25.62
+        },
+        {
+          "token": "不",
+          "onset": 26.96
+        },
+        {
+          "token": "能",
+          "onset": 27.12
+        },
+        {
+          "token": "仅",
+          "onset": 27.4
+        },
+        {
+          "token": "靠",
+          "onset": 27.6
+        },
+        {
+          "token": "本",
+          "onset": 27.88
+        },
+        {
+          "token": "地",
+          "onset": 28.14
+        },
+        {
+          "token": "写",
+          "onset": 29.2
+        },
+        {
+          "token": "了",
+          "onset": 29.46
+        },
+        {
+          "token": "一",
+          "onset": 29.58
+        },
+        {
+          "token": "行",
+          "onset": 29.76
+        },
+        {
+          "token": "已",
+          "onset": 30.0
+        },
+        {
+          "token": "处",
+          "onset": 30.2
+        },
+        {
+          "token": "理",
+          "onset": 30.6
+        }
+      ],
+      "recognized_units": "每次重新发送都换一个编号收件人就永远认不出他做过用稳定的支付事件标识积分和运单按自己的规则房重复若要叫外部物流件单也要把同一个业务编号递过去或能查询原结果不能仅靠本地写了一行已处理",
+      "edit_distance": 3,
+      "reference_units": 90,
+      "boundary_evidence": [
+        {
+          "cue": 32,
+          "exact_matched_units": 23,
+          "lexical_or_homophone_matched_units": 24,
+          "reference_units": 24,
+          "reference_text": "每次重新发送都换一个编号收件人就永远认不出它做过",
+          "first_match": 0,
+          "last_match": 23,
+          "spoken_start_index": 0,
+          "source": "paragraph edge",
+          "first_matched_token": "每",
+          "first_matched_onset": 0.18
+        },
+        {
+          "cue": 33,
+          "exact_matched_units": 23,
+          "lexical_or_homophone_matched_units": 24,
+          "reference_units": 24,
+          "reference_text": "用稳定的支付事件标识积分和运单按自己的规则防重复",
+          "first_match": 0,
+          "last_match": 23,
+          "spoken_start_index": 24,
+          "source": "real matched token onset",
+          "first_matched_token": "用",
+          "first_matched_onset": 8.54,
+          "chosen_actual_token": "用",
+          "chosen_token_onset": 8.54,
+          "boundary_sample": 204960
+        },
+        {
+          "cue": 34,
+          "exact_matched_units": 41,
+          "lexical_or_homophone_matched_units": 42,
+          "reference_units": 42,
+          "reference_text": "若要叫外部物流建单也要把同一个业务编号递过去或能查询原结果不能仅靠本地写了一行已处理",
+          "first_match": 0,
+          "last_match": 41,
+          "spoken_start_index": 48,
+          "source": "real matched token onset",
+          "first_matched_token": "若",
+          "first_matched_onset": 16.64,
+          "original_lexical_anchor_sample": 399360,
+          "voicing_onset_sample": 399600,
+          "measured_preceding_quiet_ms": 355.0,
+          "onset_refinement": "observed 5ms frame RMS transition",
+          "chosen_actual_token": "若",
+          "chosen_token_onset": 16.64,
+          "boundary_sample": 399600
+        }
+      ],
+      "reviewed_term_prefix_anchors": [],
+      "term_anchor_limitations": "Only explicitly inventoried equivalent spellings, not a pronunciation verdict. Actual ASR token onsets are estimates; no source or waveform changes."
+    },
+    {
+      "id": "ch06-03-add-kafka",
+      "group": 7,
+      "cues": [
+        35,
+        36,
+        37,
+        38
+      ],
+      "scene": 4,
+      "capture_text_sha256": "8afae83c41c02494abbc05253c55056c4545a72cd3d7fa06c0f6a508bc2b79a9",
+      "text": "物流接口不通时，这个组先留住还没办完的位置，按限度重试并报告积压。积分和短信各有自己的组，仍能走下去。等物流恢复，它从旧位置往前追；把书签提前挪走，反而可能漏掉那张运单。",
+      "start_sample": 4627964,
+      "end_sample": 5099564,
+      "pcm16_sha256": "1ca1f5a568024c3b02ec636adc5dc4c364f04311f4b0bfe410365c356aa8204a",
+      "token_timestamps": [
+        {
+          "token": "物",
+          "onset": 0.14
+        },
+        {
+          "token": "流",
+          "onset": 0.26
+        },
+        {
+          "token": "接",
+          "onset": 0.46
+        },
+        {
+          "token": "口",
+          "onset": 0.6
+        },
+        {
+          "token": "不",
+          "onset": 0.78
+        },
+        {
+          "token": "通",
+          "onset": 0.9
+        },
+        {
+          "token": "时",
+          "onset": 1.14
+        },
+        {
+          "token": "这",
+          "onset": 1.88
+        },
+        {
+          "token": "个",
+          "onset": 2.1
+        },
+        {
+          "token": "组",
+          "onset": 2.22
+        },
+        {
+          "token": "先",
+          "onset": 2.56
+        },
+        {
+          "token": "留",
+          "onset": 2.74
+        },
+        {
+          "token": "住",
+          "onset": 2.94
+        },
+        {
+          "token": "还",
+          "onset": 3.12
+        },
+        {
+          "token": "没",
+          "onset": 3.24
+        },
+        {
+          "token": "办",
+          "onset": 3.38
+        },
+        {
+          "token": "完",
+          "onset": 3.54
+        },
+        {
+          "token": "的",
+          "onset": 3.72
+        },
+        {
+          "token": "位",
+          "onset": 3.82
+        },
+        {
+          "token": "置",
+          "onset": 4.02
+        },
+        {
+          "token": "按",
+          "onset": 4.66
+        },
+        {
+          "token": "线",
+          "onset": 4.92
+        },
+        {
+          "token": "度",
+          "onset": 5.08
+        },
+        {
+          "token": "重",
+          "onset": 5.3
+        },
+        {
+          "token": "试",
+          "onset": 5.56
+        },
+        {
+          "token": "并",
+          "onset": 5.98
+        },
+        {
+          "token": "报",
+          "onset": 6.24
+        },
+        {
+          "token": "告",
+          "onset": 6.4
+        },
+        {
+          "token": "积",
+          "onset": 6.56
+        },
+        {
+          "token": "压",
+          "onset": 6.76
+        },
+        {
+          "token": "积",
+          "onset": 7.82
+        },
+        {
+          "token": "分",
+          "onset": 8.08
+        },
+        {
+          "token": "和",
+          "onset": 8.26
+        },
+        {
+          "token": "短",
+          "onset": 8.4
+        },
+        {
+          "token": "信",
+          "onset": 8.56
+        },
+        {
+          "token": "各",
+          "onset": 8.84
+        },
+        {
+          "token": "有",
+          "onset": 8.98
+        },
+        {
+          "token": "自",
+          "onset": 9.18
+        },
+        {
+          "token": "己",
+          "onset": 9.34
+        },
+        {
+          "token": "的",
+          "onset": 9.52
+        },
+        {
+          "token": "组",
+          "onset": 9.62
+        },
+        {
+          "token": "仍",
+          "onset": 10.1
+        },
+        {
+          "token": "能",
+          "onset": 10.28
+        },
+        {
+          "token": "走",
+          "onset": 10.48
+        },
+        {
+          "token": "下",
+          "onset": 10.64
+        },
+        {
+          "token": "去",
+          "onset": 10.82
+        },
+        {
+          "token": "等",
+          "onset": 11.54
+        },
+        {
+          "token": "物",
+          "onset": 11.8
+        },
+        {
+          "token": "流",
+          "onset": 11.9
+        },
+        {
+          "token": "恢",
+          "onset": 12.1
+        },
+        {
+          "token": "复",
+          "onset": 12.26
+        },
+        {
+          "token": "他",
+          "onset": 12.98
+        },
+        {
+          "token": "从",
+          "onset": 13.16
+        },
+        {
+          "token": "旧",
+          "onset": 13.42
+        },
+        {
+          "token": "位",
+          "onset": 13.58
+        },
+        {
+          "token": "置",
+          "onset": 13.76
+        },
+        {
+          "token": "往",
+          "onset": 13.9
+        },
+        {
+          "token": "前",
+          "onset": 14.06
+        },
+        {
+          "token": "追",
+          "onset": 14.28
+        },
+        {
+          "token": "把",
+          "onset": 15.14
+        },
+        {
+          "token": "书",
+          "onset": 15.38
+        },
+        {
+          "token": "签",
+          "onset": 15.54
+        },
+        {
+          "token": "提",
+          "onset": 15.78
+        },
+        {
+          "token": "前",
+          "onset": 15.96
+        },
+        {
+          "token": "挪",
+          "onset": 16.16
+        },
+        {
+          "token": "走",
+          "onset": 16.38
+        },
+        {
+          "token": "反",
+          "onset": 17.34
+        },
+        {
+          "token": "而",
+          "onset": 17.58
+        },
+        {
+          "token": "可",
+          "onset": 17.78
+        },
+        {
+          "token": "能",
+          "onset": 18.0
+        },
+        {
+          "token": "漏",
+          "onset": 18.3
+        },
+        {
+          "token": "掉",
+          "onset": 18.48
+        },
+        {
+          "token": "那",
+          "onset": 18.68
+        },
+        {
+          "token": "张",
+          "onset": 18.84
+        },
+        {
+          "token": "运",
+          "onset": 18.98
+        },
+        {
+          "token": "单",
+          "onset": 19.2
+        }
+      ],
+      "recognized_units": "物流接口不通时这个组先留住还没办完的位置按线度重试并报告积压积分和短信各有自己的组仍能走下去等物流恢复他从旧位置往前追把书签提前挪走反而可能漏掉那张运单",
+      "edit_distance": 2,
+      "reference_units": 76,
+      "boundary_evidence": [
+        {
+          "cue": 35,
+          "exact_matched_units": 29,
+          "lexical_or_homophone_matched_units": 30,
+          "reference_units": 30,
+          "reference_text": "物流接口不通时这个组先留住还没办完的位置按限度重试并报告积压",
+          "first_match": 0,
+          "last_match": 29,
+          "spoken_start_index": 0,
+          "source": "paragraph edge",
+          "first_matched_token": "物",
+          "first_matched_onset": 0.14
+        },
+        {
+          "cue": 36,
+          "exact_matched_units": 16,
+          "lexical_or_homophone_matched_units": 16,
+          "reference_units": 16,
+          "reference_text": "积分和短信各有自己的组仍能走下去",
+          "first_match": 0,
+          "last_match": 15,
+          "spoken_start_index": 30,
+          "source": "real matched token onset",
+          "first_matched_token": "积",
+          "first_matched_onset": 7.82,
+          "chosen_actual_token": "积",
+          "chosen_token_onset": 7.82,
+          "boundary_sample": 187680
+        },
+        {
+          "cue": 37,
+          "exact_matched_units": 12,
+          "lexical_or_homophone_matched_units": 13,
+          "reference_units": 13,
+          "reference_text": "等物流恢复它从旧位置往前追",
+          "first_match": 0,
+          "last_match": 12,
+          "spoken_start_index": 46,
+          "source": "real matched token onset",
+          "first_matched_token": "等",
+          "first_matched_onset": 11.54,
+          "chosen_actual_token": "等",
+          "chosen_token_onset": 11.54,
+          "boundary_sample": 276960
+        },
+        {
+          "cue": 38,
+          "exact_matched_units": 17,
+          "lexical_or_homophone_matched_units": 17,
+          "reference_units": 17,
+          "reference_text": "把书签提前挪走反而可能漏掉那张运单",
+          "first_match": 0,
+          "last_match": 16,
+          "spoken_start_index": 59,
+          "source": "real matched token onset",
+          "first_matched_token": "把",
+          "first_matched_onset": 15.14,
+          "chosen_actual_token": "把",
+          "chosen_token_onset": 15.14,
+          "boundary_sample": 363360
+        }
+      ],
+      "reviewed_term_prefix_anchors": [],
+      "term_anchor_limitations": "Only explicitly inventoried equivalent spellings, not a pronunciation verdict. Actual ASR token onsets are estimates; no source or waveform changes."
+    },
+    {
+      "id": "ch06-03-add-kafka",
+      "group": 8,
+      "cues": [
+        39,
+        40,
+        41
+      ],
+      "scene": 4,
+      "capture_text_sha256": "dc2f3a3cbfdb6582b878a0ae62fe64da46163651cdd7f45ce018d9c2fd69445c",
+      "text": "原例连续测十笔，全部同步时平均八百多毫秒，拆开后回调约十毫秒。那个十毫秒只量到收款回应，不包括后来办妥物流。如果要向顾客保证多久能见到运单，应该另量待办延迟、积压和失败后的补发。",
+      "start_sample": 5099564,
+      "end_sample": 5604524,
+      "pcm16_sha256": "fde0c35d55a8fab92942598efffaf62f3d2a7d02b7e3642edd9a939e7a93ce26",
+      "token_timestamps": [
+        {
+          "token": "原",
+          "onset": 0.16
+        },
+        {
+          "token": "力",
+          "onset": 0.32
+        },
+        {
+          "token": "连",
+          "onset": 0.52
+        },
+        {
+          "token": "续",
+          "onset": 0.66
+        },
+        {
+          "token": "测",
+          "onset": 0.98
+        },
+        {
+          "token": "十",
+          "onset": 1.16
+        },
+        {
+          "token": "笔",
+          "onset": 1.38
+        },
+        {
+          "token": "全",
+          "onset": 1.84
+        },
+        {
+          "token": "部",
+          "onset": 2.04
+        },
+        {
+          "token": "同",
+          "onset": 2.24
+        },
+        {
+          "token": "步",
+          "onset": 2.4
+        },
+        {
+          "token": "时",
+          "onset": 2.58
+        },
+        {
+          "token": "平",
+          "onset": 2.98
+        },
+        {
+          "token": "均",
+          "onset": 3.18
+        },
+        {
+          "token": "八",
+          "onset": 3.38
+        },
+        {
+          "token": "百",
+          "onset": 3.48
+        },
+        {
+          "token": "多",
+          "onset": 3.66
+        },
+        {
+          "token": "毫",
+          "onset": 3.8
+        },
+        {
+          "token": "秒",
+          "onset": 4.02
+        },
+        {
+          "token": "拆",
+          "onset": 4.84
+        },
+        {
+          "token": "开",
+          "onset": 5.1
+        },
+        {
+          "token": "后",
+          "onset": 5.28
+        },
+        {
+          "token": "回",
+          "onset": 5.68
+        },
+        {
+          "token": "调",
+          "onset": 5.86
+        },
+        {
+          "token": "约",
+          "onset": 6.04
+        },
+        {
+          "token": "十",
+          "onset": 6.24
+        },
+        {
+          "token": "毫",
+          "onset": 6.42
+        },
+        {
+          "token": "秒",
+          "onset": 6.64
+        },
+        {
+          "token": "那",
+          "onset": 7.46
+        },
+        {
+          "token": "个",
+          "onset": 7.66
+        },
+        {
+          "token": "十",
+          "onset": 7.8
+        },
+        {
+          "token": "毫",
+          "onset": 7.96
+        },
+        {
+          "token": "秒",
+          "onset": 8.14
+        },
+        {
+          "token": "只",
+          "onset": 8.64
+        },
+        {
+          "token": "量",
+          "onset": 8.82
+        },
+        {
+          "token": "到",
+          "onset": 8.98
+        },
+        {
+          "token": "收",
+          "onset": 9.2
+        },
+        {
+          "token": "款",
+          "onset": 9.34
+        },
+        {
+          "token": "回",
+          "onset": 9.6
+        },
+        {
+          "token": "应",
+          "onset": 9.76
+        },
+        {
+          "token": "不",
+          "onset": 10.54
+        },
+        {
+          "token": "包",
+          "onset": 10.78
+        },
+        {
+          "token": "括",
+          "onset": 10.94
+        },
+        {
+          "token": "后",
+          "onset": 11.14
+        },
+        {
+          "token": "来",
+          "onset": 11.3
+        },
+        {
+          "token": "半",
+          "onset": 11.44
+        },
+        {
+          "token": "途",
+          "onset": 11.6
+        },
+        {
+          "token": "物",
+          "onset": 11.8
+        },
+        {
+          "token": "流",
+          "onset": 11.9
+        },
+        {
+          "token": "如",
+          "onset": 12.86
+        },
+        {
+          "token": "果",
+          "onset": 13.04
+        },
+        {
+          "token": "要",
+          "onset": 13.16
+        },
+        {
+          "token": "向",
+          "onset": 13.28
+        },
+        {
+          "token": "顾",
+          "onset": 13.48
+        },
+        {
+          "token": "客",
+          "onset": 13.64
+        },
+        {
+          "token": "保",
+          "onset": 14.08
+        },
+        {
+          "token": "证",
+          "onset": 14.24
+        },
+        {
+          "token": "多",
+          "onset": 14.5
+        },
+        {
+          "token": "久",
+          "onset": 14.66
+        },
+        {
+          "token": "能",
+          "onset": 14.84
+        },
+        {
+          "token": "见",
+          "onset": 15.02
+        },
+        {
+          "token": "到",
+          "onset": 15.14
+        },
+        {
+          "token": "运",
+          "onset": 15.26
+        },
+        {
+          "token": "单",
+          "onset": 15.48
+        },
+        {
+          "token": "应",
+          "onset": 16.14
+        },
+        {
+          "token": "该",
+          "onset": 16.32
+        },
+        {
+          "token": "另",
+          "onset": 16.52
+        },
+        {
+          "token": "量",
+          "onset": 16.68
+        },
+        {
+          "token": "代",
+          "onset": 17.24
+        },
+        {
+          "token": "办",
+          "onset": 17.46
+        },
+        {
+          "token": "延",
+          "onset": 17.76
+        },
+        {
+          "token": "迟",
+          "onset": 17.94
+        },
+        {
+          "token": "积",
+          "onset": 18.74
+        },
+        {
+          "token": "压",
+          "onset": 18.96
+        },
+        {
+          "token": "和",
+          "onset": 19.56
+        },
+        {
+          "token": "失",
+          "onset": 19.88
+        },
+        {
+          "token": "败",
+          "onset": 20.04
+        },
+        {
+          "token": "后",
+          "onset": 20.22
+        },
+        {
+          "token": "的",
+          "onset": 20.4
+        },
+        {
+          "token": "补",
+          "onset": 20.54
+        },
+        {
+          "token": "发",
+          "onset": 20.7
+        }
+      ],
+      "recognized_units": "原力连续测十笔全部同步时平均八百多毫秒拆开后回调约十毫秒那个十毫秒只量到收款回应不包括后来半途物流如果要向顾客保证多久能见到运单应该另量代办延迟积压和失败后的补发",
+      "edit_distance": 4,
+      "reference_units": 81,
+      "boundary_evidence": [
+        {
+          "cue": 39,
+          "exact_matched_units": 27,
+          "lexical_or_homophone_matched_units": 28,
+          "reference_units": 28,
+          "reference_text": "原例连续测十笔全部同步时平均八百多毫秒拆开后回调约十毫秒",
+          "first_match": 0,
+          "last_match": 27,
+          "spoken_start_index": 0,
+          "source": "paragraph edge",
+          "first_matched_token": "原",
+          "first_matched_onset": 0.16
+        },
+        {
+          "cue": 40,
+          "exact_matched_units": 19,
+          "lexical_or_homophone_matched_units": 20,
+          "reference_units": 21,
+          "reference_text": "那个十毫秒只量到收款回应不包括后来办妥物流",
+          "first_match": 0,
+          "last_match": 20,
+          "spoken_start_index": 28,
+          "source": "real matched token onset",
+          "first_matched_token": "那",
+          "first_matched_onset": 7.46,
+          "chosen_actual_token": "那",
+          "chosen_token_onset": 7.46,
+          "boundary_sample": 179040
+        },
+        {
+          "cue": 41,
+          "exact_matched_units": 31,
+          "lexical_or_homophone_matched_units": 32,
+          "reference_units": 32,
+          "reference_text": "如果要向顾客保证多久能见到运单应该另量待办延迟积压和失败后的补发",
+          "first_match": 0,
+          "last_match": 31,
+          "spoken_start_index": 49,
+          "source": "real matched token onset",
+          "first_matched_token": "如",
+          "first_matched_onset": 12.86,
+          "original_lexical_anchor_sample": 308640,
+          "voicing_onset_sample": 308640,
+          "measured_preceding_quiet_ms": 125.0,
+          "onset_refinement": "observed 5ms frame RMS transition",
+          "chosen_actual_token": "如",
+          "chosen_token_onset": 12.86,
+          "boundary_sample": 308640
+        }
+      ],
+      "reviewed_term_prefix_anchors": [],
+      "term_anchor_limitations": "Only explicitly inventoried equivalent spellings, not a pronunciation verdict. Actual ASR token onsets are estimates; no source or waveform changes."
+    },
+    {
+      "id": "ch06-03-add-kafka",
+      "group": 9,
+      "cues": [
+        42,
+        43,
+        44,
+        45
+      ],
+      "scene": 5,
+      "capture_text_sha256": "14a610c5fee8792e583da87a384affc077fb0d2fcbf8d411972e604c7a66406b",
+      "text": "要把漏发风险管得更牢，可以把订单和一张待发小条一起存进数据库，再由后台把小条送出去。状态入库和发消息之间也可能出错。不能指望调用方每次都会回来救场；需要可靠交接，可把待发事件与业务状态放在一次本地事务里，再由后台投递。",
+      "start_sample": 5604524,
+      "end_sample": 6242204,
+      "pcm16_sha256": "b5d2a58a1f2c2765dabb8b0295b268802b79234f8ed0fdbd4d59ff655ffa452a",
+      "token_timestamps": [
+        {
+          "token": "要",
+          "onset": 0.16
+        },
+        {
+          "token": "把",
+          "onset": 0.26
+        },
+        {
+          "token": "漏",
+          "onset": 0.46
+        },
+        {
+          "token": "发",
+          "onset": 0.62
+        },
+        {
+          "token": "风",
+          "onset": 0.84
+        },
+        {
+          "token": "险",
+          "onset": 1.02
+        },
+        {
+          "token": "管",
+          "onset": 1.42
+        },
+        {
+          "token": "得",
+          "onset": 1.56
+        },
+        {
+          "token": "更",
+          "onset": 1.7
+        },
+        {
+          "token": "牢",
+          "onset": 1.86
+        },
+        {
+          "token": "可",
+          "onset": 2.68
+        },
+        {
+          "token": "以",
+          "onset": 2.82
+        },
+        {
+          "token": "把",
+          "onset": 2.96
+        },
+        {
+          "token": "订",
+          "onset": 3.14
+        },
+        {
+          "token": "单",
+          "onset": 3.36
+        },
+        {
+          "token": "和",
+          "onset": 3.6
+        },
+        {
+          "token": "一",
+          "onset": 3.78
+        },
+        {
+          "token": "张",
+          "onset": 3.9
+        },
+        {
+          "token": "代",
+          "onset": 4.04
+        },
+        {
+          "token": "发",
+          "onset": 4.2
+        },
+        {
+          "token": "小",
+          "onset": 4.4
+        },
+        {
+          "token": "条",
+          "onset": 4.56
+        },
+        {
+          "token": "一",
+          "onset": 5.08
+        },
+        {
+          "token": "起",
+          "onset": 5.22
+        },
+        {
+          "token": "存",
+          "onset": 5.42
+        },
+        {
+          "token": "进",
+          "onset": 5.58
+        },
+        {
+          "token": "数",
+          "onset": 5.78
+        },
+        {
+          "token": "据",
+          "onset": 5.92
+        },
+        {
+          "token": "库",
+          "onset": 6.1
+        },
+        {
+          "token": "再",
+          "onset": 7.2
+        },
+        {
+          "token": "由",
+          "onset": 7.36
+        },
+        {
+          "token": "后",
+          "onset": 7.56
+        },
+        {
+          "token": "台",
+          "onset": 7.72
+        },
+        {
+          "token": "把",
+          "onset": 8.1
+        },
+        {
+          "token": "小",
+          "onset": 8.28
+        },
+        {
+          "token": "条",
+          "onset": 8.5
+        },
+        {
+          "token": "送",
+          "onset": 8.76
+        },
+        {
+          "token": "出",
+          "onset": 8.92
+        },
+        {
+          "token": "去",
+          "onset": 9.1
+        },
+        {
+          "token": "状",
+          "onset": 10.14
+        },
+        {
+          "token": "态",
+          "onset": 10.36
+        },
+        {
+          "token": "入",
+          "onset": 10.56
+        },
+        {
+          "token": "库",
+          "onset": 10.72
+        },
+        {
+          "token": "和",
+          "onset": 10.9
+        },
+        {
+          "token": "发",
+          "onset": 11.02
+        },
+        {
+          "token": "消",
+          "onset": 11.22
+        },
+        {
+          "token": "息",
+          "onset": 11.32
+        },
+        {
+          "token": "之",
+          "onset": 11.52
+        },
+        {
+          "token": "间",
+          "onset": 11.68
+        },
+        {
+          "token": "也",
+          "onset": 12.12
+        },
+        {
+          "token": "可",
+          "onset": 12.36
+        },
+        {
+          "token": "能",
+          "onset": 12.52
+        },
+        {
+          "token": "出",
+          "onset": 12.7
+        },
+        {
+          "token": "错",
+          "onset": 12.86
+        },
+        {
+          "token": "不",
+          "onset": 13.82
+        },
+        {
+          "token": "能",
+          "onset": 14.0
+        },
+        {
+          "token": "指",
+          "onset": 14.16
+        },
+        {
+          "token": "望",
+          "onset": 14.3
+        },
+        {
+          "token": "调",
+          "onset": 14.5
+        },
+        {
+          "token": "用",
+          "onset": 14.66
+        },
+        {
+          "token": "方",
+          "onset": 14.84
+        },
+        {
+          "token": "每",
+          "onset": 15.26
+        },
+        {
+          "token": "次",
+          "onset": 15.44
+        },
+        {
+          "token": "都",
+          "onset": 15.62
+        },
+        {
+          "token": "会",
+          "onset": 15.74
+        },
+        {
+          "token": "回",
+          "onset": 15.9
+        },
+        {
+          "token": "来",
+          "onset": 16.04
+        },
+        {
+          "token": "救",
+          "onset": 16.18
+        },
+        {
+          "token": "场",
+          "onset": 16.34
+        },
+        {
+          "token": "需",
+          "onset": 17.42
+        },
+        {
+          "token": "要",
+          "onset": 17.6
+        },
+        {
+          "token": "可",
+          "onset": 17.82
+        },
+        {
+          "token": "靠",
+          "onset": 18.02
+        },
+        {
+          "token": "交",
+          "onset": 18.22
+        },
+        {
+          "token": "接",
+          "onset": 18.44
+        },
+        {
+          "token": "可",
+          "onset": 19.36
+        },
+        {
+          "token": "把",
+          "onset": 19.5
+        },
+        {
+          "token": "代",
+          "onset": 19.7
+        },
+        {
+          "token": "发",
+          "onset": 19.86
+        },
+        {
+          "token": "事",
+          "onset": 20.16
+        },
+        {
+          "token": "件",
+          "onset": 20.34
+        },
+        {
+          "token": "与",
+          "onset": 20.82
+        },
+        {
+          "token": "业",
+          "onset": 21.02
+        },
+        {
+          "token": "务",
+          "onset": 21.18
+        },
+        {
+          "token": "状",
+          "onset": 21.36
+        },
+        {
+          "token": "态",
+          "onset": 21.6
+        },
+        {
+          "token": "放",
+          "onset": 22.56
+        },
+        {
+          "token": "在",
+          "onset": 22.8
+        },
+        {
+          "token": "一",
+          "onset": 22.98
+        },
+        {
+          "token": "次",
+          "onset": 23.1
+        },
+        {
+          "token": "本",
+          "onset": 23.3
+        },
+        {
+          "token": "地",
+          "onset": 23.46
+        },
+        {
+          "token": "事",
+          "onset": 23.68
+        },
+        {
+          "token": "务",
+          "onset": 23.88
+        },
+        {
+          "token": "里",
+          "onset": 24.0
+        },
+        {
+          "token": "需",
+          "onset": 25.26
+        },
+        {
+          "token": "由",
+          "onset": 25.5
+        },
+        {
+          "token": "后",
+          "onset": 25.68
+        },
+        {
+          "token": "台",
+          "onset": 25.8
+        },
+        {
+          "token": "投",
+          "onset": 26.06
+        },
+        {
+          "token": "递",
+          "onset": 26.14
+        }
+      ],
+      "recognized_units": "要把漏发风险管得更牢可以把订单和一张代发小条一起存进数据库再由后台把小条送出去状态入库和发消息之间也可能出错不能指望调用方每次都会回来救场需要可靠交接可把代发事件与业务状态放在一次本地事务里需由后台投递",
+      "edit_distance": 3,
+      "reference_units": 101,
+      "boundary_evidence": [
+        {
+          "cue": 42,
+          "exact_matched_units": 38,
+          "lexical_or_homophone_matched_units": 39,
+          "reference_units": 39,
+          "reference_text": "要把漏发风险管得更牢可以把订单和一张待发小条一起存进数据库再由后台把小条送出去",
+          "first_match": 0,
+          "last_match": 38,
+          "spoken_start_index": 0,
+          "source": "paragraph edge",
+          "first_matched_token": "要",
+          "first_matched_onset": 0.16
+        },
+        {
+          "cue": 43,
+          "exact_matched_units": 15,
+          "lexical_or_homophone_matched_units": 15,
+          "reference_units": 15,
+          "reference_text": "状态入库和发消息之间也可能出错",
+          "first_match": 0,
+          "last_match": 14,
+          "spoken_start_index": 39,
+          "source": "real matched token onset",
+          "first_matched_token": "状",
+          "first_matched_onset": 10.14,
+          "original_lexical_anchor_sample": 243360,
+          "voicing_onset_sample": 243360,
+          "measured_preceding_quiet_ms": 95.0,
+          "onset_refinement": "observed 5ms frame RMS transition",
+          "chosen_actual_token": "状",
+          "chosen_token_onset": 10.14,
+          "boundary_sample": 243360
+        },
+        {
+          "cue": 44,
+          "exact_matched_units": 15,
+          "lexical_or_homophone_matched_units": 15,
+          "reference_units": 15,
+          "reference_text": "不能指望调用方每次都会回来救场",
+          "first_match": 0,
+          "last_match": 14,
+          "spoken_start_index": 54,
+          "source": "real matched token onset",
+          "first_matched_token": "不",
+          "first_matched_onset": 13.82,
+          "chosen_actual_token": "不",
+          "chosen_token_onset": 13.82,
+          "boundary_sample": 331680
+        },
+        {
+          "cue": 45,
+          "exact_matched_units": 30,
+          "lexical_or_homophone_matched_units": 31,
+          "reference_units": 32,
+          "reference_text": "需要可靠交接可把待发事件与业务状态放在一次本地事务里再由后台投递",
+          "first_match": 0,
+          "last_match": 31,
+          "spoken_start_index": 69,
+          "source": "real matched token onset",
+          "first_matched_token": "需",
+          "first_matched_onset": 17.42,
+          "original_lexical_anchor_sample": 418080,
+          "voicing_onset_sample": 418080,
+          "measured_preceding_quiet_ms": 430.0,
+          "onset_refinement": "observed 5ms frame RMS transition",
+          "chosen_actual_token": "需",
+          "chosen_token_onset": 17.42,
+          "boundary_sample": 418080
+        }
+      ],
+      "reviewed_term_prefix_anchors": [],
+      "term_anchor_limitations": "Only explicitly inventoried equivalent spellings, not a pronunciation verdict. Actual ASR token onsets are estimates; no source or waveform changes."
+    },
+    {
+      "id": "ch06-03-add-kafka",
+      "group": 10,
+      "cues": [
+        46,
+        47,
+        48,
+        49,
+        50,
+        51
+      ],
+      "scene": 5,
+      "capture_text_sha256": "8e95f3e118fa52b7d8502e65ee786fd767c735584032eef05ac0a5990986547a",
+      "text": "付完款就回复，不是说后面自动会好。得知道最老那张物流单已经等了多久，失败了归谁补办。只有一两件低频待办，小表就够。这家店选了消息队列，是因为好几个团队要各自读同一批订单事件。要付的账是多一套组件，排障要把同一个订单的各段记录串起来。假如一天只有几十单、没有多路订阅，一个有重试记录的任务表往往足够。",
+      "start_sample": 6242204,
+      "end_sample": 7056284,
+      "pcm16_sha256": "ff7c3c778d2f13df274b23013aa51ac111003decb9f004202ec5e1b04b783cdd",
+      "token_timestamps": [
+        {
+          "token": "付",
+          "onset": 0.18
+        },
+        {
+          "token": "完",
+          "onset": 0.32
+        },
+        {
+          "token": "款",
+          "onset": 0.56
+        },
+        {
+          "token": "就",
+          "onset": 0.9
+        },
+        {
+          "token": "恢",
+          "onset": 1.14
+        },
+        {
+          "token": "复",
+          "onset": 1.32
+        },
+        {
+          "token": "不",
+          "onset": 2.24
+        },
+        {
+          "token": "是",
+          "onset": 2.4
+        },
+        {
+          "token": "说",
+          "onset": 2.64
+        },
+        {
+          "token": "后",
+          "onset": 3.02
+        },
+        {
+          "token": "面",
+          "onset": 3.18
+        },
+        {
+          "token": "自",
+          "onset": 3.38
+        },
+        {
+          "token": "动",
+          "onset": 3.48
+        },
+        {
+          "token": "会",
+          "onset": 3.68
+        },
+        {
+          "token": "好",
+          "onset": 3.84
+        },
+        {
+          "token": "得",
+          "onset": 4.78
+        },
+        {
+          "token": "知",
+          "onset": 5.0
+        },
+        {
+          "token": "道",
+          "onset": 5.16
+        },
+        {
+          "token": "最",
+          "onset": 5.36
+        },
+        {
+          "token": "老",
+          "onset": 5.58
+        },
+        {
+          "token": "那",
+          "onset": 5.72
+        },
+        {
+          "token": "张",
+          "onset": 5.88
+        },
+        {
+          "token": "物",
+          "onset": 6.08
+        },
+        {
+          "token": "流",
+          "onset": 6.18
+        },
+        {
+          "token": "单",
+          "onset": 6.36
+        },
+        {
+          "token": "已",
+          "onset": 6.7
+        },
+        {
+          "token": "经",
+          "onset": 6.84
+        },
+        {
+          "token": "等",
+          "onset": 6.98
+        },
+        {
+          "token": "了",
+          "onset": 7.14
+        },
+        {
+          "token": "多",
+          "onset": 7.28
+        },
+        {
+          "token": "久",
+          "onset": 7.5
+        },
+        {
+          "token": "失",
+          "onset": 8.24
+        },
+        {
+          "token": "败",
+          "onset": 8.46
+        },
+        {
+          "token": "了",
+          "onset": 8.7
+        },
+        {
+          "token": "归",
+          "onset": 8.84
+        },
+        {
+          "token": "谁",
+          "onset": 9.0
+        },
+        {
+          "token": "补",
+          "onset": 9.28
+        },
+        {
+          "token": "办",
+          "onset": 9.46
+        },
+        {
+          "token": "只",
+          "onset": 10.2
+        },
+        {
+          "token": "有",
+          "onset": 10.36
+        },
+        {
+          "token": "一",
+          "onset": 10.54
+        },
+        {
+          "token": "两",
+          "onset": 10.66
+        },
+        {
+          "token": "件",
+          "onset": 10.84
+        },
+        {
+          "token": "低",
+          "onset": 11.06
+        },
+        {
+          "token": "频",
+          "onset": 11.26
+        },
+        {
+          "token": "代",
+          "onset": 11.52
+        },
+        {
+          "token": "办",
+          "onset": 11.68
+        },
+        {
+          "token": "小",
+          "onset": 12.28
+        },
+        {
+          "token": "表",
+          "onset": 12.52
+        },
+        {
+          "token": "就",
+          "onset": 12.78
+        },
+        {
+          "token": "够",
+          "onset": 12.94
+        },
+        {
+          "token": "这",
+          "onset": 13.5
+        },
+        {
+          "token": "家",
+          "onset": 13.66
+        },
+        {
+          "token": "店",
+          "onset": 13.84
+        },
+        {
+          "token": "选",
+          "onset": 14.12
+        },
+        {
+          "token": "了",
+          "onset": 14.26
+        },
+        {
+          "token": "消",
+          "onset": 14.4
+        },
+        {
+          "token": "息",
+          "onset": 14.56
+        },
+        {
+          "token": "队",
+          "onset": 14.7
+        },
+        {
+          "token": "列",
+          "onset": 14.86
+        },
+        {
+          "token": "是",
+          "onset": 15.32
+        },
+        {
+          "token": "因",
+          "onset": 15.54
+        },
+        {
+          "token": "为",
+          "onset": 15.7
+        },
+        {
+          "token": "好",
+          "onset": 15.82
+        },
+        {
+          "token": "几",
+          "onset": 15.96
+        },
+        {
+          "token": "个",
+          "onset": 16.12
+        },
+        {
+          "token": "团",
+          "onset": 16.2
+        },
+        {
+          "token": "队",
+          "onset": 16.42
+        },
+        {
+          "token": "要",
+          "onset": 16.94
+        },
+        {
+          "token": "各",
+          "onset": 17.18
+        },
+        {
+          "token": "自",
+          "onset": 17.36
+        },
+        {
+          "token": "读",
+          "onset": 17.54
+        },
+        {
+          "token": "同",
+          "onset": 17.74
+        },
+        {
+          "token": "一",
+          "onset": 17.92
+        },
+        {
+          "token": "批",
+          "onset": 18.02
+        },
+        {
+          "token": "订",
+          "onset": 18.22
+        },
+        {
+          "token": "单",
+          "onset": 18.38
+        },
+        {
+          "token": "事",
+          "onset": 18.6
+        },
+        {
+          "token": "件",
+          "onset": 18.8
+        },
+        {
+          "token": "要",
+          "onset": 19.98
+        },
+        {
+          "token": "付",
+          "onset": 20.24
+        },
+        {
+          "token": "的",
+          "onset": 20.42
+        },
+        {
+          "token": "账",
+          "onset": 20.54
+        },
+        {
+          "token": "是",
+          "onset": 20.78
+        },
+        {
+          "token": "多",
+          "onset": 20.96
+        },
+        {
+          "token": "一",
+          "onset": 21.1
+        },
+        {
+          "token": "套",
+          "onset": 21.2
+        },
+        {
+          "token": "组",
+          "onset": 21.42
+        },
+        {
+          "token": "件",
+          "onset": 21.62
+        },
+        {
+          "token": "排",
+          "onset": 22.28
+        },
+        {
+          "token": "账",
+          "onset": 22.52
+        },
+        {
+          "token": "要",
+          "onset": 23.72
+        },
+        {
+          "token": "把",
+          "onset": 23.9
+        },
+        {
+          "token": "同",
+          "onset": 24.12
+        },
+        {
+          "token": "一",
+          "onset": 24.34
+        },
+        {
+          "token": "个",
+          "onset": 24.5
+        },
+        {
+          "token": "订",
+          "onset": 24.64
+        },
+        {
+          "token": "单",
+          "onset": 24.8
+        },
+        {
+          "token": "的",
+          "onset": 24.92
+        },
+        {
+          "token": "各",
+          "onset": 25.06
+        },
+        {
+          "token": "段",
+          "onset": 25.22
+        },
+        {
+          "token": "记",
+          "onset": 25.48
+        },
+        {
+          "token": "录",
+          "onset": 25.68
+        },
+        {
+          "token": "串",
+          "onset": 26.1
+        },
+        {
+          "token": "起",
+          "onset": 26.4
+        },
+        {
+          "token": "来",
+          "onset": 26.64
+        },
+        {
+          "token": "假",
+          "onset": 27.1
+        },
+        {
+          "token": "如",
+          "onset": 27.3
+        },
+        {
+          "token": "一",
+          "onset": 27.44
+        },
+        {
+          "token": "天",
+          "onset": 27.6
+        },
+        {
+          "token": "只",
+          "onset": 27.82
+        },
+        {
+          "token": "有",
+          "onset": 27.96
+        },
+        {
+          "token": "几",
+          "onset": 28.1
+        },
+        {
+          "token": "十",
+          "onset": 28.26
+        },
+        {
+          "token": "单",
+          "onset": 28.44
+        },
+        {
+          "token": "没",
+          "onset": 29.1
+        },
+        {
+          "token": "有",
+          "onset": 29.28
+        },
+        {
+          "token": "多",
+          "onset": 29.42
+        },
+        {
+          "token": "录",
+          "onset": 29.58
+        },
+        {
+          "token": "订",
+          "onset": 29.78
+        },
+        {
+          "token": "阅",
+          "onset": 29.94
+        },
+        {
+          "token": "一",
+          "onset": 30.9
+        },
+        {
+          "token": "个",
+          "onset": 31.08
+        },
+        {
+          "token": "有",
+          "onset": 31.2
+        },
+        {
+          "token": "重",
+          "onset": 31.4
+        },
+        {
+          "token": "试",
+          "onset": 31.62
+        },
+        {
+          "token": "记",
+          "onset": 31.82
+        },
+        {
+          "token": "录",
+          "onset": 31.92
+        },
+        {
+          "token": "的",
+          "onset": 32.1
+        },
+        {
+          "token": "任",
+          "onset": 32.18
+        },
+        {
+          "token": "务",
+          "onset": 32.28
+        },
+        {
+          "token": "表",
+          "onset": 32.46
+        },
+        {
+          "token": "往",
+          "onset": 32.9
+        },
+        {
+          "token": "往",
+          "onset": 33.12
+        },
+        {
+          "token": "足",
+          "onset": 33.38
+        },
+        {
+          "token": "够",
+          "onset": 33.46
+        }
+      ],
+      "recognized_units": "付完款就恢复不是说后面自动会好得知道最老那张物流单已经等了多久失败了归谁补办只有一两件低频代办小表就够这家店选了消息队列是因为好几个团队要各自读同一批订单事件要付的账是多一套组件排账要把同一个订单的各段记录串起来假如一天只有几十单没有多录订阅一个有重试记录的任务表往往足够",
+      "edit_distance": 4,
+      "reference_units": 136,
+      "boundary_evidence": [
+        {
+          "cue": 46,
+          "exact_matched_units": 14,
+          "lexical_or_homophone_matched_units": 15,
+          "reference_units": 15,
+          "reference_text": "付完款就回复不是说后面自动会好",
+          "first_match": 0,
+          "last_match": 14,
+          "spoken_start_index": 0,
+          "source": "paragraph edge",
+          "first_matched_token": "付",
+          "first_matched_onset": 0.18
+        },
+        {
+          "cue": 47,
+          "exact_matched_units": 23,
+          "lexical_or_homophone_matched_units": 23,
+          "reference_units": 23,
+          "reference_text": "得知道最老那张物流单已经等了多久失败了归谁补办",
+          "first_match": 0,
+          "last_match": 22,
+          "spoken_start_index": 15,
+          "source": "real matched token onset",
+          "first_matched_token": "得",
+          "first_matched_onset": 4.78,
+          "original_lexical_anchor_sample": 114720,
+          "voicing_onset_sample": 114960,
+          "measured_preceding_quiet_ms": 440.0,
+          "onset_refinement": "observed 5ms frame RMS transition",
+          "chosen_actual_token": "得",
+          "chosen_token_onset": 4.78,
+          "boundary_sample": 114960
+        },
+        {
+          "cue": 48,
+          "exact_matched_units": 12,
+          "lexical_or_homophone_matched_units": 13,
+          "reference_units": 13,
+          "reference_text": "只有一两件低频待办小表就够",
+          "first_match": 0,
+          "last_match": 12,
+          "spoken_start_index": 38,
+          "source": "real matched token onset",
+          "first_matched_token": "只",
+          "first_matched_onset": 10.2,
+          "chosen_actual_token": "只",
+          "chosen_token_onset": 10.2,
+          "boundary_sample": 244800
+        },
+        {
+          "cue": 49,
+          "exact_matched_units": 28,
+          "lexical_or_homophone_matched_units": 28,
+          "reference_units": 28,
+          "reference_text": "这家店选了消息队列是因为好几个团队要各自读同一批订单事件",
+          "first_match": 0,
+          "last_match": 27,
+          "spoken_start_index": 51,
+          "source": "real matched token onset",
+          "first_matched_token": "这",
+          "first_matched_onset": 13.5,
+          "original_lexical_anchor_sample": 324000,
+          "voicing_onset_sample": 324240,
+          "measured_preceding_quiet_ms": 380.0,
+          "onset_refinement": "observed 5ms frame RMS transition",
+          "chosen_actual_token": "这",
+          "chosen_token_onset": 13.5,
+          "boundary_sample": 324240
+        },
+        {
+          "cue": 50,
+          "exact_matched_units": 26,
+          "lexical_or_homophone_matched_units": 27,
+          "reference_units": 27,
+          "reference_text": "要付的账是多一套组件排障要把同一个订单的各段记录串起来",
+          "first_match": 0,
+          "last_match": 26,
+          "spoken_start_index": 79,
+          "source": "real matched token onset",
+          "first_matched_token": "要",
+          "first_matched_onset": 19.98,
+          "chosen_actual_token": "要",
+          "chosen_token_onset": 19.98,
+          "boundary_sample": 479520
+        },
+        {
+          "cue": 51,
+          "exact_matched_units": 29,
+          "lexical_or_homophone_matched_units": 30,
+          "reference_units": 30,
+          "reference_text": "假如一天只有几十单没有多路订阅一个有重试记录的任务表往往足够",
+          "first_match": 0,
+          "last_match": 29,
+          "spoken_start_index": 106,
+          "source": "real matched token onset",
+          "first_matched_token": "假",
+          "first_matched_onset": 27.1,
+          "chosen_actual_token": "假",
+          "chosen_token_onset": 27.1,
+          "boundary_sample": 650400
+        }
+      ],
+      "reviewed_term_prefix_anchors": [],
+      "term_anchor_limitations": "Only explicitly inventoried equivalent spellings, not a pronunciation verdict. Actual ASR token onsets are estimates; no source or waveform changes."
+    }
+  ],
+  "actual_acoustic_profiles": [
+    {
+      "id": "ch06-03-add-kafka",
+      "group": 0,
+      "cues": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "scene": 0,
+      "capture_text_sha256": "59af06218b600a79ff805faeb2b6896113bc464fd44346596db80a4f55205edc",
+      "actual_synthesis_text": "商品页不卡了，收银台却出了怪事：钱已经付了，平台还一遍遍来问，店铺收到没有？打开一笔耳机订单的时间线。改付款状态很快，慢的是接下来叫快递。店铺等它回话，平台又在等店铺。快递晚几秒拿单，顾客能接受。付没付成功也让人等，这两件事就放错了队伍。",
+      "raw_pcm_sha256": "f2ef85c8711503c7103192ee3f4b1c8f06fc240825b29847c65eba3ca0d7ac18",
+      "used_pcm_sha256": "e7dee67f04c5ed8931fd9d0c0b5f86c381ee31a6bc8b12aca45c45e7192dd0d5",
+      "raw_samples": 825600,
+      "samples": 794318,
+      "seconds": 33.096583333333335,
+      "compute_seconds": 102.34282099399996,
+      "rtf": 3.0922473163846207,
+      "raw_acoustic_profile": {
+        "internal_pause_count_ge_160ms": 17,
+        "internal_pauses_seconds": [
+          0.48,
+          0.87,
+          0.4,
+          0.72,
+          0.83,
+          0.54,
+          0.62,
+          0.68,
+          0.63,
+          1.19,
+          0.32,
+          0.18,
+          1.2,
+          0.48,
+          1.12,
+          0.69,
+          0.46
+        ],
+        "max_internal_pause_seconds": 1.2,
+        "leading_quiet_seconds": 0,
+        "trailing_quiet_seconds": 0,
+        "rms_dbfs": -28.453013499456063
+      },
+      "actual_acoustic_profile": {
+        "internal_pause_count_ge_160ms": 17,
+        "internal_pauses_seconds": [
+          0.48,
+          0.87,
+          0.4,
+          0.72,
+          0.83,
+          0.54,
+          0.62,
+          0.68,
+          0.63,
+          0.74,
+          0.29,
+          0.18,
+          0.75,
+          0.48,
+          0.73,
+          0.69,
+          0.46
+        ],
+        "max_internal_pause_seconds": 0.87,
+        "leading_quiet_seconds": 0,
+        "trailing_quiet_seconds": 0,
+        "rms_dbfs": -28.285344384462388
+      },
+      "bounded_silence_edits": [
+        {
+          "raw_start_sample": 463680,
+          "raw_end_sample": 492240,
+          "removed_start_sample": 472533,
+          "removed_end_sample": 483386,
+          "raw_seconds": 1.19,
+          "remaining_seconds": 0.7378,
+          "kind": "internal"
+        },
+        {
+          "raw_start_sample": 564240,
+          "raw_end_sample": 592800,
+          "removed_start_sample": 573093,
+          "removed_end_sample": 583946,
+          "raw_seconds": 1.19,
+          "remaining_seconds": 0.7378,
+          "kind": "internal"
+        },
+        {
+          "raw_start_sample": 664800,
+          "raw_end_sample": 690000,
+          "removed_start_sample": 672612,
+          "removed_end_sample": 682188,
+          "raw_seconds": 1.05,
+          "remaining_seconds": 0.651,
+          "kind": "internal"
+        }
+      ],
+      "pause_reduction": {
+        "policy": {
+          "id": "excess-near-silence-only-v1",
+          "frame_ms": 10,
+          "rms_dbfs_max": -48,
+          "peak_dbfs_max": -38,
+          "internal_trigger_ms": 850,
+          "edge_trigger_ms": 550,
+          "internal_keep_floor_ms": 550,
+          "internal_keep_ceiling_ms": 800,
+          "edge_keep_floor_ms": 180,
+          "edge_keep_ceiling_ms": 450
+        },
+        "input_samples": 825600,
+        "output_samples": 794318,
+        "removed_samples": 31282,
+        "removed_quiet_runs": [
+          {
+            "raw_start_sample": 463680,
+            "raw_end_sample": 492240,
+            "removed_start_sample": 472533,
+            "removed_end_sample": 483386,
+            "raw_seconds": 1.19,
+            "remaining_seconds": 0.7378,
+            "kind": "internal"
+          },
+          {
+            "raw_start_sample": 564240,
+            "raw_end_sample": 592800,
+            "removed_start_sample": 573093,
+            "removed_end_sample": 583946,
+            "raw_seconds": 1.19,
+            "remaining_seconds": 0.7378,
+            "kind": "internal"
+          },
+          {
+            "raw_start_sample": 664800,
+            "raw_end_sample": 690000,
+            "removed_start_sample": 672612,
+            "removed_end_sample": 682188,
+            "raw_seconds": 1.05,
+            "remaining_seconds": 0.651,
+            "kind": "internal"
+          }
+        ],
+        "retained_audio_sample_exact": true
+      },
+      "seed": 20270101,
+      "preferred_provenance": {
+        "repository": "tempforAI/ProjectArchitectureTutorial3",
+        "source": "3cf5a1666b69183b34a09468f85d904d706213ad",
+        "actual_run": 53203091941,
+        "artifact_id": 18427716021,
+        "artifact_sha256": "82b3e3113f81d0fd3310380f6172b2034ef406c7a1d587cd150d674c52f24b90",
+        "user_preferred_edited_wav_sha256": "4adb084d02f0e317984048ad7620104fb215ae3bf91323a32de8f732e39530da",
+        "seconds": 45.111,
+        "original_raw_pcm_sha256": "57169cc91ab68ebc09e292bb1e284d3de442afd6f046fc24b524fa026efacbd0",
+        "human_sample_preference_confirmed": true,
+        "scope": "Voice and cadence only; V2 retains its own complete approved 42-lesson content."
+      },
+      "cadence_selection": {
+        "schema": "actual-cadence-selection/1",
+        "group": 0,
+        "cue_ids": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "text_sha256": "59af06218b600a79ff805faeb2b6896113bc464fd44346596db80a4f55205edc",
+        "policy": {
+          "id": "actual-cadence-select-v1",
+          "primary_seed": 20270101,
+          "alternate_seed": 20270102,
+          "redis_primary_seed": 20270102,
+          "preferred_min_units_per_second": 3.1,
+          "preferred_max_units_per_second": 5.5,
+          "review_min_units_per_second": 2.65,
+          "review_max_units_per_second": 6.5,
+          "minimum_units_for_retry": 35,
+          "lexical_coverage_floor": 0.78,
+          "max_coverage_loss": 0.035,
+          "retry_min_units_per_second": 2.8,
+          "retry_max_units_per_second": 6.1
+        },
+        "selected_seed": 20270101,
+        "selected_raw_pcm16_sha256": "f2ef85c8711503c7103192ee3f4b1c8f06fc240825b29847c65eba3ca0d7ac18",
+        "candidates": [
+          {
+            "seed": 20270101,
+            "source_units": 105,
+            "edited_seconds": 33.096583333333335,
+            "units_per_second": 3.1725329150289934,
+            "raw_pcm16_sha256": "f2ef85c8711503c7103192ee3f4b1c8f06fc240825b29847c65eba3ca0d7ac18",
+            "candidate_pcm16_sha256": "e7dee67f04c5ed8931fd9d0c0b5f86c381ee31a6bc8b12aca45c45e7192dd0d5",
+            "pause_samples_removed": 31282
+          }
+        ],
+        "outside_preferred_pace": false,
+        "extreme_pace_review": false,
+        "human_listened": false,
+        "limitations": "Approximate content-unit pace, recognition coverage and pause evidence do not prove natural speech."
+      }
+    },
+    {
+      "id": "ch06-03-add-kafka",
+      "group": 1,
+      "cues": [
+        7,
+        8,
+        9,
+        10
+      ],
+      "scene": 1,
+      "capture_text_sha256": "07528304f183ac2b122117e2081d110cf62c0ce3243692d3f5418738a4eb9fbc",
+      "actual_synthesis_text": "故事里的店日活到了百万。付款回调的尾部耗时涨到两秒半，支付平台每天重发三千多次。一次物流接口停了半小时，回调也跟着失败。钱已经付了却仍显示待支付，比短信晚几秒严重得多。",
+      "raw_pcm_sha256": "278d9f655a1e9620fa843563453fe9113f266aed845b695f39ba906bbad29298",
+      "used_pcm_sha256": "278d9f655a1e9620fa843563453fe9113f266aed845b695f39ba906bbad29298",
+      "raw_samples": 528000,
+      "samples": 528000,
+      "seconds": 22.0,
+      "compute_seconds": 55.26088396900002,
+      "rtf": 2.5118583622272737,
+      "raw_acoustic_profile": {
+        "internal_pause_count_ge_160ms": 11,
+        "internal_pauses_seconds": [
+          0.16,
+          0.62,
+          0.16,
+          0.79,
+          0.82,
+          0.81,
+          0.7,
+          1.12,
+          0.57,
+          0.74,
+          0.55
+        ],
+        "max_internal_pause_seconds": 1.12,
+        "leading_quiet_seconds": 0,
+        "trailing_quiet_seconds": 0,
+        "rms_dbfs": -25.45383725142798
+      },
+      "actual_acoustic_profile": {
+        "internal_pause_count_ge_160ms": 11,
+        "internal_pauses_seconds": [
+          0.16,
+          0.62,
+          0.16,
+          0.79,
+          0.82,
+          0.81,
+          0.7,
+          1.12,
+          0.57,
+          0.74,
+          0.55
+        ],
+        "max_internal_pause_seconds": 1.12,
+        "leading_quiet_seconds": 0,
+        "trailing_quiet_seconds": 0,
+        "rms_dbfs": -25.45383725142798
+      },
+      "bounded_silence_edits": [],
+      "pause_reduction": {
+        "policy": {
+          "id": "excess-near-silence-only-v1",
+          "frame_ms": 10,
+          "rms_dbfs_max": -48,
+          "peak_dbfs_max": -38,
+          "internal_trigger_ms": 850,
+          "edge_trigger_ms": 550,
+          "internal_keep_floor_ms": 550,
+          "internal_keep_ceiling_ms": 800,
+          "edge_keep_floor_ms": 180,
+          "edge_keep_ceiling_ms": 450
+        },
+        "input_samples": 528000,
+        "output_samples": 528000,
+        "removed_samples": 0,
+        "removed_quiet_runs": [],
+        "retained_audio_sample_exact": true
+      },
+      "seed": 20270101,
+      "preferred_provenance": {
+        "repository": "tempforAI/ProjectArchitectureTutorial3",
+        "source": "3cf5a1666b69183b34a09468f85d904d706213ad",
+        "actual_run": 53203091941,
+        "artifact_id": 18427716021,
+        "artifact_sha256": "82b3e3113f81d0fd3310380f6172b2034ef406c7a1d587cd150d674c52f24b90",
+        "user_preferred_edited_wav_sha256": "4adb084d02f0e317984048ad7620104fb215ae3bf91323a32de8f732e39530da",
+        "seconds": 45.111,
+        "original_raw_pcm_sha256": "57169cc91ab68ebc09e292bb1e284d3de442afd6f046fc24b524fa026efacbd0",
+        "human_sample_preference_confirmed": true,
+        "scope": "Voice and cadence only; V2 retains its own complete approved 42-lesson content."
+      },
+      "cadence_selection": {
+        "schema": "actual-cadence-selection/1",
+        "group": 1,
+        "cue_ids": [
+          7,
+          8,
+          9,
+          10
+        ],
+        "text_sha256": "07528304f183ac2b122117e2081d110cf62c0ce3243692d3f5418738a4eb9fbc",
+        "policy": {
+          "id": "actual-cadence-select-v1",
+          "primary_seed": 20270101,
+          "alternate_seed": 20270102,
+          "redis_primary_seed": 20270102,
+          "preferred_min_units_per_second": 3.1,
+          "preferred_max_units_per_second": 5.5,
+          "review_min_units_per_second": 2.65,
+          "review_max_units_per_second": 6.5,
+          "minimum_units_for_retry": 35,
+          "lexical_coverage_floor": 0.78,
+          "max_coverage_loss": 0.035,
+          "retry_min_units_per_second": 2.8,
+          "retry_max_units_per_second": 6.1
+        },
+        "selected_seed": 20270101,
+        "selected_raw_pcm16_sha256": "278d9f655a1e9620fa843563453fe9113f266aed845b695f39ba906bbad29298",
+        "candidates": [
+          {
+            "seed": 20270101,
+            "source_units": 77,
+            "edited_seconds": 22.0,
+            "units_per_second": 3.5,
+            "raw_pcm16_sha256": "278d9f655a1e9620fa843563453fe9113f266aed845b695f39ba906bbad29298",
+            "candidate_pcm16_sha256": "278d9f655a1e9620fa843563453fe9113f266aed845b695f39ba906bbad29298",
+            "pause_samples_removed": 0
+          }
+        ],
+        "outside_preferred_pace": false,
+        "extreme_pace_review": false,
+        "human_listened": false,
+        "limitations": "Approximate content-unit pace, recognition coverage and pause evidence do not prove natural speech."
+      }
+    },
+    {
+      "id": "ch06-03-add-kafka",
+      "group": 2,
+      "cues": [
+        11,
+        12,
+        13
+      ],
+      "scene": 1,
+      "capture_text_sha256": "15c55082fd3de0d33be6e7c780770b99348c87634c3dd71fbb8651e00403e4c2",
+      "actual_synthesis_text": "当场要说准的是哪笔支付已经生效，状态不能多改一次，后续工作也不能被忘记。通知短信、加积分和建运单可以晚点完成。哪些事情能等，不是按代码在哪一层分，而是按顾客收到这句答复后，你究竟答应了什么。",
+      "raw_pcm_sha256": "c93d739b32c978b6e6dbaab57debbffe71c2dc7685bd74336be3c08aad943fc7",
+      "used_pcm_sha256": "4111418d78adde982f4fe0974accf24ba86128a97ee5dece0fc1ab3a18d55bb5",
+      "raw_samples": 656640,
+      "samples": 624935,
+      "seconds": 26.038958333333333,
+      "compute_seconds": 82.19525354199999,
+      "rtf": 3.156626025119412,
+      "raw_acoustic_profile": {
+        "internal_pause_count_ge_160ms": 13,
+        "internal_pauses_seconds": [
+          1.02,
+          0.65,
+          0.36,
+          1.14,
+          0.31,
+          0.16,
+          0.22,
+          0.28,
+          0.17,
+          0.95,
+          1.41,
+          0.75,
+          1.18
+        ],
+        "max_internal_pause_seconds": 1.41,
+        "leading_quiet_seconds": 0,
+        "trailing_quiet_seconds": 0,
+        "rms_dbfs": -25.972668505885373
+      },
+      "actual_acoustic_profile": {
+        "internal_pause_count_ge_160ms": 13,
+        "internal_pauses_seconds": [
+          0.64,
+          0.66,
+          0.35,
+          1.13,
+          0.31,
+          0.16,
+          0.22,
+          0.28,
+          0.18,
+          0.59,
+          0.83,
+          0.75,
+          1.18
+        ],
+        "max_internal_pause_seconds": 1.18,
+        "leading_quiet_seconds": 0,
+        "trailing_quiet_seconds": 0,
+        "rms_dbfs": -25.757931930189315
+      },
+      "bounded_silence_edits": [
+        {
+          "raw_start_sample": 85440,
+          "raw_end_sample": 109680,
+          "removed_start_sample": 92954,
+          "removed_end_sample": 102166,
+          "raw_seconds": 1.01,
+          "remaining_seconds": 0.6262,
+          "kind": "internal"
+        },
+        {
+          "raw_start_sample": 385200,
+          "raw_end_sample": 407760,
+          "removed_start_sample": 392193,
+          "removed_end_sample": 400766,
+          "raw_seconds": 0.94,
+          "remaining_seconds": 0.5828,
+          "kind": "internal"
+        },
+        {
+          "raw_start_sample": 439920,
+          "raw_end_sample": 473040,
+          "removed_start_sample": 449520,
+          "removed_end_sample": 463440,
+          "raw_seconds": 1.38,
+          "remaining_seconds": 0.8,
+          "kind": "internal"
+        }
+      ],
+      "pause_reduction": {
+        "policy": {
+          "id": "excess-near-silence-only-v1",
+          "frame_ms": 10,
+          "rms_dbfs_max": -48,
+          "peak_dbfs_max": -38,
+          "internal_trigger_ms": 850,
+          "edge_trigger_ms": 550,
+          "internal_keep_floor_ms": 550,
+          "internal_keep_ceiling_ms": 800,
+          "edge_keep_floor_ms": 180,
+          "edge_keep_ceiling_ms": 450
+        },
+        "input_samples": 656640,
+        "output_samples": 624935,
+        "removed_samples": 31705,
+        "removed_quiet_runs": [
+          {
+            "raw_start_sample": 85440,
+            "raw_end_sample": 109680,
+            "removed_start_sample": 92954,
+            "removed_end_sample": 102166,
+            "raw_seconds": 1.01,
+            "remaining_seconds": 0.6262,
+            "kind": "internal"
+          },
+          {
+            "raw_start_sample": 385200,
+            "raw_end_sample": 407760,
+            "removed_start_sample": 392193,
+            "removed_end_sample": 400766,
+            "raw_seconds": 0.94,
+            "remaining_seconds": 0.5828,
+            "kind": "internal"
+          },
+          {
+            "raw_start_sample": 439920,
+            "raw_end_sample": 473040,
+            "removed_start_sample": 449520,
+            "removed_end_sample": 463440,
+            "raw_seconds": 1.38,
+            "remaining_seconds": 0.8,
+            "kind": "internal"
+          }
+        ],
+        "retained_audio_sample_exact": true
+      },
+      "seed": 20270101,
+      "preferred_provenance": {
+        "repository": "tempforAI/ProjectArchitectureTutorial3",
+        "source": "3cf5a1666b69183b34a09468f85d904d706213ad",
+        "actual_run": 53203091941,
+        "artifact_id": 18427716021,
+        "artifact_sha256": "82b3e3113f81d0fd3310380f6172b2034ef406c7a1d587cd150d674c52f24b90",
+        "user_preferred_edited_wav_sha256": "4adb084d02f0e317984048ad7620104fb215ae3bf91323a32de8f732e39530da",
+        "seconds": 45.111,
+        "original_raw_pcm_sha256": "57169cc91ab68ebc09e292bb1e284d3de442afd6f046fc24b524fa026efacbd0",
+        "human_sample_preference_confirmed": true,
+        "scope": "Voice and cadence only; V2 retains its own complete approved 42-lesson content."
+      },
+      "cadence_selection": {
+        "schema": "actual-cadence-selection/1",
+        "group": 2,
+        "cue_ids": [
+          11,
+          12,
+          13
+        ],
+        "text_sha256": "15c55082fd3de0d33be6e7c780770b99348c87634c3dd71fbb8651e00403e4c2",
+        "policy": {
+          "id": "actual-cadence-select-v1",
+          "primary_seed": 20270101,
+          "alternate_seed": 20270102,
+          "redis_primary_seed": 20270102,
+          "preferred_min_units_per_second": 3.1,
+          "preferred_max_units_per_second": 5.5,
+          "review_min_units_per_second": 2.65,
+          "review_max_units_per_second": 6.5,
+          "minimum_units_for_retry": 35,
+          "lexical_coverage_floor": 0.78,
+          "max_coverage_loss": 0.035,
+          "retry_min_units_per_second": 2.8,
+          "retry_max_units_per_second": 6.1
+        },
+        "selected_seed": 20270101,
+        "selected_raw_pcm16_sha256": "c93d739b32c978b6e6dbaab57debbffe71c2dc7685bd74336be3c08aad943fc7",
+        "candidates": [
+          {
+            "seed": 20270101,
+            "source_units": 86,
+            "edited_seconds": 26.038958333333333,
+            "units_per_second": 3.3027434853224733,
+            "raw_pcm16_sha256": "c93d739b32c978b6e6dbaab57debbffe71c2dc7685bd74336be3c08aad943fc7",
+            "candidate_pcm16_sha256": "4111418d78adde982f4fe0974accf24ba86128a97ee5dece0fc1ab3a18d55bb5",
+            "pause_samples_removed": 31705
+          }
+        ],
+        "outside_preferred_pace": false,
+        "extreme_pace_review": false,
+        "human_listened": false,
+        "limitations": "Approximate content-unit pace, recognition coverage and pause evidence do not prove natural speech."
+      }
+    },
+    {
+      "id": "ch06-03-add-kafka",
+      "group": 3,
+      "cues": [
+        14,
+        15,
+        16,
+        17,
+        18
+      ],
+      "scene": 1,
+      "capture_text_sha256": "9d548b07376a57075769913980c696e62ab9dada00f09b96053f2d5358e8300e",
+      "actual_synthesis_text": "把几个外部服务并行调用，可以少等一些，却还是依赖它们都能回话。把任务扔进进程内的线程池，重启就可能忘记。数据库任务表也是选择；这里还要让分析、推荐等不同团队独立订阅和回放，才选可保留记录的事件日志。这里用 Kafka 做这本流水账。",
+      "raw_pcm_sha256": "6c17405b1faf457689dde96f6e34ee4f5075e15aef1e7f6d617034c89528c3e1",
+      "used_pcm_sha256": "6c17405b1faf457689dde96f6e34ee4f5075e15aef1e7f6d617034c89528c3e1",
+      "raw_samples": 624000,
+      "samples": 624000,
+      "seconds": 26.0,
+      "compute_seconds": 79.338616607,
+      "rtf": 3.0514852541153847,
+      "raw_acoustic_profile": {
+        "internal_pause_count_ge_160ms": 14,
+        "internal_pauses_seconds": [
+          0.35,
+          0.61,
+          0.6,
+          0.46,
+          0.83,
+          0.37,
+          0.7,
+          0.53,
+          0.46,
+          0.17,
+          0.29,
+          0.76,
+          0.68,
+          0.53
+        ],
+        "max_internal_pause_seconds": 0.83,
+        "leading_quiet_seconds": 0,
+        "trailing_quiet_seconds": 0,
+        "rms_dbfs": -26.22735254681514
+      },
+      "actual_acoustic_profile": {
+        "internal_pause_count_ge_160ms": 14,
+        "internal_pauses_seconds": [
+          0.35,
+          0.61,
+          0.6,
+          0.46,
+          0.83,
+          0.37,
+          0.7,
+          0.53,
+          0.46,
+          0.17,
+          0.29,
+          0.76,
+          0.68,
+          0.53
+        ],
+        "max_internal_pause_seconds": 0.83,
+        "leading_quiet_seconds": 0,
+        "trailing_quiet_seconds": 0,
+        "rms_dbfs": -26.22735254681514
+      },
+      "bounded_silence_edits": [],
+      "pause_reduction": {
+        "policy": {
+          "id": "excess-near-silence-only-v1",
+          "frame_ms": 10,
+          "rms_dbfs_max": -48,
+          "peak_dbfs_max": -38,
+          "internal_trigger_ms": 850,
+          "edge_trigger_ms": 550,
+          "internal_keep_floor_ms": 550,
+          "internal_keep_ceiling_ms": 800,
+          "edge_keep_floor_ms": 180,
+          "edge_keep_ceiling_ms": 450
+        },
+        "input_samples": 624000,
+        "output_samples": 624000,
+        "removed_samples": 0,
+        "removed_quiet_runs": [],
+        "retained_audio_sample_exact": true
+      },
+      "seed": 20270101,
+      "preferred_provenance": {
+        "repository": "tempforAI/ProjectArchitectureTutorial3",
+        "source": "3cf5a1666b69183b34a09468f85d904d706213ad",
+        "actual_run": 53203091941,
+        "artifact_id": 18427716021,
+        "artifact_sha256": "82b3e3113f81d0fd3310380f6172b2034ef406c7a1d587cd150d674c52f24b90",
+        "user_preferred_edited_wav_sha256": "4adb084d02f0e317984048ad7620104fb215ae3bf91323a32de8f732e39530da",
+        "seconds": 45.111,
+        "original_raw_pcm_sha256": "57169cc91ab68ebc09e292bb1e284d3de442afd6f046fc24b524fa026efacbd0",
+        "human_sample_preference_confirmed": true,
+        "scope": "Voice and cadence only; V2 retains its own complete approved 42-lesson content."
+      },
+      "cadence_selection": {
+        "schema": "actual-cadence-selection/1",
+        "group": 3,
+        "cue_ids": [
+          14,
+          15,
+          16,
+          17,
+          18
+        ],
+        "text_sha256": "9d548b07376a57075769913980c696e62ab9dada00f09b96053f2d5358e8300e",
+        "policy": {
+          "id": "actual-cadence-select-v1",
+          "primary_seed": 20270101,
+          "alternate_seed": 20270102,
+          "redis_primary_seed": 20270102,
+          "preferred_min_units_per_second": 3.1,
+          "preferred_max_units_per_second": 5.5,
+          "review_min_units_per_second": 2.65,
+          "review_max_units_per_second": 6.5,
+          "minimum_units_for_retry": 35,
+          "lexical_coverage_floor": 0.78,
+          "max_coverage_loss": 0.035,
+          "retry_min_units_per_second": 2.8,
+          "retry_max_units_per_second": 6.1
+        },
+        "selected_seed": 20270101,
+        "selected_raw_pcm16_sha256": "6c17405b1faf457689dde96f6e34ee4f5075e15aef1e7f6d617034c89528c3e1",
+        "candidates": [
+          {
+            "seed": 20270101,
+            "source_units": 101,
+            "edited_seconds": 26.0,
+            "units_per_second": 3.8846153846153846,
+            "raw_pcm16_sha256": "6c17405b1faf457689dde96f6e34ee4f5075e15aef1e7f6d617034c89528c3e1",
+            "candidate_pcm16_sha256": "6c17405b1faf457689dde96f6e34ee4f5075e15aef1e7f6d617034c89528c3e1",
+            "pause_samples_removed": 0
+          }
+        ],
+        "outside_preferred_pace": false,
+        "extreme_pace_review": false,
+        "human_listened": false,
+        "limitations": "Approximate content-unit pace, recognition coverage and pause evidence do not prove natural speech."
+      }
+    },
+    {
+      "id": "ch06-03-add-kafka",
+      "group": 4,
+      "cues": [
+        19,
+        20,
+        21,
+        22,
+        23,
+        24
+      ],
+      "scene": 2,
+      "capture_text_sha256": "e7d50bc7901d533cd59ab3faf4e44fd6c09eab43ab0b7c769da66eecfe7c2ff5",
+      "actual_synthesis_text": "新的回调先核对金额，记下这张订单已经付款。它不必等积分到账，也不必在这里生成物流单。但不能改完状态就撒手。示例把已支付事件发给消息系统，等系统确认收到了，才回平台。要留意这两步之间的缝：写账成功，消息也可能没发成。示例遇到重复通知会再发一次。",
+      "raw_pcm_sha256": "9fa459e0bae6251b8b0d10950199cea78013285917d8642a53b57795b222eb24",
+      "used_pcm_sha256": "9fa459e0bae6251b8b0d10950199cea78013285917d8642a53b57795b222eb24",
+      "raw_samples": 708480,
+      "samples": 708480,
+      "seconds": 29.52,
+      "compute_seconds": 249.995473645,
+      "rtf": 8.46868135653794,
+      "raw_acoustic_profile": {
+        "internal_pause_count_ge_160ms": 13,
+        "internal_pauses_seconds": [
+          0.54,
+          0.27,
+          1.02,
+          0.51,
+          0.53,
+          1.18,
+          0.61,
+          0.27,
+          1.13,
+          0.4,
+          0.47,
+          1.0,
+          0.45
+        ],
+        "max_internal_pause_seconds": 1.18,
+        "leading_quiet_seconds": 0,
+        "trailing_quiet_seconds": 0,
+        "rms_dbfs": -25.86904650079965
+      },
+      "actual_acoustic_profile": {
+        "internal_pause_count_ge_160ms": 13,
+        "internal_pauses_seconds": [
+          0.54,
+          0.27,
+          1.02,
+          0.51,
+          0.53,
+          1.18,
+          0.61,
+          0.27,
+          1.13,
+          0.4,
+          0.47,
+          1.0,
+          0.45
+        ],
+        "max_internal_pause_seconds": 1.18,
+        "leading_quiet_seconds": 0,
+        "trailing_quiet_seconds": 0,
+        "rms_dbfs": -25.86904650079965
+      },
+      "bounded_silence_edits": [],
+      "pause_reduction": {
+        "policy": {
+          "id": "excess-near-silence-only-v1",
+          "frame_ms": 10,
+          "rms_dbfs_max": -48,
+          "peak_dbfs_max": -38,
+          "internal_trigger_ms": 850,
+          "edge_trigger_ms": 550,
+          "internal_keep_floor_ms": 550,
+          "internal_keep_ceiling_ms": 800,
+          "edge_keep_floor_ms": 180,
+          "edge_keep_ceiling_ms": 450
+        },
+        "input_samples": 708480,
+        "output_samples": 708480,
+        "removed_samples": 0,
+        "removed_quiet_runs": [],
+        "retained_audio_sample_exact": true
+      },
+      "seed": 20270102,
+      "preferred_provenance": {
+        "repository": "tempforAI/ProjectArchitectureTutorial3",
+        "source": "3cf5a1666b69183b34a09468f85d904d706213ad",
+        "actual_run": 53203091941,
+        "artifact_id": 18427716021,
+        "artifact_sha256": "82b3e3113f81d0fd3310380f6172b2034ef406c7a1d587cd150d674c52f24b90",
+        "user_preferred_edited_wav_sha256": "4adb084d02f0e317984048ad7620104fb215ae3bf91323a32de8f732e39530da",
+        "seconds": 45.111,
+        "original_raw_pcm_sha256": "57169cc91ab68ebc09e292bb1e284d3de442afd6f046fc24b524fa026efacbd0",
+        "human_sample_preference_confirmed": true,
+        "scope": "Voice and cadence only; V2 retains its own complete approved 42-lesson content."
+      },
+      "cadence_selection": {
+        "schema": "actual-cadence-selection/1",
+        "group": 4,
+        "cue_ids": [
+          19,
+          20,
+          21,
+          22,
+          23,
+          24
+        ],
+        "text_sha256": "e7d50bc7901d533cd59ab3faf4e44fd6c09eab43ab0b7c769da66eecfe7c2ff5",
+        "policy": {
+          "id": "actual-cadence-select-v1",
+          "primary_seed": 20270101,
+          "alternate_seed": 20270102,
+          "redis_primary_seed": 20270102,
+          "preferred_min_units_per_second": 3.1,
+          "preferred_max_units_per_second": 5.5,
+          "review_min_units_per_second": 2.65,
+          "review_max_units_per_second": 6.5,
+          "minimum_units_for_retry": 35,
+          "lexical_coverage_floor": 0.78,
+          "max_coverage_loss": 0.035,
+          "retry_min_units_per_second": 2.8,
+          "retry_max_units_per_second": 6.1
+        },
+        "selected_seed": 20270102,
+        "selected_raw_pcm16_sha256": "9fa459e0bae6251b8b0d10950199cea78013285917d8642a53b57795b222eb24",
+        "candidates": [
+          {
+            "seed": 20270101,
+            "source_units": 109,
+            "edited_seconds": 47.37379166666667,
+            "units_per_second": 2.3008502415628893,
+            "raw_pcm16_sha256": "6a271fd487a6a9c1182740c4f0f1fd9fdbde6aaa6eca6889bdd04e07fead5441",
+            "candidate_pcm16_sha256": "997e79cb63ddf77c27e2b4991d41f1bc8f03e81c1e186961aa2d8f3f52f651ed",
+            "pause_samples_removed": 43829,
+            "recognizer_coverage": 0.981651376146789,
+            "recognizer_edit_rate": 0.06422018348623854,
+            "recognized_units": "新的回调先核对金额记下这张订单已经付款他不必等积分到账也不必在这里生成物流单等不能改完状态就撒手失例把已支付事件发给消息系统等系统确认收到了才回平台要留意这两步之间的缝卸账成功消息也可能没发成失利遇到重复通知就再发一次"
+          },
+          {
+            "seed": 20270102,
+            "source_units": 109,
+            "edited_seconds": 29.52,
+            "units_per_second": 3.6924119241192415,
+            "raw_pcm16_sha256": "9fa459e0bae6251b8b0d10950199cea78013285917d8642a53b57795b222eb24",
+            "candidate_pcm16_sha256": "9fa459e0bae6251b8b0d10950199cea78013285917d8642a53b57795b222eb24",
+            "pause_samples_removed": 0,
+            "recognizer_coverage": 1.0,
+            "recognizer_edit_rate": 0.05454545454545454,
+            "recognized_units": "新的回调先核对金额记下这一张订单已经付款他不必等积分到账也不必在这里生成物流单但不能改完状态就撒手师利把已支付事件发给消息系统等系统确认收到了才回平台要留意这两步之间的缝写账成功消息也可能没发成师利遇到重复通知会再发一次"
+          }
+        ],
+        "outside_preferred_pace": false,
+        "extreme_pace_review": false,
+        "human_listened": false,
+        "limitations": "Approximate content-unit pace, recognition coverage and pause evidence do not prove natural speech."
+      }
+    },
+    {
+      "id": "ch06-03-add-kafka",
+      "group": 5,
+      "cues": [
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31
+      ],
+      "scene": 3,
+      "capture_text_sha256": "8bb775d374f00ab53682128fb58423f7632931ab644d26a2f36e30b06ff99b1d",
+      "actual_synthesis_text": "同一张已支付通知，积分、短信、物流各拿一份。不是三个小组争一张工单，谁手快谁拿走。快递接口今天慢，物流组可以晚点再做。积分组不用排在它后面。消息可能送两遍。每组记住这件事的编号；外部物流若支持同号去重，再来一次也别多开一张运单。",
+      "raw_pcm_sha256": "e5949f9212556175579cb884e6c3a2f411d8fbd966acc887d38cd84ab18a7f88",
+      "used_pcm_sha256": "f51c8d44692894598977577ef00087d0e02d52fdbcac8b9e756f1c0acbf7e821",
+      "raw_samples": 625920,
+      "samples": 607770,
+      "seconds": 25.32375,
+      "compute_seconds": 80.85483727400003,
+      "rtf": 3.192846133530778,
+      "raw_acoustic_profile": {
+        "internal_pause_count_ge_160ms": 12,
+        "internal_pauses_seconds": [
+          0.26,
+          0.61,
+          0.98,
+          0.31,
+          0.58,
+          0.22,
+          0.25,
+          1.03,
+          0.71,
+          0.24,
+          0.22,
+          0.42
+        ],
+        "max_internal_pause_seconds": 1.03,
+        "leading_quiet_seconds": 0,
+        "trailing_quiet_seconds": 0,
+        "rms_dbfs": -25.401530253507303
+      },
+      "actual_acoustic_profile": {
+        "internal_pause_count_ge_160ms": 12,
+        "internal_pauses_seconds": [
+          0.26,
+          0.61,
+          0.61,
+          0.3,
+          0.58,
+          0.22,
+          0.24,
+          0.64,
+          0.7,
+          0.24,
+          0.22,
+          0.41
+        ],
+        "max_internal_pause_seconds": 0.7,
+        "leading_quiet_seconds": 0,
+        "trailing_quiet_seconds": 0,
+        "rms_dbfs": -25.273781418311412
+      },
+      "bounded_silence_edits": [
+        {
+          "raw_start_sample": 196320,
+          "raw_end_sample": 219600,
+          "removed_start_sample": 203536,
+          "removed_end_sample": 212383,
+          "raw_seconds": 0.97,
+          "remaining_seconds": 0.6014,
+          "kind": "internal"
+        },
+        {
+          "raw_start_sample": 402960,
+          "raw_end_sample": 427440,
+          "removed_start_sample": 410548,
+          "removed_end_sample": 419851,
+          "raw_seconds": 1.02,
+          "remaining_seconds": 0.6324,
+          "kind": "internal"
+        }
+      ],
+      "pause_reduction": {
+        "policy": {
+          "id": "excess-near-silence-only-v1",
+          "frame_ms": 10,
+          "rms_dbfs_max": -48,
+          "peak_dbfs_max": -38,
+          "internal_trigger_ms": 850,
+          "edge_trigger_ms": 550,
+          "internal_keep_floor_ms": 550,
+          "internal_keep_ceiling_ms": 800,
+          "edge_keep_floor_ms": 180,
+          "edge_keep_ceiling_ms": 450
+        },
+        "input_samples": 625920,
+        "output_samples": 607770,
+        "removed_samples": 18150,
+        "removed_quiet_runs": [
+          {
+            "raw_start_sample": 196320,
+            "raw_end_sample": 219600,
+            "removed_start_sample": 203536,
+            "removed_end_sample": 212383,
+            "raw_seconds": 0.97,
+            "remaining_seconds": 0.6014,
+            "kind": "internal"
+          },
+          {
+            "raw_start_sample": 402960,
+            "raw_end_sample": 427440,
+            "removed_start_sample": 410548,
+            "removed_end_sample": 419851,
+            "raw_seconds": 1.02,
+            "remaining_seconds": 0.6324,
+            "kind": "internal"
+          }
+        ],
+        "retained_audio_sample_exact": true
+      },
+      "seed": 20270101,
+      "preferred_provenance": {
+        "repository": "tempforAI/ProjectArchitectureTutorial3",
+        "source": "3cf5a1666b69183b34a09468f85d904d706213ad",
+        "actual_run": 53203091941,
+        "artifact_id": 18427716021,
+        "artifact_sha256": "82b3e3113f81d0fd3310380f6172b2034ef406c7a1d587cd150d674c52f24b90",
+        "user_preferred_edited_wav_sha256": "4adb084d02f0e317984048ad7620104fb215ae3bf91323a32de8f732e39530da",
+        "seconds": 45.111,
+        "original_raw_pcm_sha256": "57169cc91ab68ebc09e292bb1e284d3de442afd6f046fc24b524fa026efacbd0",
+        "human_sample_preference_confirmed": true,
+        "scope": "Voice and cadence only; V2 retains its own complete approved 42-lesson content."
+      },
+      "cadence_selection": {
+        "schema": "actual-cadence-selection/1",
+        "group": 5,
+        "cue_ids": [
+          25,
+          26,
+          27,
+          28,
+          29,
+          30,
+          31
+        ],
+        "text_sha256": "8bb775d374f00ab53682128fb58423f7632931ab644d26a2f36e30b06ff99b1d",
+        "policy": {
+          "id": "actual-cadence-select-v1",
+          "primary_seed": 20270101,
+          "alternate_seed": 20270102,
+          "redis_primary_seed": 20270102,
+          "preferred_min_units_per_second": 3.1,
+          "preferred_max_units_per_second": 5.5,
+          "review_min_units_per_second": 2.65,
+          "review_max_units_per_second": 6.5,
+          "minimum_units_for_retry": 35,
+          "lexical_coverage_floor": 0.78,
+          "max_coverage_loss": 0.035,
+          "retry_min_units_per_second": 2.8,
+          "retry_max_units_per_second": 6.1
+        },
+        "selected_seed": 20270101,
+        "selected_raw_pcm16_sha256": "e5949f9212556175579cb884e6c3a2f411d8fbd966acc887d38cd84ab18a7f88",
+        "candidates": [
+          {
+            "seed": 20270101,
+            "source_units": 101,
+            "edited_seconds": 25.32375,
+            "units_per_second": 3.988350856409497,
+            "raw_pcm16_sha256": "e5949f9212556175579cb884e6c3a2f411d8fbd966acc887d38cd84ab18a7f88",
+            "candidate_pcm16_sha256": "f51c8d44692894598977577ef00087d0e02d52fdbcac8b9e756f1c0acbf7e821",
+            "pause_samples_removed": 18150
+          }
+        ],
+        "outside_preferred_pace": false,
+        "extreme_pace_review": false,
+        "human_listened": false,
+        "limitations": "Approximate content-unit pace, recognition coverage and pause evidence do not prove natural speech."
+      }
+    },
+    {
+      "id": "ch06-03-add-kafka",
+      "group": 6,
+      "cues": [
+        32,
+        33,
+        34
+      ],
+      "scene": 4,
+      "capture_text_sha256": "de6acb0824f9ba02f00883591c20e2ae0c473957d30cf573b3f54d05f1ce3aa9",
+      "actual_synthesis_text": "每次重新发送都换一个编号，收件人就永远认不出它做过。用稳定的支付事件标识，积分和运单按自己的规则防重复。若要叫外部物流建单，也要把同一个业务编号递过去或能查询原结果，不能仅靠本地写了一行已处理。",
+      "raw_pcm_sha256": "98d2fa2a1bb8a9dd716ae3b586b526b5792a653455b42b2712539ac26432114f",
+      "used_pcm_sha256": "1bc581c7de8316473ec4acbfdabc96cf7e78023d0a36fd0f97374fec9c6c5226",
+      "raw_samples": 787200,
+      "samples": 740461,
+      "seconds": 30.852541666666667,
+      "compute_seconds": 98.23582915999998,
+      "rtf": 3.184043318743323,
+      "raw_acoustic_profile": {
+        "internal_pause_count_ge_160ms": 11,
+        "internal_pauses_seconds": [
+          0.24,
+          0.95,
+          0.21,
+          1.23,
+          0.86,
+          1.54,
+          1.24,
+          1.53,
+          1.06,
+          1.15,
+          0.62
+        ],
+        "max_internal_pause_seconds": 1.54,
+        "leading_quiet_seconds": 0,
+        "trailing_quiet_seconds": 0,
+        "rms_dbfs": -25.877505647498662
+      },
+      "actual_acoustic_profile": {
+        "internal_pause_count_ge_160ms": 11,
+        "internal_pauses_seconds": [
+          0.24,
+          0.95,
+          0.21,
+          1.23,
+          0.86,
+          1.13,
+          0.77,
+          0.82,
+          0.7,
+          1.16,
+          0.63
+        ],
+        "max_internal_pause_seconds": 1.23,
+        "leading_quiet_seconds": 0,
+        "trailing_quiet_seconds": 0,
+        "rms_dbfs": -25.611821916753588
+      },
+      "bounded_silence_edits": [
+        {
+          "raw_start_sample": 373200,
+          "raw_end_sample": 398640,
+          "removed_start_sample": 381086,
+          "removed_end_sample": 390754,
+          "raw_seconds": 1.06,
+          "remaining_seconds": 0.6572,
+          "kind": "internal"
+        },
+        {
+          "raw_start_sample": 465600,
+          "raw_end_sample": 494880,
+          "removed_start_sample": 474676,
+          "removed_end_sample": 485803,
+          "raw_seconds": 1.22,
+          "remaining_seconds": 0.7564,
+          "kind": "internal"
+        },
+        {
+          "raw_start_sample": 510480,
+          "raw_end_sample": 546960,
+          "removed_start_sample": 520080,
+          "removed_end_sample": 537360,
+          "raw_seconds": 1.52,
+          "remaining_seconds": 0.8,
+          "kind": "internal"
+        },
+        {
+          "raw_start_sample": 601920,
+          "raw_end_sample": 624720,
+          "removed_start_sample": 608988,
+          "removed_end_sample": 617652,
+          "raw_seconds": 0.95,
+          "remaining_seconds": 0.589,
+          "kind": "internal"
+        }
+      ],
+      "pause_reduction": {
+        "policy": {
+          "id": "excess-near-silence-only-v1",
+          "frame_ms": 10,
+          "rms_dbfs_max": -48,
+          "peak_dbfs_max": -38,
+          "internal_trigger_ms": 850,
+          "edge_trigger_ms": 550,
+          "internal_keep_floor_ms": 550,
+          "internal_keep_ceiling_ms": 800,
+          "edge_keep_floor_ms": 180,
+          "edge_keep_ceiling_ms": 450
+        },
+        "input_samples": 787200,
+        "output_samples": 740461,
+        "removed_samples": 46739,
+        "removed_quiet_runs": [
+          {
+            "raw_start_sample": 373200,
+            "raw_end_sample": 398640,
+            "removed_start_sample": 381086,
+            "removed_end_sample": 390754,
+            "raw_seconds": 1.06,
+            "remaining_seconds": 0.6572,
+            "kind": "internal"
+          },
+          {
+            "raw_start_sample": 465600,
+            "raw_end_sample": 494880,
+            "removed_start_sample": 474676,
+            "removed_end_sample": 485803,
+            "raw_seconds": 1.22,
+            "remaining_seconds": 0.7564,
+            "kind": "internal"
+          },
+          {
+            "raw_start_sample": 510480,
+            "raw_end_sample": 546960,
+            "removed_start_sample": 520080,
+            "removed_end_sample": 537360,
+            "raw_seconds": 1.52,
+            "remaining_seconds": 0.8,
+            "kind": "internal"
+          },
+          {
+            "raw_start_sample": 601920,
+            "raw_end_sample": 624720,
+            "removed_start_sample": 608988,
+            "removed_end_sample": 617652,
+            "raw_seconds": 0.95,
+            "remaining_seconds": 0.589,
+            "kind": "internal"
+          }
+        ],
+        "retained_audio_sample_exact": true
+      },
+      "seed": 20270101,
+      "preferred_provenance": {
+        "repository": "tempforAI/ProjectArchitectureTutorial3",
+        "source": "3cf5a1666b69183b34a09468f85d904d706213ad",
+        "actual_run": 53203091941,
+        "artifact_id": 18427716021,
+        "artifact_sha256": "82b3e3113f81d0fd3310380f6172b2034ef406c7a1d587cd150d674c52f24b90",
+        "user_preferred_edited_wav_sha256": "4adb084d02f0e317984048ad7620104fb215ae3bf91323a32de8f732e39530da",
+        "seconds": 45.111,
+        "original_raw_pcm_sha256": "57169cc91ab68ebc09e292bb1e284d3de442afd6f046fc24b524fa026efacbd0",
+        "human_sample_preference_confirmed": true,
+        "scope": "Voice and cadence only; V2 retains its own complete approved 42-lesson content."
+      },
+      "cadence_selection": {
+        "schema": "actual-cadence-selection/1",
+        "group": 6,
+        "cue_ids": [
+          32,
+          33,
+          34
+        ],
+        "text_sha256": "de6acb0824f9ba02f00883591c20e2ae0c473957d30cf573b3f54d05f1ce3aa9",
+        "policy": {
+          "id": "actual-cadence-select-v1",
+          "primary_seed": 20270101,
+          "alternate_seed": 20270102,
+          "redis_primary_seed": 20270102,
+          "preferred_min_units_per_second": 3.1,
+          "preferred_max_units_per_second": 5.5,
+          "review_min_units_per_second": 2.65,
+          "review_max_units_per_second": 6.5,
+          "minimum_units_for_retry": 35,
+          "lexical_coverage_floor": 0.78,
+          "max_coverage_loss": 0.035,
+          "retry_min_units_per_second": 2.8,
+          "retry_max_units_per_second": 6.1
+        },
+        "selected_seed": 20270101,
+        "selected_raw_pcm16_sha256": "98d2fa2a1bb8a9dd716ae3b586b526b5792a653455b42b2712539ac26432114f",
+        "candidates": [
+          {
+            "seed": 20270101,
+            "source_units": 90,
+            "edited_seconds": 30.852541666666667,
+            "units_per_second": 2.9171016434356436,
+            "raw_pcm16_sha256": "98d2fa2a1bb8a9dd716ae3b586b526b5792a653455b42b2712539ac26432114f",
+            "candidate_pcm16_sha256": "1bc581c7de8316473ec4acbfdabc96cf7e78023d0a36fd0f97374fec9c6c5226",
+            "pause_samples_removed": 46739
+          }
+        ],
+        "outside_preferred_pace": true,
+        "extreme_pace_review": false,
+        "human_listened": false,
+        "limitations": "Approximate content-unit pace, recognition coverage and pause evidence do not prove natural speech."
+      }
+    },
+    {
+      "id": "ch06-03-add-kafka",
+      "group": 7,
+      "cues": [
+        35,
+        36,
+        37,
+        38
+      ],
+      "scene": 4,
+      "capture_text_sha256": "8afae83c41c02494abbc05253c55056c4545a72cd3d7fa06c0f6a508bc2b79a9",
+      "actual_synthesis_text": "物流接口不通时，这个组先留住还没办完的位置，按限度重试并报告积压。积分和短信各有自己的组，仍能走下去。等物流恢复，它从旧位置往前追；把书签提前挪走，反而可能漏掉那张运单。",
+      "raw_pcm_sha256": "d362abdb249a38b96689ac82c0a38ee5aff935a101d76ad7a9f917c9d464fa4d",
+      "used_pcm_sha256": "1ca1f5a568024c3b02ec636adc5dc4c364f04311f4b0bfe410365c356aa8204a",
+      "raw_samples": 483840,
+      "samples": 471600,
+      "seconds": 19.65,
+      "compute_seconds": 52.72550740899999,
+      "rtf": 2.6832319292111957,
+      "raw_acoustic_profile": {
+        "internal_pause_count_ge_160ms": 10,
+        "internal_pauses_seconds": [
+          0.31,
+          0.49,
+          0.16,
+          0.92,
+          0.21,
+          0.68,
+          0.26,
+          0.2,
+          0.66,
+          1.33
+        ],
+        "max_internal_pause_seconds": 1.33,
+        "leading_quiet_seconds": 0,
+        "trailing_quiet_seconds": 0,
+        "rms_dbfs": -25.38138901238566
+      },
+      "actual_acoustic_profile": {
+        "internal_pause_count_ge_160ms": 10,
+        "internal_pauses_seconds": [
+          0.31,
+          0.49,
+          0.16,
+          0.92,
+          0.21,
+          0.68,
+          0.26,
+          0.2,
+          0.66,
+          0.82
+        ],
+        "max_internal_pause_seconds": 0.92,
+        "leading_quiet_seconds": 0,
+        "trailing_quiet_seconds": 0,
+        "rms_dbfs": -25.27026545770611
+      },
+      "bounded_silence_edits": [
+        {
+          "raw_start_sample": 400320,
+          "raw_end_sample": 431760,
+          "removed_start_sample": 409920,
+          "removed_end_sample": 422160,
+          "raw_seconds": 1.31,
+          "remaining_seconds": 0.8,
+          "kind": "internal"
+        }
+      ],
+      "pause_reduction": {
+        "policy": {
+          "id": "excess-near-silence-only-v1",
+          "frame_ms": 10,
+          "rms_dbfs_max": -48,
+          "peak_dbfs_max": -38,
+          "internal_trigger_ms": 850,
+          "edge_trigger_ms": 550,
+          "internal_keep_floor_ms": 550,
+          "internal_keep_ceiling_ms": 800,
+          "edge_keep_floor_ms": 180,
+          "edge_keep_ceiling_ms": 450
+        },
+        "input_samples": 483840,
+        "output_samples": 471600,
+        "removed_samples": 12240,
+        "removed_quiet_runs": [
+          {
+            "raw_start_sample": 400320,
+            "raw_end_sample": 431760,
+            "removed_start_sample": 409920,
+            "removed_end_sample": 422160,
+            "raw_seconds": 1.31,
+            "remaining_seconds": 0.8,
+            "kind": "internal"
+          }
+        ],
+        "retained_audio_sample_exact": true
+      },
+      "seed": 20270101,
+      "preferred_provenance": {
+        "repository": "tempforAI/ProjectArchitectureTutorial3",
+        "source": "3cf5a1666b69183b34a09468f85d904d706213ad",
+        "actual_run": 53203091941,
+        "artifact_id": 18427716021,
+        "artifact_sha256": "82b3e3113f81d0fd3310380f6172b2034ef406c7a1d587cd150d674c52f24b90",
+        "user_preferred_edited_wav_sha256": "4adb084d02f0e317984048ad7620104fb215ae3bf91323a32de8f732e39530da",
+        "seconds": 45.111,
+        "original_raw_pcm_sha256": "57169cc91ab68ebc09e292bb1e284d3de442afd6f046fc24b524fa026efacbd0",
+        "human_sample_preference_confirmed": true,
+        "scope": "Voice and cadence only; V2 retains its own complete approved 42-lesson content."
+      },
+      "cadence_selection": {
+        "schema": "actual-cadence-selection/1",
+        "group": 7,
+        "cue_ids": [
+          35,
+          36,
+          37,
+          38
+        ],
+        "text_sha256": "8afae83c41c02494abbc05253c55056c4545a72cd3d7fa06c0f6a508bc2b79a9",
+        "policy": {
+          "id": "actual-cadence-select-v1",
+          "primary_seed": 20270101,
+          "alternate_seed": 20270102,
+          "redis_primary_seed": 20270102,
+          "preferred_min_units_per_second": 3.1,
+          "preferred_max_units_per_second": 5.5,
+          "review_min_units_per_second": 2.65,
+          "review_max_units_per_second": 6.5,
+          "minimum_units_for_retry": 35,
+          "lexical_coverage_floor": 0.78,
+          "max_coverage_loss": 0.035,
+          "retry_min_units_per_second": 2.8,
+          "retry_max_units_per_second": 6.1
+        },
+        "selected_seed": 20270101,
+        "selected_raw_pcm16_sha256": "d362abdb249a38b96689ac82c0a38ee5aff935a101d76ad7a9f917c9d464fa4d",
+        "candidates": [
+          {
+            "seed": 20270101,
+            "source_units": 76,
+            "edited_seconds": 19.65,
+            "units_per_second": 3.8676844783715016,
+            "raw_pcm16_sha256": "d362abdb249a38b96689ac82c0a38ee5aff935a101d76ad7a9f917c9d464fa4d",
+            "candidate_pcm16_sha256": "1ca1f5a568024c3b02ec636adc5dc4c364f04311f4b0bfe410365c356aa8204a",
+            "pause_samples_removed": 12240
+          }
+        ],
+        "outside_preferred_pace": false,
+        "extreme_pace_review": false,
+        "human_listened": false,
+        "limitations": "Approximate content-unit pace, recognition coverage and pause evidence do not prove natural speech."
+      }
+    },
+    {
+      "id": "ch06-03-add-kafka",
+      "group": 8,
+      "cues": [
+        39,
+        40,
+        41
+      ],
+      "scene": 4,
+      "capture_text_sha256": "dc2f3a3cbfdb6582b878a0ae62fe64da46163651cdd7f45ce018d9c2fd69445c",
+      "actual_synthesis_text": "原例连续测十笔，全部同步时平均八百多毫秒，拆开后回调约十毫秒。那个十毫秒只量到收款回应，不包括后来办妥物流。如果要向顾客保证多久能见到运单，应该另量待办延迟、积压和失败后的补发。",
+      "raw_pcm_sha256": "fde0c35d55a8fab92942598efffaf62f3d2a7d02b7e3642edd9a939e7a93ce26",
+      "used_pcm_sha256": "fde0c35d55a8fab92942598efffaf62f3d2a7d02b7e3642edd9a939e7a93ce26",
+      "raw_samples": 504960,
+      "samples": 504960,
+      "seconds": 21.04,
+      "compute_seconds": 56.29439637099995,
+      "rtf": 2.6755891811311763,
+      "raw_acoustic_profile": {
+        "internal_pause_count_ge_160ms": 12,
+        "internal_pauses_seconds": [
+          0.22,
+          0.16,
+          0.63,
+          0.68,
+          0.35,
+          0.7,
+          0.72,
+          0.2,
+          0.52,
+          0.32,
+          0.46,
+          0.51
+        ],
+        "max_internal_pause_seconds": 0.72,
+        "leading_quiet_seconds": 0,
+        "trailing_quiet_seconds": 0,
+        "rms_dbfs": -26.67319636365682
+      },
+      "actual_acoustic_profile": {
+        "internal_pause_count_ge_160ms": 12,
+        "internal_pauses_seconds": [
+          0.22,
+          0.16,
+          0.63,
+          0.68,
+          0.35,
+          0.7,
+          0.72,
+          0.2,
+          0.52,
+          0.32,
+          0.46,
+          0.51
+        ],
+        "max_internal_pause_seconds": 0.72,
+        "leading_quiet_seconds": 0,
+        "trailing_quiet_seconds": 0,
+        "rms_dbfs": -26.67319636365682
+      },
+      "bounded_silence_edits": [],
+      "pause_reduction": {
+        "policy": {
+          "id": "excess-near-silence-only-v1",
+          "frame_ms": 10,
+          "rms_dbfs_max": -48,
+          "peak_dbfs_max": -38,
+          "internal_trigger_ms": 850,
+          "edge_trigger_ms": 550,
+          "internal_keep_floor_ms": 550,
+          "internal_keep_ceiling_ms": 800,
+          "edge_keep_floor_ms": 180,
+          "edge_keep_ceiling_ms": 450
+        },
+        "input_samples": 504960,
+        "output_samples": 504960,
+        "removed_samples": 0,
+        "removed_quiet_runs": [],
+        "retained_audio_sample_exact": true
+      },
+      "seed": 20270101,
+      "preferred_provenance": {
+        "repository": "tempforAI/ProjectArchitectureTutorial3",
+        "source": "3cf5a1666b69183b34a09468f85d904d706213ad",
+        "actual_run": 53203091941,
+        "artifact_id": 18427716021,
+        "artifact_sha256": "82b3e3113f81d0fd3310380f6172b2034ef406c7a1d587cd150d674c52f24b90",
+        "user_preferred_edited_wav_sha256": "4adb084d02f0e317984048ad7620104fb215ae3bf91323a32de8f732e39530da",
+        "seconds": 45.111,
+        "original_raw_pcm_sha256": "57169cc91ab68ebc09e292bb1e284d3de442afd6f046fc24b524fa026efacbd0",
+        "human_sample_preference_confirmed": true,
+        "scope": "Voice and cadence only; V2 retains its own complete approved 42-lesson content."
+      },
+      "cadence_selection": {
+        "schema": "actual-cadence-selection/1",
+        "group": 8,
+        "cue_ids": [
+          39,
+          40,
+          41
+        ],
+        "text_sha256": "dc2f3a3cbfdb6582b878a0ae62fe64da46163651cdd7f45ce018d9c2fd69445c",
+        "policy": {
+          "id": "actual-cadence-select-v1",
+          "primary_seed": 20270101,
+          "alternate_seed": 20270102,
+          "redis_primary_seed": 20270102,
+          "preferred_min_units_per_second": 3.1,
+          "preferred_max_units_per_second": 5.5,
+          "review_min_units_per_second": 2.65,
+          "review_max_units_per_second": 6.5,
+          "minimum_units_for_retry": 35,
+          "lexical_coverage_floor": 0.78,
+          "max_coverage_loss": 0.035,
+          "retry_min_units_per_second": 2.8,
+          "retry_max_units_per_second": 6.1
+        },
+        "selected_seed": 20270101,
+        "selected_raw_pcm16_sha256": "fde0c35d55a8fab92942598efffaf62f3d2a7d02b7e3642edd9a939e7a93ce26",
+        "candidates": [
+          {
+            "seed": 20270101,
+            "source_units": 81,
+            "edited_seconds": 21.04,
+            "units_per_second": 3.8498098859315593,
+            "raw_pcm16_sha256": "fde0c35d55a8fab92942598efffaf62f3d2a7d02b7e3642edd9a939e7a93ce26",
+            "candidate_pcm16_sha256": "fde0c35d55a8fab92942598efffaf62f3d2a7d02b7e3642edd9a939e7a93ce26",
+            "pause_samples_removed": 0
+          }
+        ],
+        "outside_preferred_pace": false,
+        "extreme_pace_review": false,
+        "human_listened": false,
+        "limitations": "Approximate content-unit pace, recognition coverage and pause evidence do not prove natural speech."
+      }
+    },
+    {
+      "id": "ch06-03-add-kafka",
+      "group": 9,
+      "cues": [
+        42,
+        43,
+        44,
+        45
+      ],
+      "scene": 5,
+      "capture_text_sha256": "14a610c5fee8792e583da87a384affc077fb0d2fcbf8d411972e604c7a66406b",
+      "actual_synthesis_text": "要把漏发风险管得更牢，可以把订单和一张待发小条一起存进数据库，再由后台把小条送出去。状态入库和发消息之间也可能出错。不能指望调用方每次都会回来救场；需要可靠交接，可把待发事件与业务状态放在一次本地事务里，再由后台投递。",
+      "raw_pcm_sha256": "aa5242627f54330042a3841b067ae14f057437de8a140813afac481b7d20e961",
+      "used_pcm_sha256": "b5d2a58a1f2c2765dabb8b0295b268802b79234f8ed0fdbd4d59ff655ffa452a",
+      "raw_samples": 645120,
+      "samples": 637680,
+      "seconds": 26.57,
+      "compute_seconds": 82.43389837600012,
+      "rtf": 3.10251781618367,
+      "raw_acoustic_profile": {
+        "internal_pause_count_ge_160ms": 9,
+        "internal_pauses_seconds": [
+          0.64,
+          0.91,
+          0.84,
+          0.18,
+          0.77,
+          0.89,
+          0.67,
+          0.64,
+          1.11
+        ],
+        "max_internal_pause_seconds": 1.11,
+        "leading_quiet_seconds": 0,
+        "trailing_quiet_seconds": 0,
+        "rms_dbfs": -25.229650866459743
+      },
+      "actual_acoustic_profile": {
+        "internal_pause_count_ge_160ms": 9,
+        "internal_pauses_seconds": [
+          0.64,
+          0.91,
+          0.84,
+          0.18,
+          0.77,
+          0.58,
+          0.67,
+          0.64,
+          1.11
+        ],
+        "max_internal_pause_seconds": 1.11,
+        "leading_quiet_seconds": 0,
+        "trailing_quiet_seconds": 0,
+        "rms_dbfs": -25.17930654631797
+      },
+      "bounded_silence_edits": [
+        {
+          "raw_start_sample": 404880,
+          "raw_end_sample": 425520,
+          "removed_start_sample": 411480,
+          "removed_end_sample": 418920,
+          "raw_seconds": 0.86,
+          "remaining_seconds": 0.55,
+          "kind": "internal"
+        }
+      ],
+      "pause_reduction": {
+        "policy": {
+          "id": "excess-near-silence-only-v1",
+          "frame_ms": 10,
+          "rms_dbfs_max": -48,
+          "peak_dbfs_max": -38,
+          "internal_trigger_ms": 850,
+          "edge_trigger_ms": 550,
+          "internal_keep_floor_ms": 550,
+          "internal_keep_ceiling_ms": 800,
+          "edge_keep_floor_ms": 180,
+          "edge_keep_ceiling_ms": 450
+        },
+        "input_samples": 645120,
+        "output_samples": 637680,
+        "removed_samples": 7440,
+        "removed_quiet_runs": [
+          {
+            "raw_start_sample": 404880,
+            "raw_end_sample": 425520,
+            "removed_start_sample": 411480,
+            "removed_end_sample": 418920,
+            "raw_seconds": 0.86,
+            "remaining_seconds": 0.55,
+            "kind": "internal"
+          }
+        ],
+        "retained_audio_sample_exact": true
+      },
+      "seed": 20270101,
+      "preferred_provenance": {
+        "repository": "tempforAI/ProjectArchitectureTutorial3",
+        "source": "3cf5a1666b69183b34a09468f85d904d706213ad",
+        "actual_run": 53203091941,
+        "artifact_id": 18427716021,
+        "artifact_sha256": "82b3e3113f81d0fd3310380f6172b2034ef406c7a1d587cd150d674c52f24b90",
+        "user_preferred_edited_wav_sha256": "4adb084d02f0e317984048ad7620104fb215ae3bf91323a32de8f732e39530da",
+        "seconds": 45.111,
+        "original_raw_pcm_sha256": "57169cc91ab68ebc09e292bb1e284d3de442afd6f046fc24b524fa026efacbd0",
+        "human_sample_preference_confirmed": true,
+        "scope": "Voice and cadence only; V2 retains its own complete approved 42-lesson content."
+      },
+      "cadence_selection": {
+        "schema": "actual-cadence-selection/1",
+        "group": 9,
+        "cue_ids": [
+          42,
+          43,
+          44,
+          45
+        ],
+        "text_sha256": "14a610c5fee8792e583da87a384affc077fb0d2fcbf8d411972e604c7a66406b",
+        "policy": {
+          "id": "actual-cadence-select-v1",
+          "primary_seed": 20270101,
+          "alternate_seed": 20270102,
+          "redis_primary_seed": 20270102,
+          "preferred_min_units_per_second": 3.1,
+          "preferred_max_units_per_second": 5.5,
+          "review_min_units_per_second": 2.65,
+          "review_max_units_per_second": 6.5,
+          "minimum_units_for_retry": 35,
+          "lexical_coverage_floor": 0.78,
+          "max_coverage_loss": 0.035,
+          "retry_min_units_per_second": 2.8,
+          "retry_max_units_per_second": 6.1
+        },
+        "selected_seed": 20270101,
+        "selected_raw_pcm16_sha256": "aa5242627f54330042a3841b067ae14f057437de8a140813afac481b7d20e961",
+        "candidates": [
+          {
+            "seed": 20270101,
+            "source_units": 101,
+            "edited_seconds": 26.57,
+            "units_per_second": 3.8012796386902523,
+            "raw_pcm16_sha256": "aa5242627f54330042a3841b067ae14f057437de8a140813afac481b7d20e961",
+            "candidate_pcm16_sha256": "b5d2a58a1f2c2765dabb8b0295b268802b79234f8ed0fdbd4d59ff655ffa452a",
+            "pause_samples_removed": 7440
+          }
+        ],
+        "outside_preferred_pace": false,
+        "extreme_pace_review": false,
+        "human_listened": false,
+        "limitations": "Approximate content-unit pace, recognition coverage and pause evidence do not prove natural speech."
+      }
+    },
+    {
+      "id": "ch06-03-add-kafka",
+      "group": 10,
+      "cues": [
+        46,
+        47,
+        48,
+        49,
+        50,
+        51
+      ],
+      "scene": 5,
+      "capture_text_sha256": "8e95f3e118fa52b7d8502e65ee786fd767c735584032eef05ac0a5990986547a",
+      "actual_synthesis_text": "付完款就回复，不是说后面自动会好。得知道最老那张物流单已经等了多久，失败了归谁补办。只有一两件低频待办，小表就够。这家店选了消息队列，是因为好几个团队要各自读同一批订单事件。要付的账是多一套组件，排障要把同一个订单的各段记录串起来。假如一天只有几十单、没有多路订阅，一个有重试记录的任务表往往足够。",
+      "raw_pcm_sha256": "ff7c3c778d2f13df274b23013aa51ac111003decb9f004202ec5e1b04b783cdd",
+      "used_pcm_sha256": "ff7c3c778d2f13df274b23013aa51ac111003decb9f004202ec5e1b04b783cdd",
+      "raw_samples": 814080,
+      "samples": 814080,
+      "seconds": 33.92,
+      "compute_seconds": 103.16585785000007,
+      "rtf": 3.0414462809551903,
+      "raw_acoustic_profile": {
+        "internal_pause_count_ge_160ms": 16,
+        "internal_pauses_seconds": [
+          0.53,
+          0.52,
+          0.46,
+          0.53,
+          0.38,
+          0.42,
+          0.21,
+          0.21,
+          1.01,
+          0.42,
+          0.98,
+          0.24,
+          0.39,
+          0.48,
+          0.81,
+          0.3
+        ],
+        "max_internal_pause_seconds": 1.01,
+        "leading_quiet_seconds": 0.17,
+        "trailing_quiet_seconds": 0,
+        "rms_dbfs": -24.690357797838356
+      },
+      "actual_acoustic_profile": {
+        "internal_pause_count_ge_160ms": 16,
+        "internal_pauses_seconds": [
+          0.53,
+          0.52,
+          0.46,
+          0.53,
+          0.38,
+          0.42,
+          0.21,
+          0.21,
+          1.01,
+          0.42,
+          0.98,
+          0.24,
+          0.39,
+          0.48,
+          0.81,
+          0.3
+        ],
+        "max_internal_pause_seconds": 1.01,
+        "leading_quiet_seconds": 0.17,
+        "trailing_quiet_seconds": 0,
+        "rms_dbfs": -24.690357797838356
+      },
+      "bounded_silence_edits": [],
+      "pause_reduction": {
+        "policy": {
+          "id": "excess-near-silence-only-v1",
+          "frame_ms": 10,
+          "rms_dbfs_max": -48,
+          "peak_dbfs_max": -38,
+          "internal_trigger_ms": 850,
+          "edge_trigger_ms": 550,
+          "internal_keep_floor_ms": 550,
+          "internal_keep_ceiling_ms": 800,
+          "edge_keep_floor_ms": 180,
+          "edge_keep_ceiling_ms": 450
+        },
+        "input_samples": 814080,
+        "output_samples": 814080,
+        "removed_samples": 0,
+        "removed_quiet_runs": [],
+        "retained_audio_sample_exact": true
+      },
+      "seed": 20270101,
+      "preferred_provenance": {
+        "repository": "tempforAI/ProjectArchitectureTutorial3",
+        "source": "3cf5a1666b69183b34a09468f85d904d706213ad",
+        "actual_run": 53203091941,
+        "artifact_id": 18427716021,
+        "artifact_sha256": "82b3e3113f81d0fd3310380f6172b2034ef406c7a1d587cd150d674c52f24b90",
+        "user_preferred_edited_wav_sha256": "4adb084d02f0e317984048ad7620104fb215ae3bf91323a32de8f732e39530da",
+        "seconds": 45.111,
+        "original_raw_pcm_sha256": "57169cc91ab68ebc09e292bb1e284d3de442afd6f046fc24b524fa026efacbd0",
+        "human_sample_preference_confirmed": true,
+        "scope": "Voice and cadence only; V2 retains its own complete approved 42-lesson content."
+      },
+      "cadence_selection": {
+        "schema": "actual-cadence-selection/1",
+        "group": 10,
+        "cue_ids": [
+          46,
+          47,
+          48,
+          49,
+          50,
+          51
+        ],
+        "text_sha256": "8e95f3e118fa52b7d8502e65ee786fd767c735584032eef05ac0a5990986547a",
+        "policy": {
+          "id": "actual-cadence-select-v1",
+          "primary_seed": 20270101,
+          "alternate_seed": 20270102,
+          "redis_primary_seed": 20270102,
+          "preferred_min_units_per_second": 3.1,
+          "preferred_max_units_per_second": 5.5,
+          "review_min_units_per_second": 2.65,
+          "review_max_units_per_second": 6.5,
+          "minimum_units_for_retry": 35,
+          "lexical_coverage_floor": 0.78,
+          "max_coverage_loss": 0.035,
+          "retry_min_units_per_second": 2.8,
+          "retry_max_units_per_second": 6.1
+        },
+        "selected_seed": 20270101,
+        "selected_raw_pcm16_sha256": "ff7c3c778d2f13df274b23013aa51ac111003decb9f004202ec5e1b04b783cdd",
+        "candidates": [
+          {
+            "seed": 20270101,
+            "source_units": 136,
+            "edited_seconds": 33.92,
+            "units_per_second": 4.009433962264151,
+            "raw_pcm16_sha256": "ff7c3c778d2f13df274b23013aa51ac111003decb9f004202ec5e1b04b783cdd",
+            "candidate_pcm16_sha256": "ff7c3c778d2f13df274b23013aa51ac111003decb9f004202ec5e1b04b783cdd",
+            "pause_samples_removed": 0
+          }
+        ],
+        "outside_preferred_pace": false,
+        "extreme_pace_review": false,
+        "human_listened": false,
+        "limitations": "Approximate content-unit pace, recognition coverage and pause evidence do not prove natural speech."
+      }
+    }
+  ],
+  "limitations": [
+    "ASR timing and homophone anchors do not verify tone or human naturalness.",
+    "Actual provider generated complete semantic paragraphs without any inserted per-caption silence or cue-level trim; any bounded near-silence edits are separately measured."
+  ],
+  "pre_visual_timing_sha256": "065c403d8b802dd868bdc704cf9973213a3cd6c82f2a911be7f4ef25f58b4425",
+  "visual_only_timing_metadata_verified": true,
+  "whole_film_objective_screen": {
+    "contextual_polyphone_frontend_audit": {
+      "frontend_phoneme_trace_available": false,
+      "items": [
+        {
+          "group": 5,
+          "word": "去重",
+          "literal_context_positions": 1,
+          "actual_timestamp_recognized_count": 0,
+          "review_state": "review_context_not_exactly_recognized"
+        },
+        {
+          "group": 6,
+          "word": "防重",
+          "literal_context_positions": 1,
+          "actual_timestamp_recognized_count": 0,
+          "review_state": "review_context_not_exactly_recognized"
+        },
+        {
+          "group": 8,
+          "word": "只量到",
+          "literal_context_positions": 1,
+          "actual_timestamp_recognized_count": 1,
+          "review_state": "lexical_context_detected"
+        },
+        {
+          "group": 8,
+          "word": "另量",
+          "literal_context_positions": 1,
+          "actual_timestamp_recognized_count": 1,
+          "review_state": "lexical_context_detected"
+        },
+        {
+          "group": 10,
+          "word": "得知道",
+          "literal_context_positions": 1,
+          "actual_timestamp_recognized_count": 1,
+          "review_state": "lexical_context_detected"
+        }
+      ],
+      "method": "Actual contextual Mandarin recognition only; selected stock Qwen voice has no fixed lexicon trace. Does not verify tones or subjective listening."
+    },
+    "possible_added_fillers_or_repeats": [],
+    "old_actual_mp4_sha256": "77da9626e8f190a0a0642a19a4f9cebe119ae934df2cb76746981fcfd773e209",
+    "new_actual_mp4_sha256": "b01f49ad9e96e19cce94f43ed9e70292334988e793b897d075f063f23301e8ca",
+    "old": {
+      "seconds": 261.09866666666665,
+      "internal_quiet_pauses_ge160ms": 111,
+      "pauses_per_minute": 25.507598660021245,
+      "pause_median_seconds": 0.22,
+      "longest_internal_pause_seconds": 0.66,
+      "internal_pauses_ge1_2s": [],
+      "audio_quiet_fraction": 0.21322149450381095,
+      "voiced_fraction": 0.6596950892515131,
+      "pitch_p10_p90_span_semitones": 8.311054645513963,
+      "pitch_reset_median_semitones": 6.399639677436724,
+      "pitch_reset_evidence_count": 111
+    },
+    "new": {
+      "seconds": 293.97333333333336,
+      "internal_quiet_pauses_ge160ms": 148,
+      "pauses_per_minute": 30.206821480406383,
+      "pause_median_seconds": 0.45,
+      "longest_internal_pause_seconds": 1.19,
+      "internal_pauses_ge1_2s": [],
+      "audio_quiet_fraction": 0.2804367792631901,
+      "voiced_fraction": 0.545810226924778,
+      "pitch_p10_p90_span_semitones": 10.747368350744203,
+      "pitch_reset_median_semitones": 8.092116987730492,
+      "pitch_reset_evidence_count": 94
+    },
+    "actual_technical_term_recognition": [
+      {
+        "cue": 18,
+        "term": "Kafka",
+        "caption": "这里用 Kafka 做这本流水账。",
+        "actual_timestamp_recognition": "这里用kafk做这本流水账",
+        "actual_independent_recognition": "至这里用 caafk 做这本流水账",
+        "recognized_variant_evidence": [
+          false,
+          false
+        ],
+        "review_state": "needs_content_or_pronunciation_review"
+      }
+    ],
+    "limitations": "Acoustic measures compare actual decoded films, not naturalness or voice taste. Recognizer matches cannot verify tone, accent, or English pronunciation. A missing recognized variant is a review flag, not conclusive mispronunciation. No human listening asserted."
+  }
+}

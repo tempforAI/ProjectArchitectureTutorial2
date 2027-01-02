@@ -1,119 +1,225 @@
 {
   "id": "ch02-04-hexagonal-clean",
-  "model": "kokoro-int8-multi-lang-v1_1",
-  "speaker": 14,
+  "model": {
+    "id": "Qwen/Qwen3-TTS-12Hz-1.7B-CustomVoice",
+    "speaker": "serena",
+    "license": "Apache-2.0 (original model); MIT (inference code)",
+    "engine_repository": "ServeurpersoCom/qwentts.cpp",
+    "engine_revision": "f7e9ad57e01b2fb6a3f55785d683e09a19cc0153",
+    "ggml_revision": "9b044a1dabb929ba14444fab3fdff5ddebe067ee",
+    "conversion_repository": "Serveurperso/Qwen3-TTS-GGUF",
+    "conversion_revision": "b7ee2e8c7459c3bea99da23e3d178125a7d1713c",
+    "talker": {
+      "file": "qwen-talker-1.7b-customvoice-Q4_K_M.gguf",
+      "bytes": 1182631296,
+      "sha256": "cc328834a631bc08bf9f43e62fa23f8a1383d9b429864ce6690cfb172077fc4a"
+    },
+    "codec": {
+      "file": "qwen-tokenizer-12hz-Q8_0.gguf",
+      "bytes": 291150624,
+      "sha256": "1883beeed99348fc35e23dd225e9082f93f6f8c109330a33d935baa8acdbfd94"
+    },
+    "seed": 20270101,
+    "max_new_tokens": 1100,
+    "sample_rate": 24000,
+    "reference_audio": false,
+    "style": "用自然标准普通话。你在和坐在对面的同事解释一个真实业务例子，说得清楚、亲切。按意思连贯地讲，轻重有别，问句自然，不要朗诵或字字用力。",
+    "pause_policy": {
+      "id": "excess-near-silence-only-v1",
+      "frame_ms": 10,
+      "rms_dbfs_max": -48,
+      "peak_dbfs_max": -38,
+      "internal_trigger_ms": 850,
+      "edge_trigger_ms": 550,
+      "internal_keep_floor_ms": 550,
+      "internal_keep_ceiling_ms": 800,
+      "edge_keep_floor_ms": 180,
+      "edge_keep_ceiling_ms": 450
+    },
+    "grouping": {
+      "target": 95,
+      "cap": 152,
+      "max_cues": 7
+    },
+    "reference": {
+      "repository": "tempforAI/ProjectArchitectureTutorial3",
+      "source": "3cf5a1666b69183b34a09468f85d904d706213ad",
+      "actual_run": 53203091941,
+      "artifact_id": 18427716021,
+      "artifact_sha256": "82b3e3113f81d0fd3310380f6172b2034ef406c7a1d587cd150d674c52f24b90",
+      "user_preferred_edited_wav_sha256": "4adb084d02f0e317984048ad7620104fb215ae3bf91323a32de8f732e39530da",
+      "seconds": 45.111,
+      "original_raw_pcm_sha256": "57169cc91ab68ebc09e292bb1e284d3de442afd6f046fc24b524fa026efacbd0",
+      "human_sample_preference_confirmed": true,
+      "scope": "Voice and cadence only; V2 retains its own complete approved 42-lesson content."
+    },
+    "pronunciation_policy": {
+      "id": "verified-v3-spoken-name-v1",
+      "remove_typographic_quotes": true,
+      "SOAP": "S O A P",
+      "Redis": "R E D I S",
+      "redis_primary_seed": 20270102,
+      "caption_text_unchanged": true
+    },
+    "cadence_policy": {
+      "id": "actual-cadence-select-v1",
+      "primary_seed": 20270101,
+      "alternate_seed": 20270102,
+      "redis_primary_seed": 20270102,
+      "preferred_min_units_per_second": 3.1,
+      "preferred_max_units_per_second": 5.5,
+      "review_min_units_per_second": 2.65,
+      "review_max_units_per_second": 6.5,
+      "minimum_units_for_retry": 35,
+      "lexical_coverage_floor": 0.78,
+      "max_coverage_loss": 0.035,
+      "retry_min_units_per_second": 2.8,
+      "retry_max_units_per_second": 6.1
+    },
+    "redis_reference": {
+      "repository": "tempforAI/ProjectArchitectureTutorial3",
+      "source": "67534563c23f4e7142399e5d2ef668470c29f0ce",
+      "run": 53204353981,
+      "artifact_id": 18427951402,
+      "verified_spelling": "R E D I S",
+      "primary_seed": 20270102
+    },
+    "redis_group_seed": 20270102
+  },
+  "speaker": "serena",
+  "alignment_basis": "continuous paragraph audio > Paraformer lexical token onsets > monotone text alignment; zero estimated-duration cuts",
   "sample_rate": 24000,
-  "total_samples": 5713473,
+  "total_samples": 6732423,
   "lines": [
     {
+      "cue": 1,
       "scene": 0,
       "beat": 0,
       "caption": "菜谱要是写“把三号电磁炉调到七档”，换间厨房，这道菜就不会做了。",
       "speech": "菜谱要是写把三号电磁炉调到七档，换间厨房，这道菜就不会做了。",
-      "start_sample": 0,
-      "end_sample": 147402,
-      "next_sample": 151722,
       "focus": 0,
-      "transfer": null
+      "transfer": null,
+      "start_sample": 0,
+      "end_sample": 186000,
+      "next_sample": 186000,
+      "paragraph": 0
     },
     {
+      "cue": 2,
       "scene": 0,
       "beat": 0,
       "caption": "这不是炉子的错。",
       "speech": "这不是炉子的错。",
-      "start_sample": 151722,
-      "end_sample": 191849,
-      "next_sample": 196169,
       "focus": 0,
-      "transfer": null
+      "transfer": null,
+      "start_sample": 186000,
+      "end_sample": 229440,
+      "next_sample": 229440,
+      "paragraph": 0
     },
     {
+      "cue": 3,
       "scene": 0,
       "beat": 0,
       "caption": "问题是总店把特定炉子的用法，当成了每家分店都必须遵守的菜谱。",
       "speech": "问题是总店把特定炉子的用法，当成了每家分店都必须遵守的菜谱。",
-      "start_sample": 196169,
-      "end_sample": 339858,
-      "next_sample": 345858,
       "focus": 0,
-      "transfer": null
+      "transfer": null,
+      "start_sample": 229440,
+      "end_sample": 440160,
+      "next_sample": 440160,
+      "paragraph": 0
     },
     {
+      "cue": 4,
       "scene": 0,
       "beat": 1,
       "caption": "写成“大火收汁”就不一样。",
       "speech": "写成大火收汁就不一样。",
-      "start_sample": 345858,
-      "end_sample": 400611,
-      "next_sample": 404931,
       "focus": 1,
-      "transfer": null
+      "transfer": null,
+      "start_sample": 440160,
+      "end_sample": 506040,
+      "next_sample": 506040,
+      "paragraph": 0
     },
     {
+      "cue": 5,
       "scene": 0,
       "beat": 1,
       "caption": "菜谱说清要什么，厨师自己选怎么做到。",
       "speech": "菜谱说清要什么，厨师自己选怎么做到。",
-      "start_sample": 404931,
-      "end_sample": 497539,
-      "next_sample": 501859,
       "focus": 1,
-      "transfer": null
+      "transfer": null,
+      "start_sample": 506040,
+      "end_sample": 634080,
+      "next_sample": 634080,
+      "paragraph": 0
     },
     {
+      "cue": 6,
       "scene": 0,
       "beat": 1,
       "caption": "点菜也一样，电话、网页、店员面对的是不同入口，到了厨房应该变成同一张标准单。",
       "speech": "点菜也一样，电话、网页、店员面对的是不同入口，到了厨房应该变成同一张标准单。",
-      "start_sample": 501859,
-      "end_sample": 682068,
-      "next_sample": 688068,
       "focus": 1,
-      "transfer": null
+      "transfer": null,
+      "start_sample": 634080,
+      "end_sample": 896020,
+      "next_sample": 896020,
+      "paragraph": 0
     },
     {
+      "cue": 7,
       "scene": 0,
       "beat": 2,
       "caption": "下单规则也可以这样写：我要知道库存，而不是我要连上某款数据库。",
       "speech": "下单规则也可以这样写：我要知道库存，而不是我要连上某款数据库。",
-      "start_sample": 688068,
-      "end_sample": 849907,
-      "next_sample": 854227,
       "focus": 0,
-      "transfer": null
+      "transfer": null,
+      "start_sample": 896020,
+      "end_sample": 1064980,
+      "next_sample": 1064980,
+      "paragraph": 1
     },
     {
+      "cue": 8,
       "scene": 0,
       "beat": 2,
       "caption": "普通分层有时让业务直接依赖数据库实现。",
       "speech": "普通分层有时让业务直接依赖数据库实现。",
-      "start_sample": 854227,
-      "end_sample": 942810,
-      "next_sample": 947130,
       "focus": 0,
-      "transfer": null
+      "transfer": null,
+      "start_sample": 1064980,
+      "end_sample": 1174900,
+      "next_sample": 1174900,
+      "paragraph": 1
     },
     {
+      "cue": 9,
       "scene": 0,
       "beat": 2,
       "caption": "结果哪怕只想测一个满减门槛，也要先启动数据库、配连接、造测试表。",
       "speech": "结果哪怕只想测一个满减门槛，也要先启动数据库、配连接、造测试表。",
-      "start_sample": 947130,
-      "end_sample": 1109352,
-      "next_sample": 1121112,
       "focus": 0,
-      "transfer": null
+      "transfer": null,
+      "start_sample": 1174900,
+      "end_sample": 1331860,
+      "next_sample": 1331860,
+      "paragraph": 1
     },
     {
+      "cue": 10,
       "scene": 1,
       "beat": 0,
       "caption": "顾客从网页下单，测试直接在程序里下单，两条路进同一个业务入口。",
       "speech": "顾客从网页下单，测试直接在程序里下单，两条路进同一个业务入口。",
-      "start_sample": 1121112,
-      "end_sample": 1285315,
-      "next_sample": 1289635,
       "focus": 0,
       "transfer": null,
+      "start_sample": 1331860,
+      "end_sample": 1493140,
+      "next_sample": 1493140,
+      "paragraph": 2,
       "diagram": {
         "mode": "chain",
         "paths": [],
@@ -123,15 +229,17 @@
       }
     },
     {
+      "cue": 11,
       "scene": 1,
       "beat": 0,
       "caption": "这种供别人驱动核心的窗口叫入站端口。",
       "speech": "这种供别人驱动核心的窗口叫入站端口。",
-      "start_sample": 1289635,
-      "end_sample": 1374775,
-      "next_sample": 1379095,
       "focus": 0,
       "transfer": null,
+      "start_sample": 1493140,
+      "end_sample": 1595380,
+      "next_sample": 1595380,
+      "paragraph": 2,
       "diagram": {
         "mode": "chain",
         "paths": [],
@@ -141,15 +249,17 @@
       }
     },
     {
+      "cue": 12,
       "scene": 1,
       "beat": 0,
       "caption": "网页和命令行都是适配器，只负责把外面的说法翻成同一份下单要求。",
       "speech": "网页和命令行都是适配器，只负责把外面的说法翻成同一份下单要求。",
-      "start_sample": 1379095,
-      "end_sample": 1531124,
-      "next_sample": 1537124,
       "focus": 0,
       "transfer": null,
+      "start_sample": 1595380,
+      "end_sample": 1757207,
+      "next_sample": 1757207,
+      "paragraph": 2,
       "diagram": {
         "mode": "chain",
         "paths": [],
@@ -159,18 +269,20 @@
       }
     },
     {
+      "cue": 13,
       "scene": 1,
       "beat": 1,
       "caption": "核心检查库存、算满减。",
       "speech": "核心检查库存、算满减。",
-      "start_sample": 1537124,
-      "end_sample": 1601731,
-      "next_sample": 1606051,
       "focus": 1,
       "transfer": [
         0,
         1
       ],
+      "start_sample": 1757207,
+      "end_sample": 1840607,
+      "next_sample": 1840607,
+      "paragraph": 3,
       "diagram": {
         "mode": "chain",
         "paths": [
@@ -185,15 +297,17 @@
       }
     },
     {
+      "cue": 14,
       "scene": 1,
       "beat": 1,
       "caption": "要存订单时，它只认自己定义的存单接口。",
       "speech": "要存订单时，它只认自己定义的存单接口。",
-      "start_sample": 1606051,
-      "end_sample": 1710313,
-      "next_sample": 1714633,
       "focus": 1,
       "transfer": null,
+      "start_sample": 1840607,
+      "end_sample": 1950647,
+      "next_sample": 1950647,
+      "paragraph": 3,
       "diagram": {
         "mode": "chain",
         "paths": [
@@ -208,15 +322,17 @@
       }
     },
     {
+      "cue": 15,
       "scene": 1,
       "beat": 1,
       "caption": "出站端口反过来，是业务向外面要东西。",
       "speech": "出站端口反过来，是业务向外面要东西。",
-      "start_sample": 1714633,
-      "end_sample": 1810851,
-      "next_sample": 1815171,
       "focus": 1,
       "transfer": null,
+      "start_sample": 1950647,
+      "end_sample": 2071607,
+      "next_sample": 2071607,
+      "paragraph": 3,
       "diagram": {
         "mode": "chain",
         "paths": [
@@ -231,15 +347,17 @@
       }
     },
     {
+      "cue": 16,
       "scene": 1,
       "beat": 1,
       "caption": "比如取库存和存订单，名字用生意里的话，不要把数据库表名或网页状态码写进合同。",
       "speech": "比如取库存和存订单，名字用生意里的话，不要把数据库表名或网页状态码写进合同。",
-      "start_sample": 1815171,
-      "end_sample": 2002875,
-      "next_sample": 2008875,
       "focus": 1,
       "transfer": null,
+      "start_sample": 2071607,
+      "end_sample": 2312316,
+      "next_sample": 2312316,
+      "paragraph": 3,
       "diagram": {
         "mode": "chain",
         "paths": [
@@ -254,18 +372,20 @@
       }
     },
     {
+      "cue": 17,
       "scene": 1,
       "beat": 2,
       "caption": "数据库那一端来实现这个接口。",
       "speech": "数据库那一端来实现这个接口。",
-      "start_sample": 2008875,
-      "end_sample": 2077889,
-      "next_sample": 2082209,
       "focus": 2,
       "transfer": [
         1,
         2
       ],
+      "start_sample": 2312316,
+      "end_sample": 2397516,
+      "next_sample": 2397516,
+      "paragraph": 4,
       "diagram": {
         "mode": "chain",
         "paths": [
@@ -280,15 +400,17 @@
       }
     },
     {
+      "cue": 18,
       "scene": 1,
       "beat": 2,
       "caption": "运行时还是向外存，代码却不必认识数据库。",
       "speech": "运行时还是向外存，代码却不必认识数据库。",
-      "start_sample": 2082209,
-      "end_sample": 2188805,
-      "next_sample": 2193125,
       "focus": 2,
       "transfer": null,
+      "start_sample": 2397516,
+      "end_sample": 2504316,
+      "next_sample": 2504316,
+      "paragraph": 4,
       "diagram": {
         "mode": "chain",
         "paths": [
@@ -303,15 +425,17 @@
       }
     },
     {
+      "cue": 19,
       "scene": 1,
       "beat": 2,
       "caption": "有个容易看反的箭头：运行时业务必须等存储返回，可写代码时是存储模块去认识业务的接口。",
       "speech": "有个容易看反的箭头：运行时业务必须等存储返回，可写代码时是存储模块去认识业务的接口。",
-      "start_sample": 2193125,
-      "end_sample": 2405796,
-      "next_sample": 2410116,
       "focus": 2,
       "transfer": null,
+      "start_sample": 2504316,
+      "end_sample": 2780316,
+      "next_sample": 2780316,
+      "paragraph": 4,
       "diagram": {
         "mode": "chain",
         "paths": [
@@ -326,15 +450,17 @@
       }
     },
     {
+      "cue": 20,
       "scene": 1,
       "beat": 2,
       "caption": "核心不需要导入存储框架。",
       "speech": "核心不需要导入存储框架。",
-      "start_sample": 2410116,
-      "end_sample": 2471760,
-      "next_sample": 2477760,
       "focus": 2,
       "transfer": null,
+      "start_sample": 2780316,
+      "end_sample": 2840316,
+      "next_sample": 2840316,
+      "paragraph": 4,
       "diagram": {
         "mode": "chain",
         "paths": [
@@ -349,15 +475,17 @@
       }
     },
     {
+      "cue": 21,
       "scene": 1,
       "beat": 3,
       "caption": "六边形画几条边并不重要。",
       "speech": "六边形画几条边并不重要。",
-      "start_sample": 2477760,
-      "end_sample": 2539096,
-      "next_sample": 2543416,
       "focus": 1,
       "transfer": null,
+      "start_sample": 2840316,
+      "end_sample": 2919396,
+      "next_sample": 2919396,
+      "paragraph": 5,
       "diagram": {
         "mode": "chain",
         "paths": [],
@@ -367,15 +495,17 @@
       }
     },
     {
+      "cue": 22,
       "scene": 1,
       "beat": 3,
       "caption": "看里头的业务代码：拿掉框架，它还认字吗？",
       "speech": "看里头的业务代码：拿掉框架，它还认字吗？",
-      "start_sample": 2543416,
-      "end_sample": 2639561,
-      "next_sample": 2646761,
       "focus": 1,
       "transfer": null,
+      "start_sample": 2919396,
+      "end_sample": 3051996,
+      "next_sample": 3051996,
+      "paragraph": 5,
       "diagram": {
         "mode": "chain",
         "paths": [],
@@ -385,15 +515,17 @@
       }
     },
     {
+      "cue": 23,
       "scene": 1,
       "beat": 3,
       "caption": "六边形、洋葱和整洁架构的细节不全相同，但这条依赖朝向核心的原则能帮你读懂三种图。",
       "speech": "六边形、洋葱和整洁架构的细节不全相同，但这条依赖朝向核心的原则能帮你读懂三种图。",
-      "start_sample": 2646761,
-      "end_sample": 2837145,
-      "next_sample": 2841465,
       "focus": 1,
       "transfer": null,
+      "start_sample": 3051996,
+      "end_sample": 3369756,
+      "next_sample": 3369756,
+      "paragraph": 5,
       "diagram": {
         "mode": "chain",
         "paths": [],
@@ -403,15 +535,17 @@
       }
     },
     {
+      "cue": 24,
       "scene": 1,
       "beat": 3,
       "caption": "边数不是要求写六个接口。",
       "speech": "边数不是要求写六个接口。",
-      "start_sample": 2841465,
-      "end_sample": 2902297,
-      "next_sample": 2914057,
       "focus": 1,
       "transfer": null,
+      "start_sample": 3369756,
+      "end_sample": 3447036,
+      "next_sample": 3447036,
+      "paragraph": 5,
       "diagram": {
         "mode": "chain",
         "paths": [],
@@ -421,15 +555,17 @@
       }
     },
     {
+      "cue": 25,
       "scene": 2,
       "beat": 0,
       "caption": "把存储开关先拨到内存，再拨到数据库，同一篮商品都应付五百六十八。",
       "speech": "把存储开关先拨到内存，再拨到数据库，同一篮商品都应付五百六十八。",
-      "start_sample": 2914057,
-      "end_sample": 3081614,
-      "next_sample": 3085934,
       "focus": 0,
       "transfer": null,
+      "start_sample": 3447036,
+      "end_sample": 3639516,
+      "next_sample": 3639516,
+      "paragraph": 6,
       "diagram": {
         "mode": "parallel",
         "paths": [],
@@ -439,15 +575,17 @@
       }
     },
     {
+      "cue": 26,
       "scene": 2,
       "beat": 0,
       "caption": "组装程序是选插头的地方。",
       "speech": "组装程序是选插头的地方。",
-      "start_sample": 3085934,
-      "end_sample": 3150393,
-      "next_sample": 3154713,
       "focus": 0,
       "transfer": null,
+      "start_sample": 3639516,
+      "end_sample": 3732636,
+      "next_sample": 3732636,
+      "paragraph": 6,
       "diagram": {
         "mode": "parallel",
         "paths": [],
@@ -457,15 +595,17 @@
       }
     },
     {
+      "cue": 27,
       "scene": 2,
       "beat": 0,
       "caption": "配套例子用一项配置选择存内存还是数据库，下单方法从头到尾不知道拨到了哪一边。",
       "speech": "配套例子用一项配置选择存内存还是数据库，下单方法从头到尾不知道拨到了哪一边。",
-      "start_sample": 3154713,
-      "end_sample": 3330258,
-      "next_sample": 3336258,
       "focus": 0,
       "transfer": null,
+      "start_sample": 3732636,
+      "end_sample": 3982956,
+      "next_sample": 3982956,
+      "paragraph": 6,
       "diagram": {
         "mode": "parallel",
         "paths": [],
@@ -475,15 +615,17 @@
       }
     },
     {
+      "cue": 28,
       "scene": 2,
       "beat": 1,
       "caption": "再故意让第二件商品缺货。",
       "speech": "再故意让第二件商品缺货。",
-      "start_sample": 3336258,
-      "end_sample": 3398959,
-      "next_sample": 3403279,
       "focus": 2,
       "transfer": null,
+      "start_sample": 3982956,
+      "end_sample": 4044876,
+      "next_sample": 4044876,
+      "paragraph": 7,
       "diagram": {
         "mode": "parallel",
         "paths": [],
@@ -493,15 +635,17 @@
       }
     },
     {
+      "cue": 29,
       "scene": 2,
       "beat": 1,
       "caption": "无论插哪一端，都不该少掉第一件商品。",
       "speech": "无论插哪一端，都不该少掉第一件商品。",
-      "start_sample": 3403279,
-      "end_sample": 3496480,
-      "next_sample": 3500800,
       "focus": 2,
       "transfer": null,
+      "start_sample": 4044876,
+      "end_sample": 4139436,
+      "next_sample": 4139436,
+      "paragraph": 7,
       "diagram": {
         "mode": "parallel",
         "paths": [],
@@ -511,15 +655,17 @@
       }
     },
     {
+      "cue": 30,
       "scene": 2,
       "beat": 1,
       "caption": "把同一组题交给两种实现：够货时能否算对总价，缺货时能否回滚第一件。",
       "speech": "把同一组题交给两种实现：够货时能否算对总价，缺货时能否回滚第一件。",
-      "start_sample": 3500800,
-      "end_sample": 3674136,
-      "next_sample": 3678456,
       "focus": 2,
       "transfer": null,
+      "start_sample": 4139436,
+      "end_sample": 4337676,
+      "next_sample": 4337676,
+      "paragraph": 7,
       "diagram": {
         "mode": "parallel",
         "paths": [],
@@ -529,15 +675,17 @@
       }
     },
     {
+      "cue": 31,
       "scene": 2,
       "beat": 1,
       "caption": "这叫检验同一份合同，而不是只看两个类的方法是不是同名。",
       "speech": "这叫检验同一份合同，而不是只看两个类的方法是不是同名。",
-      "start_sample": 3678456,
-      "end_sample": 3809385,
-      "next_sample": 3815385,
       "focus": 2,
       "transfer": null,
+      "start_sample": 4337676,
+      "end_sample": 4464876,
+      "next_sample": 4464876,
+      "paragraph": 7,
       "diagram": {
         "mode": "parallel",
         "paths": [],
@@ -547,15 +695,17 @@
       }
     },
     {
+      "cue": 32,
       "scene": 2,
       "beat": 2,
       "caption": "重启以后，内存里的单子没了，数据库里的还在。",
       "speech": "重启以后，内存里的单子没了，数据库里的还在。",
-      "start_sample": 3815385,
-      "end_sample": 3921529,
-      "next_sample": 3925849,
       "focus": 1,
       "transfer": null,
+      "start_sample": 4464876,
+      "end_sample": 4587396,
+      "next_sample": 4587396,
+      "paragraph": 8,
       "diagram": {
         "mode": "parallel",
         "paths": [],
@@ -565,15 +715,17 @@
       }
     },
     {
+      "cue": 33,
       "scene": 2,
       "beat": 2,
       "caption": "存得多久仍要另测。",
       "speech": "存得多久仍要另测。",
-      "start_sample": 3925849,
-      "end_sample": 3971913,
-      "next_sample": 3976233,
       "focus": 1,
       "transfer": null,
+      "start_sample": 4587396,
+      "end_sample": 4644396,
+      "next_sample": 4644396,
+      "paragraph": 8,
       "diagram": {
         "mode": "parallel",
         "paths": [],
@@ -583,15 +735,17 @@
       }
     },
     {
+      "cue": 34,
       "scene": 2,
       "beat": 2,
       "caption": "短信也能接一个只记消息、不真正发送的替身。",
       "speech": "短信也能接一个只记消息、不真正发送的替身。",
-      "start_sample": 3976233,
-      "end_sample": 4083671,
-      "next_sample": 4087991,
       "focus": 1,
       "transfer": null,
+      "start_sample": 4644396,
+      "end_sample": 4764396,
+      "next_sample": 4764396,
+      "paragraph": 8,
       "diagram": {
         "mode": "parallel",
         "paths": [],
@@ -601,15 +755,17 @@
       }
     },
     {
+      "cue": 35,
       "scene": 2,
       "beat": 2,
       "caption": "这样断网也能测业务。",
       "speech": "这样断网也能测业务。",
-      "start_sample": 4087991,
-      "end_sample": 4137389,
-      "next_sample": 4141709,
       "focus": 1,
       "transfer": null,
+      "start_sample": 4764396,
+      "end_sample": 4835436,
+      "next_sample": 4835436,
+      "paragraph": 8,
       "diagram": {
         "mode": "parallel",
         "paths": [],
@@ -619,15 +775,17 @@
       }
     },
     {
+      "cue": 36,
       "scene": 2,
       "beat": 2,
       "caption": "真数据库的事务和真短信的提交格式，则要用适配器测试另行证明。",
       "speech": "真数据库的事务和真短信的提交格式，则要用适配器测试另行证明。",
-      "start_sample": 4141709,
-      "end_sample": 4289271,
-      "next_sample": 4301031,
       "focus": 1,
       "transfer": null,
+      "start_sample": 4835436,
+      "end_sample": 5014956,
+      "next_sample": 5014956,
+      "paragraph": 8,
       "diagram": {
         "mode": "parallel",
         "paths": [],
@@ -637,125 +795,149 @@
       }
     },
     {
+      "cue": 37,
       "scene": 3,
       "beat": 0,
       "caption": "好处不是文件夹整齐，是不用启动整套服务，也能反复验证生意怎么算。",
       "speech": "好处不是文件夹整齐，是不用启动整套服务，也能反复验证生意怎么算。",
-      "start_sample": 4301031,
-      "end_sample": 4467578,
-      "next_sample": 4471898,
       "focus": 0,
-      "transfer": null
+      "transfer": null,
+      "start_sample": 5014956,
+      "end_sample": 5236716,
+      "next_sample": 5236716,
+      "paragraph": 9
     },
     {
+      "cue": 38,
       "scene": 3,
       "beat": 0,
       "caption": "交易必须一起成功，是业务要求；",
       "speech": "交易必须一起成功，是业务要求；",
-      "start_sample": 4471898,
-      "end_sample": 4552923,
-      "next_sample": 4557243,
       "focus": 0,
-      "transfer": null
+      "transfer": null,
+      "start_sample": 5236716,
+      "end_sample": 5320236,
+      "next_sample": 5320236,
+      "paragraph": 9
     },
     {
+      "cue": 39,
       "scene": 3,
       "beat": 0,
       "caption": "怎么打开和提交事务，可以由外面的实现接手。",
       "speech": "怎么打开和提交事务，可以由外面的实现接手。",
-      "start_sample": 4557243,
-      "end_sample": 4660835,
-      "next_sample": 4665155,
       "focus": 0,
-      "transfer": null
+      "transfer": null,
+      "start_sample": 5320236,
+      "end_sample": 5473836,
+      "next_sample": 5473836,
+      "paragraph": 9
     },
     {
+      "cue": 40,
       "scene": 3,
       "beat": 0,
       "caption": "有人把框架专用注解直接写回核心，测试就会被框架绑住。",
       "speech": "有人把框架专用注解直接写回核心，测试就会被框架绑住。",
-      "start_sample": 4665155,
-      "end_sample": 4799240,
-      "next_sample": 4805240,
       "focus": 0,
-      "transfer": null
+      "transfer": null,
+      "start_sample": 5473836,
+      "end_sample": 5649923,
+      "next_sample": 5649923,
+      "paragraph": 9
     },
     {
+      "cue": 41,
       "scene": 3,
       "beat": 1,
       "caption": "代价是每个边界都要写接口、做转换，并且另测真实存储能不能履约。",
       "speech": "代价是每个边界都要写接口、做转换，并且另测真实存储能不能履约。",
-      "start_sample": 4805240,
-      "end_sample": 4956423,
-      "next_sample": 4960743,
       "focus": 0,
-      "transfer": null
+      "transfer": null,
+      "start_sample": 5649923,
+      "end_sample": 5861363,
+      "next_sample": 5861363,
+      "paragraph": 10
     },
     {
+      "cue": 42,
       "scene": 3,
       "beat": 1,
       "caption": "所以例子还有依赖方向检查。",
       "speech": "所以例子还有依赖方向检查。",
-      "start_sample": 4960743,
-      "end_sample": 5025421,
-      "next_sample": 5029741,
       "focus": 0,
-      "transfer": null
+      "transfer": null,
+      "start_sample": 5861363,
+      "end_sample": 5952803,
+      "next_sample": 5952803,
+      "paragraph": 10
     },
     {
+      "cue": 43,
       "scene": 3,
       "beat": 1,
       "caption": "Java 的测试禁止核心引用数据库和框架。",
       "speech": "Java 的测试禁止核心引用数据库和框架。",
-      "start_sample": 5029741,
-      "end_sample": 5112656,
-      "next_sample": 5116976,
       "focus": 0,
-      "transfer": null
+      "transfer": null,
+      "start_sample": 5952803,
+      "end_sample": 6059363,
+      "next_sample": 6059363,
+      "paragraph": 10
     },
     {
+      "cue": 44,
       "scene": 3,
       "beat": 1,
       "caption": "Python 的导入规则还能禁止两个适配器互相牵连。",
       "speech": "Python 的导入规则还能禁止两个适配器互相牵连。",
-      "start_sample": 5116976,
-      "end_sample": 5214333,
-      "next_sample": 5220333,
       "focus": 0,
-      "transfer": null
+      "transfer": null,
+      "start_sample": 6059363,
+      "end_sample": 6176060,
+      "next_sample": 6176060,
+      "paragraph": 10
     },
     {
+      "cue": 45,
       "scene": 3,
       "beat": 2,
       "caption": "只有商品名和价格的登记页，用普通分层就行，别把一张表围成城堡。",
       "speech": "只有商品名和价格的登记页，用普通分层就行，别把一张表围成城堡。",
-      "start_sample": 5220333,
-      "end_sample": 5381084,
-      "next_sample": 5385404,
       "focus": 1,
-      "transfer": null
+      "transfer": null,
+      "start_sample": 6176060,
+      "end_sample": 6342620,
+      "next_sample": 6342620,
+      "paragraph": 11
     },
     {
+      "cue": 46,
       "scene": 3,
       "beat": 2,
       "caption": "在同一个商城里，规则常变的订单用端口，简单商品目录仍用普通分层。",
       "speech": "在同一个商城里，规则常变的订单用端口，简单商品目录仍用普通分层。",
-      "start_sample": 5385404,
-      "end_sample": 5559414,
-      "next_sample": 5563734,
       "focus": 1,
-      "transfer": null
+      "transfer": null,
+      "start_sample": 6342620,
+      "end_sample": 6547100,
+      "next_sample": 6547100,
+      "paragraph": 11
     },
     {
+      "cue": 47,
       "scene": 3,
       "beat": 2,
       "caption": "决定范围的是哪段代码需要独立验证，不是哪种图看起来更整齐。",
       "speech": "决定范围的是哪段代码需要独立验证，不是哪种图看起来更整齐。",
-      "start_sample": 5563734,
-      "end_sample": 5701713,
-      "next_sample": 5713473,
       "focus": 1,
-      "transfer": null
+      "transfer": null,
+      "start_sample": 6547100,
+      "end_sample": 6732423,
+      "next_sample": 6732423,
+      "paragraph": 11
     }
-  ]
+  ],
+  "alignment_method": "continuous paragraph audio > Paraformer lexical token onsets > monotone text alignment; zero estimated-duration cuts",
+  "alignment_uncertainty": "Estimated lexical token onsets from actual audio, not exact separate synthesis boundaries; ambiguous alignments fail."
 }

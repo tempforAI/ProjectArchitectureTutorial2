@@ -1,20 +1,108 @@
 {
   "id": "ch03-05-ddd-tactical",
-  "model": "kokoro-int8-multi-lang-v1_1",
-  "speaker": 14,
+  "model": {
+    "id": "Qwen/Qwen3-TTS-12Hz-1.7B-CustomVoice",
+    "speaker": "serena",
+    "license": "Apache-2.0 (original model); MIT (inference code)",
+    "engine_repository": "ServeurpersoCom/qwentts.cpp",
+    "engine_revision": "f7e9ad57e01b2fb6a3f55785d683e09a19cc0153",
+    "ggml_revision": "9b044a1dabb929ba14444fab3fdff5ddebe067ee",
+    "conversion_repository": "Serveurperso/Qwen3-TTS-GGUF",
+    "conversion_revision": "b7ee2e8c7459c3bea99da23e3d178125a7d1713c",
+    "talker": {
+      "file": "qwen-talker-1.7b-customvoice-Q4_K_M.gguf",
+      "bytes": 1182631296,
+      "sha256": "cc328834a631bc08bf9f43e62fa23f8a1383d9b429864ce6690cfb172077fc4a"
+    },
+    "codec": {
+      "file": "qwen-tokenizer-12hz-Q8_0.gguf",
+      "bytes": 291150624,
+      "sha256": "1883beeed99348fc35e23dd225e9082f93f6f8c109330a33d935baa8acdbfd94"
+    },
+    "seed": 20270101,
+    "max_new_tokens": 1100,
+    "sample_rate": 24000,
+    "reference_audio": false,
+    "style": "用自然标准普通话。你在和坐在对面的同事解释一个真实业务例子，说得清楚、亲切。按意思连贯地讲，轻重有别，问句自然，不要朗诵或字字用力。",
+    "pause_policy": {
+      "id": "excess-near-silence-only-v1",
+      "frame_ms": 10,
+      "rms_dbfs_max": -48,
+      "peak_dbfs_max": -38,
+      "internal_trigger_ms": 850,
+      "edge_trigger_ms": 550,
+      "internal_keep_floor_ms": 550,
+      "internal_keep_ceiling_ms": 800,
+      "edge_keep_floor_ms": 180,
+      "edge_keep_ceiling_ms": 450
+    },
+    "grouping": {
+      "target": 95,
+      "cap": 152,
+      "max_cues": 7
+    },
+    "reference": {
+      "repository": "tempforAI/ProjectArchitectureTutorial3",
+      "source": "3cf5a1666b69183b34a09468f85d904d706213ad",
+      "actual_run": 53203091941,
+      "artifact_id": 18427716021,
+      "artifact_sha256": "82b3e3113f81d0fd3310380f6172b2034ef406c7a1d587cd150d674c52f24b90",
+      "user_preferred_edited_wav_sha256": "4adb084d02f0e317984048ad7620104fb215ae3bf91323a32de8f732e39530da",
+      "seconds": 45.111,
+      "original_raw_pcm_sha256": "57169cc91ab68ebc09e292bb1e284d3de442afd6f046fc24b524fa026efacbd0",
+      "human_sample_preference_confirmed": true,
+      "scope": "Voice and cadence only; V2 retains its own complete approved 42-lesson content."
+    },
+    "pronunciation_policy": {
+      "id": "verified-v3-spoken-name-v1",
+      "remove_typographic_quotes": true,
+      "SOAP": "S O A P",
+      "Redis": "R E D I S",
+      "redis_primary_seed": 20270102,
+      "caption_text_unchanged": true
+    },
+    "cadence_policy": {
+      "id": "actual-cadence-select-v1",
+      "primary_seed": 20270101,
+      "alternate_seed": 20270102,
+      "redis_primary_seed": 20270102,
+      "preferred_min_units_per_second": 3.1,
+      "preferred_max_units_per_second": 5.5,
+      "review_min_units_per_second": 2.65,
+      "review_max_units_per_second": 6.5,
+      "minimum_units_for_retry": 35,
+      "lexical_coverage_floor": 0.78,
+      "max_coverage_loss": 0.035,
+      "retry_min_units_per_second": 2.8,
+      "retry_max_units_per_second": 6.1
+    },
+    "redis_reference": {
+      "repository": "tempforAI/ProjectArchitectureTutorial3",
+      "source": "67534563c23f4e7142399e5d2ef668470c29f0ce",
+      "run": 53204353981,
+      "artifact_id": 18427951402,
+      "verified_spelling": "R E D I S",
+      "primary_seed": 20270102
+    },
+    "redis_group_seed": 20270102
+  },
+  "speaker": "serena",
+  "alignment_basis": "continuous paragraph audio > Paraformer lexical token onsets > monotone text alignment; zero estimated-duration cuts",
   "sample_rate": 24000,
-  "total_samples": 5962191,
+  "total_samples": 7156872,
   "lines": [
     {
+      "cue": 1,
       "scene": 0,
       "beat": 0,
       "caption": "购物车记得，付过款就不能加商品。",
       "speech": "购物车记得，付过款就不能加商品。",
-      "start_sample": 0,
-      "end_sample": 84231,
-      "next_sample": 88551,
       "focus": 0,
       "transfer": null,
+      "start_sample": 0,
+      "end_sample": 112200,
+      "next_sample": 112200,
+      "paragraph": 0,
       "diagram": {
         "mode": "fan_in",
         "paths": [],
@@ -24,18 +112,20 @@
       }
     },
     {
+      "cue": 2,
       "scene": 0,
       "beat": 0,
       "caption": "赠品入口却忘了，又往老单子里塞了一件。",
       "speech": "赠品入口却忘了，又往老单子里塞了一件。",
-      "start_sample": 88551,
-      "end_sample": 186086,
-      "next_sample": 190406,
       "focus": 2,
       "transfer": [
         1,
         2
       ],
+      "start_sample": 112200,
+      "end_sample": 233880,
+      "next_sample": 233880,
+      "paragraph": 0,
       "diagram": {
         "mode": "fan_in",
         "paths": [
@@ -50,15 +140,17 @@
       }
     },
     {
+      "cue": 3,
       "scene": 0,
       "beat": 0,
       "caption": "只修赠品入口，下次增加客服补单时，仍可能漏查。",
       "speech": "只修赠品入口，下次增加客服补单时，仍可能漏查。",
-      "start_sample": 190406,
-      "end_sample": 317405,
-      "next_sample": 323405,
       "focus": 2,
       "transfer": null,
+      "start_sample": 233880,
+      "end_sample": 385320,
+      "next_sample": 385320,
+      "paragraph": 0,
       "diagram": {
         "mode": "fan_in",
         "paths": [],
@@ -68,15 +160,17 @@
       }
     },
     {
+      "cue": 4,
       "scene": 0,
       "beat": 1,
       "caption": "两个入口都能直接改订单行，就得指望每个后来的人都记得这条规矩。",
       "speech": "两个入口都能直接改订单行，就得指望每个后来的人都记得这条规矩。",
-      "start_sample": 323405,
-      "end_sample": 473272,
-      "next_sample": 477592,
       "focus": 2,
       "transfer": null,
+      "start_sample": 385320,
+      "end_sample": 593760,
+      "next_sample": 593760,
+      "paragraph": 0,
       "diagram": {
         "mode": "fan_in",
         "paths": [],
@@ -86,15 +180,17 @@
       }
     },
     {
+      "cue": 5,
       "scene": 0,
       "beat": 1,
       "caption": "如果订单只是让人随便读写的一包字段，那么已付款不能再加货，只能是贴在墙上的提醒。",
       "speech": "如果订单只是让人随便读写的一包字段，那么已付款不能再加货，只能是贴在墙上的提醒。",
-      "start_sample": 477592,
-      "end_sample": 675239,
-      "next_sample": 681239,
       "focus": 2,
       "transfer": null,
+      "start_sample": 593760,
+      "end_sample": 837508,
+      "next_sample": 837508,
+      "paragraph": 0,
       "diagram": {
         "mode": "fan_in",
         "paths": [],
@@ -104,15 +200,17 @@
       }
     },
     {
+      "cue": 6,
       "scene": 0,
       "beat": 2,
       "caption": "把门收回来。",
       "speech": "把门收回来。",
-      "start_sample": 681239,
-      "end_sample": 713853,
-      "next_sample": 718173,
       "focus": 2,
       "transfer": null,
+      "start_sample": 837508,
+      "end_sample": 877708,
+      "next_sample": 877708,
+      "paragraph": 1,
       "diagram": {
         "mode": "fan_in",
         "paths": [],
@@ -122,15 +220,17 @@
       }
     },
     {
+      "cue": 7,
       "scene": 0,
       "beat": 2,
       "caption": "谁想加商品都问这张订单，由订单先看自己还有没有付款。",
       "speech": "谁想加商品都问这张订单，由订单先看自己还有没有付款。",
-      "start_sample": 718173,
-      "end_sample": 853067,
-      "next_sample": 857387,
       "focus": 2,
       "transfer": null,
+      "start_sample": 877708,
+      "end_sample": 1027108,
+      "next_sample": 1027108,
+      "paragraph": 1,
       "diagram": {
         "mode": "fan_in",
         "paths": [],
@@ -140,15 +240,17 @@
       }
     },
     {
+      "cue": 8,
       "scene": 0,
       "beat": 2,
       "caption": "让订单自己守规矩，是领域驱动设计的战术做法，常写作 DDD。",
-      "speech": "让订单自己守规矩，是领域驱动设计的战术做法，常写作 D D D。",
-      "start_sample": 857387,
-      "end_sample": 1012478,
-      "next_sample": 1016798,
+      "speech": "让订单自己守规矩，是领域驱动设计的战术做法，常写作 DDD。",
       "focus": 2,
       "transfer": null,
+      "start_sample": 1027108,
+      "end_sample": 1185508,
+      "next_sample": 1185508,
+      "paragraph": 1,
       "diagram": {
         "mode": "fan_in",
         "paths": [],
@@ -158,15 +260,17 @@
       }
     },
     {
+      "cue": 9,
       "scene": 0,
       "beat": 2,
       "caption": "订单对外给的不是随便改状态，而是加商品、付款、取消几个有含义的动作。",
       "speech": "订单对外给的不是随便改状态，而是加商品、付款、取消几个有含义的动作。",
-      "start_sample": 1016798,
-      "end_sample": 1191837,
-      "next_sample": 1196157,
       "focus": 2,
       "transfer": null,
+      "start_sample": 1185508,
+      "end_sample": 1413988,
+      "next_sample": 1413988,
+      "paragraph": 1,
       "diagram": {
         "mode": "fan_in",
         "paths": [],
@@ -176,15 +280,17 @@
       }
     },
     {
+      "cue": 10,
       "scene": 0,
       "beat": 2,
       "caption": "先把能绕过规矩的后门关掉，再谈类叫什么。",
       "speech": "先把能绕过规矩的后门关掉，再谈类叫什么。",
-      "start_sample": 1196157,
-      "end_sample": 1299552,
-      "next_sample": 1311312,
       "focus": 2,
       "transfer": null,
+      "start_sample": 1413988,
+      "end_sample": 1524573,
+      "next_sample": 1524573,
+      "paragraph": 1,
       "diagram": {
         "mode": "fan_in",
         "paths": [],
@@ -194,15 +300,17 @@
       }
     },
     {
+      "cue": 11,
       "scene": 1,
       "beat": 0,
       "caption": "金额不能光有数字：十元人民币和十美元不是一回事。",
       "speech": "金额不能光有数字：十元人民币和十美元不是一回事。",
-      "start_sample": 1311312,
-      "end_sample": 1434993,
-      "next_sample": 1439313,
       "focus": 0,
       "transfer": null,
+      "start_sample": 1524573,
+      "end_sample": 1682493,
+      "next_sample": 1682493,
+      "paragraph": 2,
       "diagram": {
         "mode": "parallel",
         "paths": [],
@@ -212,15 +320,17 @@
       }
     },
     {
+      "cue": 12,
       "scene": 1,
       "beat": 0,
       "caption": "让金额自己查币种。",
       "speech": "让金额自己查币种。",
-      "start_sample": 1439313,
-      "end_sample": 1486716,
-      "next_sample": 1491036,
       "focus": 0,
       "transfer": null,
+      "start_sample": 1682493,
+      "end_sample": 1740813,
+      "next_sample": 1740813,
+      "paragraph": 2,
       "diagram": {
         "mode": "parallel",
         "paths": [],
@@ -230,15 +340,17 @@
       }
     },
     {
+      "cue": 13,
       "scene": 1,
       "beat": 0,
       "caption": "金额可以在创建时拒绝非法的数，做运算先核币种。",
       "speech": "金额可以在创建时拒绝非法的数，做运算先核币种。",
-      "start_sample": 1491036,
-      "end_sample": 1607578,
-      "next_sample": 1611898,
       "focus": 0,
       "transfer": null,
+      "start_sample": 1740813,
+      "end_sample": 1918653,
+      "next_sample": 1918653,
+      "paragraph": 2,
       "diagram": {
         "mode": "parallel",
         "paths": [],
@@ -248,15 +360,17 @@
       }
     },
     {
+      "cue": 14,
       "scene": 1,
       "beat": 0,
       "caption": "两个编号也别都当普通数字，顾客编号错传成商品编号，不应等到发货才看出来。",
       "speech": "两个编号也别都当普通数字，顾客编号错传成商品编号，不应等到发货才看出来。",
-      "start_sample": 1611898,
-      "end_sample": 1802306,
-      "next_sample": 1808306,
       "focus": 0,
       "transfer": null,
+      "start_sample": 1918653,
+      "end_sample": 2185777,
+      "next_sample": 2185777,
+      "paragraph": 2,
       "diagram": {
         "mode": "parallel",
         "paths": [],
@@ -266,15 +380,17 @@
       }
     },
     {
+      "cue": 15,
       "scene": 1,
       "beat": 1,
       "caption": "数额和币种相同，两份金额就相等。",
       "speech": "数额和币种相同，两份金额就相等。",
-      "start_sample": 1808306,
-      "end_sample": 1899319,
-      "next_sample": 1903639,
       "focus": 1,
       "transfer": null,
+      "start_sample": 2185777,
+      "end_sample": 2283697,
+      "next_sample": 2283697,
+      "paragraph": 3,
       "diagram": {
         "mode": "parallel",
         "paths": [],
@@ -284,15 +400,17 @@
       }
     },
     {
+      "cue": 16,
       "scene": 1,
       "beat": 1,
       "caption": "订单行却有身份，改数量还是那一行。",
       "speech": "订单行却有身份，改数量还是那一行。",
-      "start_sample": 1903639,
-      "end_sample": 1996961,
-      "next_sample": 2001281,
       "focus": 1,
       "transfer": null,
+      "start_sample": 2283697,
+      "end_sample": 2382817,
+      "next_sample": 2382817,
+      "paragraph": 3,
       "diagram": {
         "mode": "parallel",
         "paths": [],
@@ -302,15 +420,17 @@
       }
     },
     {
+      "cue": 17,
       "scene": 1,
       "beat": 1,
       "caption": "实体看的是身份，哪怕数量从一改成二，还是那一条订单明细。",
       "speech": "实体看的是身份，哪怕数量从一改成二，还是那一条订单明细。",
-      "start_sample": 2001281,
-      "end_sample": 2150759,
-      "next_sample": 2155079,
       "focus": 1,
       "transfer": null,
+      "start_sample": 2382817,
+      "end_sample": 2534257,
+      "next_sample": 2534257,
+      "paragraph": 3,
       "diagram": {
         "mode": "parallel",
         "paths": [],
@@ -320,15 +440,17 @@
       }
     },
     {
+      "cue": 18,
       "scene": 1,
       "beat": 1,
       "caption": "值对象看的是值，金额做完运算能返回一份新的金额。",
       "speech": "值对象看的是值，金额做完运算能返回一份新的金额。",
-      "start_sample": 2155079,
-      "end_sample": 2273891,
-      "next_sample": 2279891,
       "focus": 1,
       "transfer": null,
+      "start_sample": 2534257,
+      "end_sample": 2650417,
+      "next_sample": 2650417,
+      "paragraph": 3,
       "diagram": {
         "mode": "parallel",
         "paths": [],
@@ -338,15 +460,17 @@
       }
     },
     {
+      "cue": 19,
       "scene": 1,
       "beat": 2,
       "caption": "加商品、用优惠、付款，都经由订单这扇门。",
       "speech": "加商品、用优惠、付款，都经由订单这扇门。",
-      "start_sample": 2279891,
-      "end_sample": 2377737,
-      "next_sample": 2382057,
       "focus": 2,
       "transfer": null,
+      "start_sample": 2650417,
+      "end_sample": 2786737,
+      "next_sample": 2786737,
+      "paragraph": 4,
       "diagram": {
         "mode": "parallel",
         "paths": [],
@@ -356,15 +480,17 @@
       }
     },
     {
+      "cue": 20,
       "scene": 1,
       "beat": 2,
       "caption": "它就是这组对象的聚合根。",
       "speech": "它就是这组对象的聚合根。",
-      "start_sample": 2382057,
-      "end_sample": 2444744,
-      "next_sample": 2449064,
       "focus": 2,
       "transfer": null,
+      "start_sample": 2786737,
+      "end_sample": 2849137,
+      "next_sample": 2849137,
+      "paragraph": 4,
       "diagram": {
         "mode": "parallel",
         "paths": [],
@@ -374,15 +500,17 @@
       }
     },
     {
+      "cue": 21,
       "scene": 1,
       "beat": 2,
       "caption": "配套单子限制最多二十种商品，单种一到九十九件；",
       "speech": "配套单子限制最多二十种商品，单种一到九十九件；",
-      "start_sample": 2449064,
-      "end_sample": 2569247,
-      "next_sample": 2573567,
       "focus": 2,
       "transfer": null,
+      "start_sample": 2849137,
+      "end_sample": 3024817,
+      "next_sample": 3024817,
+      "paragraph": 4,
       "diagram": {
         "mode": "parallel",
         "paths": [],
@@ -392,15 +520,17 @@
       }
     },
     {
+      "cue": 22,
       "scene": 1,
       "beat": 2,
       "caption": "只许草稿改商品，不能重复取消。",
       "speech": "只许草稿改商品，不能重复取消。",
-      "start_sample": 2573567,
-      "end_sample": 2657520,
-      "next_sample": 2661840,
       "focus": 2,
       "transfer": null,
+      "start_sample": 3024817,
+      "end_sample": 3186577,
+      "next_sample": 3186577,
+      "paragraph": 4,
       "diagram": {
         "mode": "parallel",
         "paths": [],
@@ -410,15 +540,17 @@
       }
     },
     {
+      "cue": 23,
       "scene": 1,
       "beat": 2,
       "caption": "把这些不变量放一起，是因为一次改动就可能同时碰到几条。",
       "speech": "把这些不变量放一起，是因为一次改动就可能同时碰到几条。",
-      "start_sample": 2661840,
-      "end_sample": 2796119,
-      "next_sample": 2802119,
       "focus": 2,
       "transfer": null,
+      "start_sample": 3186577,
+      "end_sample": 3371535,
+      "next_sample": 3371535,
+      "paragraph": 4,
       "diagram": {
         "mode": "parallel",
         "paths": [],
@@ -428,15 +560,17 @@
       }
     },
     {
+      "cue": 24,
       "scene": 1,
       "beat": 3,
       "caption": "优惠不能超过总额，付款金额也要对得上。",
       "speech": "优惠不能超过总额，付款金额也要对得上。",
-      "start_sample": 2802119,
-      "end_sample": 2899831,
-      "next_sample": 2904151,
       "focus": 2,
       "transfer": null,
+      "start_sample": 3371535,
+      "end_sample": 3489015,
+      "next_sample": 3489015,
+      "paragraph": 5,
       "diagram": {
         "mode": "parallel",
         "paths": [],
@@ -446,15 +580,17 @@
       }
     },
     {
+      "cue": 25,
       "scene": 1,
       "beat": 3,
       "caption": "先检查，失败就不留下半笔改动。",
       "speech": "先检查，失败就不留下半笔改动。",
-      "start_sample": 2904151,
-      "end_sample": 2973885,
-      "next_sample": 2978205,
       "focus": 2,
       "transfer": null,
+      "start_sample": 3489015,
+      "end_sample": 3590415,
+      "next_sample": 3590415,
+      "paragraph": 5,
       "diagram": {
         "mode": "parallel",
         "paths": [],
@@ -464,15 +600,17 @@
       }
     },
     {
+      "cue": 26,
       "scene": 1,
       "beat": 3,
       "caption": "公开一个只读明细，而不是把可随意修改的清单递出去。",
       "speech": "公开一个只读明细，而不是把可随意修改的清单递出去。",
-      "start_sample": 2978205,
-      "end_sample": 3102981,
-      "next_sample": 3107301,
       "focus": 2,
       "transfer": null,
+      "start_sample": 3590415,
+      "end_sample": 3720975,
+      "next_sample": 3720975,
+      "paragraph": 5,
       "diagram": {
         "mode": "parallel",
         "paths": [],
@@ -482,15 +620,17 @@
       }
     },
     {
+      "cue": 27,
       "scene": 1,
       "beat": 3,
       "caption": "测试时不用服务器，拿一张新订单试着多加一件，看失败后总额是否仍是原值。",
       "speech": "测试时不用服务器，拿一张新订单试着多加一件，看失败后总额是否仍是原值。",
-      "start_sample": 3107301,
-      "end_sample": 3290535,
-      "next_sample": 3302295,
       "focus": 2,
       "transfer": null,
+      "start_sample": 3720975,
+      "end_sample": 3944271,
+      "next_sample": 3944271,
+      "paragraph": 5,
       "diagram": {
         "mode": "parallel",
         "paths": [],
@@ -500,273 +640,319 @@
       }
     },
     {
+      "cue": 28,
       "scene": 2,
       "beat": 0,
       "caption": "应用服务像办事员，从仓储取出订单，把付款交给它判断，再把整张单存回。",
       "speech": "应用服务像办事员，从仓储取出订单，把付款交给它判断，再把整张单存回。",
-      "start_sample": 3302295,
-      "end_sample": 3488069,
-      "next_sample": 3492389,
       "focus": 1,
       "transfer": [
         0,
         1
-      ]
+      ],
+      "start_sample": 3944271,
+      "end_sample": 4162431,
+      "next_sample": 4162431,
+      "paragraph": 6
     },
     {
+      "cue": 29,
       "scene": 2,
       "beat": 0,
       "caption": "仓储像单据柜。",
       "speech": "仓储像单据柜。",
-      "start_sample": 3492389,
-      "end_sample": 3530360,
-      "next_sample": 3534680,
       "focus": 1,
       "transfer": [
         0,
         1
-      ]
+      ],
+      "start_sample": 4162431,
+      "end_sample": 4214511,
+      "next_sample": 4214511,
+      "paragraph": 6
     },
     {
+      "cue": 30,
       "scene": 2,
       "beat": 0,
       "caption": "一次取一张完整订单，不让其他入口绕过订单去单独存一条明细。",
       "speech": "一次取一张完整订单，不让其他入口绕过订单去单独存一条明细。",
-      "start_sample": 3534680,
-      "end_sample": 3675034,
-      "next_sample": 3679354,
       "focus": 1,
       "transfer": [
         0,
         1
-      ]
+      ],
+      "start_sample": 4214511,
+      "end_sample": 4382511,
+      "next_sample": 4382511,
+      "paragraph": 6
     },
     {
+      "cue": 31,
       "scene": 2,
       "beat": 0,
       "caption": "至于用哪种数据库，是实现细节。",
       "speech": "至于用哪种数据库，是实现细节。",
-      "start_sample": 3679354,
-      "end_sample": 3761338,
-      "next_sample": 3767338,
       "focus": 1,
       "transfer": [
         0,
         1
-      ]
+      ],
+      "start_sample": 4382511,
+      "end_sample": 4458951,
+      "next_sample": 4458951,
+      "paragraph": 6
     },
     {
+      "cue": 32,
       "scene": 2,
       "beat": 1,
       "caption": "折扣要同时看会员等级和金额，可以单独算；",
       "speech": "折扣要同时看会员等级和金额，可以单独算；",
-      "start_sample": 3767338,
-      "end_sample": 3871158,
-      "next_sample": 3875478,
       "focus": 1,
-      "transfer": null
+      "transfer": null,
+      "start_sample": 4458951,
+      "end_sample": 4566951,
+      "next_sample": 4566951,
+      "paragraph": 7
     },
     {
+      "cue": 33,
       "scene": 2,
       "beat": 1,
       "caption": "能不能用，还是订单说了算。",
       "speech": "能不能用，还是订单说了算。",
-      "start_sample": 3875478,
-      "end_sample": 3937415,
-      "next_sample": 3941735,
       "focus": 1,
-      "transfer": null
+      "transfer": null,
+      "start_sample": 4566951,
+      "end_sample": 4632711,
+      "next_sample": 4632711,
+      "paragraph": 7
     },
     {
+      "cue": 34,
       "scene": 2,
       "beat": 1,
       "caption": "这类需要两边信息、又不适合硬塞进一个对象的计算，叫领域服务。",
       "speech": "这类需要两边信息、又不适合硬塞进一个对象的计算，叫领域服务。",
-      "start_sample": 3941735,
-      "end_sample": 4096915,
-      "next_sample": 4101235,
       "focus": 1,
-      "transfer": null
+      "transfer": null,
+      "start_sample": 4632711,
+      "end_sample": 4782471,
+      "next_sample": 4782471,
+      "paragraph": 7
     },
     {
+      "cue": 35,
       "scene": 2,
       "beat": 1,
       "caption": "它算出建议优惠，不替订单确认是否还能继续优惠。",
       "speech": "它算出建议优惠，不替订单确认是否还能继续优惠。",
-      "start_sample": 4101235,
-      "end_sample": 4215080,
-      "next_sample": 4221080,
       "focus": 1,
-      "transfer": null
+      "transfer": null,
+      "start_sample": 4782471,
+      "end_sample": 4904391,
+      "next_sample": 4904391,
+      "paragraph": 7
     },
     {
+      "cue": 36,
       "scene": 2,
       "beat": 2,
       "caption": "要先存好订单，再发付款回执。",
       "speech": "要先存好订单，再发付款回执。",
-      "start_sample": 4221080,
-      "end_sample": 4301955,
-      "next_sample": 4306275,
       "focus": 3,
       "transfer": [
         2,
         3
-      ]
+      ],
+      "start_sample": 4904391,
+      "end_sample": 4993671,
+      "next_sample": 4993671,
+      "paragraph": 8
     },
     {
+      "cue": 37,
       "scene": 2,
       "beat": 2,
       "caption": "要是连停机时也不能漏发，就把“待发回执”跟订单一起存好，重启后接着办。",
       "speech": "要是连停机时也不能漏发，就把待发回执跟订单一起存好，重启后接着办。",
-      "start_sample": 4306275,
-      "end_sample": 4477838,
-      "next_sample": 4482158,
       "focus": 3,
       "transfer": [
         2,
         3
-      ]
+      ],
+      "start_sample": 4993671,
+      "end_sample": 5186391,
+      "next_sample": 5186391,
+      "paragraph": 8
     },
     {
+      "cue": 38,
       "scene": 2,
       "beat": 2,
       "caption": "付款完成是发生过的事实，叫领域事件。",
       "speech": "付款完成是发生过的事实，叫领域事件。",
-      "start_sample": 4482158,
-      "end_sample": 4575161,
-      "next_sample": 4579481,
       "focus": 3,
       "transfer": [
         2,
         3
-      ]
+      ],
+      "start_sample": 5186391,
+      "end_sample": 5329311,
+      "next_sample": 5329311,
+      "paragraph": 8
     },
     {
+      "cue": 39,
       "scene": 2,
       "beat": 2,
       "caption": "先发回执、再保存失败，顾客会误以为已经付款。",
       "speech": "先发回执、再保存失败，顾客会误以为已经付款。",
-      "start_sample": 4579481,
-      "end_sample": 4686545,
-      "next_sample": 4690865,
       "focus": 3,
       "transfer": [
         2,
         3
-      ]
+      ],
+      "start_sample": 5329311,
+      "end_sample": 5477031,
+      "next_sample": 5477031,
+      "paragraph": 8
     },
     {
+      "cue": 40,
       "scene": 2,
       "beat": 2,
       "caption": "把发送留到确认保存以后，还要区分可偶尔遗漏和必须可靠补发两种要求。",
       "speech": "把发送留到确认保存以后，还要区分可偶尔遗漏和必须可靠补发两种要求。",
-      "start_sample": 4690865,
-      "end_sample": 4846158,
-      "next_sample": 4857918,
       "focus": 3,
       "transfer": [
         2,
         3
-      ]
+      ],
+      "start_sample": 5477031,
+      "end_sample": 5689671,
+      "next_sample": 5689671,
+      "paragraph": 8
     },
     {
+      "cue": 41,
       "scene": 3,
       "beat": 0,
       "caption": "别把全店库存塞进每张订单。",
       "speech": "别把全店库存塞进每张订单。",
-      "start_sample": 4857918,
-      "end_sample": 4927281,
-      "next_sample": 4931601,
       "focus": 1,
-      "transfer": null
+      "transfer": null,
+      "start_sample": 5689671,
+      "end_sample": 5783631,
+      "next_sample": 5783631,
+      "paragraph": 9
     },
     {
+      "cue": 42,
       "scene": 3,
       "beat": 0,
       "caption": "几千张单都抢同一件商品，库存有它自己的边界。",
       "speech": "几千张单都抢同一件商品，库存有它自己的边界。",
-      "start_sample": 4931601,
-      "end_sample": 5047513,
-      "next_sample": 5051833,
       "focus": 1,
-      "transfer": null
+      "transfer": null,
+      "start_sample": 5783631,
+      "end_sample": 5937111,
+      "next_sample": 5937111,
+      "paragraph": 9
     },
     {
+      "cue": 43,
       "scene": 3,
       "beat": 0,
       "caption": "聚合表示必须一起守住的那一小组规则，不是把所有跟订单有关的表都收到一处。",
       "speech": "聚合表示必须一起守住的那一小组规则，不是把所有跟订单有关的表都收到一处。",
-      "start_sample": 5051833,
-      "end_sample": 5216213,
-      "next_sample": 5220533,
       "focus": 1,
-      "transfer": null
+      "transfer": null,
+      "start_sample": 5937111,
+      "end_sample": 6175911,
+      "next_sample": 6175911,
+      "paragraph": 9
     },
     {
+      "cue": 44,
       "scene": 3,
       "beat": 0,
       "caption": "顾客可以用编号引用，库存变化由库存自己的规则处理。",
       "speech": "顾客可以用编号引用，库存变化由库存自己的规则处理。",
-      "start_sample": 5220533,
-      "end_sample": 5347683,
-      "next_sample": 5353683,
       "focus": 1,
-      "transfer": null
+      "transfer": null,
+      "start_sample": 6175911,
+      "end_sample": 6373191,
+      "next_sample": 6373191,
+      "paragraph": 9
     },
     {
+      "cue": 45,
       "scene": 3,
       "beat": 1,
       "caption": "这种设计适合规则多、入口多，而且曾有人绕过检查的核心业务。",
       "speech": "这种设计适合规则多、入口多，而且曾有人绕过检查的核心业务。",
-      "start_sample": 5353683,
-      "end_sample": 5491246,
-      "next_sample": 5495566,
       "focus": 0,
-      "transfer": null
+      "transfer": null,
+      "start_sample": 6373191,
+      "end_sample": 6550791,
+      "next_sample": 6550791,
+      "paragraph": 10
     },
     {
+      "cue": 46,
       "scene": 3,
       "beat": 1,
       "caption": "边界越大，越多无关对象要跟着等。",
       "speech": "边界越大，越多无关对象要跟着等。",
-      "start_sample": 5495566,
-      "end_sample": 5566497,
-      "next_sample": 5570817,
       "focus": 0,
-      "transfer": null
+      "transfer": null,
+      "start_sample": 6550791,
+      "end_sample": 6654591,
+      "next_sample": 6654591,
+      "paragraph": 10
     },
     {
+      "cue": 47,
       "scene": 3,
       "beat": 1,
       "caption": "先找出哪些条件真不能有半刻矛盾。",
       "speech": "先找出哪些条件真不能有半刻矛盾。",
-      "start_sample": 5570817,
-      "end_sample": 5651528,
-      "next_sample": 5657528,
       "focus": 0,
-      "transfer": null
+      "transfer": null,
+      "start_sample": 6654591,
+      "end_sample": 6771591,
+      "next_sample": 6771591,
+      "paragraph": 10
     },
     {
+      "cue": 48,
       "scene": 3,
       "beat": 2,
       "caption": "后台只改一条展示文案，用简单的表单和存储就好，不必把所有术语请进来。",
       "speech": "后台只改一条展示文案，用简单的表单和存储就好，不必把所有术语请进来。",
-      "start_sample": 5657528,
-      "end_sample": 5837471,
-      "next_sample": 5841791,
       "focus": 1,
-      "transfer": null
+      "transfer": null,
+      "start_sample": 6771591,
+      "end_sample": 6994791,
+      "next_sample": 6994791,
+      "paragraph": 10
     },
     {
+      "cue": 49,
       "scene": 3,
       "beat": 2,
       "caption": "一个项目里，交易和后台表单也能选择不同的写法。",
       "speech": "一个项目里，交易和后台表单也能选择不同的写法。",
-      "start_sample": 5841791,
-      "end_sample": 5950431,
-      "next_sample": 5962191,
       "focus": 1,
-      "transfer": null
+      "transfer": null,
+      "start_sample": 6994791,
+      "end_sample": 7156872,
+      "next_sample": 7156872,
+      "paragraph": 10
     }
-  ]
+  ],
+  "alignment_method": "continuous paragraph audio > Paraformer lexical token onsets > monotone text alignment; zero estimated-duration cuts",
+  "alignment_uncertainty": "Estimated lexical token onsets from actual audio, not exact separate synthesis boundaries; ambiguous alignments fail."
 }

@@ -51,557 +51,643 @@
   "inputs": {
     "video": {
       "name": "ch02-03-modular-monolith.mp4",
-      "bytes": 5116838,
-      "sha256": "edb259c781de517467c68627bd983fe997bce0902b00bd9f88e5afa2ded5ae7a"
+      "bytes": 5754857,
+      "sha256": "395e21be82293d3a4fe8eebcf3ba36699c64524b8ddc43d8a3c4d90d763a15bf"
     },
     "srt": {
       "name": "ch02-03-modular-monolith.srt",
       "bytes": 5315,
-      "sha256": "14c99f447243b6200f57d3e3b6f0766bf7671769aa5c9beddb5ee7bbb3034072"
+      "sha256": "933e741f9ecac68e6f12da2858279015dadbe8851d061c2e5e422a14fc2b1bf1"
     },
     "wav": {
       "name": "speech.wav",
-      "bytes": 12546854,
-      "sha256": "373ce31e14445596449223fd490fc88d9c07c8d6fdd8639973d40adda753b766"
+      "bytes": 14017924,
+      "sha256": "d606b6cc93e39a5e7d59885bca3cc05cb1b6858379d8e764dc1594e4079d5035"
     },
     "timing": {
       "name": "timing.json",
-      "bytes": 23606,
-      "sha256": "c818a2fd838dd66b5db6c9182b3fa69e9c2ce289ee5d2e4d595fa9967e1940a8"
+      "bytes": 29399,
+      "sha256": "8645efbf92af7a0c9deecfbc2dcd23ceca8417ee53e784d81ea4dc8fb8ea2c18"
     }
   },
   "timing": {
     "sample_rate": 24000,
-    "total_samples": 6273405,
-    "seconds": 261.391875,
+    "total_samples": 7008940,
+    "seconds": 292.039167,
     "utterances": 51,
-    "model": "kokoro-int8-multi-lang-v1_1",
-    "speaker": 14,
-    "alignment_basis": "Measured synthesized-utterance sample boundaries, not ASR word alignment."
+    "model": {
+      "id": "Qwen/Qwen3-TTS-12Hz-1.7B-CustomVoice",
+      "speaker": "serena",
+      "license": "Apache-2.0 (original model); MIT (inference code)",
+      "engine_repository": "ServeurpersoCom/qwentts.cpp",
+      "engine_revision": "f7e9ad57e01b2fb6a3f55785d683e09a19cc0153",
+      "ggml_revision": "9b044a1dabb929ba14444fab3fdff5ddebe067ee",
+      "conversion_repository": "Serveurperso/Qwen3-TTS-GGUF",
+      "conversion_revision": "b7ee2e8c7459c3bea99da23e3d178125a7d1713c",
+      "talker": {
+        "file": "qwen-talker-1.7b-customvoice-Q4_K_M.gguf",
+        "bytes": 1182631296,
+        "sha256": "cc328834a631bc08bf9f43e62fa23f8a1383d9b429864ce6690cfb172077fc4a"
+      },
+      "codec": {
+        "file": "qwen-tokenizer-12hz-Q8_0.gguf",
+        "bytes": 291150624,
+        "sha256": "1883beeed99348fc35e23dd225e9082f93f6f8c109330a33d935baa8acdbfd94"
+      },
+      "seed": 20270101,
+      "max_new_tokens": 1100,
+      "sample_rate": 24000,
+      "reference_audio": false,
+      "style": "用自然标准普通话。你在和坐在对面的同事解释一个真实业务例子，说得清楚、亲切。按意思连贯地讲，轻重有别，问句自然，不要朗诵或字字用力。",
+      "pause_policy": {
+        "id": "excess-near-silence-only-v1",
+        "frame_ms": 10,
+        "rms_dbfs_max": -48,
+        "peak_dbfs_max": -38,
+        "internal_trigger_ms": 850,
+        "edge_trigger_ms": 550,
+        "internal_keep_floor_ms": 550,
+        "internal_keep_ceiling_ms": 800,
+        "edge_keep_floor_ms": 180,
+        "edge_keep_ceiling_ms": 450
+      },
+      "grouping": {
+        "target": 95,
+        "cap": 152,
+        "max_cues": 7
+      },
+      "reference": {
+        "repository": "tempforAI/ProjectArchitectureTutorial3",
+        "source": "3cf5a1666b69183b34a09468f85d904d706213ad",
+        "actual_run": 53203091941,
+        "artifact_id": 18427716021,
+        "artifact_sha256": "82b3e3113f81d0fd3310380f6172b2034ef406c7a1d587cd150d674c52f24b90",
+        "user_preferred_edited_wav_sha256": "4adb084d02f0e317984048ad7620104fb215ae3bf91323a32de8f732e39530da",
+        "seconds": 45.111,
+        "original_raw_pcm_sha256": "57169cc91ab68ebc09e292bb1e284d3de442afd6f046fc24b524fa026efacbd0",
+        "human_sample_preference_confirmed": true,
+        "scope": "Voice and cadence only; V2 retains its own complete approved 42-lesson content."
+      },
+      "pronunciation_policy": {
+        "id": "verified-v3-spoken-name-v1",
+        "remove_typographic_quotes": true,
+        "SOAP": "S O A P",
+        "Redis": "R E D I S",
+        "redis_primary_seed": 20270102,
+        "caption_text_unchanged": true
+      },
+      "cadence_policy": {
+        "id": "actual-cadence-select-v1",
+        "primary_seed": 20270101,
+        "alternate_seed": 20270102,
+        "redis_primary_seed": 20270102,
+        "preferred_min_units_per_second": 3.1,
+        "preferred_max_units_per_second": 5.5,
+        "review_min_units_per_second": 2.65,
+        "review_max_units_per_second": 6.5,
+        "minimum_units_for_retry": 35,
+        "lexical_coverage_floor": 0.78,
+        "max_coverage_loss": 0.035,
+        "retry_min_units_per_second": 2.8,
+        "retry_max_units_per_second": 6.1
+      },
+      "redis_reference": {
+        "repository": "tempforAI/ProjectArchitectureTutorial3",
+        "source": "67534563c23f4e7142399e5d2ef668470c29f0ce",
+        "run": 53204353981,
+        "artifact_id": 18427951402,
+        "verified_spelling": "R E D I S",
+        "primary_seed": 20270102
+      },
+      "redis_group_seed": 20270102
+    },
+    "speaker": "serena",
+    "alignment_basis": "continuous paragraph audio > Paraformer lexical token onsets > monotone text alignment; zero estimated-duration cuts",
+    "subtitle_boundary_uncertainty": "Estimated lexical token onsets from actual audio, not exact separate synthesis boundaries; ambiguous alignments fail."
   },
   "source_audio": {
-    "samples": 6273405,
+    "samples": 7008940,
     "finite": true,
-    "peak": 0.548798,
-    "rms_dbfs": -23.025,
+    "peak": 0.599121,
+    "rms_dbfs": -25.494,
     "near_full_scale_fraction": 0.0,
-    "active_fraction_above_006": 0.673603
+    "active_fraction_above_006": 0.608225
   },
   "utterance_measurements": [
     {
       "cue": 1,
-      "seconds": 3.272417,
-      "explicit_gap_seconds": 0.18,
+      "seconds": 3.74,
+      "explicit_gap_seconds": 0.0,
       "gap_peak": 0.0,
-      "han_characters_per_second": 4.584,
-      "nonspace_characters_per_second": 4.889,
-      "rms_dbfs": -22.199,
-      "active_fraction": 0.721638
+      "han_characters_per_second": 4.011,
+      "nonspace_characters_per_second": 4.278,
+      "rms_dbfs": -27.929,
+      "active_fraction": 0.622995
     },
     {
       "cue": 2,
-      "seconds": 3.21025,
-      "explicit_gap_seconds": 0.18,
+      "seconds": 3.5,
+      "explicit_gap_seconds": 0.0,
       "gap_peak": 0.0,
-      "han_characters_per_second": 3.738,
-      "nonspace_characters_per_second": 4.361,
-      "rms_dbfs": -22.475,
-      "active_fraction": 0.721128
+      "han_characters_per_second": 3.429,
+      "nonspace_characters_per_second": 4.0,
+      "rms_dbfs": -31.883,
+      "active_fraction": 0.494774
     },
     {
       "cue": 3,
-      "seconds": 8.064125,
-      "explicit_gap_seconds": 0.18,
+      "seconds": 10.4,
+      "explicit_gap_seconds": 0.0,
       "gap_peak": 0.0,
-      "han_characters_per_second": 4.464,
-      "nonspace_characters_per_second": 4.836,
-      "rms_dbfs": -22.932,
-      "active_fraction": 0.699528
+      "han_characters_per_second": 3.462,
+      "nonspace_characters_per_second": 3.75,
+      "rms_dbfs": -29.052,
+      "active_fraction": 0.538714
     },
     {
       "cue": 4,
-      "seconds": 4.281292,
-      "explicit_gap_seconds": 0.25,
+      "seconds": 3.888583,
+      "explicit_gap_seconds": 0.0,
       "gap_peak": 0.0,
-      "han_characters_per_second": 3.971,
-      "nonspace_characters_per_second": 4.438,
-      "rms_dbfs": -22.816,
-      "active_fraction": 0.724061
+      "han_characters_per_second": 4.372,
+      "nonspace_characters_per_second": 4.886,
+      "rms_dbfs": -28.481,
+      "active_fraction": 0.641665
     },
     {
       "cue": 5,
-      "seconds": 1.676083,
-      "explicit_gap_seconds": 0.18,
+      "seconds": 1.965,
+      "explicit_gap_seconds": 0.0,
       "gap_peak": 0.0,
-      "han_characters_per_second": 3.58,
-      "nonspace_characters_per_second": 4.176,
-      "rms_dbfs": -22.618,
-      "active_fraction": 0.727291
+      "han_characters_per_second": 3.053,
+      "nonspace_characters_per_second": 3.562,
+      "rms_dbfs": -28.643,
+      "active_fraction": 0.519232
     },
     {
       "cue": 6,
-      "seconds": 4.734083,
-      "explicit_gap_seconds": 0.18,
+      "seconds": 5.175,
+      "explicit_gap_seconds": 0.0,
       "gap_peak": 0.0,
-      "han_characters_per_second": 4.225,
-      "nonspace_characters_per_second": 4.647,
-      "rms_dbfs": -22.629,
-      "active_fraction": 0.693086
+      "han_characters_per_second": 3.865,
+      "nonspace_characters_per_second": 4.251,
+      "rms_dbfs": -25.788,
+      "active_fraction": 0.587834
     },
     {
       "cue": 7,
-      "seconds": 8.571292,
-      "explicit_gap_seconds": 0.18,
+      "seconds": 9.08,
+      "explicit_gap_seconds": 0.0,
       "gap_peak": 0.0,
-      "han_characters_per_second": 4.433,
-      "nonspace_characters_per_second": 4.783,
-      "rms_dbfs": -22.755,
-      "active_fraction": 0.689219
+      "han_characters_per_second": 4.185,
+      "nonspace_characters_per_second": 4.515,
+      "rms_dbfs": -25.566,
+      "active_fraction": 0.594448
     },
     {
       "cue": 8,
-      "seconds": 4.782083,
-      "explicit_gap_seconds": 0.25,
+      "seconds": 5.78,
+      "explicit_gap_seconds": 0.0,
       "gap_peak": 0.0,
-      "han_characters_per_second": 3.973,
-      "nonspace_characters_per_second": 4.391,
-      "rms_dbfs": -23.001,
-      "active_fraction": 0.696663
+      "han_characters_per_second": 3.287,
+      "nonspace_characters_per_second": 3.633,
+      "rms_dbfs": -26.751,
+      "active_fraction": 0.583175
     },
     {
       "cue": 9,
-      "seconds": 5.871875,
-      "explicit_gap_seconds": 0.18,
+      "seconds": 6.72,
+      "explicit_gap_seconds": 0.0,
       "gap_peak": 0.0,
-      "han_characters_per_second": 4.428,
-      "nonspace_characters_per_second": 5.109,
-      "rms_dbfs": -22.631,
-      "active_fraction": 0.703445
+      "han_characters_per_second": 3.869,
+      "nonspace_characters_per_second": 4.464,
+      "rms_dbfs": -24.6,
+      "active_fraction": 0.628646
     },
     {
       "cue": 10,
-      "seconds": 6.251708,
-      "explicit_gap_seconds": 0.18,
+      "seconds": 7.075,
+      "explicit_gap_seconds": 0.0,
       "gap_peak": 0.0,
-      "han_characters_per_second": 3.999,
-      "nonspace_characters_per_second": 4.479,
-      "rms_dbfs": -23.11,
-      "active_fraction": 0.70636
+      "han_characters_per_second": 3.534,
+      "nonspace_characters_per_second": 3.958,
+      "rms_dbfs": -24.499,
+      "active_fraction": 0.609865
     },
     {
       "cue": 11,
-      "seconds": 2.282292,
-      "explicit_gap_seconds": 0.18,
+      "seconds": 2.745,
+      "explicit_gap_seconds": 0.0,
       "gap_peak": 0.0,
-      "han_characters_per_second": 4.382,
-      "nonspace_characters_per_second": 4.82,
-      "rms_dbfs": -23.154,
-      "active_fraction": 0.721917
+      "han_characters_per_second": 3.643,
+      "nonspace_characters_per_second": 4.007,
+      "rms_dbfs": -25.209,
+      "active_fraction": 0.627034
     },
     {
       "cue": 12,
-      "seconds": 4.23475,
-      "explicit_gap_seconds": 0.18,
+      "seconds": 5.96,
+      "explicit_gap_seconds": 0.0,
       "gap_peak": 0.0,
-      "han_characters_per_second": 4.014,
-      "nonspace_characters_per_second": 4.723,
-      "rms_dbfs": -22.783,
-      "active_fraction": 0.686424
+      "han_characters_per_second": 2.852,
+      "nonspace_characters_per_second": 3.356,
+      "rms_dbfs": -26.967,
+      "active_fraction": 0.520302
     },
     {
       "cue": 13,
-      "seconds": 5.912625,
-      "explicit_gap_seconds": 0.49,
+      "seconds": 8.199167,
+      "explicit_gap_seconds": 0.0,
       "gap_peak": 0.0,
-      "han_characters_per_second": 4.059,
-      "nonspace_characters_per_second": 4.905,
-      "rms_dbfs": -22.972,
-      "active_fraction": 0.699203
+      "han_characters_per_second": 2.927,
+      "nonspace_characters_per_second": 3.537,
+      "rms_dbfs": -25.566,
+      "active_fraction": 0.594156
     },
     {
       "cue": 14,
-      "seconds": 2.09375,
-      "explicit_gap_seconds": 0.18,
+      "seconds": 3.18,
+      "explicit_gap_seconds": 0.0,
       "gap_peak": 0.0,
-      "han_characters_per_second": 3.821,
-      "nonspace_characters_per_second": 4.299,
-      "rms_dbfs": -23.35,
-      "active_fraction": 0.69204
+      "han_characters_per_second": 2.516,
+      "nonspace_characters_per_second": 2.83,
+      "rms_dbfs": -24.827,
+      "active_fraction": 0.598519
     },
     {
       "cue": 15,
-      "seconds": 4.189917,
-      "explicit_gap_seconds": 0.18,
+      "seconds": 6.0,
+      "explicit_gap_seconds": 0.0,
       "gap_peak": 0.0,
-      "han_characters_per_second": 4.057,
-      "nonspace_characters_per_second": 4.773,
-      "rms_dbfs": -22.567,
-      "active_fraction": 0.708994
+      "han_characters_per_second": 2.833,
+      "nonspace_characters_per_second": 3.333,
+      "rms_dbfs": -25.507,
+      "active_fraction": 0.544521
     },
     {
       "cue": 16,
-      "seconds": 5.689292,
-      "explicit_gap_seconds": 0.18,
+      "seconds": 6.8,
+      "explicit_gap_seconds": 0.0,
       "gap_peak": 0.0,
-      "han_characters_per_second": 4.394,
-      "nonspace_characters_per_second": 4.746,
-      "rms_dbfs": -22.778,
-      "active_fraction": 0.686377
+      "han_characters_per_second": 3.676,
+      "nonspace_characters_per_second": 3.971,
+      "rms_dbfs": -24.138,
+      "active_fraction": 0.653572
     },
     {
       "cue": 17,
-      "seconds": 5.582792,
-      "explicit_gap_seconds": 0.25,
+      "seconds": 9.488333,
+      "explicit_gap_seconds": 0.0,
       "gap_peak": 0.0,
-      "han_characters_per_second": 4.299,
-      "nonspace_characters_per_second": 4.657,
-      "rms_dbfs": -22.966,
-      "active_fraction": 0.711532
+      "han_characters_per_second": 2.529,
+      "nonspace_characters_per_second": 2.74,
+      "rms_dbfs": -26.258,
+      "active_fraction": 0.597172
     },
     {
       "cue": 18,
-      "seconds": 6.084958,
-      "explicit_gap_seconds": 0.18,
+      "seconds": 7.04,
+      "explicit_gap_seconds": 0.0,
       "gap_peak": 0.0,
-      "han_characters_per_second": 4.108,
-      "nonspace_characters_per_second": 4.602,
-      "rms_dbfs": -22.54,
-      "active_fraction": 0.696828
+      "han_characters_per_second": 3.551,
+      "nonspace_characters_per_second": 3.977,
+      "rms_dbfs": -26.614,
+      "active_fraction": 0.549882
     },
     {
       "cue": 19,
-      "seconds": 5.197167,
-      "explicit_gap_seconds": 0.18,
+      "seconds": 6.16,
+      "explicit_gap_seconds": 0.0,
       "gap_peak": 0.0,
-      "han_characters_per_second": 4.425,
-      "nonspace_characters_per_second": 4.81,
-      "rms_dbfs": -23.094,
-      "active_fraction": 0.700141
+      "han_characters_per_second": 3.734,
+      "nonspace_characters_per_second": 4.058,
+      "rms_dbfs": -25.514,
+      "active_fraction": 0.607867
     },
     {
       "cue": 20,
-      "seconds": 4.998583,
-      "explicit_gap_seconds": 0.25,
+      "seconds": 5.330167,
+      "explicit_gap_seconds": 0.0,
       "gap_peak": 0.0,
-      "han_characters_per_second": 4.001,
-      "nonspace_characters_per_second": 4.601,
-      "rms_dbfs": -22.821,
-      "active_fraction": 0.715161
+      "han_characters_per_second": 3.752,
+      "nonspace_characters_per_second": 4.315,
+      "rms_dbfs": -24.967,
+      "active_fraction": 0.629428
     },
     {
       "cue": 21,
-      "seconds": 1.631708,
-      "explicit_gap_seconds": 0.18,
+      "seconds": 2.24,
+      "explicit_gap_seconds": 0.0,
       "gap_peak": 0.0,
-      "han_characters_per_second": 3.677,
-      "nonspace_characters_per_second": 4.29,
-      "rms_dbfs": -22.863,
-      "active_fraction": 0.738592
+      "han_characters_per_second": 2.679,
+      "nonspace_characters_per_second": 3.125,
+      "rms_dbfs": -25.275,
+      "active_fraction": 0.520089
     },
     {
       "cue": 22,
-      "seconds": 4.688417,
-      "explicit_gap_seconds": 0.18,
+      "seconds": 6.08,
+      "explicit_gap_seconds": 0.0,
       "gap_peak": 0.0,
-      "han_characters_per_second": 4.266,
-      "nonspace_characters_per_second": 5.119,
-      "rms_dbfs": -23.187,
-      "active_fraction": 0.692718
+      "han_characters_per_second": 3.289,
+      "nonspace_characters_per_second": 3.947,
+      "rms_dbfs": -25.286,
+      "active_fraction": 0.577913
     },
     {
       "cue": 23,
-      "seconds": 5.278542,
-      "explicit_gap_seconds": 0.18,
+      "seconds": 7.56,
+      "explicit_gap_seconds": 0.0,
       "gap_peak": 0.0,
-      "han_characters_per_second": 4.357,
-      "nonspace_characters_per_second": 4.736,
-      "rms_dbfs": -22.94,
-      "active_fraction": 0.686901
+      "han_characters_per_second": 3.042,
+      "nonspace_characters_per_second": 3.307,
+      "rms_dbfs": -25.766,
+      "active_fraction": 0.564655
     },
     {
       "cue": 24,
-      "seconds": 6.6545,
-      "explicit_gap_seconds": 0.49,
+      "seconds": 9.585167,
+      "explicit_gap_seconds": 0.0,
       "gap_peak": 0.0,
-      "han_characters_per_second": 4.057,
-      "nonspace_characters_per_second": 4.508,
-      "rms_dbfs": -22.929,
-      "active_fraction": 0.694267
+      "han_characters_per_second": 2.817,
+      "nonspace_characters_per_second": 3.13,
+      "rms_dbfs": -25.277,
+      "active_fraction": 0.577833
     },
     {
       "cue": 25,
-      "seconds": 5.718875,
-      "explicit_gap_seconds": 0.18,
+      "seconds": 5.215,
+      "explicit_gap_seconds": 0.0,
       "gap_peak": 0.0,
-      "han_characters_per_second": 4.197,
-      "nonspace_characters_per_second": 4.721,
-      "rms_dbfs": -22.928,
-      "active_fraction": 0.711562
+      "han_characters_per_second": 4.602,
+      "nonspace_characters_per_second": 5.177,
+      "rms_dbfs": -24.267,
+      "active_fraction": 0.703476
     },
     {
       "cue": 26,
-      "seconds": 8.15225,
-      "explicit_gap_seconds": 0.18,
+      "seconds": 6.945,
+      "explicit_gap_seconds": 0.0,
       "gap_peak": 0.0,
-      "han_characters_per_second": 3.925,
-      "nonspace_characters_per_second": 4.416,
-      "rms_dbfs": -22.942,
-      "active_fraction": 0.698652
+      "han_characters_per_second": 4.608,
+      "nonspace_characters_per_second": 5.184,
+      "rms_dbfs": -23.268,
+      "active_fraction": 0.681186
     },
     {
       "cue": 27,
-      "seconds": 2.490125,
-      "explicit_gap_seconds": 0.25,
+      "seconds": 3.2,
+      "explicit_gap_seconds": 0.0,
       "gap_peak": 0.0,
-      "han_characters_per_second": 4.016,
-      "nonspace_characters_per_second": 4.417,
-      "rms_dbfs": -22.837,
-      "active_fraction": 0.714338
+      "han_characters_per_second": 3.125,
+      "nonspace_characters_per_second": 3.438,
+      "rms_dbfs": -27.827,
+      "active_fraction": 0.593542
     },
     {
       "cue": 28,
-      "seconds": 6.338333,
-      "explicit_gap_seconds": 0.18,
+      "seconds": 6.92,
+      "explicit_gap_seconds": 0.0,
       "gap_peak": 0.0,
-      "han_characters_per_second": 4.575,
-      "nonspace_characters_per_second": 5.049,
-      "rms_dbfs": -22.644,
-      "active_fraction": 0.722022
+      "han_characters_per_second": 4.191,
+      "nonspace_characters_per_second": 4.624,
+      "rms_dbfs": -23.09,
+      "active_fraction": 0.658243
     },
     {
       "cue": 29,
-      "seconds": 8.53375,
-      "explicit_gap_seconds": 0.25,
+      "seconds": 8.258,
+      "explicit_gap_seconds": 0.0,
       "gap_peak": 0.0,
-      "han_characters_per_second": 4.57,
-      "nonspace_characters_per_second": 4.922,
-      "rms_dbfs": -22.908,
-      "active_fraction": 0.695679
+      "han_characters_per_second": 4.723,
+      "nonspace_characters_per_second": 5.086,
+      "rms_dbfs": -22.926,
+      "active_fraction": 0.703596
     },
     {
       "cue": 30,
-      "seconds": 4.835292,
-      "explicit_gap_seconds": 0.18,
+      "seconds": 4.775,
+      "explicit_gap_seconds": 0.0,
       "gap_peak": 0.0,
-      "han_characters_per_second": 3.723,
-      "nonspace_characters_per_second": 4.343,
-      "rms_dbfs": -22.579,
-      "active_fraction": 0.730058
+      "han_characters_per_second": 3.77,
+      "nonspace_characters_per_second": 4.398,
+      "rms_dbfs": -26.136,
+      "active_fraction": 0.56459
     },
     {
       "cue": 31,
-      "seconds": 1.93525,
-      "explicit_gap_seconds": 0.18,
+      "seconds": 2.605,
+      "explicit_gap_seconds": 0.0,
       "gap_peak": 0.0,
-      "han_characters_per_second": 4.134,
-      "nonspace_characters_per_second": 4.651,
-      "rms_dbfs": -22.68,
-      "active_fraction": 0.696658
+      "han_characters_per_second": 3.071,
+      "nonspace_characters_per_second": 3.455,
+      "rms_dbfs": -28.314,
+      "active_fraction": 0.471177
     },
     {
       "cue": 32,
-      "seconds": 3.5825,
-      "explicit_gap_seconds": 0.18,
+      "seconds": 3.64,
+      "explicit_gap_seconds": 0.0,
       "gap_peak": 0.0,
-      "han_characters_per_second": 3.908,
-      "nonspace_characters_per_second": 4.466,
-      "rms_dbfs": -23.037,
-      "active_fraction": 0.728053
+      "han_characters_per_second": 3.846,
+      "nonspace_characters_per_second": 4.396,
+      "rms_dbfs": -24.49,
+      "active_fraction": 0.596051
     },
     {
       "cue": 33,
-      "seconds": 4.33725,
-      "explicit_gap_seconds": 0.18,
+      "seconds": 5.12,
+      "explicit_gap_seconds": 0.0,
       "gap_peak": 0.0,
-      "han_characters_per_second": 4.381,
-      "nonspace_characters_per_second": 4.842,
-      "rms_dbfs": -22.574,
-      "active_fraction": 0.731954
+      "han_characters_per_second": 3.711,
+      "nonspace_characters_per_second": 4.102,
+      "rms_dbfs": -26.237,
+      "active_fraction": 0.556413
     },
     {
       "cue": 34,
-      "seconds": 3.775875,
-      "explicit_gap_seconds": 0.25,
+      "seconds": 3.22,
+      "explicit_gap_seconds": 0.0,
       "gap_peak": 0.0,
-      "han_characters_per_second": 3.973,
-      "nonspace_characters_per_second": 4.502,
-      "rms_dbfs": -22.808,
-      "active_fraction": 0.709427
+      "han_characters_per_second": 4.658,
+      "nonspace_characters_per_second": 5.28,
+      "rms_dbfs": -25.979,
+      "active_fraction": 0.720562
     },
     {
       "cue": 35,
-      "seconds": 6.635833,
-      "explicit_gap_seconds": 0.18,
+      "seconds": 9.2,
+      "explicit_gap_seconds": 0.0,
       "gap_peak": 0.0,
-      "han_characters_per_second": 4.37,
-      "nonspace_characters_per_second": 4.822,
-      "rms_dbfs": -22.563,
-      "active_fraction": 0.713814
+      "han_characters_per_second": 3.152,
+      "nonspace_characters_per_second": 3.478,
+      "rms_dbfs": -25.008,
+      "active_fraction": 0.635217
     },
     {
       "cue": 36,
-      "seconds": 4.636917,
-      "explicit_gap_seconds": 0.18,
+      "seconds": 5.675,
+      "explicit_gap_seconds": 0.0,
       "gap_peak": 0.0,
-      "han_characters_per_second": 4.098,
-      "nonspace_characters_per_second": 4.529,
-      "rms_dbfs": -23.13,
-      "active_fraction": 0.700178
+      "han_characters_per_second": 3.348,
+      "nonspace_characters_per_second": 3.7,
+      "rms_dbfs": -24.7,
+      "active_fraction": 0.646865
     },
     {
       "cue": 37,
-      "seconds": 6.40275,
-      "explicit_gap_seconds": 0.49,
+      "seconds": 7.575583,
+      "explicit_gap_seconds": 0.0,
       "gap_peak": 0.0,
-      "han_characters_per_second": 4.529,
-      "nonspace_characters_per_second": 4.998,
-      "rms_dbfs": -22.746,
-      "active_fraction": 0.681062
+      "han_characters_per_second": 3.828,
+      "nonspace_characters_per_second": 4.224,
+      "rms_dbfs": -24.707,
+      "active_fraction": 0.654922
     },
     {
       "cue": 38,
-      "seconds": 3.575667,
-      "explicit_gap_seconds": 0.18,
+      "seconds": 3.555,
+      "explicit_gap_seconds": 0.0,
       "gap_peak": 0.0,
-      "han_characters_per_second": 4.475,
-      "nonspace_characters_per_second": 5.314,
-      "rms_dbfs": -22.855,
-      "active_fraction": 0.722977
+      "han_characters_per_second": 4.501,
+      "nonspace_characters_per_second": 5.345,
+      "rms_dbfs": -26.453,
+      "active_fraction": 0.71485
     },
     {
       "cue": 39,
-      "seconds": 2.236708,
-      "explicit_gap_seconds": 0.18,
+      "seconds": 2.905,
+      "explicit_gap_seconds": 0.0,
       "gap_peak": 0.0,
-      "han_characters_per_second": 4.471,
-      "nonspace_characters_per_second": 5.365,
-      "rms_dbfs": -22.686,
-      "active_fraction": 0.695684
+      "han_characters_per_second": 3.442,
+      "nonspace_characters_per_second": 4.131,
+      "rms_dbfs": -27.838,
+      "active_fraction": 0.585413
     },
     {
       "cue": 40,
-      "seconds": 3.788833,
-      "explicit_gap_seconds": 0.18,
+      "seconds": 4.3,
+      "explicit_gap_seconds": 0.0,
       "gap_peak": 0.0,
-      "han_characters_per_second": 4.751,
-      "nonspace_characters_per_second": 6.07,
-      "rms_dbfs": -22.921,
-      "active_fraction": 0.730788
+      "han_characters_per_second": 4.186,
+      "nonspace_characters_per_second": 5.349,
+      "rms_dbfs": -25.395,
+      "active_fraction": 0.700262
     },
     {
       "cue": 41,
-      "seconds": 6.155375,
-      "explicit_gap_seconds": 0.25,
+      "seconds": 7.169167,
+      "explicit_gap_seconds": 0.0,
       "gap_peak": 0.0,
-      "han_characters_per_second": 4.061,
-      "nonspace_characters_per_second": 5.361,
-      "rms_dbfs": -23.054,
-      "active_fraction": 0.680401
+      "han_characters_per_second": 3.487,
+      "nonspace_characters_per_second": 4.603,
+      "rms_dbfs": -27.067,
+      "active_fraction": 0.697013
     },
     {
       "cue": 42,
-      "seconds": 4.166875,
-      "explicit_gap_seconds": 0.18,
+      "seconds": 4.38,
+      "explicit_gap_seconds": 0.0,
       "gap_peak": 0.0,
-      "han_characters_per_second": 4.08,
-      "nonspace_characters_per_second": 4.56,
-      "rms_dbfs": -22.923,
-      "active_fraction": 0.692255
+      "han_characters_per_second": 3.881,
+      "nonspace_characters_per_second": 4.338,
+      "rms_dbfs": -25.352,
+      "active_fraction": 0.630594
     },
     {
       "cue": 43,
-      "seconds": 2.960833,
-      "explicit_gap_seconds": 0.18,
+      "seconds": 4.005,
+      "explicit_gap_seconds": 0.0,
       "gap_peak": 0.0,
-      "han_characters_per_second": 4.053,
-      "nonspace_characters_per_second": 4.391,
-      "rms_dbfs": -22.703,
-      "active_fraction": 0.704137
+      "han_characters_per_second": 2.996,
+      "nonspace_characters_per_second": 3.246,
+      "rms_dbfs": -28.557,
+      "active_fraction": 0.560726
     },
     {
       "cue": 44,
-      "seconds": 6.26175,
-      "explicit_gap_seconds": 0.18,
+      "seconds": 5.955,
+      "explicit_gap_seconds": 0.0,
       "gap_peak": 0.0,
-      "han_characters_per_second": 3.992,
-      "nonspace_characters_per_second": 4.472,
-      "rms_dbfs": -22.756,
-      "active_fraction": 0.696564
+      "han_characters_per_second": 4.198,
+      "nonspace_characters_per_second": 4.702,
+      "rms_dbfs": -25.284,
+      "active_fraction": 0.553177
     },
     {
       "cue": 45,
-      "seconds": 4.166417,
-      "explicit_gap_seconds": 0.25,
+      "seconds": 4.06,
+      "explicit_gap_seconds": 0.0,
       "gap_peak": 0.0,
-      "han_characters_per_second": 4.08,
-      "nonspace_characters_per_second": 4.56,
-      "rms_dbfs": -22.613,
-      "active_fraction": 0.716183
+      "han_characters_per_second": 4.187,
+      "nonspace_characters_per_second": 4.68,
+      "rms_dbfs": -24.478,
+      "active_fraction": 0.663064
     },
     {
       "cue": 46,
-      "seconds": 6.7405,
-      "explicit_gap_seconds": 0.18,
+      "seconds": 7.8,
+      "explicit_gap_seconds": 0.0,
       "gap_peak": 0.0,
-      "han_characters_per_second": 4.302,
-      "nonspace_characters_per_second": 4.747,
-      "rms_dbfs": -22.987,
-      "active_fraction": 0.695337
+      "han_characters_per_second": 3.718,
+      "nonspace_characters_per_second": 4.103,
+      "rms_dbfs": -26.462,
+      "active_fraction": 0.615187
     },
     {
       "cue": 47,
-      "seconds": 5.73125,
-      "explicit_gap_seconds": 0.18,
+      "seconds": 6.16,
+      "explicit_gap_seconds": 0.0,
       "gap_peak": 0.0,
-      "han_characters_per_second": 4.188,
-      "nonspace_characters_per_second": 4.711,
-      "rms_dbfs": -22.886,
-      "active_fraction": 0.710927
+      "han_characters_per_second": 3.896,
+      "nonspace_characters_per_second": 4.383,
+      "rms_dbfs": -25.362,
+      "active_fraction": 0.57408
     },
     {
       "cue": 48,
-      "seconds": 5.1185,
-      "explicit_gap_seconds": 0.25,
+      "seconds": 7.32,
+      "explicit_gap_seconds": 0.0,
       "gap_peak": 0.0,
-      "han_characters_per_second": 3.907,
-      "nonspace_characters_per_second": 4.494,
-      "rms_dbfs": -22.808,
-      "active_fraction": 0.731171
+      "han_characters_per_second": 2.732,
+      "nonspace_characters_per_second": 3.142,
+      "rms_dbfs": -26.574,
+      "active_fraction": 0.541815
     },
     {
       "cue": 49,
-      "seconds": 6.548792,
-      "explicit_gap_seconds": 0.18,
+      "seconds": 6.78,
+      "explicit_gap_seconds": 0.0,
       "gap_peak": 0.0,
-      "han_characters_per_second": 4.734,
-      "nonspace_characters_per_second": 5.039,
-      "rms_dbfs": -22.779,
-      "active_fraction": 0.695154
+      "han_characters_per_second": 4.572,
+      "nonspace_characters_per_second": 4.867,
+      "rms_dbfs": -25.422,
+      "active_fraction": 0.655678
     },
     {
       "cue": 50,
-      "seconds": 3.965042,
-      "explicit_gap_seconds": 0.18,
+      "seconds": 4.52,
+      "explicit_gap_seconds": 0.0,
       "gap_peak": 0.0,
-      "han_characters_per_second": 4.035,
-      "nonspace_characters_per_second": 4.54,
-      "rms_dbfs": -23.062,
-      "active_fraction": 0.705636
+      "han_characters_per_second": 3.54,
+      "nonspace_characters_per_second": 3.982,
+      "rms_dbfs": -26.484,
+      "active_fraction": 0.555254
     },
     {
       "cue": 51,
-      "seconds": 6.245833,
-      "explicit_gap_seconds": 0.49,
+      "seconds": 7.09,
+      "explicit_gap_seconds": 0.0,
       "gap_peak": 0.0,
-      "han_characters_per_second": 4.323,
-      "nonspace_characters_per_second": 4.643,
-      "rms_dbfs": -23.023,
-      "active_fraction": 0.676478
+      "han_characters_per_second": 3.808,
+      "nonspace_characters_per_second": 4.09,
+      "rms_dbfs": -24.331,
+      "active_fraction": 0.671656
     }
   ],
   "subtitles": {
     "cues": 51,
-    "max_boundary_delta_ms": 0.5
+    "max_boundary_delta_ms": 0.416667
   },
   "media": {
     "container": "mov,mp4,m4a,3gp,3g2,mj2",
@@ -614,99 +700,99 @@
     "audio_rate": "48000",
     "audio_channels": 1,
     "durations_seconds": {
-      "format": 261.416667,
-      "video": 261.416667,
-      "audio": 261.4
+      "format": 292.041667,
+      "video": 292.041667,
+      "audio": 292.041
     },
     "original_seconds": 257.25,
-    "duration_ratio": 1.016197,
+    "duration_ratio": 1.135245,
     "allowed_clock_tolerance_seconds": 0.12
   },
   "decode": {
-    "frames": 6274,
+    "frames": 7009,
     "finished": true
   },
   "decoded_audio": {
-    "samples": 12547072,
+    "samples": 14015488,
     "finite": true,
-    "peak": 0.854203,
-    "rms_dbfs": -15.843,
+    "peak": 0.884457,
+    "rms_dbfs": -17.438,
     "near_full_scale_fraction": 0.0,
-    "active_fraction_above_006": 0.767294
+    "active_fraction_above_006": 0.71154
   },
   "visual_samples": {
     "method": "Actual decoded video frames, not thumbnails supplied separately.",
     "samples": [
       {
-        "time_seconds": 1.6362,
+        "time_seconds": 1.87,
         "rgb_sha256": "ce5a6bd4fe279a34eb4dd689c757eef38b23d535d32b49e2c4e4b4f659e1fe9a",
         "mean_luma": 208.6945,
         "luma_standard_deviation": 73.1623
       },
       {
-        "time_seconds": 26.1392,
-        "rgb_sha256": "e21ff01ceece1671a1e4f58110d342796a2ff5f0b5ca61c52496371ec29907cf",
-        "mean_luma": 208.8216,
-        "luma_standard_deviation": 72.8835
+        "time_seconds": 29.2039,
+        "rgb_sha256": "564c366ba539c64cb1c71c7819ca7327d148564ed946220992b4d19988f1b6d3",
+        "mean_luma": 209.8424,
+        "luma_standard_deviation": 71.3305
       },
       {
-        "time_seconds": 66.9818,
-        "rgb_sha256": "bb7389ac08c2f48329868b2d7914282d9103323e59978e9a4f0da9436430bcd0",
-        "mean_luma": 207.8589,
-        "luma_standard_deviation": 73.6483
+        "time_seconds": 75.8178,
+        "rgb_sha256": "12e9a26137e5676068cebd903f3dce400c9ba17771f4e141954789f508505d6d",
+        "mean_luma": 207.8446,
+        "luma_standard_deviation": 73.6537
       },
       {
-        "time_seconds": 78.4176,
-        "rgb_sha256": "bc1a3e6e794844083c334fba523c0010a63706ee304f9af07f3dd7a07f8601b9",
-        "mean_luma": 208.5572,
-        "luma_standard_deviation": 72.6025
+        "time_seconds": 87.6118,
+        "rgb_sha256": "06c1be8d535cc7c885c996b346f9b80c34764dd0976647307bde9aaff35e5c0f",
+        "mean_luma": 208.7795,
+        "luma_standard_deviation": 72.3004
       },
       {
-        "time_seconds": 123.3139,
-        "rgb_sha256": "4941b3d3146fcba4a6157c0671d16dc4f6674c160457a507ca350cc35f39e896",
-        "mean_luma": 208.096,
-        "luma_standard_deviation": 72.2538
+        "time_seconds": 146.0196,
+        "rgb_sha256": "20ef40c1a2879478f7f35f3fabcb985969c065ffc1b325cc0d698e60965059db",
+        "mean_luma": 208.0873,
+        "luma_standard_deviation": 72.2863
       },
       {
-        "time_seconds": 130.6959,
-        "rgb_sha256": "e6093f949fe173811eb32acbf086788d11d2ade40ddfc21f8b3c9d36e6b69a53",
-        "mean_luma": 208.5736,
-        "luma_standard_deviation": 71.5535
+        "time_seconds": 146.2989,
+        "rgb_sha256": "c465f31576c3226856fbdc2dec00d4e8b433840ca55b087956e9ab0a45fb3e58",
+        "mean_luma": 208.087,
+        "luma_standard_deviation": 72.2863
       },
       {
-        "time_seconds": 182.9743,
-        "rgb_sha256": "85a0c4b6e8da033ad89d101e00e8a1697a38498f34232a6f70310c221c106c2c",
-        "mean_luma": 207.7567,
-        "luma_standard_deviation": 72.6366
+        "time_seconds": 204.4274,
+        "rgb_sha256": "920ff0bfc1fb488b8ef70e16883cba1b5d866f62268ff4f3fb5213d605def7a6",
+        "mean_luma": 207.7561,
+        "luma_standard_deviation": 72.6378
       },
       {
-        "time_seconds": 192.4773,
-        "rgb_sha256": "6e00247c5a49b4ed3a850e14b28f6cca811bd8689d32d79a793c2502cdf3b20c",
-        "mean_luma": 207.4525,
-        "luma_standard_deviation": 72.711
+        "time_seconds": 217.8175,
+        "rgb_sha256": "f8e2b5598f3003936d24219ba0522c333de49f38923de35208ce6c67937b3261",
+        "mean_luma": 207.4395,
+        "luma_standard_deviation": 72.7518
       },
       {
-        "time_seconds": 235.2527,
-        "rgb_sha256": "a6d6772e13e42ec7a2de641534d0a54ade49dc999fe07e178ee4d15ef5dc8dd2",
-        "mean_luma": 207.6218,
-        "luma_standard_deviation": 72.3451
+        "time_seconds": 262.8353,
+        "rgb_sha256": "bb9d1589f5ab635fbedc5121cea2d1b8a9138d4db70b391c77a50e0f557c6858",
+        "mean_luma": 207.5988,
+        "luma_standard_deviation": 72.3936
       }
     ],
     "distinct_rgb_samples": 9,
     "consecutive_mean_absolute_pixel_differences": [
-      1.33999,
-      7.67486,
-      1.3805,
-      9.06274,
-      1.89449,
-      6.84324,
-      9.03493,
-      7.91086
+      3.07262,
+      9.03302,
+      1.62667,
+      9.05144,
+      0.00073,
+      6.44727,
+      9.05161,
+      7.91382
     ],
     "limitations": "Motion and blank-frame checks do not establish beauty or conceptual correctness."
   },
   "contact_sheet": {
     "name": "ch02-03-modular-monolith.contact.png",
-    "sha256": "78a9831f229ff4a34c25446c8a54f4d6443ec6a5505ae40a6a838a771993c743"
+    "sha256": "772dbe060b1f48da3e4dd093768c0839fa6f7aebc02d92cf461bc9b42ac2f4e7"
   }
 }

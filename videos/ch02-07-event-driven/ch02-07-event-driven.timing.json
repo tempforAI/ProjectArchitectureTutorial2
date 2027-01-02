@@ -1,196 +1,316 @@
 {
   "id": "ch02-07-event-driven",
-  "model": "kokoro-int8-multi-lang-v1_1",
-  "speaker": 14,
+  "model": {
+    "id": "Qwen/Qwen3-TTS-12Hz-1.7B-CustomVoice",
+    "speaker": "serena",
+    "license": "Apache-2.0 (original model); MIT (inference code)",
+    "engine_repository": "ServeurpersoCom/qwentts.cpp",
+    "engine_revision": "f7e9ad57e01b2fb6a3f55785d683e09a19cc0153",
+    "ggml_revision": "9b044a1dabb929ba14444fab3fdff5ddebe067ee",
+    "conversion_repository": "Serveurperso/Qwen3-TTS-GGUF",
+    "conversion_revision": "b7ee2e8c7459c3bea99da23e3d178125a7d1713c",
+    "talker": {
+      "file": "qwen-talker-1.7b-customvoice-Q4_K_M.gguf",
+      "bytes": 1182631296,
+      "sha256": "cc328834a631bc08bf9f43e62fa23f8a1383d9b429864ce6690cfb172077fc4a"
+    },
+    "codec": {
+      "file": "qwen-tokenizer-12hz-Q8_0.gguf",
+      "bytes": 291150624,
+      "sha256": "1883beeed99348fc35e23dd225e9082f93f6f8c109330a33d935baa8acdbfd94"
+    },
+    "seed": 20270101,
+    "max_new_tokens": 1100,
+    "sample_rate": 24000,
+    "reference_audio": false,
+    "style": "用自然标准普通话。你在和坐在对面的同事解释一个真实业务例子，说得清楚、亲切。按意思连贯地讲，轻重有别，问句自然，不要朗诵或字字用力。",
+    "pause_policy": {
+      "id": "excess-near-silence-only-v1",
+      "frame_ms": 10,
+      "rms_dbfs_max": -48,
+      "peak_dbfs_max": -38,
+      "internal_trigger_ms": 850,
+      "edge_trigger_ms": 550,
+      "internal_keep_floor_ms": 550,
+      "internal_keep_ceiling_ms": 800,
+      "edge_keep_floor_ms": 180,
+      "edge_keep_ceiling_ms": 450
+    },
+    "grouping": {
+      "target": 95,
+      "cap": 152,
+      "max_cues": 7
+    },
+    "reference": {
+      "repository": "tempforAI/ProjectArchitectureTutorial3",
+      "source": "3cf5a1666b69183b34a09468f85d904d706213ad",
+      "actual_run": 53203091941,
+      "artifact_id": 18427716021,
+      "artifact_sha256": "82b3e3113f81d0fd3310380f6172b2034ef406c7a1d587cd150d674c52f24b90",
+      "user_preferred_edited_wav_sha256": "4adb084d02f0e317984048ad7620104fb215ae3bf91323a32de8f732e39530da",
+      "seconds": 45.111,
+      "original_raw_pcm_sha256": "57169cc91ab68ebc09e292bb1e284d3de442afd6f046fc24b524fa026efacbd0",
+      "human_sample_preference_confirmed": true,
+      "scope": "Voice and cadence only; V2 retains its own complete approved 42-lesson content."
+    },
+    "pronunciation_policy": {
+      "id": "verified-v3-spoken-name-v1",
+      "remove_typographic_quotes": true,
+      "SOAP": "S O A P",
+      "Redis": "R E D I S",
+      "redis_primary_seed": 20270102,
+      "caption_text_unchanged": true
+    },
+    "cadence_policy": {
+      "id": "actual-cadence-select-v1",
+      "primary_seed": 20270101,
+      "alternate_seed": 20270102,
+      "redis_primary_seed": 20270102,
+      "preferred_min_units_per_second": 3.1,
+      "preferred_max_units_per_second": 5.5,
+      "review_min_units_per_second": 2.65,
+      "review_max_units_per_second": 6.5,
+      "minimum_units_for_retry": 35,
+      "lexical_coverage_floor": 0.78,
+      "max_coverage_loss": 0.035,
+      "retry_min_units_per_second": 2.8,
+      "retry_max_units_per_second": 6.1
+    },
+    "redis_reference": {
+      "repository": "tempforAI/ProjectArchitectureTutorial3",
+      "source": "67534563c23f4e7142399e5d2ef668470c29f0ce",
+      "run": 53204353981,
+      "artifact_id": 18427951402,
+      "verified_spelling": "R E D I S",
+      "primary_seed": 20270102
+    },
+    "redis_group_seed": 20270102
+  },
+  "speaker": "serena",
+  "alignment_basis": "continuous paragraph audio > Paraformer lexical token onsets > monotone text alignment; zero estimated-duration cuts",
   "sample_rate": 24000,
-  "total_samples": 6310339,
+  "total_samples": 7019194,
   "lines": [
     {
+      "cue": 1,
       "scene": 0,
       "beat": 0,
       "caption": "“请做杯茶”是在派活儿；",
       "speech": "请做杯茶是在派活儿；",
-      "start_sample": 0,
-      "end_sample": 51884,
-      "next_sample": 56204,
       "focus": 0,
-      "transfer": null
+      "transfer": null,
+      "start_sample": 0,
+      "end_sample": 58080,
+      "next_sample": 58080,
+      "paragraph": 0
     },
     {
+      "cue": 2,
       "scene": 0,
       "beat": 0,
       "caption": "“二十三号茶好了”是在说一件已经发生的事。",
       "speech": "二十三号茶好了是在说一件已经发生的事。",
-      "start_sample": 56204,
-      "end_sample": 142889,
-      "next_sample": 147209,
       "focus": 0,
-      "transfer": null
+      "transfer": null,
+      "start_sample": 58080,
+      "end_sample": 171360,
+      "next_sample": 171360,
+      "paragraph": 0
     },
     {
+      "cue": 3,
       "scene": 0,
       "beat": 0,
       "caption": "柜台派活儿要有人接单，屏幕报告事实却不要求某个指定的人回答。",
       "speech": "柜台派活儿要有人接单，屏幕报告事实却不要求某个指定的人回答。",
-      "start_sample": 147209,
-      "end_sample": 292212,
-      "next_sample": 296532,
       "focus": 0,
-      "transfer": null
+      "transfer": null,
+      "start_sample": 171360,
+      "end_sample": 337560,
+      "next_sample": 337560,
+      "paragraph": 0
     },
     {
+      "cue": 4,
       "scene": 0,
       "beat": 0,
       "caption": "两种话听起来都像一条消息，背后的责任完全不一样。",
       "speech": "两种话听起来都像一条消息，背后的责任完全不一样。",
-      "start_sample": 296532,
-      "end_sample": 419521,
-      "next_sample": 425521,
       "focus": 0,
-      "transfer": null
+      "transfer": null,
+      "start_sample": 337560,
+      "end_sample": 488913,
+      "next_sample": 488913,
+      "paragraph": 0
     },
     {
+      "cue": 5,
       "scene": 0,
       "beat": 1,
       "caption": "叫号屏一亮，顾客取茶，店长记销量。",
       "speech": "叫号屏一亮，顾客取茶，店长记销量。",
-      "start_sample": 425521,
-      "end_sample": 512551,
-      "next_sample": 516871,
       "focus": 1,
-      "transfer": null
+      "transfer": null,
+      "start_sample": 488913,
+      "end_sample": 621393,
+      "next_sample": 621393,
+      "paragraph": 1
     },
     {
+      "cue": 6,
       "scene": 0,
       "beat": 1,
       "caption": "后厨不用知道谁在看这块屏。",
       "speech": "后厨不用知道谁在看这块屏。",
-      "start_sample": 516871,
-      "end_sample": 586167,
-      "next_sample": 590487,
       "focus": 1,
-      "transfer": null
+      "transfer": null,
+      "start_sample": 621393,
+      "end_sample": 704913,
+      "next_sample": 704913,
+      "paragraph": 1
     },
     {
+      "cue": 7,
       "scene": 0,
       "beat": 1,
       "caption": "要是改成顾客、收银台、店长依次向后厨要结果，前一位没答复，其他人也走不了。",
       "speech": "要是改成顾客、收银台、店长依次向后厨要结果，前一位没答复，其他人也走不了。",
-      "start_sample": 590487,
-      "end_sample": 783251,
-      "next_sample": 787571,
       "focus": 1,
-      "transfer": null
+      "transfer": null,
+      "start_sample": 704913,
+      "end_sample": 949713,
+      "next_sample": 949713,
+      "paragraph": 1
     },
     {
+      "cue": 8,
       "scene": 0,
       "beat": 1,
       "caption": "明天要加一张集点卡，后厨就要再打一通电话。",
       "speech": "明天要加一张集点卡，后厨就要再打一通电话。",
-      "start_sample": 787571,
-      "end_sample": 894113,
-      "next_sample": 900113,
       "focus": 1,
-      "transfer": null
+      "transfer": null,
+      "start_sample": 949713,
+      "end_sample": 1082193,
+      "next_sample": 1082193,
+      "paragraph": 1
     },
     {
+      "cue": 9,
       "scene": 0,
       "beat": 2,
       "caption": "订单也一样。",
       "speech": "订单也一样。",
-      "start_sample": 900113,
-      "end_sample": 931496,
-      "next_sample": 935816,
       "focus": 1,
-      "transfer": null
+      "transfer": null,
+      "start_sample": 1082193,
+      "end_sample": 1124793,
+      "next_sample": 1124793,
+      "paragraph": 2
     },
     {
+      "cue": 10,
       "scene": 0,
       "beat": 2,
       "caption": "要说的是“订单已创建”，而不是指挥某个部门“发条短信”。",
       "speech": "要说的是订单已创建，而不是指挥某个部门发条短信。",
-      "start_sample": 935816,
-      "end_sample": 1057344,
-      "next_sample": 1061664,
       "focus": 1,
-      "transfer": null
+      "transfer": null,
+      "start_sample": 1124793,
+      "end_sample": 1251633,
+      "next_sample": 1251633,
+      "paragraph": 2
     },
     {
+      "cue": 11,
       "scene": 0,
       "beat": 2,
       "caption": "由事实触发后续工作，叫事件驱动。",
       "speech": "由事实触发后续工作，叫事件驱动。",
-      "start_sample": 1061664,
-      "end_sample": 1148744,
-      "next_sample": 1153064,
       "focus": 1,
-      "transfer": null
+      "transfer": null,
+      "start_sample": 1251633,
+      "end_sample": 1350033,
+      "next_sample": 1350033,
+      "paragraph": 2
     },
     {
+      "cue": 12,
       "scene": 0,
       "beat": 2,
       "caption": "写下事实的一方叫生产者，关心它的人叫订阅者。",
       "speech": "写下事实的一方叫生产者，关心它的人叫订阅者。",
-      "start_sample": 1153064,
-      "end_sample": 1268088,
-      "next_sample": 1272408,
       "focus": 1,
-      "transfer": null
+      "transfer": null,
+      "start_sample": 1350033,
+      "end_sample": 1500753,
+      "next_sample": 1500753,
+      "paragraph": 2
     },
     {
+      "cue": 13,
       "scene": 0,
       "beat": 2,
       "caption": "中间保存和分发消息的地方，负责让两边不用约在同一秒钟工作。",
       "speech": "中间保存和分发消息的地方，负责让两边不用约在同一秒钟工作。",
-      "start_sample": 1272408,
-      "end_sample": 1414658,
-      "next_sample": 1420658,
       "focus": 1,
-      "transfer": null
+      "transfer": null,
+      "start_sample": 1500753,
+      "end_sample": 1643865,
+      "next_sample": 1643865,
+      "paragraph": 2
     },
     {
+      "cue": 14,
       "scene": 0,
       "beat": 3,
       "caption": "取餐号还是那一个，只是看见它的人，可以各自做不同的事。",
       "speech": "取餐号还是那一个，只是看见它的人，可以各自做不同的事。",
-      "start_sample": 1420658,
-      "end_sample": 1561383,
-      "next_sample": 1565703,
       "focus": 1,
-      "transfer": null
+      "transfer": null,
+      "start_sample": 1643865,
+      "end_sample": 1796025,
+      "next_sample": 1796025,
+      "paragraph": 3
     },
     {
+      "cue": 15,
       "scene": 0,
       "beat": 3,
       "caption": "比如通知每次要一秒，示例中的下单却约十毫秒就能返回。",
       "speech": "比如通知每次要一秒，示例中的下单却约十毫秒就能返回。",
-      "start_sample": 1565703,
-      "end_sample": 1700920,
-      "next_sample": 1705240,
       "focus": 1,
-      "transfer": null
+      "transfer": null,
+      "start_sample": 1796025,
+      "end_sample": 1961145,
+      "next_sample": 1961145,
+      "paragraph": 3
     },
     {
+      "cue": 16,
       "scene": 0,
       "beat": 3,
       "caption": "不是短信突然发得快了，是顾客不必在柜台等它发完。",
       "speech": "不是短信突然发得快了，是顾客不必在柜台等它发完。",
-      "start_sample": 1705240,
-      "end_sample": 1829207,
-      "next_sample": 1840967,
       "focus": 1,
-      "transfer": null
+      "transfer": null,
+      "start_sample": 1961145,
+      "end_sample": 2070105,
+      "next_sample": 2070105,
+      "paragraph": 3
     },
     {
+      "cue": 17,
       "scene": 1,
       "beat": 0,
       "caption": "订单写好以后，积分和通知各自订阅；",
       "speech": "订单写好以后，积分和通知各自订阅；",
-      "start_sample": 1840967,
-      "end_sample": 1929027,
-      "next_sample": 1933347,
       "focus": 0,
       "transfer": null,
+      "start_sample": 2070105,
+      "end_sample": 2183865,
+      "next_sample": 2183865,
+      "paragraph": 4,
       "diagram": {
         "mode": "fork",
         "paths": [],
@@ -200,15 +320,17 @@
       }
     },
     {
+      "cue": 18,
       "scene": 1,
       "beat": 0,
       "caption": "它们各有一本读到哪儿的账。",
       "speech": "它们各有一本读到哪儿的账。",
-      "start_sample": 1933347,
-      "end_sample": 1990961,
-      "next_sample": 1995281,
       "focus": 0,
       "transfer": null,
+      "start_sample": 2183865,
+      "end_sample": 2243625,
+      "next_sample": 2243625,
+      "paragraph": 4,
       "diagram": {
         "mode": "fork",
         "paths": [],
@@ -218,15 +340,17 @@
       }
     },
     {
+      "cue": 19,
       "scene": 1,
       "beat": 0,
       "caption": "消息按主题存放，主题又能分成几个分区，就像几条车道。",
       "speech": "消息按主题存放，主题又能分成几个分区，就像几条车道。",
-      "start_sample": 1995281,
-      "end_sample": 2132715,
-      "next_sample": 2137035,
       "focus": 0,
       "transfer": null,
+      "start_sample": 2243625,
+      "end_sample": 2399385,
+      "next_sample": 2399385,
+      "paragraph": 4,
       "diagram": {
         "mode": "fork",
         "paths": [],
@@ -236,15 +360,17 @@
       }
     },
     {
+      "cue": 20,
       "scene": 1,
       "beat": 0,
       "caption": "每个分区的消息都有自己的位置，消费者据此记下下次从哪里继续。",
       "speech": "每个分区的消息都有自己的位置，消费者据此记下下次从哪里继续。",
-      "start_sample": 2137035,
-      "end_sample": 2283855,
-      "next_sample": 2289855,
       "focus": 0,
       "transfer": null,
+      "start_sample": 2399385,
+      "end_sample": 2586585,
+      "next_sample": 2586585,
+      "paragraph": 4,
       "diagram": {
         "mode": "fork",
         "paths": [],
@@ -254,18 +380,20 @@
       }
     },
     {
+      "cue": 21,
       "scene": 1,
       "beat": 1,
       "caption": "积分暂停一会儿，通知还照发。",
       "speech": "积分暂停一会儿，通知还照发。",
-      "start_sample": 2289855,
-      "end_sample": 2363536,
-      "next_sample": 2367856,
       "focus": 2,
       "transfer": [
         0,
         2
       ],
+      "start_sample": 2586585,
+      "end_sample": 2663145,
+      "next_sample": 2663145,
+      "paragraph": 5,
       "diagram": {
         "mode": "fork",
         "paths": [
@@ -280,18 +408,20 @@
       }
     },
     {
+      "cue": 22,
       "scene": 1,
       "beat": 1,
       "caption": "积分恢复，就从自己上回停的地方接着读。",
       "speech": "积分恢复，就从自己上回停的地方接着读。",
-      "start_sample": 2367856,
-      "end_sample": 2456244,
-      "next_sample": 2460564,
       "focus": 1,
       "transfer": [
         0,
         1
       ],
+      "start_sample": 2663145,
+      "end_sample": 2767545,
+      "next_sample": 2767545,
+      "paragraph": 5,
       "diagram": {
         "mode": "fork",
         "paths": [
@@ -306,15 +436,17 @@
       }
     },
     {
+      "cue": 23,
       "scene": 1,
       "beat": 1,
       "caption": "配套例子把积分暂停，期间又接了三单。",
       "speech": "配套例子把积分暂停，期间又接了三单。",
-      "start_sample": 2460564,
-      "end_sample": 2557592,
-      "next_sample": 2561912,
       "focus": 1,
       "transfer": null,
+      "start_sample": 2767545,
+      "end_sample": 2859225,
+      "next_sample": 2859225,
+      "paragraph": 5,
       "diagram": {
         "mode": "fork",
         "paths": [],
@@ -324,15 +456,17 @@
       }
     },
     {
+      "cue": 24,
       "scene": 1,
       "beat": 1,
       "caption": "恢复以后，积分能把三笔补上，因为保留期内的消息还在，它也留着自己的读取位置。",
       "speech": "恢复以后，积分能把三笔补上，因为保留期内的消息还在，它也留着自己的读取位置。",
-      "start_sample": 2561912,
-      "end_sample": 2745599,
-      "next_sample": 2751599,
       "focus": 1,
       "transfer": null,
+      "start_sample": 2859225,
+      "end_sample": 3049607,
+      "next_sample": 3049607,
+      "paragraph": 5,
       "diagram": {
         "mode": "fork",
         "paths": [],
@@ -342,15 +476,17 @@
       }
     },
     {
+      "cue": 25,
       "scene": 1,
       "beat": 2,
       "caption": "同一组里添个同事是分摊活儿；",
       "speech": "同一组里添个同事是分摊活儿；",
-      "start_sample": 2751599,
-      "end_sample": 2819512,
-      "next_sample": 2823832,
       "focus": 1,
       "transfer": null,
+      "start_sample": 3049607,
+      "end_sample": 3136007,
+      "next_sample": 3136007,
+      "paragraph": 6,
       "diagram": {
         "mode": "fork",
         "paths": [],
@@ -360,15 +496,17 @@
       }
     },
     {
+      "cue": 26,
       "scene": 1,
       "beat": 2,
       "caption": "另开一个订阅组，才是另一拨人都收到。",
       "speech": "另开一个订阅组，才是另一拨人都收到。",
-      "start_sample": 2823832,
-      "end_sample": 2919447,
-      "next_sample": 2923767,
       "focus": 2,
       "transfer": null,
+      "start_sample": 3136007,
+      "end_sample": 3237287,
+      "next_sample": 3237287,
+      "paragraph": 6,
       "diagram": {
         "mode": "fork",
         "paths": [
@@ -387,15 +525,17 @@
       }
     },
     {
+      "cue": 27,
       "scene": 1,
       "beat": 2,
       "caption": "同一个分区在一个消费组里，同一时刻一般只交给一名成员。",
       "speech": "同一个分区在一个消费组里，同一时刻一般只交给一名成员。",
-      "start_sample": 2923767,
-      "end_sample": 3057696,
-      "next_sample": 3062016,
       "focus": 2,
       "transfer": null,
+      "start_sample": 3237287,
+      "end_sample": 3426407,
+      "next_sample": 3426407,
+      "paragraph": 6,
       "diagram": {
         "mode": "fork",
         "paths": [],
@@ -405,15 +545,17 @@
       }
     },
     {
+      "cue": 28,
       "scene": 1,
       "beat": 2,
       "caption": "分区只有两个，给这一组添第十个人也不一定有活。",
       "speech": "分区只有两个，给这一组添第十个人也不一定有活。",
-      "start_sample": 3062016,
-      "end_sample": 3175505,
-      "next_sample": 3179825,
       "focus": 2,
       "transfer": null,
+      "start_sample": 3426407,
+      "end_sample": 3596807,
+      "next_sample": 3596807,
+      "paragraph": 6,
       "diagram": {
         "mode": "fork",
         "paths": [],
@@ -423,15 +565,17 @@
       }
     },
     {
+      "cue": 29,
       "scene": 1,
       "beat": 2,
       "caption": "用订单号作消息键，有利于同一订单进同一分区，却不保证所有订单之间都排定先后。",
       "speech": "用订单号作消息键，有利于同一订单进同一分区，却不保证所有订单之间都排定先后。",
-      "start_sample": 3179825,
-      "end_sample": 3378004,
-      "next_sample": 3389764,
       "focus": 2,
       "transfer": null,
+      "start_sample": 3596807,
+      "end_sample": 3899927,
+      "next_sample": 3899927,
+      "paragraph": 6,
       "diagram": {
         "mode": "fork",
         "paths": [],
@@ -441,331 +585,387 @@
       }
     },
     {
+      "cue": 30,
       "scene": 2,
       "beat": 0,
       "caption": "先存订单再发消息，两步之间断电，账上有订单，积分却始终不来。",
       "speech": "先存订单再发消息，两步之间断电，账上有订单，积分却始终不来。",
-      "start_sample": 3389764,
-      "end_sample": 3553346,
-      "next_sample": 3557666,
       "focus": 0,
-      "transfer": null
+      "transfer": null,
+      "start_sample": 3899927,
+      "end_sample": 4106807,
+      "next_sample": 4106807,
+      "paragraph": 7
     },
     {
+      "cue": 31,
       "scene": 2,
       "beat": 0,
       "caption": "光看发布接口返回过成功，也不足以证明数据库里订单和事件都已留下。",
       "speech": "光看发布接口返回过成功，也不足以证明数据库里订单和事件都已留下。",
-      "start_sample": 3557666,
-      "end_sample": 3713962,
-      "next_sample": 3718282,
       "focus": 0,
-      "transfer": null
+      "transfer": null,
+      "start_sample": 4106807,
+      "end_sample": 4283447,
+      "next_sample": 4283447,
+      "paragraph": 7
     },
     {
+      "cue": 32,
       "scene": 2,
       "beat": 0,
       "caption": "两套存储不是一个写入动作。",
       "speech": "两套存储不是一个写入动作。",
-      "start_sample": 3718282,
-      "end_sample": 3785058,
-      "next_sample": 3791058,
       "focus": 0,
-      "transfer": null
+      "transfer": null,
+      "start_sample": 4283447,
+      "end_sample": 4360496,
+      "next_sample": 4360496,
+      "paragraph": 7
     },
     {
+      "cue": 33,
       "scene": 2,
       "beat": 1,
       "caption": "把待发事件和订单写进同一次事务，后台看到登记才发送；",
       "speech": "把待发事件和订单写进同一次事务，后台看到登记才发送；",
-      "start_sample": 3791058,
-      "end_sample": 3920775,
-      "next_sample": 3925095,
       "focus": 1,
       "transfer": [
         0,
         1
-      ]
+      ],
+      "start_sample": 4360496,
+      "end_sample": 4497536,
+      "next_sample": 4497536,
+      "paragraph": 8
     },
     {
+      "cue": 34,
       "scene": 2,
       "beat": 1,
       "caption": "失败还能补。",
       "speech": "失败还能补。",
-      "start_sample": 3925095,
-      "end_sample": 3959587,
-      "next_sample": 3963907,
       "focus": 1,
       "transfer": [
         0,
         1
-      ]
+      ],
+      "start_sample": 4497536,
+      "end_sample": 4530896,
+      "next_sample": 4530896,
+      "paragraph": 8
     },
     {
+      "cue": 35,
       "scene": 2,
       "beat": 1,
       "caption": "这份跟订单一起提交的待发登记就是本地发件箱。",
       "speech": "这份跟订单一起提交的待发登记就是本地发件箱。",
-      "start_sample": 3963907,
-      "end_sample": 4074155,
-      "next_sample": 4078475,
       "focus": 1,
       "transfer": [
         0,
         1
-      ]
+      ],
+      "start_sample": 4530896,
+      "end_sample": 4636016,
+      "next_sample": 4636016,
+      "paragraph": 8
     },
     {
+      "cue": 36,
       "scene": 2,
       "beat": 1,
       "caption": "后台负责重试，发完再标记。",
       "speech": "后台负责重试，发完再标记。",
-      "start_sample": 4078475,
-      "end_sample": 4154708,
-      "next_sample": 4159028,
       "focus": 1,
       "transfer": [
         0,
         1
-      ]
+      ],
+      "start_sample": 4636016,
+      "end_sample": 4704656,
+      "next_sample": 4704656,
+      "paragraph": 8
     },
     {
+      "cue": 37,
       "scene": 2,
       "beat": 1,
       "caption": "这能防漏发，不承诺只发一遍。",
       "speech": "这能防漏发，不承诺只发一遍。",
-      "start_sample": 4159028,
-      "end_sample": 4234898,
-      "next_sample": 4240898,
       "focus": 1,
       "transfer": [
         0,
         1
-      ]
+      ],
+      "start_sample": 4704656,
+      "end_sample": 4761339,
+      "next_sample": 4761339,
+      "paragraph": 8
     },
     {
+      "cue": 38,
       "scene": 2,
       "beat": 2,
       "caption": "消息也可能再来。",
       "speech": "消息也可能再来。",
-      "start_sample": 4240898,
-      "end_sample": 4284250,
-      "next_sample": 4288570,
       "focus": 2,
       "transfer": [
         1,
         2
-      ]
+      ],
+      "start_sample": 4761339,
+      "end_sample": 4832979,
+      "next_sample": 4832979,
+      "paragraph": 9
     },
     {
+      "cue": 39,
       "scene": 2,
       "beat": 2,
       "caption": "积分服务要把“办过的编号”和加分一起可靠地记下。",
       "speech": "积分服务要把办过的编号和加分一起可靠地记下。",
-      "start_sample": 4288570,
-      "end_sample": 4394387,
-      "next_sample": 4398707,
       "focus": 2,
       "transfer": [
         1,
         2
-      ]
+      ],
+      "start_sample": 4832979,
+      "end_sample": 4973979,
+      "next_sample": 4973979,
+      "paragraph": 9
     },
     {
+      "cue": 40,
       "scene": 2,
       "beat": 2,
       "caption": "比如积分已经加好，消费者还没来得及记下读到哪儿就重启。",
       "speech": "比如积分已经加好，消费者还没来得及记下读到哪儿就重启。",
-      "start_sample": 4398707,
-      "end_sample": 4533276,
-      "next_sample": 4537596,
       "focus": 2,
       "transfer": [
         1,
         2
-      ]
+      ],
+      "start_sample": 4973979,
+      "end_sample": 5154459,
+      "next_sample": 5154459,
+      "paragraph": 9
     },
     {
+      "cue": 41,
       "scene": 2,
       "beat": 2,
       "caption": "收到同一事件时，不能再送一份积分；",
       "speech": "收到同一事件时，不能再送一份积分；",
-      "start_sample": 4537596,
-      "end_sample": 4627334,
-      "next_sample": 4631654,
       "focus": 2,
       "transfer": [
         1,
         2
-      ]
+      ],
+      "start_sample": 5154459,
+      "end_sample": 5258619,
+      "next_sample": 5258619,
+      "paragraph": 9
     },
     {
+      "cue": 42,
       "scene": 2,
       "beat": 2,
       "caption": "去重标记和加分要一起生效。",
       "speech": "去重标记和加分要一起生效。",
-      "start_sample": 4631654,
-      "end_sample": 4698978,
-      "next_sample": 4710738,
       "focus": 2,
       "transfer": [
         1,
         2
-      ]
+      ],
+      "start_sample": 5258619,
+      "end_sample": 5354619,
+      "next_sample": 5354619,
+      "paragraph": 9
     },
     {
+      "cue": 43,
       "scene": 3,
       "beat": 0,
       "caption": "晚到几秒的积分可以补。",
       "speech": "晚到几秒的积分可以补。",
-      "start_sample": 4710738,
-      "end_sample": 4764204,
-      "next_sample": 4768524,
       "focus": 1,
-      "transfer": null
+      "transfer": null,
+      "start_sample": 5354619,
+      "end_sample": 5427459,
+      "next_sample": 5427459,
+      "paragraph": 10
     },
     {
+      "cue": 44,
       "scene": 3,
       "beat": 0,
       "caption": "要是柜台得立刻回答还有没有货，就别拿广播当答复。",
       "speech": "要是柜台得立刻回答还有没有货，就别拿广播当答复。",
-      "start_sample": 4768524,
-      "end_sample": 4887586,
-      "next_sample": 4891906,
       "focus": 1,
-      "transfer": null
+      "transfer": null,
+      "start_sample": 5427459,
+      "end_sample": 5540859,
+      "next_sample": 5540859,
+      "paragraph": 10
     },
     {
+      "cue": 45,
       "scene": 3,
       "beat": 0,
       "caption": "这也是为什么本例并不把库存预留随意改成事后通知。",
       "speech": "这也是为什么本例并不把库存预留随意改成事后通知。",
-      "start_sample": 4891906,
-      "end_sample": 5006601,
-      "next_sample": 5010921,
       "focus": 1,
-      "transfer": null
+      "transfer": null,
+      "start_sample": 5540859,
+      "end_sample": 5663259,
+      "next_sample": 5663259,
+      "paragraph": 10
     },
     {
+      "cue": 46,
       "scene": 3,
       "beat": 0,
       "caption": "店里可以允许积分晚到，并不表示能接受超卖。",
       "speech": "店里可以允许积分晚到，并不表示能接受超卖。",
-      "start_sample": 5010921,
-      "end_sample": 5118673,
-      "next_sample": 5124673,
       "focus": 1,
-      "transfer": null
+      "transfer": null,
+      "start_sample": 5663259,
+      "end_sample": 5755279,
+      "next_sample": 5755279,
+      "paragraph": 10
     },
     {
+      "cue": 47,
       "scene": 3,
       "beat": 1,
       "caption": "日志保留事件一段时间，新来的统计服务可以回放。",
       "speech": "日志保留事件一段时间，新来的统计服务可以回放。",
-      "start_sample": 5124673,
-      "end_sample": 5241372,
-      "next_sample": 5245692,
       "focus": 0,
-      "transfer": null
+      "transfer": null,
+      "start_sample": 5755279,
+      "end_sample": 5875759,
+      "next_sample": 5875759,
+      "paragraph": 11
     },
     {
+      "cue": 48,
       "scene": 3,
       "beat": 1,
       "caption": "过期的记录就找不回了。",
       "speech": "过期的记录就找不回了。",
-      "start_sample": 5245692,
-      "end_sample": 5300540,
-      "next_sample": 5304860,
       "focus": 0,
-      "transfer": null
+      "transfer": null,
+      "start_sample": 5875759,
+      "end_sample": 5927119,
+      "next_sample": 5927119,
+      "paragraph": 11
     },
     {
+      "cue": 49,
       "scene": 3,
       "beat": 1,
       "caption": "常用工具各有所长。",
       "speech": "常用工具各有所长。",
-      "start_sample": 5304860,
-      "end_sample": 5353834,
-      "next_sample": 5358154,
       "focus": 0,
-      "transfer": null
+      "transfer": null,
+      "start_sample": 5927119,
+      "end_sample": 5984359,
+      "next_sample": 5984359,
+      "paragraph": 11
     },
     {
+      "cue": 50,
       "scene": 3,
       "beat": 1,
       "caption": "Kafka 侧重保留和回放，RabbitMQ 擅长按规则投递。",
-      "speech": "Kafka 侧重保留和回放，Rabbit M Q 擅长按规则投递。",
-      "start_sample": 5358154,
-      "end_sample": 5476658,
-      "next_sample": 5480978,
+      "speech": "Kafka 侧重保留和回放，RabbitMQ 擅长按规则投递。",
       "focus": 0,
-      "transfer": null
+      "transfer": null,
+      "start_sample": 5984359,
+      "end_sample": 6123079,
+      "next_sample": 6123079,
+      "paragraph": 11
     },
     {
+      "cue": 51,
       "scene": 3,
       "beat": 1,
       "caption": "RocketMQ 则支持延迟消息，例如半小时后检查订单是否付款。",
-      "speech": "Rocket M Q 则支持延迟消息，例如半小时后检查订单是否付款。",
-      "start_sample": 5480978,
-      "end_sample": 5623978,
-      "next_sample": 5628298,
+      "speech": "RocketMQ 则支持延迟消息，例如半小时后检查订单是否付款。",
       "focus": 0,
-      "transfer": null
+      "transfer": null,
+      "start_sample": 6123079,
+      "end_sample": 6302719,
+      "next_sample": 6302719,
+      "paragraph": 11
     },
     {
+      "cue": 52,
       "scene": 3,
       "beat": 1,
       "caption": "先问要不要重读历史、消息何时该投给谁，再选工具。",
       "speech": "先问要不要重读历史、消息何时该投给谁，再选工具。",
-      "start_sample": 5628298,
-      "end_sample": 5762154,
-      "next_sample": 5768154,
       "focus": 0,
-      "transfer": null
+      "transfer": null,
+      "start_sample": 6302719,
+      "end_sample": 6475946,
+      "next_sample": 6475946,
+      "paragraph": 11
     },
     {
+      "cue": 53,
       "scene": 3,
       "beat": 2,
       "caption": "事件换来各自办事的自由，也让追一笔单子多走几站。",
       "speech": "事件换来各自办事的自由，也让追一笔单子多走几站。",
-      "start_sample": 5768154,
-      "end_sample": 5889426,
-      "next_sample": 5893746,
       "focus": 0,
-      "transfer": null
+      "transfer": null,
+      "start_sample": 6475946,
+      "end_sample": 6590066,
+      "next_sample": 6590066,
+      "paragraph": 12
     },
     {
+      "cue": 54,
       "scene": 3,
       "beat": 2,
       "caption": "接手之前先问清谁在等。",
       "speech": "接手之前先问清谁在等。",
-      "start_sample": 5893746,
-      "end_sample": 5952535,
-      "next_sample": 5956855,
       "focus": 0,
-      "transfer": null
+      "transfer": null,
+      "start_sample": 6590066,
+      "end_sample": 6659786,
+      "next_sample": 6659786,
+      "paragraph": 12
     },
     {
+      "cue": 55,
       "scene": 3,
       "beat": 2,
       "caption": "一笔交易没显示积分，查订单号和事件号，看事件有没有登记、后台发到哪里、积分组读到哪里。",
       "speech": "一笔交易没显示积分，查订单号和事件号，看事件有没有登记、后台发到哪里、积分组读到哪里。",
-      "start_sample": 5956855,
-      "end_sample": 6186746,
-      "next_sample": 6191066,
       "focus": 0,
-      "transfer": null
+      "transfer": null,
+      "start_sample": 6659786,
+      "end_sample": 6909866,
+      "next_sample": 6909866,
+      "paragraph": 12
     },
     {
+      "cue": 56,
       "scene": 3,
       "beat": 2,
       "caption": "原来一条同步调用的账，现在要沿着几本账追。",
       "speech": "原来一条同步调用的账，现在要沿着几本账追。",
-      "start_sample": 6191066,
-      "end_sample": 6298579,
-      "next_sample": 6310339,
       "focus": 0,
-      "transfer": null
+      "transfer": null,
+      "start_sample": 6909866,
+      "end_sample": 7019194,
+      "next_sample": 7019194,
+      "paragraph": 12
     }
-  ]
+  ],
+  "alignment_method": "continuous paragraph audio > Paraformer lexical token onsets > monotone text alignment; zero estimated-duration cuts",
+  "alignment_uncertainty": "Estimated lexical token onsets from actual audio, not exact separate synthesis boundaries; ambiguous alignments fail."
 }

@@ -1,20 +1,108 @@
 {
   "id": "ch04-08-nacos-consul",
-  "model": "kokoro-int8-multi-lang-v1_1",
-  "speaker": 14,
+  "model": {
+    "id": "Qwen/Qwen3-TTS-12Hz-1.7B-CustomVoice",
+    "speaker": "serena",
+    "license": "Apache-2.0 (original model); MIT (inference code)",
+    "engine_repository": "ServeurpersoCom/qwentts.cpp",
+    "engine_revision": "f7e9ad57e01b2fb6a3f55785d683e09a19cc0153",
+    "ggml_revision": "9b044a1dabb929ba14444fab3fdff5ddebe067ee",
+    "conversion_repository": "Serveurperso/Qwen3-TTS-GGUF",
+    "conversion_revision": "b7ee2e8c7459c3bea99da23e3d178125a7d1713c",
+    "talker": {
+      "file": "qwen-talker-1.7b-customvoice-Q4_K_M.gguf",
+      "bytes": 1182631296,
+      "sha256": "cc328834a631bc08bf9f43e62fa23f8a1383d9b429864ce6690cfb172077fc4a"
+    },
+    "codec": {
+      "file": "qwen-tokenizer-12hz-Q8_0.gguf",
+      "bytes": 291150624,
+      "sha256": "1883beeed99348fc35e23dd225e9082f93f6f8c109330a33d935baa8acdbfd94"
+    },
+    "seed": 20270101,
+    "max_new_tokens": 1100,
+    "sample_rate": 24000,
+    "reference_audio": false,
+    "style": "用自然标准普通话。你在和坐在对面的同事解释一个真实业务例子，说得清楚、亲切。按意思连贯地讲，轻重有别，问句自然，不要朗诵或字字用力。",
+    "pause_policy": {
+      "id": "excess-near-silence-only-v1",
+      "frame_ms": 10,
+      "rms_dbfs_max": -48,
+      "peak_dbfs_max": -38,
+      "internal_trigger_ms": 850,
+      "edge_trigger_ms": 550,
+      "internal_keep_floor_ms": 550,
+      "internal_keep_ceiling_ms": 800,
+      "edge_keep_floor_ms": 180,
+      "edge_keep_ceiling_ms": 450
+    },
+    "grouping": {
+      "target": 95,
+      "cap": 152,
+      "max_cues": 7
+    },
+    "reference": {
+      "repository": "tempforAI/ProjectArchitectureTutorial3",
+      "source": "3cf5a1666b69183b34a09468f85d904d706213ad",
+      "actual_run": 53203091941,
+      "artifact_id": 18427716021,
+      "artifact_sha256": "82b3e3113f81d0fd3310380f6172b2034ef406c7a1d587cd150d674c52f24b90",
+      "user_preferred_edited_wav_sha256": "4adb084d02f0e317984048ad7620104fb215ae3bf91323a32de8f732e39530da",
+      "seconds": 45.111,
+      "original_raw_pcm_sha256": "57169cc91ab68ebc09e292bb1e284d3de442afd6f046fc24b524fa026efacbd0",
+      "human_sample_preference_confirmed": true,
+      "scope": "Voice and cadence only; V2 retains its own complete approved 42-lesson content."
+    },
+    "pronunciation_policy": {
+      "id": "verified-v3-spoken-name-v1",
+      "remove_typographic_quotes": true,
+      "SOAP": "S O A P",
+      "Redis": "R E D I S",
+      "redis_primary_seed": 20270102,
+      "caption_text_unchanged": true
+    },
+    "cadence_policy": {
+      "id": "actual-cadence-select-v1",
+      "primary_seed": 20270101,
+      "alternate_seed": 20270102,
+      "redis_primary_seed": 20270102,
+      "preferred_min_units_per_second": 3.1,
+      "preferred_max_units_per_second": 5.5,
+      "review_min_units_per_second": 2.65,
+      "review_max_units_per_second": 6.5,
+      "minimum_units_for_retry": 35,
+      "lexical_coverage_floor": 0.78,
+      "max_coverage_loss": 0.035,
+      "retry_min_units_per_second": 2.8,
+      "retry_max_units_per_second": 6.1
+    },
+    "redis_reference": {
+      "repository": "tempforAI/ProjectArchitectureTutorial3",
+      "source": "67534563c23f4e7142399e5d2ef668470c29f0ce",
+      "run": 53204353981,
+      "artifact_id": 18427951402,
+      "verified_spelling": "R E D I S",
+      "primary_seed": 20270102
+    },
+    "redis_group_seed": 20270102
+  },
+  "speaker": "serena",
+  "alignment_basis": "continuous paragraph audio > Paraformer lexical token onsets > monotone text alignment; zero estimated-duration cuts",
   "sample_rate": 24000,
-  "total_samples": 6300895,
+  "total_samples": 7295186,
   "lines": [
     {
+      "cue": 1,
       "scene": 0,
       "beat": 0,
       "caption": "促销前多开了一个库存实例。",
       "speech": "促销前多开了一个库存实例。",
-      "start_sample": 0,
-      "end_sample": 67985,
-      "next_sample": 72305,
       "focus": 0,
       "transfer": null,
+      "start_sample": 0,
+      "end_sample": 79080,
+      "next_sample": 79080,
+      "paragraph": 0,
       "diagram": {
         "mode": "directory",
         "paths": [],
@@ -24,15 +112,17 @@
       }
     },
     {
+      "cue": 2,
       "scene": 0,
       "beat": 0,
       "caption": "如果每个订单程序都写死旧地址，多开的那台再空闲，也等不到顾客。",
       "speech": "如果每个订单程序都写死旧地址，多开的那台再空闲，也等不到顾客。",
-      "start_sample": 72305,
-      "end_sample": 229079,
-      "next_sample": 235079,
       "focus": 0,
       "transfer": null,
+      "start_sample": 79080,
+      "end_sample": 279960,
+      "next_sample": 279960,
+      "paragraph": 0,
       "diagram": {
         "mode": "directory",
         "paths": [],
@@ -42,18 +132,20 @@
       }
     },
     {
+      "cue": 3,
       "scene": 0,
       "beat": 1,
       "caption": "实例启动时，把名字、地址、端口登记到注册中心。",
       "speech": "实例启动时，把名字、地址、端口登记到注册中心。",
-      "start_sample": 235079,
-      "end_sample": 355898,
-      "next_sample": 360218,
       "focus": 1,
       "transfer": [
         0,
         1
       ],
+      "start_sample": 279960,
+      "end_sample": 450240,
+      "next_sample": 450240,
+      "paragraph": 0,
       "diagram": {
         "mode": "directory",
         "paths": [
@@ -68,15 +160,17 @@
       }
     },
     {
+      "cue": 4,
       "scene": 0,
       "beat": 1,
       "caption": "订单要查库存，按名字取一份名单，挑一台直接去问。",
       "speech": "订单要查库存，按名字取一份名单，挑一台直接去问。",
-      "start_sample": 360218,
-      "end_sample": 489798,
-      "next_sample": 495798,
       "focus": 2,
       "transfer": null,
+      "start_sample": 450240,
+      "end_sample": 616920,
+      "next_sample": 616920,
+      "paragraph": 0,
       "diagram": {
         "mode": "directory",
         "paths": [
@@ -95,15 +189,17 @@
       }
     },
     {
+      "cue": 5,
       "scene": 0,
       "beat": 2,
       "caption": "通讯录负责指路，不是传话筒。",
       "speech": "通讯录负责指路，不是传话筒。",
-      "start_sample": 495798,
-      "end_sample": 574881,
-      "next_sample": 579201,
       "focus": 1,
       "transfer": null,
+      "start_sample": 616920,
+      "end_sample": 692640,
+      "next_sample": 692640,
+      "paragraph": 0,
       "diagram": {
         "mode": "directory",
         "paths": [],
@@ -113,18 +209,20 @@
       }
     },
     {
+      "cue": 6,
       "scene": 0,
       "beat": 2,
       "caption": "真正查库存的请求，通常不用在通讯录里再转一道。",
       "speech": "真正查库存的请求，通常不用在通讯录里再转一道。",
-      "start_sample": 579201,
-      "end_sample": 696411,
-      "next_sample": 708171,
       "focus": 0,
       "transfer": [
         2,
         0
       ],
+      "start_sample": 692640,
+      "end_sample": 823089,
+      "next_sample": 823089,
+      "paragraph": 0,
       "diagram": {
         "mode": "directory",
         "paths": [
@@ -139,520 +237,612 @@
       }
     },
     {
+      "cue": 7,
       "scene": 1,
       "beat": 0,
       "caption": "示例里的注册中心定时问每个实例能不能接活。",
       "speech": "示例里的注册中心定时问每个实例能不能接活。",
-      "start_sample": 708171,
-      "end_sample": 800824,
-      "next_sample": 805144,
       "focus": 0,
-      "transfer": null
+      "transfer": null,
+      "start_sample": 823089,
+      "end_sample": 940689,
+      "next_sample": 940689,
+      "paragraph": 1
     },
     {
+      "cue": 8,
       "scene": 1,
       "beat": 0,
       "caption": "不健康的，从可用名单中摘掉。",
       "speech": "不健康的，从可用名单中摘掉。",
-      "start_sample": 805144,
-      "end_sample": 871128,
-      "next_sample": 877128,
       "focus": 0,
-      "transfer": null
+      "transfer": null,
+      "start_sample": 940689,
+      "end_sample": 1023729,
+      "next_sample": 1023729,
+      "paragraph": 1
     },
     {
+      "cue": 9,
       "scene": 1,
       "beat": 1,
       "caption": "订单方手上那份名单也要刷新。",
       "speech": "订单方手上那份名单也要刷新。",
-      "start_sample": 877128,
-      "end_sample": 949379,
-      "next_sample": 953699,
       "focus": 2,
       "transfer": [
         1,
         2
-      ]
+      ],
+      "start_sample": 1023729,
+      "end_sample": 1105089,
+      "next_sample": 1105089,
+      "paragraph": 1
     },
     {
+      "cue": 10,
       "scene": 1,
       "beat": 1,
       "caption": "所以刚下线时，仍可能碰到旧地址。",
       "speech": "所以刚下线时，仍可能碰到旧地址。",
-      "start_sample": 953699,
-      "end_sample": 1042608,
-      "next_sample": 1046928,
       "focus": 2,
       "transfer": [
         1,
         2
-      ]
+      ],
+      "start_sample": 1105089,
+      "end_sample": 1203129,
+      "next_sample": 1203129,
+      "paragraph": 1
     },
     {
+      "cue": 11,
       "scene": 1,
       "beat": 1,
       "caption": "健康检查不是能提前报信的水晶球。",
       "speech": "健康检查不是能提前报信的水晶球。",
-      "start_sample": 1046928,
-      "end_sample": 1124672,
-      "next_sample": 1130672,
       "focus": 2,
       "transfer": [
         1,
         2
-      ]
+      ],
+      "start_sample": 1203129,
+      "end_sample": 1327569,
+      "next_sample": 1327569,
+      "paragraph": 1
     },
     {
+      "cue": 12,
       "scene": 1,
       "beat": 2,
       "caption": "通讯录临时联系不上，是用最后一份已知名单，还是先暂缓？",
       "speech": "通讯录临时联系不上，是用最后一份已知名单，还是先暂缓？",
-      "start_sample": 1130672,
-      "end_sample": 1277691,
-      "next_sample": 1284891,
       "focus": 2,
-      "transfer": null
+      "transfer": null,
+      "start_sample": 1327569,
+      "end_sample": 1572849,
+      "next_sample": 1572849,
+      "paragraph": 1
     },
     {
+      "cue": 13,
       "scene": 1,
       "beat": 2,
       "caption": "要看打到旧实例和直接拒绝，各会给业务添什么乱子。",
       "speech": "要看打到旧实例和直接拒绝，各会给业务添什么乱子。",
-      "start_sample": 1284891,
-      "end_sample": 1408004,
-      "next_sample": 1419764,
       "focus": 2,
-      "transfer": null
+      "transfer": null,
+      "start_sample": 1572849,
+      "end_sample": 1733010,
+      "next_sample": 1733010,
+      "paragraph": 1
     },
     {
+      "cue": 14,
       "scene": 2,
       "beat": 0,
       "caption": "订单服务如果写死库存机器地址，增减一台都要改配置。",
       "speech": "订单服务如果写死库存机器地址，增减一台都要改配置。",
-      "start_sample": 1419764,
-      "end_sample": 1546506,
-      "next_sample": 1550826,
       "focus": 0,
-      "transfer": null
+      "transfer": null,
+      "start_sample": 1733010,
+      "end_sample": 1886250,
+      "next_sample": 1886250,
+      "paragraph": 2
     },
     {
+      "cue": 15,
       "scene": 2,
       "beat": 0,
       "caption": "库存服务启动时把服务名、地址、端口和健康入口报给登记处。",
       "speech": "库存服务启动时把服务名、地址、端口和健康入口报给登记处。",
-      "start_sample": 1550826,
-      "end_sample": 1686846,
-      "next_sample": 1691166,
       "focus": 0,
-      "transfer": null
+      "transfer": null,
+      "start_sample": 1886250,
+      "end_sample": 2083890,
+      "next_sample": 2083890,
+      "paragraph": 2
     },
     {
+      "cue": 16,
       "scene": 2,
       "beat": 0,
       "caption": "调用方查询的是名字；",
       "speech": "调用方查询的是名字；",
-      "start_sample": 1691166,
-      "end_sample": 1744764,
-      "next_sample": 1749084,
       "focus": 0,
-      "transfer": null
+      "transfer": null,
+      "start_sample": 2083890,
+      "end_sample": 2141490,
+      "next_sample": 2141490,
+      "paragraph": 2
     },
     {
+      "cue": 17,
       "scene": 2,
       "beat": 0,
       "caption": "真正处理订单的流量仍直接去选中的库存实例，不经登记处转发。",
       "speech": "真正处理订单的流量仍直接去选中的库存实例，不经登记处转发。",
-      "start_sample": 1749084,
-      "end_sample": 1886500,
-      "next_sample": 1892500,
       "focus": 0,
-      "transfer": null
+      "transfer": null,
+      "start_sample": 2141490,
+      "end_sample": 2316277,
+      "next_sample": 2316277,
+      "paragraph": 2
     },
     {
+      "cue": 18,
       "scene": 2,
       "beat": 1,
       "caption": "原工程让 Java 和 Python 各开两台库存实例，都登记到 Consul 的同一个名字下。",
       "speech": "原工程让 Java 和 Python 各开两台库存实例，都登记到 Consul 的同一个名字下。",
-      "start_sample": 1892500,
-      "end_sample": 2047694,
-      "next_sample": 2052014,
       "focus": 1,
-      "transfer": null
+      "transfer": null,
+      "start_sample": 2316277,
+      "end_sample": 2498677,
+      "next_sample": 2498677,
+      "paragraph": 3
     },
     {
+      "cue": 19,
       "scene": 2,
       "beat": 1,
       "caption": "让其中一台的健康接口报暂不可用；",
       "speech": "让其中一台的健康接口报暂不可用；",
-      "start_sample": 2052014,
-      "end_sample": 2129984,
-      "next_sample": 2134304,
       "focus": 1,
-      "transfer": null
+      "transfer": null,
+      "start_sample": 2498677,
+      "end_sample": 2585077,
+      "next_sample": 2585077,
+      "paragraph": 3
     },
     {
+      "cue": 20,
       "scene": 2,
       "beat": 1,
       "caption": "经过一次检测和名单传播，再次请求时就不应选到它。",
       "speech": "经过一次检测和名单传播，再次请求时就不应选到它。",
-      "start_sample": 2134304,
-      "end_sample": 2262325,
-      "next_sample": 2266645,
       "focus": 1,
-      "transfer": null
+      "transfer": null,
+      "start_sample": 2585077,
+      "end_sample": 2737717,
+      "next_sample": 2737717,
+      "paragraph": 3
     },
     {
+      "cue": 21,
       "scene": 2,
       "beat": 1,
       "caption": "调用方要明确只取健康实例，不能把登记在册当作正在接单。",
       "speech": "调用方要明确只取健康实例，不能把登记在册当作正在接单。",
-      "start_sample": 2266645,
-      "end_sample": 2405681,
-      "next_sample": 2411681,
       "focus": 1,
-      "transfer": null
+      "transfer": null,
+      "start_sample": 2737717,
+      "end_sample": 2929971,
+      "next_sample": 2929971,
+      "paragraph": 3
     },
     {
+      "cue": 22,
       "scene": 2,
       "beat": 2,
       "caption": "体检有间隔，本地还可能缓存了上一份名单。",
       "speech": "体检有间隔，本地还可能缓存了上一份名单。",
-      "start_sample": 2411681,
-      "end_sample": 2513407,
-      "next_sample": 2517727,
       "focus": 2,
-      "transfer": null
+      "transfer": null,
+      "start_sample": 2929971,
+      "end_sample": 3055131,
+      "next_sample": 3055131,
+      "paragraph": 4
     },
     {
+      "cue": 23,
       "scene": 2,
       "beat": 2,
       "caption": "旧地址仍被选到时，调用要设超时，有条件才试别的实例。",
       "speech": "旧地址仍被选到时，调用要设超时，有条件才试别的实例。",
-      "start_sample": 2517727,
-      "end_sample": 2657626,
-      "next_sample": 2661946,
       "focus": 2,
-      "transfer": null
+      "transfer": null,
+      "start_sample": 3055131,
+      "end_sample": 3213171,
+      "next_sample": 3213171,
+      "paragraph": 4
     },
     {
+      "cue": 24,
       "scene": 2,
       "beat": 2,
       "caption": "正常退出可以主动注销，但突然断电没机会告别，仍要靠检测发现。",
       "speech": "正常退出可以主动注销，但突然断电没机会告别，仍要靠检测发现。",
-      "start_sample": 2661946,
-      "end_sample": 2819195,
-      "next_sample": 2830955,
       "focus": 2,
-      "transfer": null
+      "transfer": null,
+      "start_sample": 3213171,
+      "end_sample": 3390531,
+      "next_sample": 3390531,
+      "paragraph": 4
     },
     {
+      "cue": 25,
       "scene": 3,
       "beat": 0,
       "caption": "晚上八点开活动，变化的不是库存服务在哪儿，而是它该按什么规矩办事。",
       "speech": "晚上八点开活动，变化的不是库存服务在哪儿，而是它该按什么规矩办事。",
-      "start_sample": 2830955,
-      "end_sample": 3003150,
-      "next_sample": 3007470,
       "focus": 1,
       "transfer": [
         0,
         1
-      ]
+      ],
+      "start_sample": 3390531,
+      "end_sample": 3596691,
+      "next_sample": 3596691,
+      "paragraph": 5
     },
     {
+      "cue": 26,
       "scene": 3,
       "beat": 0,
       "caption": "这时要用的是配置中心。",
       "speech": "这时要用的是配置中心。",
-      "start_sample": 3007470,
-      "end_sample": 3061629,
-      "next_sample": 3067629,
       "focus": 1,
       "transfer": [
         0,
         1
-      ]
+      ],
+      "start_sample": 3596691,
+      "end_sample": 3674091,
+      "next_sample": 3674091,
+      "paragraph": 5
     },
     {
+      "cue": 27,
       "scene": 3,
       "beat": 1,
       "caption": "程序拿着上次的配置版本去问，有新版本才取回来。",
       "speech": "程序拿着上次的配置版本去问，有新版本才取回来。",
-      "start_sample": 3067629,
-      "end_sample": 3187798,
-      "next_sample": 3192118,
       "focus": 2,
       "transfer": [
         1,
         2
-      ]
+      ],
+      "start_sample": 3674091,
+      "end_sample": 3820851,
+      "next_sample": 3820851,
+      "paragraph": 5
     },
     {
+      "cue": 28,
       "scene": 3,
       "beat": 1,
       "caption": "要真正不停机生效，应用自己也得会用新值。",
       "speech": "要真正不停机生效，应用自己也得会用新值。",
-      "start_sample": 3192118,
-      "end_sample": 3297275,
-      "next_sample": 3303275,
       "focus": 2,
       "transfer": [
         1,
         2
-      ]
+      ],
+      "start_sample": 3820851,
+      "end_sample": 3967971,
+      "next_sample": 3967971,
+      "paragraph": 5
     },
     {
+      "cue": 29,
       "scene": 3,
       "beat": 2,
       "caption": "各实例收到通知有先后。",
       "speech": "各实例收到通知有先后。",
-      "start_sample": 3303275,
-      "end_sample": 3360236,
-      "next_sample": 3364556,
       "focus": 2,
-      "transfer": null
+      "transfer": null,
+      "start_sample": 3967971,
+      "end_sample": 4030851,
+      "next_sample": 4030851,
+      "paragraph": 5
     },
     {
+      "cue": 30,
       "scene": 3,
       "beat": 2,
       "caption": "一次发错了，不会因为叫“中心”就变得安全；",
       "speech": "一次发错了，不会因为叫中心就变得安全；",
-      "start_sample": 3364556,
-      "end_sample": 3463245,
-      "next_sample": 3467565,
       "focus": 2,
-      "transfer": null
+      "transfer": null,
+      "start_sample": 4030851,
+      "end_sample": 4162851,
+      "next_sample": 4162851,
+      "paragraph": 5
     },
     {
+      "cue": 31,
       "scene": 3,
       "beat": 2,
       "caption": "先小范围生效，并保留退回旧版的办法。",
       "speech": "先小范围生效，并保留退回旧版的办法。",
-      "start_sample": 3467565,
-      "end_sample": 3563995,
-      "next_sample": 3575755,
       "focus": 2,
-      "transfer": null
+      "transfer": null,
+      "start_sample": 4162851,
+      "end_sample": 4257314,
+      "next_sample": 4257314,
+      "paragraph": 5
     },
     {
+      "cue": 32,
       "scene": 4,
       "beat": 0,
       "caption": "服务问配置中心有没有变化，如果没变，不必立刻返回再反复查询。",
       "speech": "服务问配置中心有没有变化，如果没变，不必立刻返回再反复查询。",
-      "start_sample": 3575755,
-      "end_sample": 3714984,
-      "next_sample": 3719304,
       "focus": 0,
-      "transfer": null
+      "transfer": null,
+      "start_sample": 4257314,
+      "end_sample": 4420154,
+      "next_sample": 4420154,
+      "paragraph": 6
     },
     {
+      "cue": 33,
       "scene": 4,
       "beat": 0,
       "caption": "请求可以先等着，改变时把新版本送回来，然后再发起下一次等待。",
       "speech": "请求可以先等着，改变时把新版本送回来，然后再发起下一次等待。",
-      "start_sample": 3719304,
-      "end_sample": 3875169,
-      "next_sample": 3879489,
       "focus": 0,
-      "transfer": null
+      "transfer": null,
+      "start_sample": 4420154,
+      "end_sample": 4587554,
+      "next_sample": 4587554,
+      "paragraph": 6
     },
     {
+      "cue": 34,
       "scene": 4,
       "beat": 0,
       "caption": "示例对比两种语言的客户端，生效都需要传播时间，并非所有机器同时切换。",
       "speech": "示例对比两种语言的客户端，生效都需要传播时间，并非所有机器同时切换。",
-      "start_sample": 3879489,
-      "end_sample": 4054980,
-      "next_sample": 4060980,
       "focus": 0,
-      "transfer": null
+      "transfer": null,
+      "start_sample": 4587554,
+      "end_sample": 4768034,
+      "next_sample": 4768034,
+      "paragraph": 6
     },
     {
+      "cue": 35,
       "scene": 4,
       "beat": 1,
       "caption": "修改一次配置不必重新发版，这是方便，也是风险。",
       "speech": "修改一次配置不必重新发版，这是方便，也是风险。",
-      "start_sample": 4060980,
-      "end_sample": 4180982,
-      "next_sample": 4185302,
       "focus": 1,
-      "transfer": null
+      "transfer": null,
+      "start_sample": 4768034,
+      "end_sample": 4918754,
+      "next_sample": 4918754,
+      "paragraph": 7
     },
     {
+      "cue": 36,
       "scene": 4,
       "beat": 1,
       "caption": "要校验格式，先让少量实例试新值，按版本看错误率，再扩大范围。",
       "speech": "要校验格式，先让少量实例试新值，按版本看错误率，再扩大范围。",
-      "start_sample": 4185302,
-      "end_sample": 4351613,
-      "next_sample": 4355933,
       "focus": 1,
-      "transfer": null
+      "transfer": null,
+      "start_sample": 4918754,
+      "end_sample": 5109314,
+      "next_sample": 5109314,
+      "paragraph": 7
     },
     {
+      "cue": 37,
       "scene": 4,
       "beat": 1,
       "caption": "出问题要能恢复上一版。",
       "speech": "出问题要能恢复上一版。",
-      "start_sample": 4355933,
-      "end_sample": 4411774,
-      "next_sample": 4416094,
       "focus": 1,
-      "transfer": null
+      "transfer": null,
+      "start_sample": 5109314,
+      "end_sample": 5184674,
+      "next_sample": 5184674,
+      "paragraph": 7
     },
     {
+      "cue": 38,
       "scene": 4,
       "beat": 1,
       "caption": "配置中心暂时断开时，已经生效的本地值和安全默认值要事先定好。",
       "speech": "配置中心暂时断开时，已经生效的本地值和安全默认值要事先定好。",
-      "start_sample": 4416094,
-      "end_sample": 4564001,
-      "next_sample": 4570001,
       "focus": 1,
-      "transfer": null
+      "transfer": null,
+      "start_sample": 5184674,
+      "end_sample": 5365826,
+      "next_sample": 5365826,
+      "paragraph": 7
     },
     {
+      "cue": 39,
       "scene": 4,
       "beat": 2,
       "caption": "网络有一段不通，发出稍旧的服务名单，有时比完全不给名单好；",
       "speech": "网络有一段不通，发出稍旧的服务名单，有时比完全不给名单好；",
-      "start_sample": 4570001,
-      "end_sample": 4718550,
-      "next_sample": 4722870,
       "focus": 2,
-      "transfer": null
+      "transfer": null,
+      "start_sample": 5365826,
+      "end_sample": 5531426,
+      "next_sample": 5531426,
+      "paragraph": 8
     },
     {
+      "cue": 40,
       "scene": 4,
       "beat": 2,
       "caption": "这要由可接受的失败行为决定。",
       "speech": "这要由可接受的失败行为决定。",
-      "start_sample": 4722870,
-      "end_sample": 4792345,
-      "next_sample": 4796665,
       "focus": 2,
-      "transfer": null
+      "transfer": null,
+      "start_sample": 5531426,
+      "end_sample": 5606786,
+      "next_sample": 5606786,
+      "paragraph": 8
     },
     {
+      "cue": 41,
       "scene": 4,
       "beat": 2,
       "caption": "做选主或关键配置时，过期答案可能更危险，不能照搬同一取舍。",
       "speech": "做选主或关键配置时，过期答案可能更危险，不能照搬同一取舍。",
-      "start_sample": 4796665,
-      "end_sample": 4950531,
-      "next_sample": 4954851,
       "focus": 2,
-      "transfer": null
+      "transfer": null,
+      "start_sample": 5606786,
+      "end_sample": 5766866,
+      "next_sample": 5766866,
+      "paragraph": 8
     },
     {
+      "cue": 42,
       "scene": 4,
       "beat": 2,
       "caption": "需要的是通讯录还是公告栏，先分清再挑工具。",
       "speech": "需要的是通讯录还是公告栏，先分清再挑工具。",
-      "start_sample": 4954851,
-      "end_sample": 5066392,
-      "next_sample": 5078152,
       "focus": 2,
-      "transfer": null
+      "transfer": null,
+      "start_sample": 5766866,
+      "end_sample": 5895746,
+      "next_sample": 5895746,
+      "paragraph": 8
     },
     {
+      "cue": 43,
       "scene": 5,
       "beat": 0,
       "caption": "几台稳定机器，一个域名加分流也能找到彼此。",
       "speech": "几台稳定机器，一个域名加分流也能找到彼此。",
-      "start_sample": 5078152,
-      "end_sample": 5184763,
-      "next_sample": 5189083,
       "focus": 0,
-      "transfer": null
+      "transfer": null,
+      "start_sample": 5895746,
+      "end_sample": 6024866,
+      "next_sample": 6024866,
+      "paragraph": 9
     },
     {
+      "cue": 44,
       "scene": 5,
       "beat": 0,
       "caption": "已经有编排平台，先看看它有没有现成的服务发现。",
       "speech": "已经有编排平台，先看看它有没有现成的服务发现。",
-      "start_sample": 5189083,
-      "end_sample": 5304778,
-      "next_sample": 5310778,
       "focus": 0,
-      "transfer": null
+      "transfer": null,
+      "start_sample": 6024866,
+      "end_sample": 6161906,
+      "next_sample": 6161906,
+      "paragraph": 9
     },
     {
+      "cue": 45,
       "scene": 5,
       "beat": 1,
       "caption": "实例老在增减、配置天天改，还要追查是谁改的，这时再比较专用工具。",
       "speech": "实例老在增减、配置天天改，还要追查是谁改的，这时再比较专用工具。",
-      "start_sample": 5310778,
-      "end_sample": 5487452,
-      "next_sample": 5491772,
       "focus": 2,
-      "transfer": null
+      "transfer": null,
+      "start_sample": 6161906,
+      "end_sample": 6393026,
+      "next_sample": 6393026,
+      "paragraph": 9
     },
     {
+      "cue": 46,
       "scene": 5,
       "beat": 1,
       "caption": "别只凭名字，把两种问题揉成一种。",
       "speech": "别只凭名字，把两种问题揉成一种。",
-      "start_sample": 5491772,
-      "end_sample": 5577232,
-      "next_sample": 5581552,
       "focus": 2,
-      "transfer": null
+      "transfer": null,
+      "start_sample": 6393026,
+      "end_sample": 6495746,
+      "next_sample": 6495746,
+      "paragraph": 9
     },
     {
+      "cue": 47,
       "scene": 5,
       "beat": 1,
       "caption": "已有容器平台，先看它自带的服务名和配置是否够用。",
       "speech": "已有容器平台，先看它自带的服务名和配置是否够用。",
-      "start_sample": 5581552,
-      "end_sample": 5701970,
-      "next_sample": 5706290,
       "focus": 2,
-      "transfer": null
+      "transfer": null,
+      "start_sample": 6495746,
+      "end_sample": 6665426,
+      "next_sample": 6665426,
+      "paragraph": 9
     },
     {
+      "cue": 48,
       "scene": 5,
       "beat": 1,
       "caption": "普通域名加负载均衡能解决的，不必再养一套登记服务。",
       "speech": "普通域名加负载均衡能解决的，不必再养一套登记服务。",
-      "start_sample": 5706290,
-      "end_sample": 5832169,
-      "next_sample": 5836489,
       "focus": 2,
-      "transfer": null
+      "transfer": null,
+      "start_sample": 6665426,
+      "end_sample": 6806066,
+      "next_sample": 6806066,
+      "paragraph": 10
     },
     {
+      "cue": 49,
       "scene": 5,
       "beat": 1,
       "caption": "需要跨语言、频繁变更或按版本审计时，再比较现有团队能运行的工具。",
       "speech": "需要跨语言、频繁变更或按版本审计时，再比较现有团队能运行的工具。",
-      "start_sample": 5836489,
-      "end_sample": 6005493,
-      "next_sample": 6009813,
       "focus": 2,
-      "transfer": null
+      "transfer": null,
+      "start_sample": 6806066,
+      "end_sample": 6986066,
+      "next_sample": 6986066,
+      "paragraph": 10
     },
     {
+      "cue": 50,
       "scene": 5,
       "beat": 1,
       "caption": "这两类工作，Nacos 和 Consul 都有相应能力。",
       "speech": "这两类工作，Nacos 和 Consul 都有相应能力。",
-      "start_sample": 6009813,
-      "end_sample": 6106186,
-      "next_sample": 6110506,
       "focus": 2,
-      "transfer": null
+      "transfer": null,
+      "start_sample": 6986066,
+      "end_sample": 7091186,
+      "next_sample": 7091186,
+      "paragraph": 10
     },
     {
+      "cue": 51,
       "scene": 5,
       "beat": 1,
       "caption": "选的时候看已有客户端怎么接、配置能否审计、实例掉线多久才会从名单消失。",
       "speech": "选的时候看已有客户端怎么接、配置能否审计、实例掉线多久才会从名单消失。",
-      "start_sample": 6110506,
-      "end_sample": 6289135,
-      "next_sample": 6300895,
       "focus": 2,
-      "transfer": null
+      "transfer": null,
+      "start_sample": 7091186,
+      "end_sample": 7295186,
+      "next_sample": 7295186,
+      "paragraph": 10
     }
-  ]
+  ],
+  "alignment_method": "continuous paragraph audio > Paraformer lexical token onsets > monotone text alignment; zero estimated-duration cuts",
+  "alignment_uncertainty": "Estimated lexical token onsets from actual audio, not exact separate synthesis boundaries; ambiguous alignments fail."
 }

@@ -1,590 +1,776 @@
 {
   "id": "ch05-02-cache-consistency",
-  "model": "kokoro-int8-multi-lang-v1_1",
-  "speaker": 14,
+  "model": {
+    "id": "Qwen/Qwen3-TTS-12Hz-1.7B-CustomVoice",
+    "speaker": "serena",
+    "license": "Apache-2.0 (original model); MIT (inference code)",
+    "engine_repository": "ServeurpersoCom/qwentts.cpp",
+    "engine_revision": "f7e9ad57e01b2fb6a3f55785d683e09a19cc0153",
+    "ggml_revision": "9b044a1dabb929ba14444fab3fdff5ddebe067ee",
+    "conversion_repository": "Serveurperso/Qwen3-TTS-GGUF",
+    "conversion_revision": "b7ee2e8c7459c3bea99da23e3d178125a7d1713c",
+    "talker": {
+      "file": "qwen-talker-1.7b-customvoice-Q4_K_M.gguf",
+      "bytes": 1182631296,
+      "sha256": "cc328834a631bc08bf9f43e62fa23f8a1383d9b429864ce6690cfb172077fc4a"
+    },
+    "codec": {
+      "file": "qwen-tokenizer-12hz-Q8_0.gguf",
+      "bytes": 291150624,
+      "sha256": "1883beeed99348fc35e23dd225e9082f93f6f8c109330a33d935baa8acdbfd94"
+    },
+    "seed": 20270101,
+    "max_new_tokens": 1100,
+    "sample_rate": 24000,
+    "reference_audio": false,
+    "style": "用自然标准普通话。你在和坐在对面的同事解释一个真实业务例子，说得清楚、亲切。按意思连贯地讲，轻重有别，问句自然，不要朗诵或字字用力。",
+    "pause_policy": {
+      "id": "excess-near-silence-only-v1",
+      "frame_ms": 10,
+      "rms_dbfs_max": -48,
+      "peak_dbfs_max": -38,
+      "internal_trigger_ms": 850,
+      "edge_trigger_ms": 550,
+      "internal_keep_floor_ms": 550,
+      "internal_keep_ceiling_ms": 800,
+      "edge_keep_floor_ms": 180,
+      "edge_keep_ceiling_ms": 450
+    },
+    "grouping": {
+      "target": 95,
+      "cap": 152,
+      "max_cues": 7
+    },
+    "reference": {
+      "repository": "tempforAI/ProjectArchitectureTutorial3",
+      "source": "3cf5a1666b69183b34a09468f85d904d706213ad",
+      "actual_run": 53203091941,
+      "artifact_id": 18427716021,
+      "artifact_sha256": "82b3e3113f81d0fd3310380f6172b2034ef406c7a1d587cd150d674c52f24b90",
+      "user_preferred_edited_wav_sha256": "4adb084d02f0e317984048ad7620104fb215ae3bf91323a32de8f732e39530da",
+      "seconds": 45.111,
+      "original_raw_pcm_sha256": "57169cc91ab68ebc09e292bb1e284d3de442afd6f046fc24b524fa026efacbd0",
+      "human_sample_preference_confirmed": true,
+      "scope": "Voice and cadence only; V2 retains its own complete approved 42-lesson content."
+    },
+    "pronunciation_policy": {
+      "id": "verified-v3-spoken-name-v1",
+      "remove_typographic_quotes": true,
+      "SOAP": "S O A P",
+      "Redis": "R E D I S",
+      "redis_primary_seed": 20270102,
+      "caption_text_unchanged": true
+    },
+    "cadence_policy": {
+      "id": "actual-cadence-select-v1",
+      "primary_seed": 20270101,
+      "alternate_seed": 20270102,
+      "redis_primary_seed": 20270102,
+      "preferred_min_units_per_second": 3.1,
+      "preferred_max_units_per_second": 5.5,
+      "review_min_units_per_second": 2.65,
+      "review_max_units_per_second": 6.5,
+      "minimum_units_for_retry": 35,
+      "lexical_coverage_floor": 0.78,
+      "max_coverage_loss": 0.035,
+      "retry_min_units_per_second": 2.8,
+      "retry_max_units_per_second": 6.1
+    },
+    "redis_reference": {
+      "repository": "tempforAI/ProjectArchitectureTutorial3",
+      "source": "67534563c23f4e7142399e5d2ef668470c29f0ce",
+      "run": 53204353981,
+      "artifact_id": 18427951402,
+      "verified_spelling": "R E D I S",
+      "primary_seed": 20270102
+    },
+    "redis_group_seed": 20270102
+  },
+  "speaker": "serena",
+  "alignment_basis": "continuous paragraph audio > Paraformer lexical token onsets > monotone text alignment; zero estimated-duration cuts",
   "sample_rate": 24000,
-  "total_samples": 5998807,
+  "total_samples": 6894812,
   "lines": [
     {
+      "cue": 1,
       "scene": 0,
       "beat": 0,
       "caption": "老板要把价格从一百调到两百。",
       "speech": "老板要把价格从一百调到两百。",
-      "start_sample": 0,
-      "end_sample": 71434,
-      "next_sample": 75754,
       "focus": 1,
       "transfer": [
         0,
         1
-      ]
+      ],
+      "start_sample": 0,
+      "end_sample": 84000,
+      "next_sample": 84000,
+      "paragraph": 0
     },
     {
+      "cue": 2,
       "scene": 0,
       "beat": 0,
       "caption": "先擦门口的小黑板，拿起笔，准备改账本。",
       "speech": "先擦门口的小黑板，拿起笔，准备改账本。",
-      "start_sample": 75754,
-      "end_sample": 173031,
-      "next_sample": 179031,
       "focus": 1,
       "transfer": [
         0,
         1
-      ]
+      ],
+      "start_sample": 84000,
+      "end_sample": 170880,
+      "next_sample": 170880,
+      "paragraph": 0
     },
     {
+      "cue": 3,
       "scene": 0,
       "beat": 1,
       "caption": "就这会儿，有人来查价。",
       "speech": "就这会儿，有人来查价。",
-      "start_sample": 179031,
-      "end_sample": 225237,
-      "next_sample": 229557,
       "focus": 2,
       "transfer": [
         1,
         2
-      ]
+      ],
+      "start_sample": 170880,
+      "end_sample": 221760,
+      "next_sample": 221760,
+      "paragraph": 0
     },
     {
+      "cue": 4,
       "scene": 0,
       "beat": 1,
       "caption": "黑板空着，他翻账本，看见一百，顺手又把一百抄回去。",
       "speech": "黑板空着，他翻账本，看见一百，顺手又把一百抄回去。",
-      "start_sample": 229557,
-      "end_sample": 348449,
-      "next_sample": 354449,
       "focus": 2,
       "transfer": [
         1,
         2
-      ]
+      ],
+      "start_sample": 221760,
+      "end_sample": 359040,
+      "next_sample": 359040,
+      "paragraph": 0
     },
     {
+      "cue": 5,
       "scene": 0,
       "beat": 2,
       "caption": "等老板改完，账本是两百，黑板还是一百。",
       "speech": "等老板改完，账本是两百，黑板还是一百。",
-      "start_sample": 354449,
-      "end_sample": 459609,
-      "next_sample": 463929,
       "focus": 3,
       "transfer": [
         2,
         3
-      ]
+      ],
+      "start_sample": 359040,
+      "end_sample": 451200,
+      "next_sample": 451200,
+      "paragraph": 0
     },
     {
+      "cue": 6,
       "scene": 0,
       "beat": 2,
       "caption": "这次不是数据库扛不住，而是两份数据对不上。",
       "speech": "这次不是数据库扛不住，而是两份数据对不上。",
-      "start_sample": 463929,
-      "end_sample": 577362,
-      "next_sample": 589122,
       "focus": 3,
       "transfer": [
         2,
         3
-      ]
+      ],
+      "start_sample": 451200,
+      "end_sample": 549120,
+      "next_sample": 549120,
+      "paragraph": 0
     },
     {
+      "cue": 7,
       "scene": 1,
       "beat": 0,
       "caption": "常用顺序是反过来：数据库提交成功，再删缓存。",
       "speech": "常用顺序是反过来：数据库提交成功，再删缓存。",
-      "start_sample": 589122,
-      "end_sample": 714820,
-      "next_sample": 719140,
       "focus": 1,
       "transfer": [
         0,
         1
-      ]
+      ],
+      "start_sample": 549120,
+      "end_sample": 679080,
+      "next_sample": 679080,
+      "paragraph": 1
     },
     {
+      "cue": 8,
       "scene": 1,
       "beat": 0,
       "caption": "下一次查不到副本，就从主库重新取。",
       "speech": "下一次查不到副本，就从主库重新取。",
-      "start_sample": 719140,
-      "end_sample": 812885,
-      "next_sample": 818885,
       "focus": 1,
       "transfer": [
         0,
         1
-      ]
+      ],
+      "start_sample": 679080,
+      "end_sample": 781440,
+      "next_sample": 781440,
+      "paragraph": 1
     },
     {
+      "cue": 9,
       "scene": 1,
       "beat": 1,
       "caption": "为什么不用直接把两百写上黑板？",
       "speech": "为什么不用直接把两百写上黑板？",
-      "start_sample": 818885,
-      "end_sample": 890466,
-      "next_sample": 897666,
       "focus": 1,
-      "transfer": null
+      "transfer": null,
+      "start_sample": 781440,
+      "end_sample": 857280,
+      "next_sample": 857280,
+      "paragraph": 1
     },
     {
+      "cue": 10,
       "scene": 1,
       "beat": 1,
       "caption": "要是两个人接连改价，写缓存的先后不一定跟提交账本的先后一致。",
       "speech": "要是两个人接连改价，写缓存的先后不一定跟提交账本的先后一致。",
-      "start_sample": 897666,
-      "end_sample": 1038751,
-      "next_sample": 1044751,
       "focus": 1,
-      "transfer": null
+      "transfer": null,
+      "start_sample": 857280,
+      "end_sample": 1004880,
+      "next_sample": 1004880,
+      "paragraph": 1
     },
     {
+      "cue": 11,
       "scene": 1,
       "beat": 2,
       "caption": "删掉是让别人下次重抄，不是承诺此刻所有人手里的那张小票都变了。",
       "speech": "删掉是让别人下次重抄，不是承诺此刻所有人手里的那张小票都变了。",
-      "start_sample": 1044751,
-      "end_sample": 1197134,
-      "next_sample": 1208894,
       "focus": 2,
       "transfer": [
         1,
         2
-      ]
+      ],
+      "start_sample": 1004880,
+      "end_sample": 1176249,
+      "next_sample": 1176249,
+      "paragraph": 1
     },
     {
+      "cue": 12,
       "scene": 2,
       "beat": 0,
       "caption": "黑板先写两百，改账本时却出了错，顾客看见了一个从没生效的价格。",
       "speech": "黑板先写两百，改账本时却出了错，顾客看见了一个从没生效的价格。",
-      "start_sample": 1208894,
-      "end_sample": 1365294,
-      "next_sample": 1369614,
       "focus": 0,
-      "transfer": null
+      "transfer": null,
+      "start_sample": 1176249,
+      "end_sample": 1358649,
+      "next_sample": 1358649,
+      "paragraph": 2
     },
     {
+      "cue": 13,
       "scene": 2,
       "beat": 0,
       "caption": "把两行代码挨着写，不会让缓存和数据库变成同一个事务。",
       "speech": "把两行代码挨着写，不会让缓存和数据库变成同一个事务。",
-      "start_sample": 1369614,
-      "end_sample": 1497915,
-      "next_sample": 1502235,
       "focus": 0,
-      "transfer": null
+      "transfer": null,
+      "start_sample": 1358649,
+      "end_sample": 1506969,
+      "next_sample": 1506969,
+      "paragraph": 2
     },
     {
+      "cue": 14,
       "scene": 2,
       "beat": 0,
       "caption": "两边是在不同的地方，任何一步都可能中断。",
       "speech": "两边是在不同的地方，任何一步都可能中断。",
-      "start_sample": 1502235,
-      "end_sample": 1605304,
-      "next_sample": 1611304,
       "focus": 0,
-      "transfer": null
+      "transfer": null,
+      "start_sample": 1506969,
+      "end_sample": 1597938,
+      "next_sample": 1597938,
+      "paragraph": 2
     },
     {
+      "cue": 15,
       "scene": 2,
       "beat": 1,
       "caption": "甲把价格改为两百，乙又改成三百；",
       "speech": "甲把价格改为两百，乙又改成三百；",
-      "start_sample": 1611304,
-      "end_sample": 1697511,
-      "next_sample": 1701831,
       "focus": 1,
-      "transfer": null
+      "transfer": null,
+      "start_sample": 1597938,
+      "end_sample": 1705458,
+      "next_sample": 1705458,
+      "paragraph": 3
     },
     {
+      "cue": 16,
       "scene": 2,
       "beat": 1,
       "caption": "主库已经确定三百最新。",
       "speech": "主库已经确定三百最新。",
-      "start_sample": 1701831,
-      "end_sample": 1760306,
-      "next_sample": 1764626,
       "focus": 1,
-      "transfer": null
+      "transfer": null,
+      "start_sample": 1705458,
+      "end_sample": 1768818,
+      "next_sample": 1768818,
+      "paragraph": 3
     },
     {
+      "cue": 17,
       "scene": 2,
       "beat": 1,
       "caption": "甲发出的缓存更新绕了远路，最后才抵达，又把两百盖回去。",
       "speech": "甲发出的缓存更新绕了远路，最后才抵达，又把两百盖回去。",
-      "start_sample": 1764626,
-      "end_sample": 1913078,
-      "next_sample": 1917398,
       "focus": 1,
-      "transfer": null
+      "transfer": null,
+      "start_sample": 1768818,
+      "end_sample": 1945458,
+      "next_sample": 1945458,
+      "paragraph": 3
     },
     {
+      "cue": 18,
       "scene": 2,
       "beat": 1,
       "caption": "删缓存的意思只是让这份副本失效，不争着把自己刚见到的值宣布为最新。",
       "speech": "删缓存的意思只是让这份副本失效，不争着把自己刚见到的值宣布为最新。",
-      "start_sample": 1917398,
-      "end_sample": 2080612,
-      "next_sample": 2086612,
       "focus": 1,
-      "transfer": null
+      "transfer": null,
+      "start_sample": 1945458,
+      "end_sample": 2124018,
+      "next_sample": 2124018,
+      "paragraph": 3
     },
     {
+      "cue": 19,
       "scene": 2,
       "beat": 2,
       "caption": "先擦黑板、后改账本，会给普通读者留一段抄旧价的机会。",
       "speech": "先擦黑板、后改账本，会给普通读者留一段抄旧价的机会。",
-      "start_sample": 2086612,
-      "end_sample": 2210933,
-      "next_sample": 2215253,
       "focus": 2,
-      "transfer": null
+      "transfer": null,
+      "start_sample": 2124018,
+      "end_sample": 2269818,
+      "next_sample": 2269818,
+      "paragraph": 4
     },
     {
+      "cue": 20,
       "scene": 2,
       "beat": 2,
       "caption": "先提交新价再擦板，普通的后续读取更容易抄到新价，故障窗口更小。",
       "speech": "先提交新价再擦板，普通的后续读取更容易抄到新价，故障窗口更小。",
-      "start_sample": 2215253,
-      "end_sample": 2375151,
-      "next_sample": 2379471,
       "focus": 2,
-      "transfer": null
+      "transfer": null,
+      "start_sample": 2269818,
+      "end_sample": 2456178,
+      "next_sample": 2456178,
+      "paragraph": 4
     },
     {
+      "cue": 21,
       "scene": 2,
       "beat": 2,
       "caption": "可别说从此绝对同步，早就出发的读者可能还在路上。",
       "speech": "可别说从此绝对同步，早就出发的读者可能还在路上。",
-      "start_sample": 2379471,
-      "end_sample": 2498526,
-      "next_sample": 2510286,
       "focus": 2,
-      "transfer": null
+      "transfer": null,
+      "start_sample": 2456178,
+      "end_sample": 2592498,
+      "next_sample": 2592498,
+      "paragraph": 4
     },
     {
+      "cue": 22,
       "scene": 3,
       "beat": 0,
       "caption": "原例故意让一次读取停在半路。",
       "speech": "原例故意让一次读取停在半路。",
-      "start_sample": 2510286,
-      "end_sample": 2576949,
-      "next_sample": 2581269,
       "focus": 1,
       "transfer": [
         0,
         1
-      ]
+      ],
+      "start_sample": 2592498,
+      "end_sample": 2690778,
+      "next_sample": 2690778,
+      "paragraph": 5
     },
     {
+      "cue": 23,
       "scene": 3,
       "beat": 0,
       "caption": "它先读到一百，却还没写缓存；",
       "speech": "它先读到一百，却还没写缓存；",
-      "start_sample": 2581269,
-      "end_sample": 2661643,
-      "next_sample": 2665963,
       "focus": 1,
       "transfer": [
         0,
         1
-      ]
+      ],
+      "start_sample": 2690778,
+      "end_sample": 2771658,
+      "next_sample": 2771658,
+      "paragraph": 5
     },
     {
+      "cue": 24,
       "scene": 3,
       "beat": 0,
       "caption": "这时老板改库、擦板，两个动作都办完了。",
       "speech": "这时老板改库、擦板，两个动作都办完了。",
-      "start_sample": 2665963,
-      "end_sample": 2763447,
-      "next_sample": 2769447,
       "focus": 1,
       "transfer": [
         0,
         1
-      ]
+      ],
+      "start_sample": 2771658,
+      "end_sample": 2896818,
+      "next_sample": 2896818,
+      "paragraph": 5
     },
     {
+      "cue": 25,
       "scene": 3,
       "beat": 1,
       "caption": "那个读者这才回来，把早先看到的一百抄上。",
       "speech": "那个读者这才回来，把早先看到的一百抄上。",
-      "start_sample": 2769447,
-      "end_sample": 2873879,
-      "next_sample": 2878199,
       "focus": 2,
       "transfer": [
         1,
         2
-      ]
+      ],
+      "start_sample": 2896818,
+      "end_sample": 3031938,
+      "next_sample": 3031938,
+      "paragraph": 5
     },
     {
+      "cue": 26,
       "scene": 3,
       "beat": 1,
       "caption": "可见顺序换对，只是缩小了出错机会，不是强一致。",
       "speech": "可见顺序换对，只是缩小了出错机会，不是强一致。",
-      "start_sample": 2878199,
-      "end_sample": 3004085,
-      "next_sample": 3010085,
       "focus": 2,
       "transfer": [
         1,
         2
-      ]
+      ],
+      "start_sample": 3031938,
+      "end_sample": 3236658,
+      "next_sample": 3236658,
+      "paragraph": 5
     },
     {
+      "cue": 27,
       "scene": 3,
       "beat": 2,
       "caption": "过期后重读、过一阵再删一次，能减轻影响。",
       "speech": "过期后重读、过一阵再删一次，能减轻影响。",
-      "start_sample": 3010085,
-      "end_sample": 3125539,
-      "next_sample": 3129859,
       "focus": 2,
-      "transfer": null
+      "transfer": null,
+      "start_sample": 3236658,
+      "end_sample": 3419298,
+      "next_sample": 3419298,
+      "paragraph": 5
     },
     {
+      "cue": 28,
       "scene": 3,
       "beat": 2,
       "caption": "若第二次删除只放在进程内存里，进程一停，这个提醒也会丢。",
       "speech": "若第二次删除只放在进程内存里，进程一停，这个提醒也会丢。",
-      "start_sample": 3129859,
-      "end_sample": 3265849,
-      "next_sample": 3277609,
       "focus": 2,
-      "transfer": null
+      "transfer": null,
+      "start_sample": 3419298,
+      "end_sample": 3624219,
+      "next_sample": 3624219,
+      "paragraph": 5
     },
     {
+      "cue": 29,
       "scene": 4,
       "beat": 0,
       "caption": "一个慢请求从读库到把旧值塞回缓存，具体要多久？",
       "speech": "一个慢请求从读库到把旧值塞回缓存，具体要多久？",
-      "start_sample": 3277609,
-      "end_sample": 3396665,
-      "next_sample": 3403865,
       "focus": 0,
-      "transfer": null
+      "transfer": null,
+      "start_sample": 3624219,
+      "end_sample": 3798819,
+      "next_sample": 3798819,
+      "paragraph": 6
     },
     {
+      "cue": 30,
       "scene": 4,
       "beat": 0,
       "caption": "如果从只读副本读取，还要考虑复制落后的时间。",
       "speech": "如果从只读副本读取，还要考虑复制落后的时间。",
-      "start_sample": 3403865,
-      "end_sample": 3517234,
-      "next_sample": 3521554,
       "focus": 0,
-      "transfer": null
+      "transfer": null,
+      "start_sample": 3798819,
+      "end_sample": 3919899,
+      "next_sample": 3919899,
+      "paragraph": 6
     },
     {
+      "cue": 31,
       "scene": 4,
       "beat": 0,
       "caption": "第二次删除放在这个窗口之后，是降低风险的补救，并非一个固定毫秒数就能证明没有旧值。",
       "speech": "第二次删除放在这个窗口之后，是降低风险的补救，并非一个固定毫秒数就能证明没有旧值。",
-      "start_sample": 3521554,
-      "end_sample": 3723610,
-      "next_sample": 3729610,
       "focus": 0,
-      "transfer": null
+      "transfer": null,
+      "start_sample": 3919899,
+      "end_sample": 4158732,
+      "next_sample": 4158732,
+      "paragraph": 6
     },
     {
+      "cue": 32,
       "scene": 4,
       "beat": 1,
       "caption": "让下单请求睡一会儿再擦板，顾客也要跟着等。",
       "speech": "让下单请求睡一会儿再擦板，顾客也要跟着等。",
-      "start_sample": 3729610,
-      "end_sample": 3837893,
-      "next_sample": 3842213,
       "focus": 1,
-      "transfer": null
+      "transfer": null,
+      "start_sample": 4158732,
+      "end_sample": 4259532,
+      "next_sample": 4259532,
+      "paragraph": 7
     },
     {
+      "cue": 33,
       "scene": 4,
       "beat": 1,
       "caption": "扔给后台线程，进程一退出提醒又丢了。",
       "speech": "扔给后台线程，进程一退出提醒又丢了。",
-      "start_sample": 3842213,
-      "end_sample": 3940417,
-      "next_sample": 3944737,
       "focus": 1,
-      "transfer": null
+      "transfer": null,
+      "start_sample": 4259532,
+      "end_sample": 4355052,
+      "next_sample": 4355052,
+      "paragraph": 7
     },
     {
+      "cue": 34,
       "scene": 4,
       "beat": 1,
       "caption": "若删除很重要，就让延迟消息或持久任务记录它，失败能再试；",
       "speech": "若删除很重要，就让延迟消息或持久任务记录它，失败能再试；",
-      "start_sample": 3944737,
-      "end_sample": 4092336,
-      "next_sample": 4096656,
       "focus": 1,
-      "transfer": null
+      "transfer": null,
+      "start_sample": 4355052,
+      "end_sample": 4512492,
+      "next_sample": 4512492,
+      "paragraph": 7
     },
     {
+      "cue": 35,
       "scene": 4,
       "beat": 1,
       "caption": "重复擦掉同一旧副本通常比永远不擦更可控。",
       "speech": "重复擦掉同一旧副本通常比永远不擦更可控。",
-      "start_sample": 4096656,
-      "end_sample": 4192591,
-      "next_sample": 4198591,
       "focus": 1,
-      "transfer": null
+      "transfer": null,
+      "start_sample": 4512492,
+      "end_sample": 4608012,
+      "next_sample": 4608012,
+      "paragraph": 7
     },
     {
+      "cue": 36,
       "scene": 4,
       "beat": 2,
       "caption": "商品可能从运营后台、导入程序或另一个服务改价。",
       "speech": "商品可能从运营后台、导入程序或另一个服务改价。",
-      "start_sample": 4198591,
-      "end_sample": 4316572,
-      "next_sample": 4320892,
       "focus": 2,
-      "transfer": null
+      "transfer": null,
+      "start_sample": 4608012,
+      "end_sample": 4745772,
+      "next_sample": 4745772,
+      "paragraph": 8
     },
     {
+      "cue": 37,
       "scene": 4,
       "beat": 2,
       "caption": "在每个入口实现一份删除逻辑，很容易漏。",
       "speech": "在每个入口实现一份删除逻辑，很容易漏。",
-      "start_sample": 4320892,
-      "end_sample": 4418482,
-      "next_sample": 4422802,
       "focus": 2,
-      "transfer": null
+      "transfer": null,
+      "start_sample": 4745772,
+      "end_sample": 4844172,
+      "next_sample": 4844172,
+      "paragraph": 8
     },
     {
+      "cue": 38,
       "scene": 4,
       "beat": 2,
       "caption": "可以从数据库的已提交变更日志产生失效事件，清理成功才确认；",
       "speech": "可以从数据库的已提交变更日志产生失效事件，清理成功才确认；",
-      "start_sample": 4422802,
-      "end_sample": 4565384,
-      "next_sample": 4569704,
       "focus": 2,
-      "transfer": null
+      "transfer": null,
+      "start_sample": 4844172,
+      "end_sample": 5012172,
+      "next_sample": 5012172,
+      "paragraph": 8
     },
     {
+      "cue": 39,
       "scene": 4,
       "beat": 2,
       "caption": "失败保留位置再试。",
       "speech": "失败保留位置再试。",
-      "start_sample": 4569704,
-      "end_sample": 4616644,
-      "next_sample": 4620964,
       "focus": 2,
-      "transfer": null
+      "transfer": null,
+      "start_sample": 5012172,
+      "end_sample": 5049612,
+      "next_sample": 5049612,
+      "paragraph": 8
     },
     {
+      "cue": 40,
       "scene": 4,
       "beat": 2,
       "caption": "多了这条链，也就多了积压、延迟和对账的运维责任。",
       "speech": "多了这条链，也就多了积压、延迟和对账的运维责任。",
-      "start_sample": 4620964,
-      "end_sample": 4743266,
-      "next_sample": 4747586,
       "focus": 2,
-      "transfer": null
+      "transfer": null,
+      "start_sample": 5049612,
+      "end_sample": 5192652,
+      "next_sample": 5192652,
+      "paragraph": 9
     },
     {
+      "cue": 41,
       "scene": 4,
       "beat": 2,
       "caption": "例如订阅 MySQL 的变更日志，再让清理程序按变更编号删 Redis 副本。",
-      "speech": "例如订阅 My S Q L 的变更日志，再让清理程序按变更编号删 Redis 副本。",
-      "start_sample": 4747586,
-      "end_sample": 4897091,
-      "next_sample": 4901411,
+      "speech": "例如订阅 MySQL 的变更日志，再让清理程序按变更编号删 R E D I S 副本。",
       "focus": 2,
-      "transfer": null
+      "transfer": null,
+      "start_sample": 5192652,
+      "end_sample": 5485452,
+      "next_sample": 5485452,
+      "paragraph": 9
     },
     {
+      "cue": 42,
       "scene": 4,
       "beat": 2,
       "caption": "若有人绕开业务服务直接改表，只要这次修改仍被日志捕捉，清理也有机会跟上。",
       "speech": "若有人绕开业务服务直接改表，只要这次修改仍被日志捕捉，清理也有机会跟上。",
-      "start_sample": 4901411,
-      "end_sample": 5087704,
-      "next_sample": 5099464,
       "focus": 2,
-      "transfer": null
+      "transfer": null,
+      "start_sample": 5485452,
+      "end_sample": 5680149,
+      "next_sample": 5680149,
+      "paragraph": 9
     },
     {
+      "cue": 43,
       "scene": 5,
       "beat": 0,
       "caption": "要是删除失败，不能只记一句日志就算完成。",
       "speech": "要是删除失败，不能只记一句日志就算完成。",
-      "start_sample": 5099464,
-      "end_sample": 5205088,
-      "next_sample": 5209408,
       "focus": 1,
-      "transfer": null
+      "transfer": null,
+      "start_sample": 5680149,
+      "end_sample": 5800509,
+      "next_sample": 5800509,
+      "paragraph": 10
     },
     {
+      "cue": 44,
       "scene": 5,
       "beat": 0,
       "caption": "可以把变更可靠地记下来，让后台补删、监控积压，并留对账办法。",
       "speech": "可以把变更可靠地记下来，让后台补删、监控积压，并留对账办法。",
-      "start_sample": 5209408,
-      "end_sample": 5363258,
-      "next_sample": 5367578,
       "focus": 1,
-      "transfer": null
+      "transfer": null,
+      "start_sample": 5800509,
+      "end_sample": 5982549,
+      "next_sample": 5982549,
+      "paragraph": 10
     },
     {
+      "cue": 45,
       "scene": 5,
       "beat": 0,
       "caption": "多台机器各有本地缓存，也要把失效通知送到各处；",
       "speech": "多台机器各有本地缓存，也要把失效通知送到各处；",
-      "start_sample": 5367578,
-      "end_sample": 5482725,
-      "next_sample": 5487045,
       "focus": 1,
-      "transfer": null
+      "transfer": null,
+      "start_sample": 5982549,
+      "end_sample": 6156309,
+      "next_sample": 6156309,
+      "paragraph": 10
     },
     {
+      "cue": 46,
       "scene": 5,
       "beat": 0,
       "caption": "只删共享缓存，别人手里那张小纸条还在。",
       "speech": "只删共享缓存，别人手里那张小纸条还在。",
-      "start_sample": 5487045,
-      "end_sample": 5590020,
-      "next_sample": 5594340,
       "focus": 1,
-      "transfer": null
+      "transfer": null,
+      "start_sample": 6156309,
+      "end_sample": 6288309,
+      "next_sample": 6288309,
+      "paragraph": 10
     },
     {
+      "cue": 47,
       "scene": 5,
       "beat": 0,
       "caption": "排查时要查哪份副本出了错，而不是笼统说数据库不一致。",
       "speech": "排查时要查哪份副本出了错，而不是笼统说数据库不一致。",
-      "start_sample": 5594340,
-      "end_sample": 5730576,
-      "next_sample": 5736576,
       "focus": 1,
-      "transfer": null
+      "transfer": null,
+      "start_sample": 6288309,
+      "end_sample": 6515349,
+      "next_sample": 6515349,
+      "paragraph": 10
     },
     {
+      "cue": 48,
       "scene": 5,
       "beat": 1,
       "caption": "图片说明晚一点更新，和付款差一百元，是两种生意。",
       "speech": "图片说明晚一点更新，和付款差一百元，是两种生意。",
-      "start_sample": 5736576,
-      "end_sample": 5866264,
-      "next_sample": 5870584,
       "focus": 2,
-      "transfer": null
+      "transfer": null,
+      "start_sample": 6515349,
+      "end_sample": 6698229,
+      "next_sample": 6698229,
+      "paragraph": 10
     },
     {
+      "cue": 49,
       "scene": 5,
       "beat": 1,
       "caption": "对账不能错的地方，让结算直接读取能作准的价格。",
       "speech": "对账不能错的地方，让结算直接读取能作准的价格。",
-      "start_sample": 5870584,
-      "end_sample": 5987047,
-      "next_sample": 5998807,
       "focus": 2,
-      "transfer": null
+      "transfer": null,
+      "start_sample": 6698229,
+      "end_sample": 6894812,
+      "next_sample": 6894812,
+      "paragraph": 10
     }
-  ]
+  ],
+  "alignment_method": "continuous paragraph audio > Paraformer lexical token onsets > monotone text alignment; zero estimated-duration cuts",
+  "alignment_uncertainty": "Estimated lexical token onsets from actual audio, not exact separate synthesis boundaries; ambiguous alignments fail."
 }

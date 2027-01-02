@@ -1,321 +1,461 @@
 {
   "id": "ch02-11-decision-tree",
-  "model": "kokoro-int8-multi-lang-v1_1",
-  "speaker": 14,
+  "model": {
+    "id": "Qwen/Qwen3-TTS-12Hz-1.7B-CustomVoice",
+    "speaker": "serena",
+    "license": "Apache-2.0 (original model); MIT (inference code)",
+    "engine_repository": "ServeurpersoCom/qwentts.cpp",
+    "engine_revision": "f7e9ad57e01b2fb6a3f55785d683e09a19cc0153",
+    "ggml_revision": "9b044a1dabb929ba14444fab3fdff5ddebe067ee",
+    "conversion_repository": "Serveurperso/Qwen3-TTS-GGUF",
+    "conversion_revision": "b7ee2e8c7459c3bea99da23e3d178125a7d1713c",
+    "talker": {
+      "file": "qwen-talker-1.7b-customvoice-Q4_K_M.gguf",
+      "bytes": 1182631296,
+      "sha256": "cc328834a631bc08bf9f43e62fa23f8a1383d9b429864ce6690cfb172077fc4a"
+    },
+    "codec": {
+      "file": "qwen-tokenizer-12hz-Q8_0.gguf",
+      "bytes": 291150624,
+      "sha256": "1883beeed99348fc35e23dd225e9082f93f6f8c109330a33d935baa8acdbfd94"
+    },
+    "seed": 20270101,
+    "max_new_tokens": 1100,
+    "sample_rate": 24000,
+    "reference_audio": false,
+    "style": "用自然标准普通话。你在和坐在对面的同事解释一个真实业务例子，说得清楚、亲切。按意思连贯地讲，轻重有别，问句自然，不要朗诵或字字用力。",
+    "pause_policy": {
+      "id": "excess-near-silence-only-v1",
+      "frame_ms": 10,
+      "rms_dbfs_max": -48,
+      "peak_dbfs_max": -38,
+      "internal_trigger_ms": 850,
+      "edge_trigger_ms": 550,
+      "internal_keep_floor_ms": 550,
+      "internal_keep_ceiling_ms": 800,
+      "edge_keep_floor_ms": 180,
+      "edge_keep_ceiling_ms": 450
+    },
+    "grouping": {
+      "target": 95,
+      "cap": 152,
+      "max_cues": 7
+    },
+    "reference": {
+      "repository": "tempforAI/ProjectArchitectureTutorial3",
+      "source": "3cf5a1666b69183b34a09468f85d904d706213ad",
+      "actual_run": 53203091941,
+      "artifact_id": 18427716021,
+      "artifact_sha256": "82b3e3113f81d0fd3310380f6172b2034ef406c7a1d587cd150d674c52f24b90",
+      "user_preferred_edited_wav_sha256": "4adb084d02f0e317984048ad7620104fb215ae3bf91323a32de8f732e39530da",
+      "seconds": 45.111,
+      "original_raw_pcm_sha256": "57169cc91ab68ebc09e292bb1e284d3de442afd6f046fc24b524fa026efacbd0",
+      "human_sample_preference_confirmed": true,
+      "scope": "Voice and cadence only; V2 retains its own complete approved 42-lesson content."
+    },
+    "pronunciation_policy": {
+      "id": "verified-v3-spoken-name-v1",
+      "remove_typographic_quotes": true,
+      "SOAP": "S O A P",
+      "Redis": "R E D I S",
+      "redis_primary_seed": 20270102,
+      "caption_text_unchanged": true
+    },
+    "cadence_policy": {
+      "id": "actual-cadence-select-v1",
+      "primary_seed": 20270101,
+      "alternate_seed": 20270102,
+      "redis_primary_seed": 20270102,
+      "preferred_min_units_per_second": 3.1,
+      "preferred_max_units_per_second": 5.5,
+      "review_min_units_per_second": 2.65,
+      "review_max_units_per_second": 6.5,
+      "minimum_units_for_retry": 35,
+      "lexical_coverage_floor": 0.78,
+      "max_coverage_loss": 0.035,
+      "retry_min_units_per_second": 2.8,
+      "retry_max_units_per_second": 6.1
+    },
+    "redis_reference": {
+      "repository": "tempforAI/ProjectArchitectureTutorial3",
+      "source": "67534563c23f4e7142399e5d2ef668470c29f0ce",
+      "run": 53204353981,
+      "artifact_id": 18427951402,
+      "verified_spelling": "R E D I S",
+      "primary_seed": 20270102
+    },
+    "redis_group_seed": 20270102
+  },
+  "speaker": "serena",
+  "alignment_basis": "continuous paragraph audio > Paraformer lexical token onsets > monotone text alignment; zero estimated-duration cuts",
   "sample_rate": 24000,
-  "total_samples": 5671615,
+  "total_samples": 6399942,
   "lines": [
     {
+      "cue": 1,
       "scene": 0,
       "beat": 0,
       "caption": "“用分层还是用微服务？”",
       "speech": "用分层还是用微服务？",
-      "start_sample": 0,
-      "end_sample": 52892,
-      "next_sample": 57212,
       "focus": 0,
-      "transfer": null
+      "transfer": null,
+      "start_sample": 0,
+      "end_sample": 82080,
+      "next_sample": 82080,
+      "paragraph": 0
     },
     {
+      "cue": 2,
       "scene": 0,
       "beat": 0,
       "caption": "这像在问“租几个店，还是厨房分几个工位”。",
       "speech": "这像在问租几个店，还是厨房分几个工位。",
-      "start_sample": 57212,
-      "end_sample": 153207,
-      "next_sample": 157527,
       "focus": 0,
-      "transfer": null
+      "transfer": null,
+      "start_sample": 82080,
+      "end_sample": 199680,
+      "next_sample": 199680,
+      "paragraph": 0
     },
     {
+      "cue": 3,
       "scene": 0,
       "beat": 0,
       "caption": "开几家店决定有几次开张、几份账本。",
       "speech": "开几家店决定有几次开张、几份账本。",
-      "start_sample": 157527,
-      "end_sample": 248852,
-      "next_sample": 253172,
       "focus": 0,
-      "transfer": null
+      "transfer": null,
+      "start_sample": 199680,
+      "end_sample": 300480,
+      "next_sample": 300480,
+      "paragraph": 0
     },
     {
+      "cue": 4,
       "scene": 0,
       "beat": 0,
       "caption": "改一次就要迁数据，还要调整团队的分工，所以先问部署；",
       "speech": "改一次就要迁数据，还要调整团队的分工，所以先问部署；",
-      "start_sample": 253172,
-      "end_sample": 391406,
-      "next_sample": 395726,
       "focus": 0,
-      "transfer": null
+      "transfer": null,
+      "start_sample": 300480,
+      "end_sample": 441120,
+      "next_sample": 441120,
+      "paragraph": 0
     },
     {
+      "cue": 5,
       "scene": 0,
       "beat": 0,
       "caption": "店内怎么分工能靠重构调整，后问。",
       "speech": "店内怎么分工能靠重构调整，后问。",
-      "start_sample": 395726,
-      "end_sample": 482048,
-      "next_sample": 488048,
       "focus": 0,
-      "transfer": null
+      "transfer": null,
+      "start_sample": 441120,
+      "end_sample": 538718,
+      "next_sample": 538718,
+      "paragraph": 0
     },
     {
+      "cue": 6,
       "scene": 0,
       "beat": 1,
       "caption": "开几家店和店里怎么分工，本来就能同时决定。",
       "speech": "开几家店和店里怎么分工，本来就能同时决定。",
-      "start_sample": 488048,
-      "end_sample": 595550,
-      "next_sample": 599870,
       "focus": 1,
-      "transfer": null
+      "transfer": null,
+      "start_sample": 538718,
+      "end_sample": 637838,
+      "next_sample": 637838,
+      "paragraph": 1
     },
     {
+      "cue": 7,
       "scene": 0,
       "beat": 1,
       "caption": "消息怎么递又是第三件事。",
       "speech": "消息怎么递又是第三件事。",
-      "start_sample": 599870,
-      "end_sample": 662817,
-      "next_sample": 667137,
       "focus": 1,
-      "transfer": null
+      "transfer": null,
+      "start_sample": 637838,
+      "end_sample": 719678,
+      "next_sample": 719678,
+      "paragraph": 1
     },
     {
+      "cue": 8,
       "scene": 0,
       "beat": 1,
       "caption": "程序可以一起发版，里头却分好订单和库存。",
       "speech": "程序可以一起发版，里头却分好订单和库存。",
-      "start_sample": 667137,
-      "end_sample": 774210,
-      "next_sample": 778530,
       "focus": 1,
-      "transfer": null
+      "transfer": null,
+      "start_sample": 719678,
+      "end_sample": 824318,
+      "next_sample": 824318,
+      "paragraph": 1
     },
     {
+      "cue": 9,
       "scene": 0,
       "beat": 1,
       "caption": "两个服务也可以都用分层。",
       "speech": "两个服务也可以都用分层。",
-      "start_sample": 778530,
-      "end_sample": 834760,
-      "next_sample": 839080,
       "focus": 1,
-      "transfer": null
+      "transfer": null,
+      "start_sample": 824318,
+      "end_sample": 895838,
+      "next_sample": 895838,
+      "paragraph": 1
     },
     {
+      "cue": 10,
       "scene": 0,
       "beat": 1,
       "caption": "别把这些名字排成只许选一项的菜单。",
       "speech": "别把这些名字排成只许选一项的菜单。",
-      "start_sample": 839080,
-      "end_sample": 916592,
-      "next_sample": 922592,
       "focus": 1,
-      "transfer": null
+      "transfer": null,
+      "start_sample": 895838,
+      "end_sample": 971922,
+      "next_sample": 971922,
+      "paragraph": 1
     },
     {
+      "cue": 11,
       "scene": 0,
       "beat": 2,
       "caption": "先看最贵的决定：谁可以不等别人，独立把一份程序发出去？",
       "speech": "先看最贵的决定：谁可以不等别人，独立把一份程序发出去？",
-      "start_sample": 922592,
-      "end_sample": 1067283,
-      "next_sample": 1074483,
       "focus": 0,
-      "transfer": null
+      "transfer": null,
+      "start_sample": 971922,
+      "end_sample": 1122642,
+      "next_sample": 1122642,
+      "paragraph": 2
     },
     {
+      "cue": 12,
       "scene": 0,
       "beat": 2,
       "caption": "如果要接一堆不能动的老系统，另问接口、审计和转换由谁管。",
       "speech": "如果要接一堆不能动的老系统，另问接口、审计和转换由谁管。",
-      "start_sample": 1074483,
-      "end_sample": 1214060,
-      "next_sample": 1218380,
       "focus": 0,
-      "transfer": null
+      "transfer": null,
+      "start_sample": 1122642,
+      "end_sample": 1299282,
+      "next_sample": 1299282,
+      "paragraph": 2
     },
     {
+      "cue": 13,
       "scene": 0,
       "beat": 2,
       "caption": "解决部门间集成的服务总线，不是微服务的必经阶段。",
       "speech": "解决部门间集成的服务总线，不是微服务的必经阶段。",
-      "start_sample": 1218380,
-      "end_sample": 1338385,
-      "next_sample": 1350145,
       "focus": 0,
-      "transfer": null
+      "transfer": null,
+      "start_sample": 1299282,
+      "end_sample": 1436562,
+      "next_sample": 1436562,
+      "paragraph": 2
     },
     {
+      "cue": 14,
       "scene": 1,
       "beat": 0,
       "caption": "四个人做社区团购，眼下是一组人发版。",
       "speech": "四个人做社区团购，眼下是一组人发版。",
-      "start_sample": 1350145,
-      "end_sample": 1447378,
-      "next_sample": 1451698,
       "focus": 0,
-      "transfer": null
+      "transfer": null,
+      "start_sample": 1436562,
+      "end_sample": 1534482,
+      "next_sample": 1534482,
+      "paragraph": 3
     },
     {
+      "cue": 15,
       "scene": 1,
       "beat": 0,
       "caption": "没有第二个组，就谈不上互相等发布。",
       "speech": "没有第二个组，就谈不上互相等发布。",
-      "start_sample": 1451698,
-      "end_sample": 1539491,
-      "next_sample": 1543811,
       "focus": 0,
-      "transfer": null
+      "transfer": null,
+      "start_sample": 1534482,
+      "end_sample": 1631922,
+      "next_sample": 1631922,
+      "paragraph": 3
     },
     {
+      "cue": 16,
       "scene": 1,
       "beat": 0,
       "caption": "决策树里先看有几支能独立交付的小组，不是数工位。",
       "speech": "决策树里先看有几支能独立交付的小组，不是数工位。",
-      "start_sample": 1543811,
-      "end_sample": 1658532,
-      "next_sample": 1662852,
       "focus": 0,
-      "transfer": null
+      "transfer": null,
+      "start_sample": 1631922,
+      "end_sample": 1771482,
+      "next_sample": 1771482,
+      "paragraph": 3
     },
     {
+      "cue": 17,
       "scene": 1,
       "beat": 0,
       "caption": "十个人每天共改同一个需求，分成三个群聊也不会自动变成三支独立团队。",
       "speech": "十个人每天共改同一个需求，分成三个群聊也不会自动变成三支独立团队。",
-      "start_sample": 1662852,
-      "end_sample": 1823910,
-      "next_sample": 1829910,
       "focus": 0,
-      "transfer": null
+      "transfer": null,
+      "start_sample": 1771482,
+      "end_sample": 1946268,
+      "next_sample": 1946268,
+      "paragraph": 3
     },
     {
+      "cue": 18,
       "scene": 1,
       "beat": 1,
       "caption": "但它还要做很多城市，库存、订单以后会各自变化。",
       "speech": "但它还要做很多城市，库存、订单以后会各自变化。",
-      "start_sample": 1829910,
-      "end_sample": 1951390,
-      "next_sample": 1955710,
       "focus": 1,
-      "transfer": null
+      "transfer": null,
+      "start_sample": 1946268,
+      "end_sample": 2124108,
+      "next_sample": 2124108,
+      "paragraph": 4
     },
     {
+      "cue": 19,
       "scene": 1,
       "beat": 1,
       "caption": "所以先在程序里守住边界。",
       "speech": "所以先在程序里守住边界。",
-      "start_sample": 1955710,
-      "end_sample": 2018652,
-      "next_sample": 2022972,
       "focus": 1,
-      "transfer": null
+      "transfer": null,
+      "start_sample": 2124108,
+      "end_sample": 2194908,
+      "next_sample": 2194908,
+      "paragraph": 4
     },
     {
+      "cue": 20,
       "scene": 1,
       "beat": 1,
       "caption": "商品目录规则少，可以简单分层；",
       "speech": "商品目录规则少，可以简单分层；",
-      "start_sample": 2022972,
-      "end_sample": 2107599,
-      "next_sample": 2111919,
       "focus": 1,
-      "transfer": null
+      "transfer": null,
+      "start_sample": 2194908,
+      "end_sample": 2276988,
+      "next_sample": 2276988,
+      "paragraph": 4
     },
     {
+      "cue": 21,
       "scene": 1,
       "beat": 1,
       "caption": "计价入口多、变动频繁，核心可以用可替换端口。",
       "speech": "计价入口多、变动频繁，核心可以用可替换端口。",
-      "start_sample": 2111919,
-      "end_sample": 2215884,
-      "next_sample": 2220204,
       "focus": 1,
-      "transfer": null
+      "transfer": null,
+      "start_sample": 2276988,
+      "end_sample": 2423388,
+      "next_sample": 2423388,
+      "paragraph": 4
     },
     {
+      "cue": 22,
       "scene": 1,
       "beat": 1,
       "caption": "两种写法并存，不影响全店用一份程序。",
       "speech": "两种写法并存，不影响全店用一份程序。",
-      "start_sample": 2220204,
-      "end_sample": 2318182,
-      "next_sample": 2324182,
       "focus": 1,
-      "transfer": null
+      "transfer": null,
+      "start_sample": 2423388,
+      "end_sample": 2535708,
+      "next_sample": 2535708,
+      "paragraph": 4
     },
     {
+      "cue": 23,
       "scene": 1,
       "beat": 2,
       "caption": "现在一起发版，不等于永远不拆。",
       "speech": "现在一起发版，不等于永远不拆。",
-      "start_sample": 2324182,
-      "end_sample": 2404417,
-      "next_sample": 2408737,
       "focus": 2,
       "transfer": [
         0,
         2
-      ]
+      ],
+      "start_sample": 2535708,
+      "end_sample": 2649468,
+      "next_sample": 2649468,
+      "paragraph": 5
     },
     {
+      "cue": 24,
       "scene": 1,
       "beat": 2,
       "caption": "哪一块真需要独立，再拿证据回来。",
       "speech": "哪一块真需要独立，再拿证据回来。",
-      "start_sample": 2408737,
-      "end_sample": 2492008,
-      "next_sample": 2496328,
       "focus": 2,
       "transfer": [
         0,
         2
-      ]
+      ],
+      "start_sample": 2649468,
+      "end_sample": 2743548,
+      "next_sample": 2743548,
+      "paragraph": 5
     },
     {
+      "cue": 25,
       "scene": 1,
       "beat": 2,
       "caption": "短命活动和长期团购也会得出不同答案。",
       "speech": "短命活动和长期团购也会得出不同答案。",
-      "start_sample": 2496328,
-      "end_sample": 2583627,
-      "next_sample": 2587947,
       "focus": 2,
       "transfer": [
         0,
         2
-      ]
+      ],
+      "start_sample": 2743548,
+      "end_sample": 2874108,
+      "next_sample": 2874108,
+      "paragraph": 5
     },
     {
+      "cue": 26,
       "scene": 1,
       "beat": 2,
       "caption": "后者值得先给业务划界，前者如果几周就结束，省下一套额外结构可能更合算。",
       "speech": "后者值得先给业务划界，前者如果几周就结束，省下一套额外结构可能更合算。",
-      "start_sample": 2587947,
-      "end_sample": 2766343,
-      "next_sample": 2778103,
       "focus": 2,
       "transfer": [
         0,
         2
-      ]
+      ],
+      "start_sample": 2874108,
+      "end_sample": 3125148,
+      "next_sample": 3125148,
+      "paragraph": 5
     },
     {
+      "cue": 27,
       "scene": 2,
       "beat": 0,
       "caption": "这个团购系统没拆服务，照样可以在下单后发个事件，让通知稍后再办。",
       "speech": "这个团购系统没拆服务，照样可以在下单后发个事件，让通知稍后再办。",
-      "start_sample": 2778103,
-      "end_sample": 2947373,
-      "next_sample": 2951693,
       "focus": 0,
       "transfer": [
         0,
         1
       ],
+      "start_sample": 3125148,
+      "end_sample": 3306108,
+      "next_sample": 3306108,
+      "paragraph": 6,
       "diagram": {
         "mode": "fork",
         "paths": [
@@ -330,15 +470,17 @@
       }
     },
     {
+      "cue": 28,
       "scene": 2,
       "beat": 0,
       "caption": "订单建成后，通知员需要的是已建单这个事实。",
       "speech": "订单建成后，通知员需要的是已建单这个事实。",
-      "start_sample": 2951693,
-      "end_sample": 3057372,
-      "next_sample": 3061692,
       "focus": 0,
       "transfer": null,
+      "start_sample": 3306108,
+      "end_sample": 3427068,
+      "next_sample": 3427068,
+      "paragraph": 6,
       "diagram": {
         "mode": "fork",
         "paths": [
@@ -353,15 +495,17 @@
       }
     },
     {
+      "cue": 29,
       "scene": 2,
       "beat": 0,
       "caption": "若现在必须知道还能不能卖，就不能用一条晚到的通知假装仓库已经回答。",
       "speech": "若现在必须知道还能不能卖，就不能用一条晚到的通知假装仓库已经回答。",
-      "start_sample": 3061692,
-      "end_sample": 3211580,
-      "next_sample": 3217580,
       "focus": 0,
       "transfer": null,
+      "start_sample": 3427068,
+      "end_sample": 3608748,
+      "next_sample": 3608748,
+      "paragraph": 6,
       "diagram": {
         "mode": "fork",
         "paths": [
@@ -376,18 +520,20 @@
       }
     },
     {
+      "cue": 30,
       "scene": 2,
       "beat": 1,
       "caption": "如果需要宕机后也能补办，就可靠地登记事件，不是内存里喊一句就够了。",
       "speech": "如果需要宕机后也能补办，就可靠地登记事件，不是内存里喊一句就够了。",
-      "start_sample": 3217580,
-      "end_sample": 3379977,
-      "next_sample": 3384297,
       "focus": 1,
       "transfer": [
         0,
         1
       ],
+      "start_sample": 3608748,
+      "end_sample": 3772428,
+      "next_sample": 3772428,
+      "paragraph": 7,
       "diagram": {
         "mode": "fork",
         "paths": [
@@ -402,15 +548,17 @@
       }
     },
     {
+      "cue": 31,
       "scene": 2,
       "beat": 1,
       "caption": "是一份程序时，可靠登记加本地后台也能办。",
       "speech": "是一份程序时，可靠登记加本地后台也能办。",
-      "start_sample": 3384297,
-      "end_sample": 3491803,
-      "next_sample": 3496123,
       "focus": 1,
       "transfer": null,
+      "start_sample": 3772428,
+      "end_sample": 3900108,
+      "next_sample": 3900108,
+      "paragraph": 7,
       "diagram": {
         "mode": "fork",
         "paths": [
@@ -425,15 +573,17 @@
       }
     },
     {
+      "cue": 32,
       "scene": 2,
       "beat": 1,
       "caption": "跨服务时再考虑消息中间件。",
       "speech": "跨服务时再考虑消息中间件。",
-      "start_sample": 3496123,
-      "end_sample": 3563878,
-      "next_sample": 3568198,
       "focus": 1,
       "transfer": null,
+      "start_sample": 3900108,
+      "end_sample": 3969708,
+      "next_sample": 3969708,
+      "paragraph": 7,
       "diagram": {
         "mode": "fork",
         "paths": [
@@ -448,15 +598,17 @@
       }
     },
     {
+      "cue": 33,
       "scene": 2,
       "beat": 1,
       "caption": "偶发短时的日报既可以交给函数，也不需要把整个商城改写成函数。",
       "speech": "偶发短时的日报既可以交给函数，也不需要把整个商城改写成函数。",
-      "start_sample": 3568198,
-      "end_sample": 3716716,
-      "next_sample": 3722716,
       "focus": 1,
       "transfer": null,
+      "start_sample": 3969708,
+      "end_sample": 4113180,
+      "next_sample": 4113180,
+      "paragraph": 7,
       "diagram": {
         "mode": "fork",
         "paths": [
@@ -471,15 +623,17 @@
       }
     },
     {
+      "cue": 34,
       "scene": 2,
       "beat": 2,
       "caption": "列表查得慢，可以另建读模型。",
       "speech": "列表查得慢，可以另建读模型。",
-      "start_sample": 3722716,
-      "end_sample": 3796900,
-      "next_sample": 3801220,
       "focus": 2,
       "transfer": null,
+      "start_sample": 4113180,
+      "end_sample": 4190940,
+      "next_sample": 4190940,
+      "paragraph": 8,
       "diagram": {
         "mode": "fork",
         "paths": [],
@@ -489,15 +643,17 @@
       }
     },
     {
+      "cue": 35,
       "scene": 2,
       "beat": 2,
       "caption": "不必为此把订单的全部变化都当成流水账。",
       "speech": "不必为此把订单的全部变化都当成流水账。",
-      "start_sample": 3801220,
-      "end_sample": 3887336,
-      "next_sample": 3891656,
       "focus": 2,
       "transfer": null,
+      "start_sample": 4190940,
+      "end_sample": 4298460,
+      "next_sample": 4298460,
+      "paragraph": 8,
       "diagram": {
         "mode": "fork",
         "paths": [],
@@ -507,15 +663,17 @@
       }
     },
     {
+      "cue": 36,
       "scene": 2,
       "beat": 2,
       "caption": "一个容易混淆的例子是主库负责写、从库负责读，它们仍可能保存同一种模型。",
       "speech": "一个容易混淆的例子是主库负责写、从库负责读，它们仍可能保存同一种模型。",
-      "start_sample": 3891656,
-      "end_sample": 4067467,
-      "next_sample": 4071787,
       "focus": 2,
       "transfer": null,
+      "start_sample": 4298460,
+      "end_sample": 4510620,
+      "next_sample": 4510620,
+      "paragraph": 8,
       "diagram": {
         "mode": "fork",
         "paths": [],
@@ -525,15 +683,17 @@
       }
     },
     {
+      "cue": 37,
       "scene": 2,
       "beat": 2,
       "caption": "只有按查询需要另做模型，才是命令与查询职责分离。",
       "speech": "只有按查询需要另做模型，才是命令与查询职责分离。",
-      "start_sample": 4071787,
-      "end_sample": 4194321,
-      "next_sample": 4206081,
       "focus": 2,
       "transfer": null,
+      "start_sample": 4510620,
+      "end_sample": 4658460,
+      "next_sample": 4658460,
+      "paragraph": 8,
       "diagram": {
         "mode": "fork",
         "paths": [],
@@ -543,114 +703,136 @@
       }
     },
     {
+      "cue": 38,
       "scene": 3,
       "beat": 0,
       "caption": "配套程序会给每个“是”和“否”都带上理由，而不是吐出一个架构名字。",
       "speech": "配套程序会给每个是和否都带上理由，而不是吐出一个架构名字。",
-      "start_sample": 4206081,
-      "end_sample": 4349763,
-      "next_sample": 4354083,
       "focus": 0,
-      "transfer": null
+      "transfer": null,
+      "start_sample": 4658460,
+      "end_sample": 4820580,
+      "next_sample": 4820580,
+      "paragraph": 9
     },
     {
+      "cue": 39,
       "scene": 3,
       "beat": 0,
       "caption": "树的每一题都有两条路：答是去哪儿，答否去哪儿，各自的理由是什么。",
       "speech": "树的每一题都有两条路：答是去哪儿，答否去哪儿，各自的理由是什么。",
-      "start_sample": 4354083,
-      "end_sample": 4511211,
-      "next_sample": 4515531,
       "focus": 0,
-      "transfer": null
+      "transfer": null,
+      "start_sample": 4820580,
+      "end_sample": 5001660,
+      "next_sample": 5001660,
+      "paragraph": 9
     },
     {
+      "cue": 40,
       "scene": 3,
       "beat": 0,
       "caption": "程序只负责走到下一题，团队负责验证答案所依赖的事实。",
       "speech": "程序只负责走到下一题，团队负责验证答案所依赖的事实。",
-      "start_sample": 4515531,
-      "end_sample": 4647183,
-      "next_sample": 4653183,
       "focus": 0,
-      "transfer": null
+      "transfer": null,
+      "start_sample": 5001660,
+      "end_sample": 5126940,
+      "next_sample": 5126940,
+      "paragraph": 9
     },
     {
+      "cue": 41,
       "scene": 3,
       "beat": 1,
       "caption": "另一个团队就算发布冲突很多，没有监控和清楚的边界，下一步仍是先补准备。",
       "speech": "另一个团队就算发布冲突很多，没有监控和清楚的边界，下一步仍是先补准备。",
-      "start_sample": 4653183,
-      "end_sample": 4832651,
-      "next_sample": 4836971,
       "focus": 1,
-      "transfer": null
+      "transfer": null,
+      "start_sample": 5126940,
+      "end_sample": 5311740,
+      "next_sample": 5311740,
+      "paragraph": 10
     },
     {
+      "cue": 42,
       "scene": 3,
       "beat": 1,
       "caption": "换个团队，边界已清楚，也有能力独立发布。",
       "speech": "换个团队，边界已清楚，也有能力独立发布。",
-      "start_sample": 4836971,
-      "end_sample": 4934385,
-      "next_sample": 4938705,
       "focus": 1,
-      "transfer": null
+      "transfer": null,
+      "start_sample": 5311740,
+      "end_sample": 5438940,
+      "next_sample": 5438940,
+      "paragraph": 10
     },
     {
+      "cue": 43,
       "scene": 3,
       "beat": 1,
       "caption": "若它真被局部扩容卡住，就可以挑一块业务开始拆。",
       "speech": "若它真被局部扩容卡住，就可以挑一块业务开始拆。",
-      "start_sample": 4938705,
-      "end_sample": 5055569,
-      "next_sample": 5059889,
       "focus": 1,
-      "transfer": null
+      "transfer": null,
+      "start_sample": 5438940,
+      "end_sample": 5564700,
+      "next_sample": 5564700,
+      "paragraph": 10
     },
     {
+      "cue": 44,
       "scene": 3,
       "beat": 1,
       "caption": "不是所有团队都要沿同一条成长路线走。",
       "speech": "不是所有团队都要沿同一条成长路线走。",
-      "start_sample": 5059889,
-      "end_sample": 5144095,
-      "next_sample": 5150095,
       "focus": 1,
-      "transfer": null
+      "transfer": null,
+      "start_sample": 5564700,
+      "end_sample": 5648469,
+      "next_sample": 5648469,
+      "paragraph": 10
     },
     {
+      "cue": 45,
       "scene": 3,
       "beat": 2,
       "caption": "评审最后记三句：今天选什么，愿意承担哪种代价，看到什么情况就重新选。",
       "speech": "评审最后记三句：今天选什么，愿意承担哪种代价，看到什么情况就重新选。",
-      "start_sample": 5150095,
-      "end_sample": 5335061,
-      "next_sample": 5339381,
       "focus": 2,
-      "transfer": null
+      "transfer": null,
+      "start_sample": 5648469,
+      "end_sample": 5892789,
+      "next_sample": 5892789,
+      "paragraph": 11
     },
     {
+      "cue": 46,
       "scene": 3,
       "beat": 2,
       "caption": "写成一份短决策记录，把暂时没选的方案也留下。",
       "speech": "写成一份短决策记录，把暂时没选的方案也留下。",
-      "start_sample": 5339381,
-      "end_sample": 5454527,
-      "next_sample": 5458847,
       "focus": 2,
-      "transfer": null
+      "transfer": null,
+      "start_sample": 5892789,
+      "end_sample": 6033429,
+      "next_sample": 6033429,
+      "paragraph": 11
     },
     {
+      "cue": 47,
       "scene": 3,
       "beat": 2,
       "caption": "半年后新人问为什么不用微服务，查的不是某位同事的偏好，而是当时的约束现在是否还在。",
       "speech": "半年后新人问为什么不用微服务，查的不是某位同事的偏好，而是当时的约束现在是否还在。",
-      "start_sample": 5458847,
-      "end_sample": 5659855,
-      "next_sample": 5671615,
       "focus": 2,
-      "transfer": null
+      "transfer": null,
+      "start_sample": 6033429,
+      "end_sample": 6399942,
+      "next_sample": 6399942,
+      "paragraph": 11
     }
-  ]
+  ],
+  "alignment_method": "continuous paragraph audio > Paraformer lexical token onsets > monotone text alignment; zero estimated-duration cuts",
+  "alignment_uncertainty": "Estimated lexical token onsets from actual audio, not exact separate synthesis boundaries; ambiguous alignments fail."
 }
