@@ -1,0 +1,62 @@
+name: Independently verify exact SOA lexeme edit without synthesizing
+on:
+  push:
+    branches: ['work/soa-lexeme-edit-review']
+    paths:
+      - 'course/soa-lexeme-edit-request.json'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: v2-exact-soa-lexeme-edit-no-new-synthesis
+  cancel-in-progress: false
+jobs:
+  actual-native-edit-review:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    env:
+      PYTHONUNBUFFERED: '1'
+      PYTHONDONTWRITEBYTECODE: '1'
+      PYTHONNOUSERSITE: '1'
+      OMP_NUM_THREADS: '2'
+      OPENBLAS_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: tempforAI/ProjectArchitectureTutorial2
+          ref: 883bf9118264eef778dcd18ea8037901f261b315
+          path: pinned-source
+          persist-credentials: false
+          fetch-depth: 1
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.12'
+      - name: Fixed speech recognition and acoustic analysis only; no TTS engine or weights
+        run: |
+          python -m venv "$RUNNER_TEMP/voice-review"
+          "$RUNNER_TEMP/voice-review/bin/python" -m pip --disable-pip-version-check install --only-binary=:all: --no-cache-dir numpy==2.3.5 sherpa-onnx==2.0.4 sherpa-onnx-core==2.0.4 pypinyin==0.55.0 scipy==1.17.0 praat-parselmouth==0.4.7
+      - name: Obtain exactly the two actual original official artifacts
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh api /repos/tempforAI/ProjectArchitectureTutorial2/actions/artifacts/18432692286/zip > "$RUNNER_TEMP/native-A.zip"
+          gh api /repos/tempforAI/ProjectArchitectureTutorial2/actions/artifacts/18434136744/zip > "$RUNNER_TEMP/native-B.zip"
+          echo 'a4937f98c43d13771c0ac8cdcc23ecc915e8dd8047db32fa0b5c0188e110118d  '"$RUNNER_TEMP/native-A.zip" | sha256sum -c -
+          echo '5825c6df7e9c9ce9ac0c6669ea05ec0645af05cf2b7768ab61d54bf01abe5eb6  '"$RUNNER_TEMP/native-B.zip" | sha256sum -c -
+      - name: Verify exact sample-copy edit, four strict actual cue anchors and eleven independent real audio windows
+        run: |
+          "$RUNNER_TEMP/voice-review/bin/python" -B tools/review_soa_lexeme_edit.py --source pinned-source --request course/soa-lexeme-edit-request.json --archive-A "$RUNNER_TEMP/native-A.zip" --archive-B "$RUNNER_TEMP/native-B.zip" --models "$RUNNER_TEMP/only-asr" --out "$RUNNER_TEMP/soa-lexeme-edit"
+      - name: Preserve actual sample-exact edited native PCM and complete independent review, never publish
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: actual-soa-native-lexeme-edit-review
+          path: ${{ runner.temp }}/soa-lexeme-edit/
+          if-no-files-found: warn
+          retention-days: 14
+          compression-level: 0
