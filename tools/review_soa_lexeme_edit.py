@@ -8,7 +8,7 @@ import argparse,hashlib,io,json,math,os,re,stat,subprocess,sys,tarfile,wave,zipf
 from pathlib import Path
 import numpy as np
 from scipy.signal import resample_poly
-REQUEST='183d35dfb60b2ec378b638d9b4290ac694b0b9882feb5c5ba274fa2f9eaa7115'
+REQUEST='5816517aae3d53c67162c6df8821c986f83b628779c1d2550c2b3d26651d8c56'
 def need(x,msg):
  if not x:raise ValueError(msg)
 def sha(b):return hashlib.sha256(b).hexdigest()
