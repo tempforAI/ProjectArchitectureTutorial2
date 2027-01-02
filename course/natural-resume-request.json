@@ -7,97 +7,34 @@
   "entries": [
     {
       "engine": "qwen",
-      "batch": "09",
-      "origin_job": 164767628802,
+      "batch": "12",
+      "origin_job": 164767628864,
       "diagnostic": {
-        "id": 18431506003,
-        "bytes": 40317980,
-        "digest": "sha256:36bebaf6a715b24117569372a8f9d585ddf71754bf631380a31dfcabc13761e3"
+        "id": 18433900312,
+        "bytes": 29893951,
+        "digest": "sha256:8fe724ac6f55022361737023ceafa0dc29bc2e32e2e101ab26c69dba748a7eca"
       },
       "completed": {
-        "id": 18431695240,
-        "bytes": 5564340,
-        "digest": "sha256:b61e00ac4cb3809600b65b4a8d6c6ce81597ac01ec9d2cf4ed44f34f5111613a"
+        "id": 18433645880,
+        "bytes": 7409717,
+        "digest": "sha256:9ad318e6a80f32e77f4138d1b4c70f4ece182681fa184c86f2968aad8706c11f"
       },
-      "resegment_hints": [],
       "replace_groups": [
         {
-          "id": "ch04-01-redis",
-          "group": 9,
+          "id": "ch04-06-mongodb",
+          "group": 7,
           "cues": [
-            48,
-            49,
-            50,
-            51,
-            52,
-            53,
-            54
+            33,
+            34,
+            35,
+            36
           ],
-          "old_raw_sha256": "7b579c3642a8dcf8ccc1a66e1d9950cb07c3cb2b0046fffffe61355532251139",
-          "old_meta_sha256": "e06024d74c3dbeb3009e8851c822311255d0cb327b5a23db36d25e9e7ebbb517",
-          "failure_sha256": "e85c7970d70b7d2a40e8307576822ea64c52ead634d31a8e16943379751fe306",
-          "original_failure": "paragraph differs substantially from synthesized text",
-          "reason": "Actual two original seven-cue takes fully speech-verified; saved seed02 strict full cue clock and major improvement in critical term 布隆, 2.134 seconds longer with all other vocabulary present. Reuse exact recorded alternative and no new synthesis.",
-          "saved_alternate": {
-            "seed": 20270102,
-            "wav_sha256": "2cae9cd39bb774097e7adf76f3aa5ab66823c3fcc91e5c45a537abca476c9261",
-            "raw_pcm16_sha256": "c11d9dd77af668039aad00e3b9971314d7c4e56f4b40d02c0684c5b2414702d8",
-            "used_pcm_sha256": "f099a91865b780f937577e6c6de66f634fe6e1dc37bf9d9e05f1027b966b89ad"
-          }
-        }
-      ],
-      "replay_only": true,
-      "approved_candidate_paragraphs": [
-        {
-          "id": "ch04-01-redis",
-          "group": 12,
-          "cues": [
-            64,
-            65,
-            66,
-            67,
-            68,
-            69
-          ],
-          "changed_cue": 69,
-          "run": 53218512108,
-          "source": "84895b5f799dc3811ede4d4437db63de62240bcf",
-          "branch": "work/redis-token-bucket-homophone-review",
-          "job": 164803396640,
-          "pinned_source": "2d358f795d602296666d5dd2a6ed7ee91c5c0ba9",
-          "artifact": {
-            "id": 18433465522,
-            "name": "actual-redis-token-bucket-zero-synthesis-review",
-            "bytes": 5821930,
-            "digest": "sha256:1bf6e7fd297ad125168c9ee71438e81c98b8d20ac4f1ac594b9c7f25b99a5e4a"
-          },
-          "raw_file": "B-same-original-seed-raw.wav",
-          "used_file": "B-same-original-seed-used.wav",
-          "report_file": "independent-zero-synthesis-review.json",
-          "raw_wav_sha256": "b64d216e3e39cd693989dd26beb30a861a21b77fcd8124d14d72657849200af0",
-          "used_wav_sha256": "6fabdba027ec2d68b5981f4e76e9c25864b3e1c89379bc2fcdf604857f1e9ec2",
-          "report_sha256": "ac08e4d1fe4ab6dea0a94b2b0b5a47bf24811a779672463e61490ffdda71d176",
-          "raw_pcm16_sha256": "ebc1ebc8df933981041393551a0fb57a9e168d47744a55313f61aafeaba58bfc",
-          "used_pcm_sha256": "2083924e52ef41c443b31308a7ad84724f35a6474fe396b5fbb3b13f921aa0a1",
-          "seed": 20270101,
-          "strict_cuts": [
-            0,
-            168480,
-            294240,
-            407040,
-            454080,
-            599040
-          ],
-          "candidate_capture_text_sha256": "765e9e9cb291a4ffb250c505f4a330b872c5c1a98aefa5b380dd955efd0e9087",
-          "candidate_speech_inventory_sha256": "3b8843432b9dae4b242472b72737026f133a36dd14f6a438fd85555698dac727",
-          "original_raw_wav_sha256": "467d43e9b48fec1418c7cbfdab05f46b097d9b8cac597fce4bfece1fdcb9054a",
-          "original_meta_sha256": "12694c69ca2547fcad18e0e23877c3e9a93095910f1a296849bd7e799d12c78b",
-          "original_capture_text_sha256": "1435c487aebd4a2c8cdf7a68ed237ed6b1fc752f8d8cbd2d7e1ed01bd764f861",
-          "original_spoken_cue": "需要平滑些，就改用滑动窗口或令牌桶。",
-          "new_spoken_cue": "需要平滑些，就改用滑动窗口或令牌桶算法。",
-          "candidate_input": "例如规定一个访问来源十秒内最多查五次，可以给这个时间窗设个计数器。每收到一个请求，就对计数器做一次原子加一。也就是说，加一这个操作不能被别的请求打断。计数器还要到期。卡着两个窗口的交界，短时间内仍可能进来不少人。需要平滑些，就改用滑动窗口或令牌桶算法。",
-          "success_field": "independent_reviewed_same_tone_and_content_accepted",
-          "new_call_field": "native_original_pilot_calls"
+          "old_raw_sha256": "e08d5f903143ad5757c5f92bfa05f0284cc9b4ebd17db85eb3cb709d21f16a9e",
+          "old_meta_sha256": "40109a52f2098a39c9eb63fe6aa2a9da35fa0fd23fe0ff18747b145386023cc6",
+          "failure_sha256": "bb7c40df2f97ac0344206330ba4e55f6c22816582054df36749f2b2a5ba1c08b",
+          "original_failure": "unbounded word bracket at cue 36",
+          "explicit_unused_seed": 20270102,
+          "reason": "All three actual independent windows show spurious opening syllables and fail to establish crucial '单文档' boundary; all eight strictly measured overlapping reconstructions fail. No genuine saved alternate, only one used seed01. Use one actual unused same stock voice seed02, retain all other raw/companion files; recheck actual negative/document scope."
         }
       ]
     }
