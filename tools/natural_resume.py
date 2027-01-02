@@ -58,12 +58,14 @@ def approved_candidates(root,out,entry,token,origin_run,engine,batch):
     dest=out/"approved-candidates";dest.mkdir()
     for spec in requested:
         rid=spec["run"];src=spec["source"];a=spec["artifact"];aid=a["id"];lid=spec["id"];group=spec["group"]
-        rq(engine=="qwen" and lid in GROUPS[batch] and type(group) is int and 0<=group<100 and type(rid) is int and rid>0 and rid!=origin_run and re.fullmatch("[0-9a-f]{40}",src) and spec["branch"] in {"work/mysql-final-cue54","work/mysql-final-cue54-review","work/redis-token-bucket-homophone-review","work/soa-group10-review","work/soa-lexeme-edit-review"},"invalid approved native pilot scope")
+        rq(engine=="qwen" and lid in GROUPS[batch] and type(group) is int and 0<=group<100 and type(rid) is int and rid>0 and rid!=origin_run and re.fullmatch("[0-9a-f]{40}",src) and spec["branch"] in {"work/mysql-final-cue54","work/mysql-final-cue54-review","work/redis-token-bucket-homophone-review","work/soa-group10-review","work/soa-lexeme-edit-review","work/cap-base-acronym-review"},"invalid approved native pilot scope")
         rq(subprocess.run(["git","merge-base","--is-ancestor",spec["pinned_source"],base.source_identity()]).returncode==0,"approved pilot provider source is not on complete course lineage")
         run=objects.api_request(token,"GET","/actions/runs/"+str(rid))
-        rq(run["status"]=="completed" and run["conclusion"]=="success" and run["head_sha"]==src and run["head_branch"]==spec["branch"] and run["repository"]["id"]==objects.REPO_ID and run["head_repository"]["id"]==objects.REPO_ID,"wrong or non-green actual single native pilot")
+        cap_trial=spec["branch"]=="work/cap-base-acronym-review"
+        rq(not cap_trial or batch=="15" and lid=="ch05-01-cap-base" and group in (2,9),"wrong exact CAP/BASE one-candidate scope")
+        rq(run["status"]=="completed" and (run["conclusion"]=="success" or cap_trial and run["conclusion"]=="failure") and run["head_sha"]==src and run["head_branch"]==spec["branch"] and run["repository"]["id"]==objects.REPO_ID and run["head_repository"]["id"]==objects.REPO_ID,"wrong actual single native pilot producer")
         jobs=objects.api_request(token,"GET","/actions/runs/"+str(rid)+"/jobs?per_page=100")["jobs"]
-        rq(len([v for v in jobs if v["id"]==spec["job"] and v["name"]=={"work/mysql-final-cue54":"actual-final-one-cue","work/mysql-final-cue54-review":"independent-native-review","work/redis-token-bucket-homophone-review":"independent-native-review","work/soa-group10-review":"actual-one-group","work/soa-lexeme-edit-review":"actual-native-edit-review"}[spec["branch"]] and v["status"]=="completed" and v["conclusion"]=="success"])==1,"actual approved pilot job not independently green")
+        rq(len([v for v in jobs if v["id"]==spec["job"] and v["name"]==("actual-cap-base-"+("CAP" if group==2 else "BASE") if cap_trial else {"work/mysql-final-cue54":"actual-final-one-cue","work/mysql-final-cue54-review":"independent-native-review","work/redis-token-bucket-homophone-review":"independent-native-review","work/soa-group10-review":"actual-one-group","work/soa-lexeme-edit-review":"actual-native-edit-review"}[spec["branch"]]) and v["status"]=="completed" and v["conclusion"]=="success"])==1,"actual approved pilot job not independently green")
         official=objects.api_request(token,"GET","/actions/artifacts/"+str(aid));w=official["workflow_run"]
         rq(official["name"]==a["name"] and not official["expired"] and official["id"]==aid and official["size_in_bytes"]==a["bytes"] and official["digest"]==a["digest"] and w["id"]==rid and w["head_sha"]==src and w["head_branch"]==spec["branch"] and w["repository_id"]==objects.REPO_ID and w["head_repository_id"]==objects.REPO_ID,"approved exact pilot artifact identity differs")
         folder=dest/lid;folder.mkdir(exist_ok=True)
@@ -146,7 +148,21 @@ def prepare(root,engine,batch,out):
     actual={x["name"]:x for x in objects.api_request(token,"GET","/actions/runs/"+str(run_id)+"/artifacts?per_page=100")["artifacts"]}
     out.mkdir()
     rerender=entry.get("rerender_complete_lesson")
-    rq(rerender is None or origin_kind=="targeted" and rerender=="ch02-05-soa-esb" and any(q["id"]==rerender for q in entry.get("approved_candidate_paragraphs",[])),"only the actual independently approved target lesson may replace previous complete candidate")
+    rq(rerender is None or ((origin_kind=="targeted" and rerender=="ch02-05-soa-esb") or (origin_kind=="full" and batch=="15" and rerender=="ch05-01-cap-base" and entry.get("replacement_completed_producer"))) and any(q["id"]==rerender for q in entry.get("approved_candidate_paragraphs",[])),"only the actual independently approved target lesson may replace previous complete candidate")
+    # Only the two independently reviewed key acronym corrections to one
+    # already-verified CAP/BASE lesson may recover from the original full
+    # native evidence while taking its companion from the later verified
+    # cache-consistency recovery. Neither companion rerender nor new TTS is allowed.
+    replacement_finished=entry.get("replacement_completed_producer")
+    if replacement_finished:
+        rq(origin_kind=="full" and batch=="15" and rerender=="ch05-01-cap-base" and entry.get("replay_only") is True and len(entry.get("approved_candidate_paragraphs",[]))>=1 and all(q["id"]==rerender for q in entry["approved_candidate_paragraphs"]),"invalid explicit CAP/BASE companion recovery scope")
+        complete_run=replacement_finished["run"];complete_source=replacement_finished["source"]
+        rq(complete_run!=run_id and re.fullmatch("[0-9a-f]{40}",complete_source) and subprocess.run(["git","merge-base","--is-ancestor",complete_source,base.source_identity()]).returncode==0,"invalid independently recovered actual companion source")
+        r=objects.api_request(token,"GET","/actions/runs/"+str(complete_run))
+        rq(r["head_sha"]==complete_source and r["head_branch"]==BRANCH and r["status"]=="completed" and r["repository"]["id"]==objects.REPO_ID and r["head_repository"]["id"]==objects.REPO_ID,"actual independently recovered companion run identity differs")
+        jobs=objects.api_request(token,"GET","/actions/runs/"+str(complete_run)+"/jobs?per_page=100")["jobs"]
+        rq(len([j for j in jobs if j["id"]==replacement_finished["job"] and j["name"]=="recover (qwen, 15, preferred-erp-v3, .65)" and j["status"]=="completed" and j["conclusion"]=="success"])==1,"actual independently recovered companion job not green")
+        other_actual={j["name"]:j for j in objects.api_request(token,"GET","/actions/runs/"+str(complete_run)+"/artifacts?per_page=100")["artifacts"]}
     for kind in ("diagnostic","completed"):
         target=out/("raw" if kind=="diagnostic" else "complete");target.mkdir()
         expected=entry.get(kind)
@@ -154,10 +170,13 @@ def prepare(root,engine,batch,out):
         if origin_kind=="d-pilot":name="natural-d-pilot-"+("diagnostic" if kind=="diagnostic" else "media")
         elif origin_kind=="targeted":name="targeted-natural-"+("evidence" if kind=="diagnostic" else "render")+"-"+engine+"-"+batch
         else:name=("recovered-" if origin_kind=="recovery" else "")+"natural-"+("diagnostic" if kind=="diagnostic" else "render")+"-"+engine+"-"+batch
-        v=actual[name];w=v["workflow_run"]
-        rq(not v["expired"] and v["id"]==expected["id"] and v["size_in_bytes"]==expected["bytes"] and v["digest"]==expected["digest"] and w["id"]==run_id and w["head_sha"]==origin_source and w["head_branch"]==BRANCH and w["repository_id"]==objects.REPO_ID and w["head_repository_id"]==objects.REPO_ID,"actual immutable artifact metadata differ")
+        producer_run=run_id;producer_source=origin_source;art_map=actual
+        if kind=="completed" and replacement_finished:
+            name="recovered-natural-render-qwen-"+batch;producer_run=complete_run;producer_source=complete_source;art_map=other_actual
+        v=art_map[name];w=v["workflow_run"]
+        rq(not v["expired"] and v["id"]==expected["id"] and v["size_in_bytes"]==expected["bytes"] and v["digest"]==expected["digest"] and w["id"]==producer_run and w["head_sha"]==producer_source and w["head_branch"]==BRANCH and w["repository_id"]==objects.REPO_ID and w["head_repository_id"]==objects.REPO_ID,"actual immutable artifact metadata differ")
         detail=objects.api_request(token,"GET","/actions/artifacts/"+str(v["id"]))
-        rq(detail["digest"]==expected["digest"] and detail["workflow_run"]["head_sha"]==origin_source,"artifact identity differs")
+        rq(detail["digest"]==expected["digest"] and detail["workflow_run"]["head_sha"]==producer_source,"artifact identity differs")
         with tempfile.TemporaryDirectory(prefix="natural-recovery-zip-") as td:
             archive=Path(td)/"actual.zip";objects.download_archive(token,v["id"],archive,expected["bytes"],expected["digest"])
             rq(archive.stat().st_size==expected["bytes"] and "sha256:"+base.digest(archive)==expected["digest"],"actual previous ZIP bytes differ")
@@ -202,6 +221,12 @@ def prepare(root,engine,batch,out):
         rq(manifest["source"]==origin_source and manifest["run"]==run_id and manifest["complete"] is True and len(manifest["records"])==2,"actual targeted complete provenance manifest differs")
         companion=[r for r in manifest["records"] if r["id"]!=rerender]
         rq(len(companion)==1 and companion[0]["id"]=="ch02-04-hexagonal-clean" and companion[0]["source"]==entry["original_companion_source"] and companion[0]["run"]==entry["original_companion_run"] and companion[0]["rebound_only"] is True and companion[0]["verification_source"]==origin_source and companion[0]["verification_run"]==run_id,"actual original companion lineage differs")
+        companion_producer=companion[0]
+    if replacement_finished:
+        manifest=base.read_json(out/"complete"/("batch-"+batch+".json"))
+        rq(manifest["source"]==complete_source and manifest["run"]==complete_run and manifest["complete"] is True and len(manifest["records"])==2,"actual independently recovered complete batch provenance differs")
+        companion=[r for r in manifest["records"] if r["id"]=="ch05-02-cache-consistency"]
+        rq(len(companion)==1 and companion[0]["source"]==complete_source and companion[0]["run"]==complete_run and not companion[0].get("rebound_only"),"actual independently recovered cache-consistency producer differs")
         companion_producer=companion[0]
     supplemental_paragraphs=supplemental(root,out,entry,token,run_id,origin_source,engine,batch)
     approved_candidate_paragraphs=approved_candidates(root,out,entry,token,run_id,engine,batch)
