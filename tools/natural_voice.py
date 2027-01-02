@@ -46,6 +46,8 @@ def source_pairs(beat):
             if t=="需要平滑些，就改用滑动窗口或令牌桶。":t="需要平滑些，就改用滑动窗口或令牌桶算法。"
             # The independently reviewed 53220569366 actual retained cue makes the name and both extensions clear; preserve the original caption.
             if t=="PostgreSQL 的地理扩展 Post G I S 能查附近门店和配送范围，向量扩展 P G Vector 能找相似商品。":t="Postgres 的地理扩展叫 Post G I S，可以查附近门店和配送范围；向量扩展，P G Vector，可以找相似商品。"
+            # Official independent zero-new-synthesis sample-copy review 53221913486: exact one SOA acronym, original caption unchanged.
+            if t=="这个思路缩写为 SOA，并不要求大家都经过同一个地方。":t="这个思路缩写为 S O A，并不要求大家都经过同一个地方。"
             t=t.translate(str.maketrans("","","“”‘’「」『』"))
             t=re.sub(r"(?<![A-Za-z])X\\s+M\\s+L(?![A-Za-z])","XML",t)
             t=re.sub(r"(?<![A-Za-z])SOAP(?![A-Za-z])","S O A P",t)
