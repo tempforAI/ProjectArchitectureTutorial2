@@ -271,12 +271,33 @@ def recovery_hint(lid,x,rate,rows,error):
         hint.update(old_raw_sha256=v["old_raw_sha256"],old_meta_sha256=v["old_meta_sha256"],failure_sha256=v["failure_sha256"],observed_original_error=error,method=v.get("method","strict-overlap"))
         if hint["method"]=="reviewed-term-resample-16k":hint.update(term=v["term"],spoken_variant=v["spoken_variant"],crop_starts=v["crop_starts"],expected_early_sample=v["expected_early_sample"])
     return hint
+def verified_candidate_clock(lid,x,rate,rows):
+    # Only an exact already-approved actual native paragraph's recorded strict
+    # word timestamps may be replayed. Re-run the same strict acoustic boundary
+    # gate on the identical PCM and exact current row text: no interpolation,
+    # newly invented word onset or lower recognition threshold.
+    if not os.environ.get("NATURAL_PRIOR"):return None
+    p=Path(os.environ["NATURAL_PRIOR"]);origin=base.read_json(p/"origin.json")
+    candidates=[v for v in origin.get("approved_candidate_paragraphs",[]) if v["id"]==lid and v["cues"]==[r["cue"] for r in rows]]
+    cv.need(len(candidates)<=1,"ambiguous exact verified candidate acoustic receipt")
+    if not candidates:return None
+    a=candidates[0];path=p/"approved-candidates"/lid/("group-%03d.report.json"%a["group"]);proof=base.read_json(path)
+    cv.need(base.digest(path)==a["report_sha256"] and proof[a["success_field"]] is True and rate==24000 and hashlib.sha256(pcm16(x).tobytes()).hexdigest()==a["used_pcm_sha256"]==proof["new_used_pcm_sha256"] and hashlib.sha256("".join(r["speech"] for r in rows).encode()).hexdigest()==a["candidate_capture_text_sha256"] and proof["new_strict_cuts"]==a["strict_cuts"],"independent verified candidate clock not tied to current real native waveform and cue text")
+    prior=proof.get("new_alignment") or proof.get("new_actual_alignment") or proof.get("new_strict_alignment")
+    if not prior:return None
+    words=prior["token_timestamps"]
+    cuts,replayed=cv.acoustic_boundaries(rows,[t["token"] for t in words],[t["onset"] for t in words],len(x),rate,audio=x)
+    cv.need(cuts==a["strict_cuts"] and len(replayed["boundary_evidence"])==len(rows),"archived independently strict verified actual native candidate did not revalidate")
+    replayed["exact_archived_verified_candidate_clock"]={"run":a["run"],"artifact":a["artifact"]["id"],"report_sha256":a["report_sha256"],"actual_used_native_pcm_sha256":a["used_pcm_sha256"],"actual_original_token_clock_rechecked":True,"human_listened":False}
+    return cuts,replayed
 class PreferredAligner(cv.ParaformerAnchorAligner):
     def __init__(self,align,root):
         super().__init__(align,threads=2);self.inventory=base.read_json(root/"course/natural-technical-audit.json")["items"];self.lesson_id=None
     def align(self,x,rate,rows):
         retained=exact_prefix_alignment(self.lesson_id,x,rate,rows)
         if retained is not None:return retained
+        approved=verified_candidate_clock(self.lesson_id,x,rate,rows)
+        if approved is not None:return approved
         from term_prefix_anchor import align_with_term_anchors
         from natural_audit import TERMS
         terms={v["cue"]:v["terms"] for v in self.inventory if v["id"]==self.lesson_id}
