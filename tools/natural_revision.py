@@ -95,9 +95,14 @@ def render(root,batch,model,align,asr,work,dist):
                 else:
                     verified(original_folder,l,seconds[lid]);shutil.copytree(original_folder,target)
                 qa,pros,screen,files=verified(target,l,seconds[lid])
-                records.append({"id":lid,"source":origin["origin_source"],"run":origin["origin_run"],"rebound_only":True,"verification_source":s,"verification_run":run,"seconds":qa["media"]["durations_seconds"]["format"],"cues":pros["cue_count"],"calls":pros["synthetic_calls"],"high_review_count":screen["high_review_count"],"files":files})
+                actual_companion=origin.get("companion_producer")
+                if actual_companion is not None:
+                    rq(actual_companion["id"]==lid and actual_companion["files"]==files and actual_companion["cues"]==pros["cue_count"],"actual retained companion exact files or source clock differ")
+                old_source=actual_companion["source"] if actual_companion is not None else origin["origin_source"]
+                old_run=actual_companion["run"] if actual_companion is not None else origin["origin_run"]
+                records.append({"id":lid,"source":old_source,"run":old_run,"rebound_only":True,"verification_source":s,"verification_run":run,"seconds":qa["media"]["durations_seconds"]["format"],"cues":pros["cue_count"],"calls":pros["synthetic_calls"],"high_review_count":screen["high_review_count"],"files":files})
                 jwrite(dist/("batch-"+batch+".json"),{"schema":1,"source":s,"run":run,"complete":len(records)==len(GROUPS[k]),"records":records})
-                print(json.dumps({"id":lid,"actual_prior_complete_media_retained":True,"original_producer_run":origin["origin_run"]}),flush=True)
+                print(json.dumps({"id":lid,"actual_prior_complete_media_retained":True,"original_producer_run":old_run}),flush=True)
                 continue
             natural_voice.narrate(l,engine,f)
             tm=jread(f/"timing.json"); n=natural_voice.timing_check(l,tm)
