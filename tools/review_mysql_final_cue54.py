@@ -114,16 +114,16 @@ def main():
  tok=bobs['actual_large_tokens'];ts=bobs['actual_large_times'];text='';ix=[]
  for i,q in enumerate(tok):
   v=normalized(q);text+=v;ix.extend([i]*len(v))
- prefix=text.split('的地理扩展',1)[0];smallpre=normalized(bobs['small']).split('的地理扩展',1)[0]
- need(len(prefix)>0 and all(x.isascii() and x.isalpha() for x in prefix) and prefix in r['reviewed_Postgres_native_near_spellings'] and smallpre in r['reviewed_Postgres_native_near_spellings'] and text.count('的地理扩展')==1,'Postgres actual large/small near spellings not the narrowly reviewed variants')
- inds=ix[:len(prefix)];j0,j1=inds[0],inds[-1];need(j0==0 and ts[j0]<.4 and j1+1<len(tok) and normalized(tok[j1+1]).startswith('的') and ts[j1+1]<1.5,'no actual first-term BPE anchor and unique following context')
+ observed_alias_spelling=text.split('的地理扩展',1)[0];smallpre=normalized(bobs['small']).split('的地理扩展',1)[0]
+ need(len(observed_alias_spelling)>0 and all(x.isascii() and x.isalpha() for x in observed_alias_spelling) and observed_alias_spelling in r['reviewed_Postgres_native_near_spellings'] and smallpre in r['reviewed_Postgres_native_near_spellings'] and text.count('的地理扩展')==1,'Postgres actual large/small near spellings not the narrowly reviewed variants')
+ inds=ix[:len(observed_alias_spelling)];j0,j1=inds[0],inds[-1];need(j0==0 and ts[j0]<.4 and j1+1<len(tok) and normalized(tok[j1+1]).startswith('的') and ts[j1+1]<1.5,'no actual first-term BPE anchor and unique following context')
  s,e=r['actual_context_review_samples'];need(0<=s<e<=len(B),'wrong exact actual context sample span')
  actual=B[s:e];wav(out/'B-real-two-name-context.wav',actual);postctx=hear(actual,True)
  # English decoder is run with real context and expanded token budget, not
  # a prompt or transcription constraint. Both real language contexts must
  # corroborate Postgres; large/small are explicitly near spelling only.
  alias_ok='postgres' in normalized(bobs['whisper_zh']) and 'postgres' in normalized(postctx['whisper_en']) and 'postgres' in normalized(bobs['whisper_en'])
- alias={'actual_large_near_spelling':prefix,'actual_small_near_spelling':smallpre,'observed_first_term_tokens':tok[j0:j1+1],'observed_first_term_onsets':ts[j0:j1+1],'exact_following_context':'的地理扩展','actual_full_chinese_whisper':bobs['whisper_zh'],'actual_english_two_term_context':postctx['whisper_en'],'actual_full_english_whisper':bobs['whisper_en'],'actual_alias_review_supported':alias_ok,'not_claiming_all_literal_ASR_identical':True}
+ alias={'actual_large_near_spelling':observed_alias_spelling,'actual_small_near_spelling':smallpre,'observed_first_term_tokens':tok[j0:j1+1],'observed_first_term_onsets':ts[j0:j1+1],'exact_following_context':'的地理扩展','actual_full_chinese_whisper':bobs['whisper_zh'],'actual_english_two_term_context':postctx['whisper_en'],'actual_full_english_whisper':bobs['whisper_en'],'actual_alias_review_supported':alias_ok,'not_claiming_all_literal_ASR_identical':True}
  terms={}
  for title,name in [('PostGIS','postgis'),('PGVector','pgvector')]:
   p=text.find(name)
