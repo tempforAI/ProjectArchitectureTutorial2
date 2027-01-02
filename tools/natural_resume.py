@@ -192,6 +192,9 @@ def prepare(root,engine,batch,out):
         rq(all(re.fullmatch(r"[0-9a-f]{64}",h[k]) for k in ("old_raw_sha256","old_meta_sha256","failure_sha256","used_pcm_sha256","speech_inventory_sha256")),"invalid locator hashes")
         rq(h.get("method","strict-overlap") in ("strict-overlap","reviewed-term-resample-16k"),"unknown actual acoustic locator method")
         if h.get("method")=="reviewed-term-resample-16k":rq(isinstance(h["term"],str) and h["term"].strip() and isinstance(h["spoken_variant"],str) and h["spoken_variant"].strip() and len(h["crop_starts"])==2 and all(type(x) is int and x>0 for x in h["crop_starts"]) and type(h["expected_early_sample"]) is int and h["expected_early_sample"]>0,"invalid exact reviewed term/crop request")
+        if h.get("archived_cloud_clock"):
+            scope=h["archived_cloud_clock"]
+            rq(batch=="11" and h["id"]=="ch04-04-mysql-postgresql" and h["group"]==11 and h["cues"]==[47,48] and h["target_cue"]==48 and h["used_pcm_sha256"]=="c56124eb36644692027c217b6ca69b1d0faa640a3144e78dc22f7ba1b2340615" and len(scope)==3 and [a["path"] for a in scope]==["course/natural-clock-evidence/mysql-tidb-observed-first.json","course/natural-clock-evidence/mysql-tidb-projected-first.json","course/natural-clock-evidence/mysql-tidb-observed-independent-second.json"] and all(re.fullmatch("[0-9a-f]{64}",a["sha256"]) and base.digest(root/a["path"])==a["sha256"] for a in scope),"wrong exact independently observed original TiDB native word-clock archive")
     rq(len({(h["id"],h["group"]) for h in hints})==len(hints),"duplicate acoustic locator")
     companion_producer=None
     if origin_kind=="targeted":

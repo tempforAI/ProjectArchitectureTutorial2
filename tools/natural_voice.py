@@ -269,7 +269,7 @@ def recovery_hint(lid,x,rate,rows,error):
     hint=archived_hint(x,rate,rows,{v["used_pcm_sha256"]:(v["cues"],v["speech_inventory_sha256"],v["target_cue"],origin["diagnostic"]["id"],origin["origin_run"])})
     if hint is not None:
         hint.update(old_raw_sha256=v["old_raw_sha256"],old_meta_sha256=v["old_meta_sha256"],failure_sha256=v["failure_sha256"],observed_original_error=error,method=v.get("method","strict-overlap"))
-        if hint["method"]=="reviewed-term-resample-16k":hint.update(term=v["term"],spoken_variant=v["spoken_variant"],crop_starts=v["crop_starts"],expected_early_sample=v["expected_early_sample"])
+        if hint["method"]=="reviewed-term-resample-16k":hint.update(term=v["term"],spoken_variant=v["spoken_variant"],crop_starts=v["crop_starts"],expected_early_sample=v["expected_early_sample"],used_pcm_sha256=v["used_pcm_sha256"],archived_cloud_clock=v.get("archived_cloud_clock"))
     return hint
 def verified_candidate_clock(lid,x,rate,rows):
     # Only an exact already-approved actual native paragraph's recorded strict
@@ -301,6 +301,18 @@ class PreferredAligner(cv.ParaformerAnchorAligner):
         from term_prefix_anchor import align_with_term_anchors
         from natural_audit import TERMS
         terms={v["cue"]:v["terms"] for v in self.inventory if v["id"]==self.lesson_id}
+        # Same exact native TiDB waveform had two real independent agreeing
+        # observations and two prior successful actual boundaries; do not
+        # gamble on another runner's floating recognition variability.
+        if os.environ.get("NATURAL_PRIOR"):
+            origin=base.read_json(Path(os.environ["NATURAL_PRIOR"])/"origin.json")
+            archived=[v for v in origin.get("resegment_hints",[]) if v["id"]==self.lesson_id and v["cues"]==[r["cue"] for r in rows] and v.get("archived_cloud_clock")]
+            cv.need(len(archived)<=1,"ambiguous exact recorded actual word clock")
+            if archived:
+                hint=recovery_hint(self.lesson_id,x,rate,rows,archived[0]["original_error"])
+                cv.need(hint is not None and hint.get("archived_cloud_clock"),"exact archived native word evidence not on original failed waveform")
+                from verified_term_recovery import recover
+                return recover(x,rate,rows,self,terms,TERMS,hint)
         tokens,times=self.observe(x,rate)
         # Explicitly recognized equivalents, with exact left/right context and
         # actual BPE token onset. This is alignment evidence, never pronunciation proof.
