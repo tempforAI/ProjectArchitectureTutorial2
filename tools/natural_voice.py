@@ -48,6 +48,9 @@ def source_pairs(beat):
             if t=="PostgreSQL 的地理扩展 Post G I S 能查附近门店和配送范围，向量扩展 P G Vector 能找相似商品。":t="Postgres 的地理扩展叫 Post G I S，可以查附近门店和配送范围；向量扩展，P G Vector，可以找相似商品。"
             # Official independent zero-new-synthesis sample-copy review 53221913486: exact one SOA acronym, original caption unchanged.
             if t=="这个思路缩写为 SOA，并不要求大家都经过同一个地方。":t="这个思路缩写为 S O A，并不要求大家都经过同一个地方。"
+            # Two independently reviewed one-take acronym-only spacing fixes, official 53222854735; original captions and business meaning unchanged.
+            if t=="CAP 里的可用有个严格的含义：请求到达还在工作的节点，就应得到该操作的有效响应。":t="C A P 里的可用有个严格的含义：请求到达还在工作的节点，就应得到该操作的有效响应。"
+            if t=="这三点合在一起，就是常说的 BASE 思路。":t="这三点合在一起，就是常说的 B A S E 思路。"
             t=t.translate(str.maketrans("","","“”‘’「」『』"))
             t=re.sub(r"(?<![A-Za-z])X\\s+M\\s+L(?![A-Za-z])","XML",t)
             t=re.sub(r"(?<![A-Za-z])SOAP(?![A-Za-z])","S O A P",t)
