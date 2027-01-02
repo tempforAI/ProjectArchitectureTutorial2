@@ -124,7 +124,7 @@ def render(root,batch,model,align,asr,work,dist):
             pp=f/(lid+".prosody.json");pros=jread(pp)
             rq(pros["timing_sha256"]==before_digest,"original narration timing binding differs")
             pros["pre_visual_timing_sha256"]=before_digest;pros["timing_sha256"]=base.digest(f/"timing.json");pros["visual_only_timing_metadata_verified"]=True
-            max_ratio=1.35
+            max_ratio=1.35;duration_review_args=[]
             if prior:
                 original=jread(Path(prior)/"origin.json");reviews=[v for v in original.get("duration_reviews",[]) if v["id"]==lid]
                 rq(len(reviews)<=1,"ambiguous course duration review")
@@ -136,12 +136,12 @@ def render(root,batch,model,align,asr,work,dist):
                     prev=json.loads(git("show",OLD+":videos/index.json"))
                     older=next(v for v in prev["items"] if v["id"]==lid)
                     rq(review["previous_release"]==OLD and math.isclose(older["original_seconds"],seconds[lid],abs_tol=1e-6) and math.isclose(older["seconds"],review["previous_full_seconds"],abs_tol=1e-6) and 1.0<=review["max_previous_full_ratio"]<=1.25,"reviewed previous immutable complete lesson duration differs")
-                    max_ratio=max(1.35,older["seconds"]*review["max_previous_full_ratio"]/seconds[lid])
+                    max_ratio=max(1.35,older["seconds"]*review["max_previous_full_ratio"]/seconds[lid]);duration_review_args=["--prior-expanded-seconds",str(older["seconds"])]
                     pros["explicit_full_prior_duration_review"]={**review,"original_v1_seconds":seconds[lid],"effective_max_original_v1_ratio":max_ratio,"new_actual_pcm_seconds":final_tm["total_samples"]/24000,"content_unchanged":True,"no_rate_adjustment_for_duration":True}
             jwrite(pp,pros)
             # Original full audio, subtitle, render checks still run; reviewed
             # duration exception relates only to one explicitly identified lesson.
-            subprocess.run([sys.executable,str(root/"tools/check_render.py"),"--out",str(f),"--id",lid,"--source-seconds",str(seconds[lid]),"--min-ratio",".60","--max-ratio",str(max_ratio)],cwd=root,check=True)
+            subprocess.run([sys.executable,str(root/"tools/check_render.py"),"--out",str(f),"--id",lid,"--source-seconds",str(seconds[lid]),"--min-ratio",".60","--max-ratio",str(max_ratio)]+duration_review_args,cwd=root,check=True)
             recognize(f,lid,asr)
             from natural_audit import audit
             audit(root,lid,f)
